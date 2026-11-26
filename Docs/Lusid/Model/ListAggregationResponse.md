@@ -14,6 +14,7 @@
 | **RecipeId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **ScenarioDiagnostics** | [ScenarioDiagnostics](ScenarioDiagnostics.md) | Optional | *No description available.* |
 | **RecipeProvenance** | [RecipeProvenance](RecipeProvenance.md) | Optional | *No description available.* |
+| **Warnings** | [List&lt;Warning&gt;](Warning.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -35,6 +36,7 @@ var instance = new ListAggregationResponse(
     recipeId: new ResourceId(...),  // optional
     scenarioDiagnostics: new ScenarioDiagnostics(...),  // optional
     recipeProvenance: new RecipeProvenance(...),  // optional
+    warnings: new List<Warning>(),  // optional
     links: new List<Link>()  // optional
 );
 ```
@@ -55,6 +57,7 @@ var instance = JsonConvert.DeserializeObject<ListAggregationResponse>(json);
 - [ResourceId](ResourceId.md)
 - [ScenarioDiagnostics](ScenarioDiagnostics.md)
 - [RecipeProvenance](RecipeProvenance.md)
+- [Warning](Warning.md)
 - [Link](Link.md)
 
 

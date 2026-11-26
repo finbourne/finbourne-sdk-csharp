@@ -191,7 +191,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of TaskDefinition</returns>
         Finbourne.Sdk.Client.ApiResponse<TaskDefinition> UpdateTaskDefinitionWithHttpInfo(string scope, string code, UpdateTaskDefinitionRequest updateTaskDefinitionRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+        /// UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Task Definition</param>
@@ -204,7 +204,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         BatchUpsertTaskDefinitionPropertiesResponse UpsertTaskDefinitionProperties(string scope, string code, Dictionary<string, PerpetualProperty> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+        /// UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
         /// </summary>
         /// <remarks>
         /// 
@@ -418,7 +418,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (TaskDefinition)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<TaskDefinition>> UpdateTaskDefinitionWithHttpInfoAsync(string scope, string code, UpdateTaskDefinitionRequest updateTaskDefinitionRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+        /// UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
         /// </summary>
         /// <remarks>
         /// 
@@ -435,7 +435,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<BatchUpsertTaskDefinitionPropertiesResponse> UpsertTaskDefinitionPropertiesAsync(string scope, string code, Dictionary<string, PerpetualProperty> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+        /// UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
         /// </summary>
         /// <remarks>
         /// 
@@ -2085,7 +2085,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. 
+        /// UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Task Definition</param>
@@ -2102,7 +2102,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. 
+        /// UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -2222,7 +2222,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. 
+        /// UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Task Definition</param>
@@ -2240,7 +2240,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. 
+        /// UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

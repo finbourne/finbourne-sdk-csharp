@@ -17,7 +17,9 @@ A capital call or distribution notice for one partner on an allocation event: th
 | **GpColumn** | [AllocationEventNoticeCumulative](AllocationEventNoticeCumulative.md) | Optional | *No description available.* |
 | **Wire** | [AllocationEventNoticeWire](AllocationEventNoticeWire.md) | Optional | *No description available.* |
 | **PaymentHold** | [AllocationPaymentHold](AllocationPaymentHold.md) | Optional | *No description available.* |
+| **Transfer** | [AllocationEventNoticeTransfer](AllocationEventNoticeTransfer.md) | Optional | *No description available.* |
 | **Watermark** | **string** | Optional | DRAFT until the allocation event is booked, otherwise null. |
+| **CallCreditApplied** | **decimal** | Optional | The call credit an earlier equalisation kept for the partner that this call draws on, as a positive amount. The lines show the partner&#39;s gross share; the net amount due is that share less the credit applied. Zero when no credit was applied. |
 
 
 ## Usage
@@ -40,7 +42,9 @@ var instance = new AllocationEventNotice(
     gpColumn: new AllocationEventNoticeCumulative(...),  // optional
     wire: new AllocationEventNoticeWire(...),  // optional
     paymentHold: new AllocationPaymentHold(...),  // optional
-    watermark: "..."  // optional — DRAFT until the allocation event is booked, otherwise null.
+    transfer: new AllocationEventNoticeTransfer(...),  // optional
+    watermark: "...",  // optional — DRAFT until the allocation event is booked, otherwise null.
+    callCreditApplied: 0.0d  // optional — The call credit an earlier equalisation kept for the partner that this call draws on, as a positive amount. The lines show the partner&#39;s gross share; the net amount due is that share less the credit applied. Zero when no credit was applied.
 );
 ```
 ### Serializing to JSON
@@ -67,6 +71,7 @@ var instance = JsonConvert.DeserializeObject<AllocationEventNotice>(json);
 - [AllocationEventNoticeCumulative](AllocationEventNoticeCumulative.md)
 - [AllocationEventNoticeWire](AllocationEventNoticeWire.md)
 - [AllocationPaymentHold](AllocationPaymentHold.md)
+- [AllocationEventNoticeTransfer](AllocationEventNoticeTransfer.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

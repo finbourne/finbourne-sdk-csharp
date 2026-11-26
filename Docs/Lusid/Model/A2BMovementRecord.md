@@ -26,6 +26,7 @@ A2B Movement Record - shows A2B category based changes relating to a specific mo
 | **Properties** | [Dictionary&lt;string, Property&gt;](Property.md) | Optional | The properties which have been requested to be decorated onto the holding. These will be from the &#39;Instrument&#39; domain. |
 | **GroupId** | **string** | Optional | Arbitrary string that can be used to cross reference an entry in the A2B report with activity in the A2B-Movements. This should be used purely as a token. The content should not be relied upon. |
 | **Errors** | [List&lt;ResponseMetaData&gt;](ResponseMetaData.md) | Optional | Any errors with the record are reported here. |
+| **Causes** | [List&lt;A2BCorrectionCause&gt;](A2BCorrectionCause.md) | Optional | For a BackdatedCorrection movement, the transactions booked, amended or cancelled after the previous period closed that the correction reconciles, each with the journal action that explains it. Empty for any other movement. |
 
 
 ## Usage
@@ -56,7 +57,8 @@ var instance = new A2BMovementRecord(
     end: new A2BCategory(...),  // optional
     properties: new Property(...),  // optional — The properties which have been requested to be decorated onto the holding. These will be from the &#39;Instrument&#39; domain.
     groupId: "...",  // optional — Arbitrary string that can be used to cross reference an entry in the A2B report with activity in the A2B-Movements. This should be used purely as a token. The content should not be relied upon.
-    errors: new List<ResponseMetaData>()  // optional — Any errors with the record are reported here.
+    errors: new List<ResponseMetaData>(),  // optional — Any errors with the record are reported here.
+    causes: new List<A2BCorrectionCause>()  // optional — For a BackdatedCorrection movement, the transactions booked, amended or cancelled after the previous period closed that the correction reconciles, each with the journal action that explains it. Empty for any other movement.
 );
 ```
 ### Serializing to JSON
@@ -84,6 +86,7 @@ var instance = JsonConvert.DeserializeObject<A2BMovementRecord>(json);
 - [A2BCategory](A2BCategory.md)
 - [Property](Property.md) — used in `Properties`
 - [ResponseMetaData](ResponseMetaData.md) — used in `Errors`
+- [A2BCorrectionCause](A2BCorrectionCause.md) — used in `Causes`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

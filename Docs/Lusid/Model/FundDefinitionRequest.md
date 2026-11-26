@@ -30,6 +30,7 @@ The request used to create a Fund.
 | **DealingEstimates** | [DealingEstimates](DealingEstimates.md) | Optional | *No description available.* |
 | **WhtParameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **ValuationTemplateId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **PartnershipAccountingPortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -64,7 +65,8 @@ var instance = new FundDefinitionRequest(
     reportingPrices: new List<ReportingPrice>(),  // optional — Share class prices the Fund publishes at each valuation point under labels of its own, alongside the dealing price, for example a mid price for performance reporting. Optional. Each source other than Mid must be published by the valuation recipe of every active NAV type. Labels must be unique and cannot be dealingPrice, dealingBid or dealingOffer. Patch the list whole at /reportingPrices.
     dealingEstimates: new DealingEstimates(...),  // optional
     whtParameters: new WhtParameters(...),  // optional
-    valuationTemplateId: new ResourceId(...)  // optional
+    valuationTemplateId: new ResourceId(...),  // optional
+    partnershipAccountingPortfolioId: new ResourceId(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -90,6 +92,7 @@ var instance = JsonConvert.DeserializeObject<FundDefinitionRequest>(json);
 - [ReportingPrice](ReportingPrice.md) — used in `ReportingPrices`
 - [DealingEstimates](DealingEstimates.md)
 - [WhtParameters](WhtParameters.md)
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 
 

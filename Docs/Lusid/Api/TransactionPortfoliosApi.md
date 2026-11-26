@@ -37,6 +37,7 @@ All URIs are relative to *http://localhost*
 | [**GetPortfolioCashFlows**](#getportfoliocashflows) | **GET** `/api/api/transactionportfolios/{scope}/{code}/cashflows` | GetPortfolioCashFlows: Get portfolio cash flows |
 | [**GetPortfolioCashLadder**](#getportfoliocashladder) | **GET** `/api/api/transactionportfolios/{scope}/{code}/cashladder` | GetPortfolioCashLadder: Get portfolio cash ladder |
 | [**GetPortfolioCashStatement**](#getportfoliocashstatement) | **GET** `/api/api/transactionportfolios/{scope}/{code}/cashstatement` | GetPortfolioCashStatement: Get portfolio cash statement |
+| [**GetRegistry**](#getregistry) | **GET** `/api/api/transactionportfolios/{scope}/{code}/registry` | [EARLY ACCESS] GetRegistry: [EARLY ACCESS] GetRegistry: Get the registry of a transaction portfolio. |
 | [**GetTransactionHistory**](#gettransactionhistory) | **GET** `/api/api/transactionportfolios/{scope}/{code}/transactions/{transactionId}/history` | GetTransactionHistory: Get the history of a transaction |
 | [**GetTransactionSettlementStatus**](#gettransactionsettlementstatus) | **GET** `/api/api/transactionportfolios/{scope}/{code}/transactions/{transactionId}/settlementstatus` | [EARLY ACCESS] GetTransactionSettlementStatus: Get transaction settlement status |
 | [**GetTransactions**](#gettransactions) | **GET** `/api/api/transactionportfolios/{scope}/{code}/transactions` | GetTransactions: Get transactions |
@@ -2251,7 +2252,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 <a id="getportfoliocashstatement"></a>
 ## GetPortfolioCashStatement
 
-> ResourceListOfPortfolioCashFlow GetPortfolioCashStatement(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = null, string? filter = null, string? recipeIdScope = null, string? recipeIdCode = null, List<string>? propertyKeys = null)
+> ResourceListOfPortfolioCashFlow GetPortfolioCashStatement(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = null, string? filter = null, string? recipeIdScope = null, string? recipeIdCode = null, List<string>? propertyKeys = null, string? dateRangeBasis = null)
 
 GetPortfolioCashStatement: Get portfolio cash statement
 
@@ -2270,7 +2271,8 @@ var filter = "filter_example";  // string? (optional)
 var recipeIdScope = "recipeIdScope_example";  // string? (optional)
 var recipeIdCode = "recipeIdCode_example";  // string? (optional)
 var propertyKeys = new List<string>?(); // List<string>? (optional)
-ResourceListOfPortfolioCashFlow result = apiInstance.GetPortfolioCashStatement(scope, code, fromEffectiveAt, toEffectiveAt, asAt, filter, recipeIdScope, recipeIdCode, propertyKeys);
+var dateRangeBasis = "dateRangeBasis_example";  // string? (optional)
+ResourceListOfPortfolioCashFlow result = apiInstance.GetPortfolioCashStatement(scope, code, fromEffectiveAt, toEffectiveAt, asAt, filter, recipeIdScope, recipeIdCode, propertyKeys, dateRangeBasis);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -2287,6 +2289,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | **recipeIdScope** | **string?** | query | optional | The scope of the given recipeId |
 | **recipeIdCode** | **string?** | query | optional | The code of the given recipeID |
 | **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of property keys from the \&quot;Instrument\&quot; or \&quot;Transaction\&quot; domain to decorate onto              the cash flows&#39; transactions. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or              \&quot;Transaction/strategy/quantsignal\&quot;. |
+| **dateRangeBasis** | **string?** | query | optional | The date basis for selecting cash statement rows.              SettlementDate (default): rows whose cash movement settles in the date range, with Open and Closed balance rows.              TransactionDate: Activity rows only whose originating transaction date falls in the range (no Open/Closed).              AsAt: Activity rows only whose originating transaction entry date/time falls in the range (no Open/Closed).              For TransactionDate and AsAt the date range also drives the settlement window used to fetch cash flows,              so only transactions whose settlement date falls within the range are candidates for filtering. Available values: SettlementDate, TransactionDate, AsAt. |
 
 ### Return type
 
@@ -2311,7 +2314,83 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<ResourceListOfPortfolioCashFlow> response = apiInstance.GetPortfolioCashStatementWithHttpInfo(scope, code, fromEffectiveAt, toEffectiveAt, asAt, filter, recipeIdScope, recipeIdCode, propertyKeys);
+ApiResponse<ResourceListOfPortfolioCashFlow> response = apiInstance.GetPortfolioCashStatementWithHttpInfo(scope, code, fromEffectiveAt, toEffectiveAt, asAt, filter, recipeIdScope, recipeIdCode, propertyKeys, dateRangeBasis);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="getregistry"></a>
+## GetRegistry
+
+> VersionedResourceListWithWarningsOfRegistryLine GetRegistry(string scope, string code, DateTimeOrCutLabel? effectiveAt = null, DateTimeOffset? asAt = null, string? filter = null, List<string>? propertyKeys = null, string? investorRecordId = null, string? commitmentLineId = null, int? limit = null, string? page = null)
+
+[EARLY ACCESS] GetRegistry: [EARLY ACCESS] GetRegistry: Get the registry of a transaction portfolio.
+
+Get the registry lines of a transaction portfolio at the given effective and asAt datetimes: the partner  register lines that transaction types flagged 'Registry' apply to, with their units, cost and capital  balances. Registry lines are never holdings, so they do not appear in the holdings of the portfolio.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<TransactionPortfoliosApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var effectiveAt = "effectiveAt_example";  // DateTimeOrCutLabel? (optional)
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var filter = "filter_example";  // string? (optional)
+var propertyKeys = new List<string>?(); // List<string>? (optional)
+var investorRecordId = "investorRecordId_example";  // string? (optional)
+var commitmentLineId = "commitmentLineId_example";  // string? (optional)
+var limit = 56;  // int? (optional)
+var page = "page_example";  // string? (optional)
+VersionedResourceListWithWarningsOfRegistryLine result = apiInstance.GetRegistry(scope, code, effectiveAt, asAt, filter, propertyKeys, investorRecordId, commitmentLineId, limit, page);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the transaction portfolio. |
+| **code** | **string** | path | **required** | The code of the transaction portfolio. Together with the scope this uniquely identifies              the transaction portfolio. |
+| **effectiveAt** | **DateTimeOrCutLabel?** | query | optional | The effective datetime or cut label at which to retrieve the registry of the transaction              portfolio. Defaults to the current LUSID system datetime if not specified. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to retrieve the registry of the transaction portfolio. Defaults              to return the latest version if not specified. |
+| **filter** | **string?** | query | optional | Expression to filter the result set.              For example, to filter on the Holding Type, use \&quot;holdingType eq &#39;p&#39;\&quot;.              For more information about filtering LUSID results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. |
+| **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. |
+| **investorRecordId** | **string?** | query | optional | When provided, only the lines of this investor record are returned. |
+| **commitmentLineId** | **string?** | query | optional | When provided, only the lines of this commitment line are returned. |
+| **limit** | **int?** | query | optional | When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. |
+| **page** | **string?** | query | optional | The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. |
+
+### Return type
+
+[VersionedResourceListWithWarningsOfRegistryLine](../Model/VersionedResourceListWithWarningsOfRegistryLine.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The registry lines and version of the specified transaction portfolio |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetRegistryWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<VersionedResourceListWithWarningsOfRegistryLine> response = apiInstance.GetRegistryWithHttpInfo(scope, code, effectiveAt, asAt, filter, propertyKeys, investorRecordId, commitmentLineId, limit, page);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

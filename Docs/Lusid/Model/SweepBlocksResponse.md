@@ -4,7 +4,7 @@
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Values** | [Dictionary&lt;string, ResourceId&gt;](ResourceId.md) | Optional | The identifiers of blocks which have been successfully swept, indexed by ephemeral request-lived id. |
+| **Values** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The identifiers of blocks which have been successfully swept. |
 | **Failed** | [Dictionary&lt;string, ErrorDetail&gt;](ErrorDetail.md) | Optional | The identifiers of blocks that could not be swept, along with a reason for their failure. |
 
 
@@ -16,7 +16,7 @@
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new SweepBlocksResponse(
-    values: new ResourceId(...),  // optional — The identifiers of blocks which have been successfully swept, indexed by ephemeral request-lived id.
+    values: new List<ResourceId>(),  // optional — The identifiers of blocks which have been successfully swept.
     failed: new ErrorDetail(...)  // optional — The identifiers of blocks that could not be swept, along with a reason for their failure.
 );
 ```

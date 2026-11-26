@@ -1,26 +1,26 @@
 # Finbourne.Sdk.Lusid.Model.ReturnsMetric
 
-A metric requested from the aggregated-returns (TWR) endpoint. Supports only the  period `Return` (the grid granularity is set on the request via Period, not per metric);  `Alias` is the key the metric appears under in the response's metricsValue dictionary.
-## Properties
+Base class for a metric requested from the aggregated-returns (TWR) endpoint, measured over each period of  the grid (the grid granularity is set on the request via Period, not per metric). Polymorphic by type;  each supported type has a corresponding inherited class carrying the inputs only that metric takes.
 
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| **Type** | **string** | Optional | Available values: Return. |
-| **Alias** | **string** | Optional | *No description available.* |
+## oneOf Type
 
+`ReturnsMetric` can be one of the following types:
+
+* [IndicativeAmountMetric](./IndicativeAmountMetric.md)
+* [ReturnMetric](./ReturnMetric.md)
+* [VolatilityMetric](./VolatilityMetric.md)
 
 ## Usage
 
-### Creating an instance
+### Creating from a compatible type
 
 ```csharp
 using Finbourne.Sdk.Services.Lusid.Model;
 
-var instance = new ReturnsMetric(
-    type: "...",  // optional — Available values: Return.
-    alias: "..."  // optional
-);
+var inner = new IndicativeAmountMetric(...);
+var instance = new ReturnsMetric(inner);
 ```
+
 ### Serializing to JSON
 
 ```csharp
@@ -33,7 +33,11 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 var instance = JsonConvert.DeserializeObject<ReturnsMetric>(json);
 ```
 
+## Related Models
 
+- [IndicativeAmountMetric](./IndicativeAmountMetric.md)
+- [ReturnMetric](./ReturnMetric.md)
+- [VolatilityMetric](./VolatilityMetric.md)
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 

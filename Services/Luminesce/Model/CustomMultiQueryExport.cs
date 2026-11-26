@@ -42,7 +42,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <param name="driveTemplateLocation">Drive path and full file name including extension of a template to export with.  Only Excel and Pdf exports support templates..</param>
         /// <param name="dateTimeFormat">Format to apply for DateTime data, leaving blank gives the Luminesce Exporter default, currently &#x60;yyyy-MM-dd HH:mm:ss.fff&#x60;.</param>
         /// <param name="whenSomeFail">Should the results of the queries that succeeded still be saved when others did not?  False by default, meaning nothing is saved then. Either way the multi-query as a whole is reported as failed..</param>
-        public CustomMultiQueryExport(string driveLocationAndFileName = default(string), ExportType ?format = default(ExportType?), bool? mayOverwrite = default(bool?), string driveTemplateLocation = default(string), string dateTimeFormat = default(string), bool? whenSomeFail = default(bool?))
+        /// <param name="includeFormatting">Should the result of each query be formatted as the grid shows it?  False by default. Each is then formatted as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s does, as &#x60;PUT {executionId}/drive&#x60; formats them - but neither sorted nor filtered. Without &#x60;features&#x60;, ignored for a format that was not formatted before they could be chosen (all but csv, pipe, json (&#x60;JsonProper&#x60; or &#x60;JsonProperByTable&#x60;), xml and excel), when the results are saved as they are..</param>
+        /// <param name="features">Any combination of &#x60;none&#x60;, &#x60;sort&#x60;, &#x60;filter&#x60;, &#x60;links&#x60;, &#x60;textAndNumeric&#x60;, &#x60;fullColumnAggregations&#x60;, &#x60;grouping&#x60;, &#x60;columnProperties&#x60;, &#x60;colors&#x60;, separated by commas (e.g. &#x60;sort, filter&#x60;)..</param>
+        /// <param name="timezone">The IANA timezone the &#x60;dateTime&#x60; columns of every formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC if not given. Only used when &#x60;includeFormatting&#x60;..</param>
+        /// <param name="locale">The BCP-47 locale the numbers of every formatted result are shown in (their decimal and thousands separators), and the &#x60;L&#x60; date format is of, e.g. &#x60;en-GB&#x60;: invariant if not given.  Only used when &#x60;includeFormatting&#x60;..</param>
+        public CustomMultiQueryExport(string driveLocationAndFileName = default(string), ExportType ?format = default(ExportType?), bool? mayOverwrite = default(bool?), string driveTemplateLocation = default(string), string dateTimeFormat = default(string), bool? whenSomeFail = default(bool?), bool? includeFormatting = default(bool?), string features = default(string), string timezone = default(string), string locale = default(string))
         {
             this.DriveLocationAndFileName = driveLocationAndFileName;
             this.Format = format;
@@ -50,6 +54,10 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             this.DriveTemplateLocation = driveTemplateLocation;
             this.DateTimeFormat = dateTimeFormat;
             this.WhenSomeFail = whenSomeFail;
+            this.IncludeFormatting = includeFormatting;
+            this.Features = features;
+            this.Timezone = timezone;
+            this.Locale = locale;
         }
 
         /// <summary>
@@ -88,6 +96,34 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public bool? WhenSomeFail { get; set; }
 
         /// <summary>
+        /// Should the result of each query be formatted as the grid shows it?  False by default. Each is then formatted as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s does, as &#x60;PUT {executionId}/drive&#x60; formats them - but neither sorted nor filtered. Without &#x60;features&#x60;, ignored for a format that was not formatted before they could be chosen (all but csv, pipe, json (&#x60;JsonProper&#x60; or &#x60;JsonProperByTable&#x60;), xml and excel), when the results are saved as they are.
+        /// </summary>
+        /// <value>Should the result of each query be formatted as the grid shows it?  False by default. Each is then formatted as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s does, as &#x60;PUT {executionId}/drive&#x60; formats them - but neither sorted nor filtered. Without &#x60;features&#x60;, ignored for a format that was not formatted before they could be chosen (all but csv, pipe, json (&#x60;JsonProper&#x60; or &#x60;JsonProperByTable&#x60;), xml and excel), when the results are saved as they are.</value>
+        [DataMember(Name = "includeFormatting", EmitDefaultValue = true)]
+        public bool? IncludeFormatting { get; set; }
+
+        /// <summary>
+        /// Any combination of &#x60;none&#x60;, &#x60;sort&#x60;, &#x60;filter&#x60;, &#x60;links&#x60;, &#x60;textAndNumeric&#x60;, &#x60;fullColumnAggregations&#x60;, &#x60;grouping&#x60;, &#x60;columnProperties&#x60;, &#x60;colors&#x60;, separated by commas (e.g. &#x60;sort, filter&#x60;).
+        /// </summary>
+        /// <value>Any combination of &#x60;none&#x60;, &#x60;sort&#x60;, &#x60;filter&#x60;, &#x60;links&#x60;, &#x60;textAndNumeric&#x60;, &#x60;fullColumnAggregations&#x60;, &#x60;grouping&#x60;, &#x60;columnProperties&#x60;, &#x60;colors&#x60;, separated by commas (e.g. &#x60;sort, filter&#x60;).</value>
+        [DataMember(Name = "features", EmitDefaultValue = false)]
+        public string Features { get; set; }
+
+        /// <summary>
+        /// The IANA timezone the &#x60;dateTime&#x60; columns of every formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC if not given. Only used when &#x60;includeFormatting&#x60;.
+        /// </summary>
+        /// <value>The IANA timezone the &#x60;dateTime&#x60; columns of every formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC if not given. Only used when &#x60;includeFormatting&#x60;.</value>
+        [DataMember(Name = "timezone", EmitDefaultValue = true)]
+        public string Timezone { get; set; }
+
+        /// <summary>
+        /// The BCP-47 locale the numbers of every formatted result are shown in (their decimal and thousands separators), and the &#x60;L&#x60; date format is of, e.g. &#x60;en-GB&#x60;: invariant if not given.  Only used when &#x60;includeFormatting&#x60;.
+        /// </summary>
+        /// <value>The BCP-47 locale the numbers of every formatted result are shown in (their decimal and thousands separators), and the &#x60;L&#x60; date format is of, e.g. &#x60;en-GB&#x60;: invariant if not given.  Only used when &#x60;includeFormatting&#x60;.</value>
+        [DataMember(Name = "locale", EmitDefaultValue = true)]
+        public string Locale { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -101,6 +137,10 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             sb.Append("  DriveTemplateLocation: ").Append(DriveTemplateLocation).Append("\n");
             sb.Append("  DateTimeFormat: ").Append(DateTimeFormat).Append("\n");
             sb.Append("  WhenSomeFail: ").Append(WhenSomeFail).Append("\n");
+            sb.Append("  IncludeFormatting: ").Append(IncludeFormatting).Append("\n");
+            sb.Append("  Features: ").Append(Features).Append("\n");
+            sb.Append("  Timezone: ").Append(Timezone).Append("\n");
+            sb.Append("  Locale: ").Append(Locale).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -164,6 +204,26 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     this.WhenSomeFail == input.WhenSomeFail ||
                     (this.WhenSomeFail != null &&
                     this.WhenSomeFail.Equals(input.WhenSomeFail))
+                ) && 
+                (
+                    this.IncludeFormatting == input.IncludeFormatting ||
+                    (this.IncludeFormatting != null &&
+                    this.IncludeFormatting.Equals(input.IncludeFormatting))
+                ) && 
+                (
+                    this.Features == input.Features ||
+                    (this.Features != null &&
+                    this.Features.Equals(input.Features))
+                ) && 
+                (
+                    this.Timezone == input.Timezone ||
+                    (this.Timezone != null &&
+                    this.Timezone.Equals(input.Timezone))
+                ) && 
+                (
+                    this.Locale == input.Locale ||
+                    (this.Locale != null &&
+                    this.Locale.Equals(input.Locale))
                 );
         }
 
@@ -197,6 +257,22 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                 {
                     hashCode = (hashCode * 59) + this.WhenSomeFail.GetHashCode();
                 }
+                if (this.IncludeFormatting != null)
+                {
+                    hashCode = (hashCode * 59) + this.IncludeFormatting.GetHashCode();
+                }
+                if (this.Features != null)
+                {
+                    hashCode = (hashCode * 59) + this.Features.GetHashCode();
+                }
+                if (this.Timezone != null)
+                {
+                    hashCode = (hashCode * 59) + this.Timezone.GetHashCode();
+                }
+                if (this.Locale != null)
+                {
+                    hashCode = (hashCode * 59) + this.Locale.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -208,6 +284,13 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Features (string) pattern
+            Regex regexFeatures = new Regex(@"^\s*(none|sort|filter|links|textAndNumeric|fullColumnAggregations|grouping|columnProperties|colors)\s*(,\s*(none|sort|filter|links|textAndNumeric|fullColumnAggregations|grouping|columnProperties|colors)\s*)*$", RegexOptions.CultureInvariant);
+            if (this.Features != null && false == regexFeatures.Match(this.Features).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Features, must match a pattern of " + regexFeatures, new [] { "Features" });
+            }
+
             yield break;
         }
     }

@@ -10,6 +10,7 @@ A group of changes made by the same person at the same time.
 | **RequestId** | **string** | Required | The unique identifier of the request that the changes were part of. |
 | **Action** | **string** | Required | The action performed on the transaction. Available values: Create, Update, Delete. |
 | **Changes** | [List&lt;ChangeItem&gt;](ChangeItem.md) | Required | The collection of changes that were made. |
+| **SourcePortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -26,6 +27,7 @@ var instance = new ChangeHistory(
     requestId: "...",  // required — The unique identifier of the request that the changes were part of.
     action: "...",  // required — The action performed on the transaction. Available values: Create, Update, Delete.
     changes: new List<ChangeItem>(),  // required — The collection of changes that were made.
+    sourcePortfolioId: new ResourceId(...),  // optional
     links: new List<Link>()  // optional
 );
 ```
@@ -42,6 +44,7 @@ var instance = JsonConvert.DeserializeObject<ChangeHistory>(json);
 ```
 
 - [ChangeItem](ChangeItem.md) — used in `Changes`
+- [ResourceId](ResourceId.md)
 - [Link](Link.md)
 
 

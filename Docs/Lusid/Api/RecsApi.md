@@ -17,6 +17,7 @@ All URIs are relative to *http://localhost*
 | [**GetRecInstance**](#getrecinstance) | **GET** `/api/api/recs/instances/{instanceIdType}/{instanceIdValue}` | [EXPERIMENTAL] GetRecInstance: GetRecInstance |
 | [**GetRecResult**](#getrecresult) | **GET** `/api/api/recs/results/{instanceIdType}/{instanceIdValue}/{id}` | [EXPERIMENTAL] GetRecResult: GetRecResult |
 | [**GetRecResultSet**](#getrecresultset) | **GET** `/api/api/recs/resultsets/{entityUniqueId}` | [EXPERIMENTAL] GetRecResultSet: GetRecResultSet |
+| [**GetRecResultStreak**](#getrecresultstreak) | **GET** `/api/api/recs/results/{instanceIdType}/{instanceIdValue}/{id}/streak` | [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak |
 | [**InstantiateRec**](#instantiaterec) | **POST** `/api/api/recs/instances` | [EXPERIMENTAL] InstantiateRec: InstantiateRec |
 | [**ListMatchingRulesets**](#listmatchingrulesets) | **GET** `/api/api/recs/matchingrulesets` | [EXPERIMENTAL] ListMatchingRulesets: ListMatchingRulesets |
 | [**ListRecDefinitions**](#listrecdefinitions) | **GET** `/api/api/recs/definitions` | [EXPERIMENTAL] ListRecDefinitions: ListRecDefinitions |
@@ -793,6 +794,80 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<RecResultSet> response = apiInstance.GetRecResultSetWithHttpInfo(entityUniqueId, asAt, includePreviousRuns);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="getrecresultstreak"></a>
+## GetRecResultStreak
+
+> PagedResourceListOfRecResultStreakMember GetRecResultStreak(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = null, string? page = null, int? limit = null, string? filter = null, List<string>? sortBy = null, List<string>? propertyKeys = null)
+
+[EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+
+List every member of a rec result's streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<RecsApi>();
+var instanceIdType = "instanceIdType_example";  // string
+var instanceIdValue = "instanceIdValue_example";  // string
+var id = "id_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var page = "page_example";  // string? (optional)
+var limit = 56;  // int? (optional)
+var filter = "filter_example";  // string? (optional)
+var sortBy = new List<string>?(); // List<string>? (optional)
+var propertyKeys = new List<string>?(); // List<string>? (optional)
+PagedResourceListOfRecResultStreakMember result = apiInstance.GetRecResultStreak(instanceIdType, instanceIdValue, id, asAt, page, limit, filter, sortBy, propertyKeys);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **instanceIdType** | **string** | path | **required** | How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual. |
+| **instanceIdValue** | **string** | path | **required** | The unique identifier of the rec instance. |
+| **id** | **string** | path | **required** | The id of the rec result, e.g. \&quot;Holding-break-3\&quot;. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. |
+| **page** | **string?** | query | optional | The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. |
+| **limit** | **int?** | query | optional | When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. |
+| **filter** | **string?** | query | optional | Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. |
+| **sortBy** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. |
+| **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. |
+
+### Return type
+
+[PagedResourceListOfRecResultStreakMember](../Model/PagedResourceListOfRecResultStreakMember.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The members of the rec result&#39;s streak. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetRecResultStreakWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PagedResourceListOfRecResultStreakMember> response = apiInstance.GetRecResultStreakWithHttpInfo(instanceIdType, instanceIdValue, id, asAt, page, limit, filter, sortBy, propertyKeys);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

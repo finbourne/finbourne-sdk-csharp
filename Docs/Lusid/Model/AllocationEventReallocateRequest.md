@@ -6,7 +6,7 @@ The request used to recompute an unbooked Allocation Event: why, and with which 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **Reason** | **string** | Required | Why the event is being recomputed. |
-| **BasisValues** | [List&lt;AllocationMapBasisValue&gt;](AllocationMapBasisValue.md) | Optional | Optional replacement basis values per investor record. |
+| **BasisValues** | [List&lt;AllocationMapBasisValue&gt;](AllocationMapBasisValue.md) | Optional | Optional replacement basis values per investor record. As on the event, for a register-backed basis they override the register value of the investor records they name rather than defining who takes part. |
 
 
 ## Usage
@@ -18,7 +18,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new AllocationEventReallocateRequest(
     reason: "...",  // required — Why the event is being recomputed.
-    basisValues: new List<AllocationMapBasisValue>()  // optional — Optional replacement basis values per investor record.
+    basisValues: new List<AllocationMapBasisValue>()  // optional — Optional replacement basis values per investor record. As on the event, for a register-backed basis they override the register value of the investor records they name rather than defining who takes part.
 );
 ```
 ### Serializing to JSON

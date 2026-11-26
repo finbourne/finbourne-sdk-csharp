@@ -58,34 +58,16 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         Count = 5,
 
         /// <summary>
-        /// Enum Median for value: median
+        /// Enum Countdistinct for value: countdistinct
         /// </summary>
-        [EnumMember(Value = "median")]
-        Median = 6,
-
-        /// <summary>
-        /// Enum SameValue for value: sameValue
-        /// </summary>
-        [EnumMember(Value = "sameValue")]
-        SameValue = 7,
-
-        /// <summary>
-        /// Enum UniqueString for value: uniqueString
-        /// </summary>
-        [EnumMember(Value = "uniqueString")]
-        UniqueString = 8,
-
-        /// <summary>
-        /// Enum UniqueBoolean for value: uniqueBoolean
-        /// </summary>
-        [EnumMember(Value = "uniqueBoolean")]
-        UniqueBoolean = 9,
+        [EnumMember(Value = "countdistinct")]
+        Countdistinct = 6,
 
         /// <summary>
         /// Enum None for value: none
         /// </summary>
         [EnumMember(Value = "none")]
-        None = 10
+        None = 7
     }
 
 }

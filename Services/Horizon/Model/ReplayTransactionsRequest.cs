@@ -35,32 +35,30 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ReplayTransactionsRequest" /> class.
         /// </summary>
-        /// <param name="transactionIds">List of transaction IDs to replay. (required).</param>
+        /// <param name="transactions">The transactions to replay, each named by its portfolio. (required).</param>
         /// <param name="mode">Replay mode - DryRun (preview only) or Committed (real send). (required).</param>
-        /// <param name="options">options.</param>
-        public ReplayTransactionsRequest(List<string> transactionIds = default(List<string>), string mode = default(string), ReplayOptions options = default(ReplayOptions))
+        public ReplayTransactionsRequest(List<ReplayTransactionItem> transactions = default(List<ReplayTransactionItem>), string mode = default(string))
         {
-            // to ensure "transactionIds" is required (not null)
-            if (transactionIds == null)
+            // to ensure "transactions" is required (not null)
+            if (transactions == null)
             {
-                throw new ArgumentNullException("transactionIds is a required property for ReplayTransactionsRequest and cannot be null");
+                throw new ArgumentNullException("transactions is a required property for ReplayTransactionsRequest and cannot be null");
             }
-            this.TransactionIds = transactionIds;
+            this.Transactions = transactions;
             // to ensure "mode" is required (not null)
             if (mode == null)
             {
                 throw new ArgumentNullException("mode is a required property for ReplayTransactionsRequest and cannot be null");
             }
             this.Mode = mode;
-            this.Options = options;
         }
 
         /// <summary>
-        /// List of transaction IDs to replay.
+        /// The transactions to replay, each named by its portfolio.
         /// </summary>
-        /// <value>List of transaction IDs to replay.</value>
-        [DataMember(Name = "transactionIds", IsRequired = true, EmitDefaultValue = true)]
-        public List<string> TransactionIds { get; set; }
+        /// <value>The transactions to replay, each named by its portfolio.</value>
+        [DataMember(Name = "transactions", IsRequired = true, EmitDefaultValue = true)]
+        public List<ReplayTransactionItem> Transactions { get; set; }
 
         /// <summary>
         /// Replay mode - DryRun (preview only) or Committed (real send).
@@ -70,12 +68,6 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public string Mode { get; set; }
 
         /// <summary>
-        /// Gets or Sets Options
-        /// </summary>
-        [DataMember(Name = "options", EmitDefaultValue = false)]
-        public ReplayOptions Options { get; set; }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -83,9 +75,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ReplayTransactionsRequest {\n");
-            sb.Append("  TransactionIds: ").Append(TransactionIds).Append("\n");
+            sb.Append("  Transactions: ").Append(Transactions).Append("\n");
             sb.Append("  Mode: ").Append(Mode).Append("\n");
-            sb.Append("  Options: ").Append(Options).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -122,20 +113,15 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             }
             return 
                 (
-                    this.TransactionIds == input.TransactionIds ||
-                    this.TransactionIds != null &&
-                    input.TransactionIds != null &&
-                    this.TransactionIds.SequenceEqual(input.TransactionIds)
+                    this.Transactions == input.Transactions ||
+                    this.Transactions != null &&
+                    input.Transactions != null &&
+                    this.Transactions.SequenceEqual(input.Transactions)
                 ) && 
                 (
                     this.Mode == input.Mode ||
                     (this.Mode != null &&
                     this.Mode.Equals(input.Mode))
-                ) && 
-                (
-                    this.Options == input.Options ||
-                    (this.Options != null &&
-                    this.Options.Equals(input.Options))
                 );
         }
 
@@ -148,17 +134,13 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                if (this.TransactionIds != null)
+                if (this.Transactions != null)
                 {
-                    hashCode = (hashCode * 59) + this.TransactionIds.GetHashCode();
+                    hashCode = (hashCode * 59) + this.Transactions.GetHashCode();
                 }
                 if (this.Mode != null)
                 {
                     hashCode = (hashCode * 59) + this.Mode.GetHashCode();
-                }
-                if (this.Options != null)
-                {
-                    hashCode = (hashCode * 59) + this.Options.GetHashCode();
                 }
                 return hashCode;
             }

@@ -12,8 +12,9 @@ Defines a Task Definition Field
 | **DisplayName** | **string** | Optional | Display name for field definition |
 | **Description** | **string** | Optional | Description for field definition |
 | **Category** | **string** | Optional | Display group for the field. Fields sharing a category are presented together in the UI |
-| **ContainsUrl** | **bool?** | Optional | Field contains url |
+| **ContainsUrl** | **bool?** | Optional | Deprecated: use valueFormat \&quot;Url\&quot; instead. A field with containsUrl true is reported with valueFormat \&quot;Url\&quot; |
 | **Multiline** | **bool?** | Optional | Whether the field should be rendered as a multi-line text area |
+| **ValueFormat** | **string** | Optional | How the field&#39;s value should be rendered. Available values are: \&quot;Text\&quot;, \&quot;Url\&quot;, \&quot;Formula\&quot;. Defaults to \&quot;Text\&quot; |
 
 
 ## Usage
@@ -31,8 +32,9 @@ var instance = new TaskFieldDefinition(
     displayName: "...",  // optional — Display name for field definition
     description: "...",  // optional — Description for field definition
     category: "...",  // optional — Display group for the field. Fields sharing a category are presented together in the UI
-    containsUrl: true,  // optional — Field contains url
-    multiline: true  // optional — Whether the field should be rendered as a multi-line text area
+    containsUrl: true,  // optional — Deprecated: use valueFormat \&quot;Url\&quot; instead. A field with containsUrl true is reported with valueFormat \&quot;Url\&quot;
+    multiline: true,  // optional — Whether the field should be rendered as a multi-line text area
+    valueFormat: "..."  // optional — How the field&#39;s value should be rendered. Available values are: \&quot;Text\&quot;, \&quot;Url\&quot;, \&quot;Formula\&quot;. Defaults to \&quot;Text\&quot;
 );
 ```
 ### Serializing to JSON

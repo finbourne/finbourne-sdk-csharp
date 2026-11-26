@@ -38,7 +38,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID.</param>
-        /// <param name="runId">Run ID within the instance, or any retry attempt of it.</param>
+        /// <param name="runId">Run ID within the instance, or any later attempt of it.</param>
         /// <param name="fileUuid">File delivery UUID, as returned by the run-files listing.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -53,7 +53,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID.</param>
-        /// <param name="runId">Run ID within the instance, or any retry attempt of it.</param>
+        /// <param name="runId">Run ID within the instance, or any later attempt of it.</param>
         /// <param name="fileUuid">File delivery UUID, as returned by the run-files listing.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -128,10 +128,12 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="pageSize">Number of results per page. (optional, default to 100)</param>
         /// <param name="filter">A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)</param>
         /// <param name="sortBy">Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)</param>
+        /// <param name="portfolioScope"> (optional)</param>
+        /// <param name="portfolioCode"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>PagedResourceListOfTransactionPayload</returns>
-        PagedResourceListOfTransactionPayload GetTransactionPayload(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        PagedResourceListOfTransactionPayload GetTransactionPayload(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), string? portfolioScope = default(string?), string? portfolioCode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
         /// [EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.
@@ -147,10 +149,12 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="pageSize">Number of results per page. (optional, default to 100)</param>
         /// <param name="filter">A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)</param>
         /// <param name="sortBy">Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)</param>
+        /// <param name="portfolioScope"> (optional)</param>
+        /// <param name="portfolioCode"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of PagedResourceListOfTransactionPayload</returns>
-        Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload> GetTransactionPayloadWithHttpInfo(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload> GetTransactionPayloadWithHttpInfo(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), string? portfolioScope = default(string?), string? portfolioCode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
         /// [EXPERIMENTAL] ListFailedDeliveries: List failed deliveries for a given TPF instance, filtered by resolved state, with pagination support.
         /// </summary>
@@ -298,6 +302,9 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <summary>
         /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
         /// </summary>
+        /// <remarks>
+        /// Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
+        /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
         /// <param name="replayTransactionsRequest"></param>
@@ -310,7 +317,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
         /// </summary>
         /// <remarks>
-        /// 
+        /// Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
@@ -320,7 +327,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <returns>ApiResponse of ReplayTransactionsResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<ReplayTransactionsResponse> ReplayTransactionsWithHttpInfo(string instanceId, ReplayTransactionsRequest replayTransactionsRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
@@ -332,7 +339,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         ResolveFailedDeliveryResponse ResolveFailedDelivery(string instanceId, string batchReferenceId, ResolveFailedDeliveryRequest resolveFailedDeliveryRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
         /// </summary>
         /// <remarks>
         /// 
@@ -350,7 +357,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID</param>
-        /// <param name="fileUuid">File delivery UUID to retry, as returned by the run-files and file-deliveries listings</param>
+        /// <param name="fileUuid">File delivery UUID to resend, as returned by the run-files and file-deliveries listings</param>
         /// <param name="confirmDuplicate">Resend even though the file already reached this destination (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -365,7 +372,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID</param>
-        /// <param name="fileUuid">File delivery UUID to retry, as returned by the run-files and file-deliveries listings</param>
+        /// <param name="fileUuid">File delivery UUID to resend, as returned by the run-files and file-deliveries listings</param>
         /// <param name="confirmDuplicate">Resend even though the file already reached this destination (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -388,7 +395,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID.</param>
-        /// <param name="runId">Run ID within the instance, or any retry attempt of it.</param>
+        /// <param name="runId">Run ID within the instance, or any later attempt of it.</param>
         /// <param name="fileUuid">File delivery UUID, as returned by the run-files listing.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -404,7 +411,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID.</param>
-        /// <param name="runId">Run ID within the instance, or any retry attempt of it.</param>
+        /// <param name="runId">Run ID within the instance, or any later attempt of it.</param>
         /// <param name="fileUuid">File delivery UUID, as returned by the run-files listing.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -487,11 +494,13 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="pageSize">Number of results per page. (optional, default to 100)</param>
         /// <param name="filter">A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)</param>
         /// <param name="sortBy">Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)</param>
+        /// <param name="portfolioScope"> (optional)</param>
+        /// <param name="portfolioCode"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of PagedResourceListOfTransactionPayload</returns>
-        System.Threading.Tasks.Task<PagedResourceListOfTransactionPayload> GetTransactionPayloadAsync(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        System.Threading.Tasks.Task<PagedResourceListOfTransactionPayload> GetTransactionPayloadAsync(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), string? portfolioScope = default(string?), string? portfolioCode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
         /// [EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.
@@ -507,11 +516,13 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="pageSize">Number of results per page. (optional, default to 100)</param>
         /// <param name="filter">A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)</param>
         /// <param name="sortBy">Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)</param>
+        /// <param name="portfolioScope"> (optional)</param>
+        /// <param name="portfolioCode"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (PagedResourceListOfTransactionPayload)</returns>
-        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload>> GetTransactionPayloadWithHttpInfoAsync(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload>> GetTransactionPayloadWithHttpInfoAsync(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), string? portfolioScope = default(string?), string? portfolioCode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EXPERIMENTAL] ListFailedDeliveries: List failed deliveries for a given TPF instance, filtered by resolved state, with pagination support.
         /// </summary>
@@ -685,7 +696,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
         /// </summary>
         /// <remarks>
-        /// 
+        /// Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
@@ -700,7 +711,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
         /// </summary>
         /// <remarks>
-        /// 
+        /// Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
@@ -711,7 +722,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <returns>Task of ApiResponse (ReplayTransactionsResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ReplayTransactionsResponse>> ReplayTransactionsWithHttpInfoAsync(string instanceId, ReplayTransactionsRequest replayTransactionsRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
         /// </summary>
         /// <remarks>
         /// 
@@ -727,7 +738,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         System.Threading.Tasks.Task<ResolveFailedDeliveryResponse> ResolveFailedDeliveryAsync(string instanceId, string batchReferenceId, ResolveFailedDeliveryRequest resolveFailedDeliveryRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
         /// </summary>
         /// <remarks>
         /// 
@@ -749,7 +760,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID</param>
-        /// <param name="fileUuid">File delivery UUID to retry, as returned by the run-files and file-deliveries listings</param>
+        /// <param name="fileUuid">File delivery UUID to resend, as returned by the run-files and file-deliveries listings</param>
         /// <param name="confirmDuplicate">Resend even though the file already reached this destination (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -765,7 +776,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID</param>
-        /// <param name="fileUuid">File delivery UUID to retry, as returned by the run-files and file-deliveries listings</param>
+        /// <param name="fileUuid">File delivery UUID to resend, as returned by the run-files and file-deliveries listings</param>
         /// <param name="confirmDuplicate">Resend even though the file already reached this destination (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -871,7 +882,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID.</param>
-        /// <param name="runId">Run ID within the instance, or any retry attempt of it.</param>
+        /// <param name="runId">Run ID within the instance, or any later attempt of it.</param>
         /// <param name="fileUuid">File delivery UUID, as returned by the run-files listing.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -888,7 +899,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
         /// <param name="instanceId">Integration instance ID.</param>
-        /// <param name="runId">Run ID within the instance, or any retry attempt of it.</param>
+        /// <param name="runId">Run ID within the instance, or any later attempt of it.</param>
         /// <param name="fileUuid">File delivery UUID, as returned by the run-files listing.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -1000,7 +1011,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID.</param>
-        /// <param name="runId">Run ID within the instance, or any retry attempt of it.</param>
+        /// <param name="runId">Run ID within the instance, or any later attempt of it.</param>
         /// <param name="fileUuid">File delivery UUID, as returned by the run-files listing.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1018,7 +1029,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
         /// <param name="instanceId">Integration instance ID.</param>
-        /// <param name="runId">Run ID within the instance, or any retry attempt of it.</param>
+        /// <param name="runId">Run ID within the instance, or any later attempt of it.</param>
         /// <param name="fileUuid">File delivery UUID, as returned by the run-files listing.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1627,12 +1638,14 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="pageSize">Number of results per page. (optional, default to 100)</param>
         /// <param name="filter">A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)</param>
         /// <param name="sortBy">Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)</param>
+        /// <param name="portfolioScope"> (optional)</param>
+        /// <param name="portfolioCode"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>PagedResourceListOfTransactionPayload</returns>
-        public PagedResourceListOfTransactionPayload GetTransactionPayload(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        public PagedResourceListOfTransactionPayload GetTransactionPayload(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), string? portfolioScope = default(string?), string? portfolioCode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null)
         {
-            Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload> localVarResponse = GetTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, opts: opts);
+            Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload> localVarResponse = GetTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, opts: opts);
             return localVarResponse.Data;
         }
 
@@ -1648,10 +1661,12 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="pageSize">Number of results per page. (optional, default to 100)</param>
         /// <param name="filter">A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)</param>
         /// <param name="sortBy">Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)</param>
+        /// <param name="portfolioScope"> (optional)</param>
+        /// <param name="portfolioCode"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of PagedResourceListOfTransactionPayload</returns>
-        public Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload> GetTransactionPayloadWithHttpInfo(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        public Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload> GetTransactionPayloadWithHttpInfo(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), string? portfolioScope = default(string?), string? portfolioCode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null)
         {
             // verify the required parameter 'instanceId' is set
             if (instanceId == null)
@@ -1728,6 +1743,14 @@ namespace Finbourne.Sdk.Services.Horizon.Api
             if (sortBy != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "sortBy", sortBy));
+            }
+            if (portfolioScope != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "portfolioScope", portfolioScope));
+            }
+            if (portfolioCode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "portfolioCode", portfolioCode));
             }
 
             localVarRequestOptions.Operation = "TradePublicationFrameworkApi.GetTransactionPayload";
@@ -1775,13 +1798,15 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="pageSize">Number of results per page. (optional, default to 100)</param>
         /// <param name="filter">A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)</param>
         /// <param name="sortBy">Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)</param>
+        /// <param name="portfolioScope"> (optional)</param>
+        /// <param name="portfolioCode"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of PagedResourceListOfTransactionPayload</returns>
-        public async System.Threading.Tasks.Task<PagedResourceListOfTransactionPayload> GetTransactionPayloadAsync(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        public async System.Threading.Tasks.Task<PagedResourceListOfTransactionPayload> GetTransactionPayloadAsync(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), string? portfolioScope = default(string?), string? portfolioCode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
         {
-            Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload> localVarResponse = await GetTransactionPayloadWithHttpInfoAsync(instanceId, runId, transactionId, page, pageSize, filter, sortBy, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload> localVarResponse = await GetTransactionPayloadWithHttpInfoAsync(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, operationIndex, cancellationToken, opts).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1797,11 +1822,13 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="pageSize">Number of results per page. (optional, default to 100)</param>
         /// <param name="filter">A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)</param>
         /// <param name="sortBy">Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)</param>
+        /// <param name="portfolioScope"> (optional)</param>
+        /// <param name="portfolioCode"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (PagedResourceListOfTransactionPayload)</returns>
-        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload>> GetTransactionPayloadWithHttpInfoAsync(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfTransactionPayload>> GetTransactionPayloadWithHttpInfoAsync(string instanceId, string runId, string? transactionId = default(string?), string? page = default(string?), int? pageSize = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), string? portfolioScope = default(string?), string? portfolioCode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
         {
             // verify the required parameter 'instanceId' is set
             if (instanceId == null)
@@ -1879,6 +1906,14 @@ namespace Finbourne.Sdk.Services.Horizon.Api
             if (sortBy != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "sortBy", sortBy));
+            }
+            if (portfolioScope != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "portfolioScope", portfolioScope));
+            }
+            if (portfolioCode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "portfolioCode", portfolioCode));
             }
 
             localVarRequestOptions.Operation = "TradePublicationFrameworkApi.GetTransactionPayload";
@@ -3237,7 +3272,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance 
+        /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
@@ -3252,7 +3287,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance 
+        /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3359,7 +3394,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance 
+        /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
@@ -3375,7 +3410,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance 
+        /// [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3485,7 +3520,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry 
+        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
@@ -3501,7 +3536,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry 
+        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3616,7 +3651,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry 
+        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId"></param>
@@ -3633,7 +3668,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry 
+        /// [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3755,7 +3790,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID</param>
-        /// <param name="fileUuid">File delivery UUID to retry, as returned by the run-files and file-deliveries listings</param>
+        /// <param name="fileUuid">File delivery UUID to resend, as returned by the run-files and file-deliveries listings</param>
         /// <param name="confirmDuplicate">Resend even though the file already reached this destination (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -3772,7 +3807,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
         /// <param name="instanceId">Integration instance ID</param>
-        /// <param name="fileUuid">File delivery UUID to retry, as returned by the run-files and file-deliveries listings</param>
+        /// <param name="fileUuid">File delivery UUID to resend, as returned by the run-files and file-deliveries listings</param>
         /// <param name="confirmDuplicate">Resend even though the file already reached this destination (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -3879,7 +3914,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Integration instance ID</param>
-        /// <param name="fileUuid">File delivery UUID to retry, as returned by the run-files and file-deliveries listings</param>
+        /// <param name="fileUuid">File delivery UUID to resend, as returned by the run-files and file-deliveries listings</param>
         /// <param name="confirmDuplicate">Resend even though the file already reached this destination (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3897,7 +3932,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
         /// <param name="instanceId">Integration instance ID</param>
-        /// <param name="fileUuid">File delivery UUID to retry, as returned by the run-files and file-deliveries listings</param>
+        /// <param name="fileUuid">File delivery UUID to resend, as returned by the run-files and file-deliveries listings</param>
         /// <param name="confirmDuplicate">Resend even though the file already reached this destination (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

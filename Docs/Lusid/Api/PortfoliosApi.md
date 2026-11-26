@@ -6,6 +6,7 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**BatchUpsertPortfolioAccessMetadata**](#batchupsertportfolioaccessmetadata) | **PUT** `/api/api/portfolios/metadata` | [EARLY ACCESS] BatchUpsertPortfolioAccessMetadata: Upsert multiple Portfolio Access Metadata Rules to multiple Portfolios |
+| [**DeleteHoldingEntitlement**](#deleteholdingentitlement) | **DELETE** `/api/api/portfolios/{scope}/{code}/holdingentitlements/{holdingEntitlementId}` | [EARLY ACCESS] DeleteHoldingEntitlement: [EARLY ACCESS] Delete Holding Entitlement |
 | [**DeleteInstrumentEventInstruction**](#deleteinstrumenteventinstruction) | **DELETE** `/api/api/portfolios/{scope}/{code}/instrumenteventinstructions/{instrumentEventInstructionId}` | [EARLY ACCESS] DeleteInstrumentEventInstruction: Delete Instrument Event Instruction |
 | [**DeleteKeyFromPortfolioAccessMetadata**](#deletekeyfromportfolioaccessmetadata) | **DELETE** `/api/api/portfolios/{scope}/{code}/metadata/{metadataKey}` | DeleteKeyFromPortfolioAccessMetadata: Delete a Portfolio Access Metadata Rule |
 | [**DeletePortfolio**](#deleteportfolio) | **DELETE** `/api/api/portfolios/{scope}/{code}` | DeletePortfolio: Delete portfolio |
@@ -13,6 +14,7 @@ All URIs are relative to *http://localhost*
 | [**DeletePortfolioReturns**](#deleteportfolioreturns) | **DELETE** `/api/api/portfolios/{scope}/{code}/returns/{returnScope}/{returnCode}/$delete` | [EARLY ACCESS] DeletePortfolioReturns: Delete Returns |
 | [**GetAggregatedReturnsDispersionMetrics**](#getaggregatedreturnsdispersionmetrics) | **POST** `/api/api/portfolios/{scope}/{code}/returns/dispersion/$aggregated` | [EARLY ACCESS] GetAggregatedReturnsDispersionMetrics: Get the Aggregated Returns Dispersion metric |
 | [**GetCompositeBreakdown**](#getcompositebreakdown) | **POST** `/api/api/portfolios/{scope}/{code}/returns/breakdown` | [EARLY ACCESS] GetCompositeBreakdown: Get the Composite Breakdown on how the composite Returns are calculated |
+| [**GetHoldingEntitlement**](#getholdingentitlement) | **GET** `/api/api/portfolios/{scope}/{code}/holdingentitlements/{holdingEntitlementId}` | [EARLY ACCESS] GetHoldingEntitlement: [EARLY ACCESS] Get Holding Entitlement |
 | [**GetInstrumentEventInstruction**](#getinstrumenteventinstruction) | **GET** `/api/api/portfolios/{scope}/{code}/instrumenteventinstructions/{instrumentEventInstructionId}` | [EARLY ACCESS] GetInstrumentEventInstruction: Get Instrument Event Instruction |
 | [**GetPortfolio**](#getportfolio) | **GET** `/api/api/portfolios/{scope}/{code}` | GetPortfolio: Get portfolio |
 | [**GetPortfolioAggregateReturns**](#getportfolioaggregatereturns) | **GET** `/api/api/portfolios/{scope}/{code}/returns/{returnScope}/{returnCode}/aggregated` | [DEPRECATED] GetPortfolioAggregateReturns: Aggregate Returns (This is a deprecated endpoint). |
@@ -26,6 +28,7 @@ All URIs are relative to *http://localhost*
 | [**GetPortfolioRelationships**](#getportfoliorelationships) | **GET** `/api/api/portfolios/{scope}/{code}/relationships` | GetPortfolioRelationships: Get portfolio relationships |
 | [**GetPortfolioReturns**](#getportfolioreturns) | **GET** `/api/api/portfolios/{scope}/{code}/returns/{returnScope}/{returnCode}` | GetPortfolioReturns: Get Returns |
 | [**GetPortfoliosAccessMetadataByKey**](#getportfoliosaccessmetadatabykey) | **GET** `/api/api/portfolios/{scope}/{code}/metadata/{metadataKey}` | [EARLY ACCESS] GetPortfoliosAccessMetadataByKey: Get an entry identified by a metadataKey in the access metadata object |
+| [**ListHoldingEntitlements**](#listholdingentitlements) | **GET** `/api/api/portfolios/{scope}/{code}/holdingentitlements` | [EARLY ACCESS] ListHoldingEntitlements: [EARLY ACCESS] List Holding Entitlements |
 | [**ListInstrumentEventInstructions**](#listinstrumenteventinstructions) | **GET** `/api/api/portfolios/{scope}/{code}/instrumenteventinstructions` | [EARLY ACCESS] ListInstrumentEventInstructions: List Instrument Event Instructions |
 | [**ListPortfolioProperties**](#listportfolioproperties) | **GET** `/api/api/portfolios/{scope}/{code}/properties/list` | [EARLY ACCESS] ListPortfolioProperties: Get portfolio properties |
 | [**ListPortfolios**](#listportfolios) | **GET** `/api/api/portfolios` | ListPortfolios: List portfolios |
@@ -33,6 +36,7 @@ All URIs are relative to *http://localhost*
 | [**PatchPortfolio**](#patchportfolio) | **PATCH** `/api/api/portfolios/{scope}/{code}` | PatchPortfolio: Patch portfolio. |
 | [**PatchPortfolioAccessMetadata**](#patchportfolioaccessmetadata) | **PATCH** `/api/api/portfolios/{scope}/{code}/metadata` | [EARLY ACCESS] PatchPortfolioAccessMetadata: Patch Access Metadata rules for a Portfolio. |
 | [**UpdatePortfolio**](#updateportfolio) | **PUT** `/api/api/portfolios/{scope}/{code}` | UpdatePortfolio: Update portfolio |
+| [**UpsertHoldingEntitlements**](#upsertholdingentitlements) | **POST** `/api/api/portfolios/{scope}/{code}/holdingentitlements` | [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements |
 | [**UpsertInstrumentEventInstructions**](#upsertinstrumenteventinstructions) | **POST** `/api/api/portfolios/{scope}/{code}/instrumenteventinstructions` | [EARLY ACCESS] UpsertInstrumentEventInstructions: Upsert Instrument Event Instructions |
 | [**UpsertPortfolioAccessMetadata**](#upsertportfolioaccessmetadata) | **PUT** `/api/api/portfolios/{scope}/{code}/metadata/{metadataKey}` | UpsertPortfolioAccessMetadata: Upsert a Portfolio Access Metadata Rule associated with specific metadataKey. This creates or updates the data in LUSID. |
 | [**UpsertPortfolioProperties**](#upsertportfolioproperties) | **POST** `/api/api/portfolios/{scope}/{code}/properties` | UpsertPortfolioProperties: Upsert portfolio properties |
@@ -132,6 +136,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<BatchUpsertPortfolioAccessMetadataResponse> response = apiInstance.BatchUpsertPortfolioAccessMetadataWithHttpInfo(requestBody, effectiveAt, effectiveUntil);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="deleteholdingentitlement"></a>
+## DeleteHoldingEntitlement
+
+> DeletedEntityResponse DeleteHoldingEntitlement(string scope, string code, string holdingEntitlementId, DateTimeOrCutLabel? portfolioEffectiveAt = null)
+
+[EARLY ACCESS] DeleteHoldingEntitlement: [EARLY ACCESS] Delete Holding Entitlement
+
+Delete a particular holding entitlement of a particular portfolio.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PortfoliosApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var holdingEntitlementId = "holdingEntitlementId_example";  // string
+var portfolioEffectiveAt = "portfolioEffectiveAt_example";  // DateTimeOrCutLabel? (optional)
+DeletedEntityResponse result = apiInstance.DeleteHoldingEntitlement(scope, code, holdingEntitlementId, portfolioEffectiveAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the portfolio. |
+| **code** | **string** | path | **required** | The code of the portfolio. Together with the scope this uniquely identifies the portfolio. |
+| **holdingEntitlementId** | **string** | path | **required** | The id of the entitlement to be deleted. |
+| **portfolioEffectiveAt** | **DateTimeOrCutLabel?** | query | optional | The effective date at which the portfolio will be resolved. Defaults to current time if not specified. |
+
+### Return type
+
+[DeletedEntityResponse](../Model/DeletedEntityResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The datetime that the entitlement was deleted |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the DeleteHoldingEntitlementWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<DeletedEntityResponse> response = apiInstance.DeleteHoldingEntitlementWithHttpInfo(scope, code, holdingEntitlementId, portfolioEffectiveAt);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -588,6 +656,78 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<CompositeBreakdownResponse> response = apiInstance.GetCompositeBreakdownWithHttpInfo(scope, code, compositeBreakdownRequest, fromEffectiveAt, toEffectiveAt, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="getholdingentitlement"></a>
+## GetHoldingEntitlement
+
+> HoldingEntitlement GetHoldingEntitlement(string scope, string code, string holdingEntitlementId, DateTimeOrCutLabel? portfolioEffectiveAt = null, DateTimeOffset? asAt = null, string? timelineScope = null, string? timelineCode = null, string? closedPeriodId = null)
+
+[EARLY ACCESS] GetHoldingEntitlement: [EARLY ACCESS] Get Holding Entitlement
+
+Get a particular holding entitlement of a particular portfolio.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PortfoliosApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var holdingEntitlementId = "holdingEntitlementId_example";  // string
+var portfolioEffectiveAt = "portfolioEffectiveAt_example";  // DateTimeOrCutLabel? (optional)
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var timelineScope = "timelineScope_example";  // string? (optional)
+var timelineCode = "timelineCode_example";  // string? (optional)
+var closedPeriodId = "closedPeriodId_example";  // string? (optional)
+HoldingEntitlement result = apiInstance.GetHoldingEntitlement(scope, code, holdingEntitlementId, portfolioEffectiveAt, asAt, timelineScope, timelineCode, closedPeriodId);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the portfolio. |
+| **code** | **string** | path | **required** | The code of the portfolio. Together with the scope this uniquely identifies the portfolio. |
+| **holdingEntitlementId** | **string** | path | **required** | The id of the entitlement to be retrieved. |
+| **portfolioEffectiveAt** | **DateTimeOrCutLabel?** | query | optional | The effective date at which the portfolio will be resolved. Defaults to current time if not specified. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to retrieve the entitlement. Defaults to return the latest version of the entitlement if not specified. |
+| **timelineScope** | **string?** | query | optional | The scope of the Timeline, used to override the AsAt, and read the entitlements as they stood when the period closed. Entitlements written after the period closed are not included.              If this is provided, timelineCode must also be provided. |
+| **timelineCode** | **string?** | query | optional | The code of the Timeline, used to override the AsAt, and read the entitlements as they stood when the period closed. Entitlements written after the period closed are not included.              If this is provided, timelineScope must also be provided. |
+| **closedPeriodId** | **string?** | query | optional | The code of the ClosedPeriod attached to the timeline, used to override the AsAt, and read the entitlements as they stood when the period closed. Entitlements written after the period closed are not included.              If this field is left empty and the timelineScope and timelineCode fields are filled out, the portfolioEffectiveAt will be used to resolve the relevant closed period. |
+
+### Return type
+
+[HoldingEntitlement](../Model/HoldingEntitlement.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested holding entitlement |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetHoldingEntitlementWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<HoldingEntitlement> response = apiInstance.GetHoldingEntitlementWithHttpInfo(scope, code, holdingEntitlementId, portfolioEffectiveAt, asAt, timelineScope, timelineCode, closedPeriodId);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -1506,6 +1646,84 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="listholdingentitlements"></a>
+## ListHoldingEntitlements
+
+> PagedResourceListOfHoldingEntitlement ListHoldingEntitlements(string scope, string code, DateTimeOrCutLabel? portfolioEffectiveAt = null, DateTimeOffset? asAt = null, string? page = null, int? limit = null, string? filter = null, List<string>? sortBy = null, string? timelineScope = null, string? timelineCode = null, string? closedPeriodId = null)
+
+[EARLY ACCESS] ListHoldingEntitlements: [EARLY ACCESS] List Holding Entitlements
+
+List the holding entitlements of a particular portfolio.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PortfoliosApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var portfolioEffectiveAt = "portfolioEffectiveAt_example";  // DateTimeOrCutLabel? (optional)
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var page = "page_example";  // string? (optional)
+var limit = 56;  // int? (optional)
+var filter = "filter_example";  // string? (optional)
+var sortBy = new List<string>?(); // List<string>? (optional)
+var timelineScope = "timelineScope_example";  // string? (optional)
+var timelineCode = "timelineCode_example";  // string? (optional)
+var closedPeriodId = "closedPeriodId_example";  // string? (optional)
+PagedResourceListOfHoldingEntitlement result = apiInstance.ListHoldingEntitlements(scope, code, portfolioEffectiveAt, asAt, page, limit, filter, sortBy, timelineScope, timelineCode, closedPeriodId);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the portfolio. |
+| **code** | **string** | path | **required** | The code of the portfolio. Together with the scope this uniquely identifies the portfolio. |
+| **portfolioEffectiveAt** | **DateTimeOrCutLabel?** | query | optional | The effective date at which the portfolio will be resolved. Defaults to current time if not specified. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to retrieve the entitlements. Defaults to latest if not specified. |
+| **page** | **string?** | query | optional | The pagination token to use to continue listing entitlements; this value is returned from the previous call.              If a pagination token is provided, the filter, effectiveAt and asAt fields must not have changed since the original request. |
+| **limit** | **int?** | query | optional | When paginating, limit the results to this number. Defaults to 100 if not specified. |
+| **filter** | **string?** | query | optional | Expression to filter the results. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. |
+| **sortBy** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. |
+| **timelineScope** | **string?** | query | optional | The scope of the Timeline, used to override the AsAt, and read the entitlements as they stood when the period closed. Entitlements written after the period closed are not included.              If this is provided, timelineCode must also be provided. |
+| **timelineCode** | **string?** | query | optional | The code of the Timeline, used to override the AsAt, and read the entitlements as they stood when the period closed. Entitlements written after the period closed are not included.              If this is provided, timelineScope must also be provided. |
+| **closedPeriodId** | **string?** | query | optional | The code of the ClosedPeriod attached to the timeline, used to override the AsAt, and read the entitlements as they stood when the period closed. Entitlements written after the period closed are not included.              If this field is left empty and the timelineScope and timelineCode fields are filled out, the portfolioEffectiveAt will be used to resolve the relevant closed period. |
+
+### Return type
+
+[PagedResourceListOfHoldingEntitlement](../Model/PagedResourceListOfHoldingEntitlement.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested holding entitlements |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ListHoldingEntitlementsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PagedResourceListOfHoldingEntitlement> response = apiInstance.ListHoldingEntitlementsWithHttpInfo(scope, code, portfolioEffectiveAt, asAt, page, limit, filter, sortBy, timelineScope, timelineCode, closedPeriodId);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="listinstrumenteventinstructions"></a>
 ## ListInstrumentEventInstructions
 
@@ -1982,6 +2200,72 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<Portfolio> response = apiInstance.UpdatePortfolioWithHttpInfo(scope, code, updatePortfolioRequest, effectiveAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="upsertholdingentitlements"></a>
+## UpsertHoldingEntitlements
+
+> HoldingEntitlementsResponse UpsertHoldingEntitlements(string scope, string code, string successMode, Dictionary<string, HoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = null)
+
+[EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
+
+Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PortfoliosApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var successMode = "\"Partial\"";  // string
+var requestBody = new Dictionary<string, HoldingEntitlementRequest>(); // Dictionary<string, HoldingEntitlementRequest>
+var portfolioEffectiveAt = "portfolioEffectiveAt_example";  // DateTimeOrCutLabel? (optional)
+HoldingEntitlementsResponse result = apiInstance.UpsertHoldingEntitlements(scope, code, successMode, requestBody, portfolioEffectiveAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the portfolio. |
+| **code** | **string** | path | **required** | The code of the portfolio. Together with the scope this uniquely identifies the portfolio. |
+| **successMode** | **string** | query | **required** | Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default) Default: `&quot;Partial&quot;` |
+| **requestBody** | [Dictionary&lt;string, HoldingEntitlementRequest&gt;](../Model/HoldingEntitlementRequest.md) | body | **required** | The entitlements to be upserted to the portfolio, keyed by a correlation id of the caller&#39;s choosing. |
+| **portfolioEffectiveAt** | **DateTimeOrCutLabel?** | query | optional | The effective date at which the portfolio will be resolved. Defaults to current time if not specified. |
+
+### Return type
+
+[HoldingEntitlementsResponse](../Model/HoldingEntitlementsResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The newly inserted or updated holding entitlements |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the UpsertHoldingEntitlementsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<HoldingEntitlementsResponse> response = apiInstance.UpsertHoldingEntitlementsWithHttpInfo(scope, code, successMode, requestBody, portfolioEffectiveAt);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

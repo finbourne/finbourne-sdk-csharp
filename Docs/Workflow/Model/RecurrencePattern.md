@@ -7,7 +7,7 @@ The Recurrence Pattern
 |------|------|----------|-------------|
 | **TimeConstraints** | [TimeConstraints](TimeConstraints.md) | Required | *No description available.* |
 | **DateRegularity** | [DateRegularity](DateRegularity.md) | Required | *No description available.* |
-| **BusinessDayAdjustment** | **string** | Required | The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest |
+| **BusinessDayAdjustment** | **string** | Optional | The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is |
 
 
 ## Usage
@@ -20,7 +20,7 @@ using Finbourne.Sdk.Services.Workflow.Model;
 var instance = new RecurrencePattern(
     timeConstraints: new TimeConstraints(...),  // required
     dateRegularity: new DateRegularity(...),  // required
-    businessDayAdjustment: "..."  // required — The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest
+    businessDayAdjustment: "..."  // optional — The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is
 );
 ```
 ### Serializing to JSON

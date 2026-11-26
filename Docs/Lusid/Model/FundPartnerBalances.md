@@ -13,6 +13,7 @@ The capital balances of one register line, in the commitment currency.
 | **Unfunded** | **decimal** | Required | The unfunded capital. |
 | **Funded** | **decimal** | Required | The funded capital. |
 | **OutstandingCalls** | **decimal?** | Optional | Capital called but not yet paid in, counting capital that was returned as recallable and has since been recalled. Omitted while a line that has had returned capital marked recallable has not been rebuilt with recalled capital as a balance, since the figure could then miss an unpaid recall. |
+| **CallCredit** | **decimal** | Optional | The credit an equalisation kept against the line&#39;s future calls, less what later calls have drawn on it: a liability to the partner, not capital, until a call applies it. Zero when the line holds none. |
 
 
 ## Usage
@@ -30,7 +31,8 @@ var instance = new FundPartnerBalances(
     recallable: 0.0d,  // required — The returned capital that may be recalled.
     unfunded: 0.0d,  // required — The unfunded capital.
     funded: 0.0d,  // required — The funded capital.
-    outstandingCalls: 0.0d  // optional — Capital called but not yet paid in, counting capital that was returned as recallable and has since been recalled. Omitted while a line that has had returned capital marked recallable has not been rebuilt with recalled capital as a balance, since the figure could then miss an unpaid recall.
+    outstandingCalls: 0.0d,  // optional — Capital called but not yet paid in, counting capital that was returned as recallable and has since been recalled. Omitted while a line that has had returned capital marked recallable has not been rebuilt with recalled capital as a balance, since the figure could then miss an unpaid recall.
+    callCredit: 0.0d  // optional — The credit an equalisation kept against the line&#39;s future calls, less what later calls have drawn on it: a liability to the partner, not capital, until a call applies it. Zero when the line holds none.
 );
 ```
 ### Serializing to JSON

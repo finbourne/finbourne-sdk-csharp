@@ -6,6 +6,7 @@ ResourceList with extra header fields used by the various ValuationPoint endpoin
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **StartValuationPoint** | [DiaryEntry](DiaryEntry.md) | Optional | *No description available.* |
+| **Diagnostics** | [List&lt;ValuationPointDiagnostic&gt;](ValuationPointDiagnostic.md) | Optional | *No description available.* |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Required | *No description available.* |
 | **Values** | [List&lt;TrialBalance&gt;](TrialBalance.md) | Required | *No description available.* |
 | **Href** | **string** | Optional | *No description available.* |
@@ -23,6 +24,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ValuationPointResourceListOfTrialBalance(
     startValuationPoint: new DiaryEntry(...),  // optional
+    diagnostics: new List<ValuationPointDiagnostic>(),  // optional
     varVersion: new ModelVersion(...),  // required
     values: new List<TrialBalance>(),  // required
     href: "...",  // optional
@@ -47,6 +49,7 @@ var instance = JsonConvert.DeserializeObject<ValuationPointResourceListOfTrialBa
 ## Related Models
 
 - [DiaryEntry](DiaryEntry.md)
+- [ValuationPointDiagnostic](ValuationPointDiagnostic.md)
 - [ModelVersion](ModelVersion.md)
 - [TrialBalance](TrialBalance.md)
 - [Link](Link.md)

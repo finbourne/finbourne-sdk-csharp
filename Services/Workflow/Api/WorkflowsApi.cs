@@ -53,7 +53,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of WorkflowResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<WorkflowResponse> CreateWorkflowWithHttpInfo(CreateWorkflowRequest createWorkflowRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+        /// DeleteWorkflow: Delete a Workflow
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -64,7 +64,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         DeletedEntityResponse DeleteWorkflow(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+        /// DeleteWorkflow: Delete a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -137,7 +137,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of PagedResourceListOfWorkflowResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfWorkflowResponse> ListWorkflowsWithHttpInfo(DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+        /// UpdateWorkflow: Update an existing Workflow
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -149,7 +149,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         WorkflowResponse UpdateWorkflow(string scope, string code, UpdateWorkflowRequest updateWorkflowRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+        /// UpdateWorkflow: Update an existing Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -163,7 +163,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of WorkflowResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<WorkflowResponse> UpdateWorkflowWithHttpInfo(string scope, string code, UpdateWorkflowRequest updateWorkflowRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+        /// UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -176,7 +176,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         BatchUpsertWorkflowPropertiesResponse UpsertWorkflowProperties(string scope, string code, Dictionary<string, PerpetualProperty> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+        /// UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
         /// </summary>
         /// <remarks>
         /// 
@@ -227,7 +227,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (WorkflowResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<WorkflowResponse>> CreateWorkflowWithHttpInfoAsync(CreateWorkflowRequest createWorkflowRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+        /// DeleteWorkflow: Delete a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -242,7 +242,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<DeletedEntityResponse> DeleteWorkflowAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+        /// DeleteWorkflow: Delete a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -326,7 +326,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (PagedResourceListOfWorkflowResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfWorkflowResponse>> ListWorkflowsWithHttpInfoAsync(DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+        /// UpdateWorkflow: Update an existing Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -342,7 +342,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<WorkflowResponse> UpdateWorkflowAsync(string scope, string code, UpdateWorkflowRequest updateWorkflowRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+        /// UpdateWorkflow: Update an existing Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -357,7 +357,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (WorkflowResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<WorkflowResponse>> UpdateWorkflowWithHttpInfoAsync(string scope, string code, UpdateWorkflowRequest updateWorkflowRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+        /// UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
         /// </summary>
         /// <remarks>
         /// 
@@ -374,7 +374,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<BatchUpsertWorkflowPropertiesResponse> UpsertWorkflowPropertiesAsync(string scope, string code, Dictionary<string, PerpetualProperty> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+        /// UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
         /// </summary>
         /// <remarks>
         /// 
@@ -714,7 +714,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow 
+        /// DeleteWorkflow: Delete a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -729,7 +729,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow 
+        /// DeleteWorkflow: Delete a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -832,7 +832,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow 
+        /// DeleteWorkflow: Delete a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -848,7 +848,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow 
+        /// DeleteWorkflow: Delete a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1494,7 +1494,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow 
+        /// UpdateWorkflow: Update an existing Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -1510,7 +1510,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow 
+        /// UpdateWorkflow: Update an existing Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1625,7 +1625,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow 
+        /// UpdateWorkflow: Update an existing Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -1642,7 +1642,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow 
+        /// UpdateWorkflow: Update an existing Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1760,7 +1760,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. 
+        /// UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -1777,7 +1777,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. 
+        /// UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1897,7 +1897,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. 
+        /// UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies a Workflow</param>
@@ -1915,7 +1915,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. 
+        /// UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

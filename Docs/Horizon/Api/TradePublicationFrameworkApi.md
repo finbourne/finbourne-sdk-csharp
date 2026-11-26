@@ -15,7 +15,7 @@ All URIs are relative to *http://localhost*
 | [**ListRunFiles**](#listrunfiles) | **GET** `/horizon/api/trade-publication-framework/instances/{instanceId}/runs/{runId}/files` | [EXPERIMENTAL] ListRunFiles: List the file deliveries of a run, one row per file and destination. Each row&#39;s destinations list holds exactly one element; key rows on fileUuid. |
 | [**ListRunTransactions**](#listruntransactions) | **GET** `/horizon/api/trade-publication-framework/instances/{instanceId}/runs/{runId}/transactions` | [EXPERIMENTAL] ListRunTransactions: List Transactions in a run. |
 | [**ReplayTransactions**](#replaytransactions) | **POST** `/horizon/api/trade-publication-framework/instances/{instanceId}/replay` | [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance |
-| [**ResolveFailedDelivery**](#resolvefaileddelivery) | **PUT** `/horizon/api/trade-publication-framework/instances/{instanceId}/failed/{batchReferenceId}/resolve` | [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry |
+| [**ResolveFailedDelivery**](#resolvefaileddelivery) | **PUT** `/horizon/api/trade-publication-framework/instances/{instanceId}/failed/{batchReferenceId}/resolve` | [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending |
 | [**RetryTpfSftpDelivery**](#retrytpfsftpdelivery) | **POST** `/horizon/api/trade-publication-framework/instances/{instanceId}/files/{fileUuid}/retry-sftp` | [EXPERIMENTAL] RetryTpfSftpDelivery: Resend a TPF file to the destination it was delivered to or failed to reach (SFTP or Drive) |
 
 ### Example
@@ -85,7 +85,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | Name | Type | In | Required | Description |
 |------|------|----|----------|-------------|
 | **instanceId** | **string** | path | **required** | Integration instance ID. |
-| **runId** | **string** | path | **required** | Run ID within the instance, or any retry attempt of it. |
+| **runId** | **string** | path | **required** | Run ID within the instance, or any later attempt of it. |
 | **fileUuid** | **string** | path | **required** | File delivery UUID, as returned by the run-files listing. |
 
 ### Return type
@@ -251,7 +251,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 <a id="gettransactionpayload"></a>
 ## GetTransactionPayload
 
-> PagedResourceListOfTransactionPayload GetTransactionPayload(string instanceId, string runId, string? transactionId = null, string? page = null, int? pageSize = null, string? filter = null, List<string>? sortBy = null)
+> PagedResourceListOfTransactionPayload GetTransactionPayload(string instanceId, string runId, string? transactionId = null, string? page = null, int? pageSize = null, string? filter = null, List<string>? sortBy = null, string? portfolioScope = null, string? portfolioCode = null)
 
 [EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.
 
@@ -266,7 +266,9 @@ var page = "\"\"";  // string? (optional)
 var pageSize = 100;  // int? (optional)
 var filter = "filter_example";  // string? (optional)
 var sortBy = new List<string>?(); // List<string>? (optional)
-PagedResourceListOfTransactionPayload result = apiInstance.GetTransactionPayload(instanceId, runId, transactionId, page, pageSize, filter, sortBy);
+var portfolioScope = "portfolioScope_example";  // string? (optional)
+var portfolioCode = "portfolioCode_example";  // string? (optional)
+PagedResourceListOfTransactionPayload result = apiInstance.GetTransactionPayload(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -281,6 +283,8 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | **pageSize** | **int?** | query | optional | Number of results per page. Default: `100` |
 | **filter** | **string?** | query | optional | A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. |
 | **sortBy** | [List&lt;string&gt;?](../Model/string.md) | query | optional | Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. |
+| **portfolioScope** | **string?** | query | optional |  |
+| **portfolioCode** | **string?** | query | optional |  |
 
 ### Return type
 
@@ -306,7 +310,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<PagedResourceListOfTransactionPayload> response = apiInstance.GetTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy);
+ApiResponse<PagedResourceListOfTransactionPayload> response = apiInstance.GetTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -638,6 +642,8 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
 
+Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
+
 ### Example
 
 ```csharp
@@ -695,7 +701,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > ResolveFailedDeliveryResponse ResolveFailedDelivery(string instanceId, string batchReferenceId, ResolveFailedDeliveryRequest resolveFailedDeliveryRequest)
 
-[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
 
 ### Example
 
@@ -775,7 +781,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | Name | Type | In | Required | Description |
 |------|------|----|----------|-------------|
 | **instanceId** | **string** | path | **required** | Integration instance ID |
-| **fileUuid** | **string** | path | **required** | File delivery UUID to retry, as returned by the run-files and file-deliveries listings |
+| **fileUuid** | **string** | path | **required** | File delivery UUID to resend, as returned by the run-files and file-deliveries listings |
 | **confirmDuplicate** | **bool?** | query | optional | Resend even though the file already reached this destination Default: `false` |
 
 ### Return type
@@ -791,7 +797,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Retry succeeded - file re-sent to SFTP |  -  |
+| **200** | Resend queued |  -  |
 | **400** | The details of the input related failure |  -  |
 | **404** | File delivery record not found |  -  |
 | **409** | Duplicate file detected - same hash already delivered to destination |  -  |

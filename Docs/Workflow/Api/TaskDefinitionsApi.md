@@ -11,7 +11,7 @@ All URIs are relative to *http://localhost*
 | [**ListTaskDefinitions**](#listtaskdefinitions) | **GET** `/workflow/api/taskdefinitions` | ListTaskDefinitions: List Task Definitions |
 | [**ListTasksForTaskDefinition**](#listtasksfortaskdefinition) | **GET** `/workflow/api/taskdefinitions/{scope}/{code}/tasks` | ListTasksForTaskDefinition: List Tasks for a Task Definition |
 | [**UpdateTaskDefinition**](#updatetaskdefinition) | **PUT** `/workflow/api/taskdefinitions/{scope}/{code}` | UpdateTaskDefinition: Update an existing Task Definition |
-| [**UpsertTaskDefinitionProperties**](#upserttaskdefinitionproperties) | **POST** `/workflow/api/taskdefinitions/{scope}/{code}/properties` | [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. |
+| [**UpsertTaskDefinitionProperties**](#upserttaskdefinitionproperties) | **POST** `/workflow/api/taskdefinitions/{scope}/{code}/properties` | UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. |
 
 ### Example
 
@@ -429,7 +429,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > BatchUpsertTaskDefinitionPropertiesResponse UpsertTaskDefinitionProperties(string scope, string code, Dictionary<string, PerpetualProperty> requestBody, string? successMode = null)
 
-[EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
 
 ### Example
 

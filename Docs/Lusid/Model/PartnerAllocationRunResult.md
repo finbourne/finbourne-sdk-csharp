@@ -12,9 +12,9 @@ The outcome of a partner allocation run: the pools the period's income was split
 | **Status** | **string** | Required | The outcome of the run. Available values: Computed, Booked, DryRun. |
 | **RunId** | **string** | Required | The identifier of the run, which prefixes every transaction it books. |
 | **Pools** | [List&lt;PartnerAllocationPool&gt;](PartnerAllocationPool.md) | Required | The pools of fund-level amount that were allocated, in the allocation bucket set&#39;s bucket order with any tag pools after. |
-| **Unattributed** | [List&lt;UnattributedAmount&gt;](UnattributedAmount.md) | Required | Always empty: every profit and loss line is now pooled or the run is refused. Kept for one release. |
+| **Unattributed** | [List&lt;UnattributedAmount&gt;](UnattributedAmount.md) | Optional | Always empty: every profit and loss line is pooled or the run is refused. No longer required; removed once no published SDK requires it. |
 | **BookedTransactionIds** | **List&lt;string&gt;** | Required | The identifiers of the transactions the run booked, if any. |
-| **Warnings** | **List&lt;string&gt;** | Optional | What the run noticed but did not refuse, for example an excluded investor record that is not on the register at the period end. |
+| **Warnings** | **List&lt;string&gt;** | Optional | What the run noticed but did not refuse, for example an excluded investor record that is not on the register at the period end, or a fee accrual naming no investor that was pooled as unaccrued fee (AccruedFeeWithoutInvestor). |
 | **IgnoredTags** | [List&lt;IgnoredDistributionTag&gt;](IgnoredDistributionTag.md) | Optional | The distribution character tags the run did not pool by, by account. |
 | **AccruedFees** | [List&lt;AccruedFeeLine&gt;](AccruedFeeLine.md) | Optional | The management fees accrued per partner in the period, which the accrual allocates and the run therefore leaves out of the pools. |
 
@@ -34,9 +34,9 @@ var instance = new PartnerAllocationRunResult(
     status: "...",  // required — The outcome of the run. Available values: Computed, Booked, DryRun.
     runId: "...",  // required — The identifier of the run, which prefixes every transaction it books.
     pools: new List<PartnerAllocationPool>(),  // required — The pools of fund-level amount that were allocated, in the allocation bucket set&#39;s bucket order with any tag pools after.
-    unattributed: new List<UnattributedAmount>(),  // required — Always empty: every profit and loss line is now pooled or the run is refused. Kept for one release.
+    unattributed: new List<UnattributedAmount>(),  // optional — Always empty: every profit and loss line is pooled or the run is refused. No longer required; removed once no published SDK requires it.
     bookedTransactionIds: ,  // required — The identifiers of the transactions the run booked, if any.
-    warnings: ,  // optional — What the run noticed but did not refuse, for example an excluded investor record that is not on the register at the period end.
+    warnings: ,  // optional — What the run noticed but did not refuse, for example an excluded investor record that is not on the register at the period end, or a fee accrual naming no investor that was pooled as unaccrued fee (AccruedFeeWithoutInvestor).
     ignoredTags: new List<IgnoredDistributionTag>(),  // optional — The distribution character tags the run did not pool by, by account.
     accruedFees: new List<AccruedFeeLine>()  // optional — The management fees accrued per partner in the period, which the accrual allocates and the run therefore leaves out of the pools.
 );

@@ -31,7 +31,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+        /// CreateLauncher: Create a new Launcher on a Workflow
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -43,7 +43,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         LauncherResponse CreateLauncher(string scope, string code, CreateLauncherRequest createLauncherRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+        /// CreateLauncher: Create a new Launcher on a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -57,7 +57,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of LauncherResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<LauncherResponse> CreateLauncherWithHttpInfo(string scope, string code, CreateLauncherRequest createLauncherRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+        /// DeleteLauncher: Delete a Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// If the Launcher does not exist a failure will be returned
@@ -72,7 +72,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         DeletedEntityResponse DeleteLauncher(string scope, string code, string launcherId, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+        /// DeleteLauncher: Delete a Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// If the Launcher does not exist a failure will be returned
@@ -86,7 +86,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of DeletedEntityResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<DeletedEntityResponse> DeleteLauncherWithHttpInfo(string scope, string code, string launcherId, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+        /// GetLauncher: Get a Launcher of a Workflow
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -99,7 +99,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         LauncherResponse GetLauncher(string scope, string code, string launcherId, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+        /// GetLauncher: Get a Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -114,7 +114,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of LauncherResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<LauncherResponse> GetLauncherWithHttpInfo(string scope, string code, string launcherId, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+        /// ListLaunchers: List the Launchers of a Workflow
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launchers</param>
@@ -130,7 +130,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         PagedResourceListOfLauncherResponse ListLaunchers(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? page = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+        /// ListLaunchers: List the Launchers of a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -148,7 +148,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of PagedResourceListOfLauncherResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfLauncherResponse> ListLaunchersWithHttpInfo(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? page = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+        /// UpdateLauncher: Update an existing Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// The type of a Launcher cannot be changed
@@ -164,7 +164,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         LauncherResponse UpdateLauncher(string scope, string code, string launcherId, UpdateLauncherRequest updateLauncherRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+        /// UpdateLauncher: Update an existing Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// The type of a Launcher cannot be changed
@@ -188,7 +188,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+        /// CreateLauncher: Create a new Launcher on a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -204,7 +204,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<LauncherResponse> CreateLauncherAsync(string scope, string code, CreateLauncherRequest createLauncherRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+        /// CreateLauncher: Create a new Launcher on a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -219,7 +219,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (LauncherResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<LauncherResponse>> CreateLauncherWithHttpInfoAsync(string scope, string code, CreateLauncherRequest createLauncherRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+        /// DeleteLauncher: Delete a Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// If the Launcher does not exist a failure will be returned
@@ -235,7 +235,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<DeletedEntityResponse> DeleteLauncherAsync(string scope, string code, string launcherId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+        /// DeleteLauncher: Delete a Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// If the Launcher does not exist a failure will be returned
@@ -250,7 +250,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (DeletedEntityResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<DeletedEntityResponse>> DeleteLauncherWithHttpInfoAsync(string scope, string code, string launcherId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+        /// GetLauncher: Get a Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -267,7 +267,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<LauncherResponse> GetLauncherAsync(string scope, string code, string launcherId, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+        /// GetLauncher: Get a Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -283,7 +283,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (LauncherResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<LauncherResponse>> GetLauncherWithHttpInfoAsync(string scope, string code, string launcherId, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+        /// ListLaunchers: List the Launchers of a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -303,7 +303,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<PagedResourceListOfLauncherResponse> ListLaunchersAsync(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? page = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+        /// ListLaunchers: List the Launchers of a Workflow
         /// </summary>
         /// <remarks>
         /// 
@@ -322,7 +322,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (PagedResourceListOfLauncherResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfLauncherResponse>> ListLaunchersWithHttpInfoAsync(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? page = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+        /// UpdateLauncher: Update an existing Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// The type of a Launcher cannot be changed
@@ -339,7 +339,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<LauncherResponse> UpdateLauncherAsync(string scope, string code, string launcherId, UpdateLauncherRequest updateLauncherRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+        /// UpdateLauncher: Update an existing Launcher of a Workflow
         /// </summary>
         /// <remarks>
         /// The type of a Launcher cannot be changed
@@ -449,7 +449,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow 
+        /// CreateLauncher: Create a new Launcher on a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -465,7 +465,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow 
+        /// CreateLauncher: Create a new Launcher on a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -580,7 +580,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow 
+        /// CreateLauncher: Create a new Launcher on a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -597,7 +597,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow 
+        /// CreateLauncher: Create a new Launcher on a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -715,7 +715,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow If the Launcher does not exist a failure will be returned
+        /// DeleteLauncher: Delete a Launcher of a Workflow If the Launcher does not exist a failure will be returned
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -731,7 +731,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow If the Launcher does not exist a failure will be returned
+        /// DeleteLauncher: Delete a Launcher of a Workflow If the Launcher does not exist a failure will be returned
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -842,7 +842,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow If the Launcher does not exist a failure will be returned
+        /// DeleteLauncher: Delete a Launcher of a Workflow If the Launcher does not exist a failure will be returned
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -859,7 +859,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow If the Launcher does not exist a failure will be returned
+        /// DeleteLauncher: Delete a Launcher of a Workflow If the Launcher does not exist a failure will be returned
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -973,7 +973,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow 
+        /// GetLauncher: Get a Launcher of a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -990,7 +990,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow 
+        /// GetLauncher: Get a Launcher of a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1106,7 +1106,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow 
+        /// GetLauncher: Get a Launcher of a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -1124,7 +1124,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow 
+        /// GetLauncher: Get a Launcher of a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1243,7 +1243,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow 
+        /// ListLaunchers: List the Launchers of a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launchers</param>
@@ -1263,7 +1263,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow 
+        /// ListLaunchers: List the Launchers of a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1391,7 +1391,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow 
+        /// ListLaunchers: List the Launchers of a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launchers</param>
@@ -1412,7 +1412,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow 
+        /// ListLaunchers: List the Launchers of a Workflow 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1543,7 +1543,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow The type of a Launcher cannot be changed
+        /// UpdateLauncher: Update an existing Launcher of a Workflow The type of a Launcher cannot be changed
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -1560,7 +1560,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow The type of a Launcher cannot be changed
+        /// UpdateLauncher: Update an existing Launcher of a Workflow The type of a Launcher cannot be changed
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1683,7 +1683,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow The type of a Launcher cannot be changed
+        /// UpdateLauncher: Update an existing Launcher of a Workflow The type of a Launcher cannot be changed
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope that identifies the Workflow that owns the Launcher</param>
@@ -1701,7 +1701,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow The type of a Launcher cannot be changed
+        /// UpdateLauncher: Update an existing Launcher of a Workflow The type of a Launcher cannot be changed
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

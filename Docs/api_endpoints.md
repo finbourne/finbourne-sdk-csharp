@@ -78,6 +78,7 @@
 * [CollateralApi](Lusid/Api/CollateralApi.md)
 * [ComplexMarketDataApi](Lusid/Api/ComplexMarketDataApi.md)
 * [ComplianceApi](Lusid/Api/ComplianceApi.md)
+* [CompositePortfoliosApi](Lusid/Api/CompositePortfoliosApi.md)
 * [ConfigurationRecipeApi](Lusid/Api/ConfigurationRecipeApi.md)
 * [ConventionsApi](Lusid/Api/ConventionsApi.md)
 * [CorporateActionSourcesApi](Lusid/Api/CorporateActionSourcesApi.md)
@@ -176,6 +177,7 @@
 ## Workflow
 * [ActionLogsApi](Workflow/Api/ActionLogsApi.md)
 * [ApplicationMetadataApi](Workflow/Api/ApplicationMetadataApi.md)
+* [CommentsApi](Workflow/Api/CommentsApi.md)
 * [EventHandlersApi](Workflow/Api/EventHandlersApi.md)
 * [LaunchersApi](Workflow/Api/LaunchersApi.md)
 * [TaskDefinitionsApi](Workflow/Api/TaskDefinitionsApi.md)

@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**CorrectPostingModuleRuleVersion**](#correctpostingmoduleruleversion) | **PUT** `/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version}` | [EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module |
 | [**CreateChartOfAccounts**](#createchartofaccounts) | **POST** `/api/api/chartofaccounts/{scope}` | [EARLY ACCESS] CreateChartOfAccounts: Create a Chart of Accounts |
 | [**CreateCleardownModule**](#createcleardownmodule) | **POST** `/api/api/chartofaccounts/{scope}/{code}/cleardownmodules` | [EARLY ACCESS] CreateCleardownModule: Create a Cleardown Module |
 | [**CreateGeneralLedgerProfile**](#creategeneralledgerprofile) | **POST** `/api/api/chartofaccounts/{scope}/{code}/generalledgerprofile` | [EARLY ACCESS] CreateGeneralLedgerProfile: Create a General Ledger Profile. |
@@ -14,6 +15,7 @@ All URIs are relative to *http://localhost*
 | [**DeleteCleardownModule**](#deletecleardownmodule) | **DELETE** `/api/api/chartofaccounts/{scope}/{code}/cleardownmodules/{cleardownModuleCode}` | [EARLY ACCESS] DeleteCleardownModule: Delete a Cleardown Module. |
 | [**DeleteGeneralLedgerProfile**](#deletegeneralledgerprofile) | **DELETE** `/api/api/chartofaccounts/{scope}/{code}/generalledgerprofile/{generalLedgerProfileCode}` | [EARLY ACCESS] DeleteGeneralLedgerProfile: Delete a General Ledger Profile. |
 | [**DeletePostingModule**](#deletepostingmodule) | **DELETE** `/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}` | [EARLY ACCESS] DeletePostingModule: Delete a Posting Module. |
+| [**DeletePostingModuleRuleVersion**](#deletepostingmoduleruleversion) | **DELETE** `/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version}` | [EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module |
 | [**GetAccount**](#getaccount) | **GET** `/api/api/chartofaccounts/{scope}/{code}/accounts/{accountCode}` | [EARLY ACCESS] GetAccount: Get Account |
 | [**GetAccountProperties**](#getaccountproperties) | **GET** `/api/api/chartofaccounts/{scope}/{code}/accounts/{accountCode}/properties` | [EARLY ACCESS] GetAccountProperties: Get Account properties |
 | [**GetChartOfAccounts**](#getchartofaccounts) | **GET** `/api/api/chartofaccounts/{scope}/{code}` | [EARLY ACCESS] GetChartOfAccounts: Get ChartOfAccounts |
@@ -80,6 +82,74 @@ File.WriteAllText(
 
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ChartOfAccountsApi>();
 ```
+
+---
+
+<a id="correctpostingmoduleruleversion"></a>
+## CorrectPostingModuleRuleVersion
+
+> PostingModuleRulesUpdatedResponse CorrectPostingModuleRuleVersion(string scope, string code, string postingModuleCode, string ruleId, int version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest)
+
+[EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module
+
+Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule's other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version's window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version's window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ChartOfAccountsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var postingModuleCode = "postingModuleCode_example";  // string
+var ruleId = "ruleId_example";  // string
+var version = 56;  // int
+var correctPostingModuleRuleVersionRequest = new CorrectPostingModuleRuleVersionRequest(); // CorrectPostingModuleRuleVersionRequest
+PostingModuleRulesUpdatedResponse result = apiInstance.CorrectPostingModuleRuleVersion(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Chart of Accounts. |
+| **code** | **string** | path | **required** | The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. |
+| **postingModuleCode** | **string** | path | **required** | The code of the Posting Module to be updated. |
+| **ruleId** | **string** | path | **required** | The identifier of the Posting Rule. |
+| **version** | **int** | path | **required** | The version of the Posting Rule to correct. |
+| **correctPostingModuleRuleVersionRequest** | [CorrectPostingModuleRuleVersionRequest](../Model/CorrectPostingModuleRuleVersionRequest.md) | body | **required** | The corrected content of the version. |
+
+### Return type
+
+[PostingModuleRulesUpdatedResponse](../Model/PostingModuleRulesUpdatedResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Posting Module with updated rules. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the CorrectPostingModuleRuleVersionWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PostingModuleRulesUpdatedResponse> response = apiInstance.CorrectPostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 
@@ -629,6 +699,72 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<DeletedEntityResponse> response = apiInstance.DeletePostingModuleWithHttpInfo(scope, code, postingModuleCode);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="deletepostingmoduleruleversion"></a>
+## DeletePostingModuleRuleVersion
+
+> PostingModuleRulesUpdatedResponse DeletePostingModuleRuleVersion(string scope, string code, string postingModuleCode, string ruleId, int version)
+
+[EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module
+
+Delete one version of a Posting Rule, identified by its ruleId and version. The rule's other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ChartOfAccountsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var postingModuleCode = "postingModuleCode_example";  // string
+var ruleId = "ruleId_example";  // string
+var version = 56;  // int
+PostingModuleRulesUpdatedResponse result = apiInstance.DeletePostingModuleRuleVersion(scope, code, postingModuleCode, ruleId, version);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Chart of Accounts. |
+| **code** | **string** | path | **required** | The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. |
+| **postingModuleCode** | **string** | path | **required** | The code of the Posting Module to be updated. |
+| **ruleId** | **string** | path | **required** | The identifier of the Posting Rule. |
+| **version** | **int** | path | **required** | The version of the Posting Rule to delete. |
+
+### Return type
+
+[PostingModuleRulesUpdatedResponse](../Model/PostingModuleRulesUpdatedResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Posting Module with updated rules. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the DeletePostingModuleRuleVersionWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PostingModuleRulesUpdatedResponse> response = apiInstance.DeletePostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -2106,7 +2242,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module
 
-Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule's next  version, and the rule's latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version's place in the rule list, in the order given.
+Supersede a Posting Rule by one or more rules in a single write. The superseded rule's latest version stops  applying from the replacements' effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule's next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version's place in the rule list, in the order given.
 
 ### Example
 

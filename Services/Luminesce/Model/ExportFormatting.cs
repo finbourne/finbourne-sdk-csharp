@@ -32,12 +32,16 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// </summary>
         /// <param name="timezone">timezone.</param>
         /// <param name="locale">locale.</param>
-        /// <param name="tables">tables.</param>
-        public ExportFormatting(string timezone = default(string), string locale = default(string), List<TableExport> tables = default(List<TableExport>))
+        /// <param name="context">context.</param>
+        /// <param name="table">table.</param>
+        /// <param name="features">Any combination of &#x60;none&#x60;, &#x60;sort&#x60;, &#x60;filter&#x60;, &#x60;links&#x60;, &#x60;textAndNumeric&#x60;, &#x60;fullColumnAggregations&#x60;, &#x60;grouping&#x60;, &#x60;columnProperties&#x60;, &#x60;colors&#x60;, separated by commas (e.g. &#x60;sort, filter&#x60;)..</param>
+        public ExportFormatting(string timezone = default(string), string locale = default(string), ExportContext context = default(ExportContext), ExportTable table = default(ExportTable), string features = default(string))
         {
             this.Timezone = timezone;
             this.Locale = locale;
-            this.Tables = tables;
+            this.Context = context;
+            this.Table = table;
+            this.Features = features;
         }
 
         /// <summary>
@@ -53,10 +57,23 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public string Locale { get; set; }
 
         /// <summary>
-        /// Gets or Sets Tables
+        /// Gets or Sets Context
         /// </summary>
-        [DataMember(Name = "tables", EmitDefaultValue = true)]
-        public List<TableExport> Tables { get; set; }
+        [DataMember(Name = "context", EmitDefaultValue = false)]
+        public ExportContext Context { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Table
+        /// </summary>
+        [DataMember(Name = "table", EmitDefaultValue = false)]
+        public ExportTable Table { get; set; }
+
+        /// <summary>
+        /// Any combination of &#x60;none&#x60;, &#x60;sort&#x60;, &#x60;filter&#x60;, &#x60;links&#x60;, &#x60;textAndNumeric&#x60;, &#x60;fullColumnAggregations&#x60;, &#x60;grouping&#x60;, &#x60;columnProperties&#x60;, &#x60;colors&#x60;, separated by commas (e.g. &#x60;sort, filter&#x60;).
+        /// </summary>
+        /// <value>Any combination of &#x60;none&#x60;, &#x60;sort&#x60;, &#x60;filter&#x60;, &#x60;links&#x60;, &#x60;textAndNumeric&#x60;, &#x60;fullColumnAggregations&#x60;, &#x60;grouping&#x60;, &#x60;columnProperties&#x60;, &#x60;colors&#x60;, separated by commas (e.g. &#x60;sort, filter&#x60;).</value>
+        [DataMember(Name = "features", EmitDefaultValue = false)]
+        public string Features { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -68,7 +85,9 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             sb.Append("class ExportFormatting {\n");
             sb.Append("  Timezone: ").Append(Timezone).Append("\n");
             sb.Append("  Locale: ").Append(Locale).Append("\n");
-            sb.Append("  Tables: ").Append(Tables).Append("\n");
+            sb.Append("  Context: ").Append(Context).Append("\n");
+            sb.Append("  Table: ").Append(Table).Append("\n");
+            sb.Append("  Features: ").Append(Features).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -115,10 +134,19 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     this.Locale.Equals(input.Locale))
                 ) && 
                 (
-                    this.Tables == input.Tables ||
-                    this.Tables != null &&
-                    input.Tables != null &&
-                    this.Tables.SequenceEqual(input.Tables)
+                    this.Context == input.Context ||
+                    (this.Context != null &&
+                    this.Context.Equals(input.Context))
+                ) && 
+                (
+                    this.Table == input.Table ||
+                    (this.Table != null &&
+                    this.Table.Equals(input.Table))
+                ) && 
+                (
+                    this.Features == input.Features ||
+                    (this.Features != null &&
+                    this.Features.Equals(input.Features))
                 );
         }
 
@@ -139,9 +167,17 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                 {
                     hashCode = (hashCode * 59) + this.Locale.GetHashCode();
                 }
-                if (this.Tables != null)
+                if (this.Context != null)
                 {
-                    hashCode = (hashCode * 59) + this.Tables.GetHashCode();
+                    hashCode = (hashCode * 59) + this.Context.GetHashCode();
+                }
+                if (this.Table != null)
+                {
+                    hashCode = (hashCode * 59) + this.Table.GetHashCode();
+                }
+                if (this.Features != null)
+                {
+                    hashCode = (hashCode * 59) + this.Features.GetHashCode();
                 }
                 return hashCode;
             }
@@ -154,6 +190,13 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Features (string) pattern
+            Regex regexFeatures = new Regex(@"^\s*(none|sort|filter|links|textAndNumeric|fullColumnAggregations|grouping|columnProperties|colors)\s*(,\s*(none|sort|filter|links|textAndNumeric|fullColumnAggregations|grouping|columnProperties|colors)\s*)*$", RegexOptions.CultureInvariant);
+            if (this.Features != null && false == regexFeatures.Match(this.Features).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Features, must match a pattern of " + regexFeatures, new [] { "Features" });
+            }
+
             yield break;
         }
     }

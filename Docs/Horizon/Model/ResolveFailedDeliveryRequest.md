@@ -1,11 +1,11 @@
 # Finbourne.Sdk.Horizon.Model.ResolveFailedDeliveryRequest
 
-Request to resolve a failed delivery without retry.
+Request to resolve a failed delivery without resending.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Reason** | **string** | Required | The reason for resolving the failed delivery without retrying. |
+| **Reason** | **string** | Required | The reason for resolving the failed delivery without resending. |
 
 
 ## Usage
@@ -16,7 +16,7 @@ Request to resolve a failed delivery without retry.
 using Finbourne.Sdk.Services.Horizon.Model;
 
 var instance = new ResolveFailedDeliveryRequest(
-    reason: "..."  // required — The reason for resolving the failed delivery without retrying.
+    reason: "..."  // required — The reason for resolving the failed delivery without resending.
 );
 ```
 ### Serializing to JSON

@@ -5,7 +5,7 @@ Information about a file delivery
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **FileUuid** | **Guid** | Required | File delivery UUID — the identifier the retry endpoint accepts |
+| **FileUuid** | **Guid** | Required | File delivery UUID — the identifier the resend endpoint accepts |
 | **FileName** | **string** | Required | File name |
 | **FileHash** | **string** | Required | SHA-256 hash of the file content |
 | **DestinationPath** | **string** | Required | SFTP destination path |
@@ -21,7 +21,7 @@ Information about a file delivery
 using Finbourne.Sdk.Services.Horizon.Model;
 
 var instance = new TpfFileDeliveryInfo(
-    fileUuid: "...",  // required — File delivery UUID — the identifier the retry endpoint accepts
+    fileUuid: "...",  // required — File delivery UUID — the identifier the resend endpoint accepts
     fileName: "...",  // required — File name
     fileHash: "...",  // required — SHA-256 hash of the file content
     destinationPath: "...",  // required — SFTP destination path

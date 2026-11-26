@@ -5,9 +5,8 @@ Request to replay one or more transactions through a TPF instance. The instance 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **TransactionIds** | **List&lt;string&gt;** | Required | List of transaction IDs to replay. |
+| **Transactions** | [List&lt;ReplayTransactionItem&gt;](ReplayTransactionItem.md) | Required | The transactions to replay, each named by its portfolio. |
 | **Mode** | **string** | Required | Replay mode - DryRun (preview only) or Committed (real send). |
-| **Options** | [ReplayOptions](ReplayOptions.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -18,9 +17,8 @@ Request to replay one or more transactions through a TPF instance. The instance 
 using Finbourne.Sdk.Services.Horizon.Model;
 
 var instance = new ReplayTransactionsRequest(
-    transactionIds: ,  // required — List of transaction IDs to replay.
-    mode: "...",  // required — Replay mode - DryRun (preview only) or Committed (real send).
-    options: new ReplayOptions(...)  // optional
+    transactions: new List<ReplayTransactionItem>(),  // required — The transactions to replay, each named by its portfolio.
+    mode: "..."  // required — Replay mode - DryRun (preview only) or Committed (real send).
 );
 ```
 ### Serializing to JSON
@@ -35,7 +33,10 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 var instance = JsonConvert.DeserializeObject<ReplayTransactionsRequest>(json);
 ```
 
-- [ReplayOptions](ReplayOptions.md)
+
+## Related Models
+
+- [ReplayTransactionItem](ReplayTransactionItem.md) — used in `Transactions`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

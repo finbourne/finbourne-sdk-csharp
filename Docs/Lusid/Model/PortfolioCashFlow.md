@@ -15,11 +15,14 @@ The details for the cashflow for a given portfolio.
 | **Balance** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
 | **FxRate** | **decimal** | Required | Exchange rate between the currency of this cash flow and the reporting currency. |
 | **CashflowReportingCurrency** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
-| **BalanceReportingCurrency** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
+| **BalanceReportingCurrency** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **TranslationGainLoss** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
 | **CostBasisReportingCurrency** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
 | **Transaction** | [Transaction](Transaction.md) | Optional | *No description available.* |
-| **UnrealisedGainLossReportingCurrency** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
+| **UnrealisedGainLossReportingCurrency** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **TradeDateToSettlementDateGainLossReportingCurrency** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
+| **BalanceFxRate** | **decimal?** | Optional | The exchange rate the balance in the reporting currency was struck at: on an Activity row the recipe&#39;s quote for the row&#39;s date, after the recipe&#39;s quote lookback. Differs from FxRate when the cash flow was booked at another rate. The cash flow&#39;s own rate (FxRate) when no quote could be found; see BalanceFailureReason. |
+| **BalanceFailureReason** | **string** | Optional | Why the balance in the reporting currency could not be struck at the recipe&#39;s quote for the row&#39;s date and is at the cash flow&#39;s own rate instead; absent when it was struck at the quote, including on a row whose local balance is zero. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -41,11 +44,14 @@ var instance = new PortfolioCashFlow(
     balance: new CurrencyAndAmount(...),  // required
     fxRate: 0.0d,  // required — Exchange rate between the currency of this cash flow and the reporting currency.
     cashflowReportingCurrency: new CurrencyAndAmount(...),  // required
-    balanceReportingCurrency: new CurrencyAndAmount(...),  // required
+    balanceReportingCurrency: new CurrencyAndAmount(...),  // optional
     translationGainLoss: new CurrencyAndAmount(...),  // required
     costBasisReportingCurrency: new CurrencyAndAmount(...),  // required
     transaction: new Transaction(...),  // optional
-    unrealisedGainLossReportingCurrency: new CurrencyAndAmount(...),  // required
+    unrealisedGainLossReportingCurrency: new CurrencyAndAmount(...),  // optional
+    tradeDateToSettlementDateGainLossReportingCurrency: new CurrencyAndAmount(...),  // required
+    balanceFxRate: 0.0d,  // optional — The exchange rate the balance in the reporting currency was struck at: on an Activity row the recipe&#39;s quote for the row&#39;s date, after the recipe&#39;s quote lookback. Differs from FxRate when the cash flow was booked at another rate. The cash flow&#39;s own rate (FxRate) when no quote could be found; see BalanceFailureReason.
+    balanceFailureReason: "...",  // optional — Why the balance in the reporting currency could not be struck at the recipe&#39;s quote for the row&#39;s date and is at the cash flow&#39;s own rate instead; absent when it was struck at the quote, including on a row whose local balance is zero.
     links: new List<Link>()  // optional
 );
 ```
@@ -69,6 +75,7 @@ var instance = JsonConvert.DeserializeObject<PortfolioCashFlow>(json);
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Transaction](Transaction.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Link](Link.md)
 

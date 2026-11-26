@@ -39,7 +39,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <param name="sql">The LuminesceSql to run.  Exactly one of this and &#x60;SavedQuery&#x60; must be given..</param>
         /// <param name="savedQuery">A key within the Saved Queries (of the Workspaces API) to load the SQL from.  Exactly one of this and &#x60;Sql&#x60; must be given. e.g. &#x60;personal/YourUserId/items/queries/SomeQuery&#x60; or &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;..</param>
         /// <param name="isExternalResult">Should the results of this query be fetchable / exported?  If false it is only an intermediate step for later queries..</param>
-        public CustomMultiQueryItem(string name = default(string), string sql = default(string), string savedQuery = default(string), bool isExternalResult = default(bool))
+        /// <param name="gridState">How its result is shown, as the grid saves it (as a Saved Query keeps its &#x60;gridState&#x60;: the grid&#39;s &#x60;context&#x60; and &#x60;table&#x60;), as a custom multi-query saved in Workspaces keeps it for each of its queries. It is only read by an &#x60;export&#x60; that &#x60;includeFormatting&#x60;, formatting the result as a &#x60;gridState&#x60; of the &#x60;queries&#x60; of &#x60;PUT {executionId}/download&#x60; does (so one that cannot be read never stops the queries running otherwise). Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; says; an empty one exports it as it is..</param>
+        public CustomMultiQueryItem(string name = default(string), string sql = default(string), string savedQuery = default(string), bool isExternalResult = default(bool), Object gridState = default(Object))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -50,6 +51,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             this.Sql = sql;
             this.SavedQuery = savedQuery;
             this.IsExternalResult = isExternalResult;
+            this.GridState = gridState;
         }
 
         /// <summary>
@@ -81,6 +83,13 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public bool IsExternalResult { get; set; }
 
         /// <summary>
+        /// How its result is shown, as the grid saves it (as a Saved Query keeps its &#x60;gridState&#x60;: the grid&#39;s &#x60;context&#x60; and &#x60;table&#x60;), as a custom multi-query saved in Workspaces keeps it for each of its queries. It is only read by an &#x60;export&#x60; that &#x60;includeFormatting&#x60;, formatting the result as a &#x60;gridState&#x60; of the &#x60;queries&#x60; of &#x60;PUT {executionId}/download&#x60; does (so one that cannot be read never stops the queries running otherwise). Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; says; an empty one exports it as it is.
+        /// </summary>
+        /// <value>How its result is shown, as the grid saves it (as a Saved Query keeps its &#x60;gridState&#x60;: the grid&#39;s &#x60;context&#x60; and &#x60;table&#x60;), as a custom multi-query saved in Workspaces keeps it for each of its queries. It is only read by an &#x60;export&#x60; that &#x60;includeFormatting&#x60;, formatting the result as a &#x60;gridState&#x60; of the &#x60;queries&#x60; of &#x60;PUT {executionId}/download&#x60; does (so one that cannot be read never stops the queries running otherwise). Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; says; an empty one exports it as it is.</value>
+        [DataMember(Name = "gridState", EmitDefaultValue = true)]
+        public Object GridState { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -92,6 +101,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             sb.Append("  Sql: ").Append(Sql).Append("\n");
             sb.Append("  SavedQuery: ").Append(SavedQuery).Append("\n");
             sb.Append("  IsExternalResult: ").Append(IsExternalResult).Append("\n");
+            sb.Append("  GridState: ").Append(GridState).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -145,6 +155,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                 (
                     this.IsExternalResult == input.IsExternalResult ||
                     this.IsExternalResult.Equals(input.IsExternalResult)
+                ) && 
+                (
+                    this.GridState == input.GridState ||
+                    (this.GridState != null &&
+                    this.GridState.Equals(input.GridState))
                 );
         }
 
@@ -170,6 +185,10 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     hashCode = (hashCode * 59) + this.SavedQuery.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.IsExternalResult.GetHashCode();
+                if (this.GridState != null)
+                {
+                    hashCode = (hashCode * 59) + this.GridState.GetHashCode();
+                }
                 return hashCode;
             }
         }

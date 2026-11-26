@@ -7,7 +7,7 @@
 | **ReferenceSide** | **string** | Required | Reference side (source of truth). Available values: Left, Right. |
 | **Interval** | **string** | Required | The allowed tolerance for date time core rule values, defined as an ISO Period. |
 | **Offset** | **string** | Optional | How the interval should be applied to the reference side value. Defaults to Either. Available values: Earlier, Later, Either. |
-| **ToleranceType** | **string** | Required | Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric. |
+| **ToleranceType** | **string** | Required | Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. |
 | **RuleName** | **string** | Required | The reference name of the rule that this tolerance relaxes. |
 
 
@@ -22,7 +22,7 @@ var instance = new CoreDateTolerance(
     referenceSide: "...",  // required — Reference side (source of truth). Available values: Left, Right.
     interval: "...",  // required — The allowed tolerance for date time core rule values, defined as an ISO Period.
     offset: "...",  // optional — How the interval should be applied to the reference side value. Defaults to Either. Available values: Earlier, Later, Either.
-    toleranceType: "...",  // required — Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric.
+    toleranceType: "...",  // required — Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet.
     ruleName: "..."  // required — The reference name of the rule that this tolerance relaxes.
 );
 ```

@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Horizon.Model
 {
     /// <summary>
-    /// Response from retrying SFTP file delivery
+    /// Response from resending a file
     /// </summary>
     [DataContract(Name = "TpfRetrySftpResponse")]
     public partial class TpfRetrySftpResponse : IEquatable<TpfRetrySftpResponse>, IValidatableObject
@@ -35,10 +35,10 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TpfRetrySftpResponse" /> class.
         /// </summary>
-        /// <param name="success">Whether the retry was successful (required).</param>
+        /// <param name="success">Whether the resend was accepted (required).</param>
         /// <param name="message">Status message describing the result (required).</param>
-        /// <param name="newFileDeliveryUuid">UUID of the new file delivery record created for this retry (if successful).</param>
-        /// <param name="retriedAt">Timestamp when the retry was executed.</param>
+        /// <param name="newFileDeliveryUuid">UUID of the new file delivery record created for this resend (if accepted).</param>
+        /// <param name="retriedAt">Timestamp when the resend was requested.</param>
         /// <param name="resendRunId">The run queued to resend the file; it appears in run history as a further attempt of the original run.</param>
         /// <param name="originalFile">originalFile.</param>
         /// <param name="duplicateFile">duplicateFile.</param>
@@ -59,9 +59,9 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         }
 
         /// <summary>
-        /// Whether the retry was successful
+        /// Whether the resend was accepted
         /// </summary>
-        /// <value>Whether the retry was successful</value>
+        /// <value>Whether the resend was accepted</value>
         [DataMember(Name = "success", IsRequired = true, EmitDefaultValue = true)]
         public bool Success { get; set; }
 
@@ -73,16 +73,16 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public string Message { get; set; }
 
         /// <summary>
-        /// UUID of the new file delivery record created for this retry (if successful)
+        /// UUID of the new file delivery record created for this resend (if accepted)
         /// </summary>
-        /// <value>UUID of the new file delivery record created for this retry (if successful)</value>
+        /// <value>UUID of the new file delivery record created for this resend (if accepted)</value>
         [DataMember(Name = "newFileDeliveryUuid", EmitDefaultValue = true)]
         public Guid? NewFileDeliveryUuid { get; set; }
 
         /// <summary>
-        /// Timestamp when the retry was executed
+        /// Timestamp when the resend was requested
         /// </summary>
-        /// <value>Timestamp when the retry was executed</value>
+        /// <value>Timestamp when the resend was requested</value>
         [DataMember(Name = "retriedAt", EmitDefaultValue = true)]
         public DateTimeOffset? RetriedAt { get; set; }
 

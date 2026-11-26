@@ -7,12 +7,13 @@ A portfolio of a particular type.
 |------|------|----------|-------------|
 | **Href** | **string** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **Id** | [ResourceId](ResourceId.md) | Required | *No description available.* |
-| **Type** | **string** | Required | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition. |
+| **Type** | **string** | Required | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite. |
 | **DisplayName** | **string** | Required | The name of the portfolio. |
 | **Description** | **string** | Optional | The long form description of the portfolio. |
 | **Created** | **DateTimeOffset** | Required | The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date. |
 | **EnablementDate** | **DateTimeOffset?** | Optional | The effective datetime from which instrument events and corporate actions are generated and applied to the portfolio. Transactions and holdings booked to the portfolio contribute to holdings, valuations and other computed results from its creation date whatever the enablement date. Defaults to the portfolio&#39;s creation date when not explicitly set. |
 | **ParentPortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **ParentPortfolioIds** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **StagedModifications** | [StagedModificationsInfo](StagedModificationsInfo.md) | Optional | *No description available.* |
 | **IsDerived** | **bool** | Optional | Whether or not this is a derived portfolio. |
@@ -48,12 +49,13 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new Portfolio(
     href: "...",  // optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     id: new ResourceId(...),  // required
-    type: "...",  // required — The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+    type: "...",  // required — The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
     displayName: "...",  // required — The name of the portfolio.
     description: "...",  // optional — The long form description of the portfolio.
     created: DateTimeOffset.Now,  // required — The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date.
     enablementDate: DateTimeOffset.Now,  // optional — The effective datetime from which instrument events and corporate actions are generated and applied to the portfolio. Transactions and holdings booked to the portfolio contribute to holdings, valuations and other computed results from its creation date whatever the enablement date. Defaults to the portfolio&#39;s creation date when not explicitly set.
     parentPortfolioId: new ResourceId(...),  // optional
+    parentPortfolioIds: new List<ResourceId>(),  // optional — The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent.
     varVersion: new ModelVersion(...),  // optional
     stagedModifications: new StagedModificationsInfo(...),  // optional
     isDerived: true,  // optional — Whether or not this is a derived portfolio.
@@ -93,6 +95,7 @@ var instance = JsonConvert.DeserializeObject<Portfolio>(json);
 
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [ResourceId](ResourceId.md) — used in `ParentPortfolioIds`
 - [ModelVersion](ModelVersion.md)
 - [StagedModificationsInfo](StagedModificationsInfo.md)
 - [Property](Property.md) — used in `Properties`

@@ -35,6 +35,7 @@ A Fund entity.
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **WhtParameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **ValuationTemplateId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **PartnershipAccountingPortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -76,6 +77,7 @@ var instance = new Fund(
     varVersion: new ModelVersion(...),  // optional
     whtParameters: new WhtParameters(...),  // optional
     valuationTemplateId: new ResourceId(...),  // optional
+    partnershipAccountingPortfolioId: new ResourceId(...),  // optional
     links: new List<Link>()  // optional
 );
 ```
@@ -108,6 +110,7 @@ var instance = JsonConvert.DeserializeObject<Fund>(json);
 - [DealingEstimates](DealingEstimates.md)
 - [ModelVersion](ModelVersion.md)
 - [WhtParameters](WhtParameters.md)
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 - [Link](Link.md)
 

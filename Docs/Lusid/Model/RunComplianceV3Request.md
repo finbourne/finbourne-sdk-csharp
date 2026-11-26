@@ -1,16 +1,15 @@
 # Finbourne.Sdk.Lusid.Model.RunComplianceV3Request
 
-A request to run one or more V3 compliance rules against a portfolio group, valuing holdings with the  supplied recipe. The pre-trade variant additionally includes the group's live order flow.
+A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio's live order flow.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **RuleIds** | [List&lt;ResourceId&gt;](ResourceId.md) | Required | *No description available.* |
-| **PortfolioGroupId** | [ResourceId](ResourceId.md) | Required | *No description available.* |
+| **PortfolioIds** | [List&lt;ResourceId&gt;](ResourceId.md) | Required | *No description available.* |
 | **RecipeId** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **EffectiveAt** | **DateTimeOffset?** | Optional | *No description available.* |
 | **AsAt** | **DateTimeOffset?** | Optional | *No description available.* |
-| **EvaluationMode** | **string** | Optional | Available values: PerPortfolio, GroupTotal. |
 
 
 ## Usage
@@ -22,11 +21,10 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new RunComplianceV3Request(
     ruleIds: new List<ResourceId>(),  // required
-    portfolioGroupId: new ResourceId(...),  // required
+    portfolioIds: new List<ResourceId>(),  // required
     recipeId: new ResourceId(...),  // required
     effectiveAt: DateTimeOffset.Now,  // optional
-    asAt: DateTimeOffset.Now,  // optional
-    evaluationMode: "..."  // optional — Available values: PerPortfolio, GroupTotal.
+    asAt: DateTimeOffset.Now  // optional
 );
 ```
 ### Serializing to JSON

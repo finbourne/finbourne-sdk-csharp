@@ -35,6 +35,7 @@ A list of transactions.
 | **StagedModifications** | [StagedModificationsInfo](StagedModificationsInfo.md) | Optional | *No description available.* |
 | **CustodianEntries** | [List&lt;CustodianEntry&gt;](CustodianEntry.md) | Optional | A list of Custodian Entries associated with the transaction. |
 | **EntityLinks** | [List&lt;TransactionEntityLink&gt;](TransactionEntityLink.md) | Optional | Links to the entities that manage this transaction. |
+| **SourcePortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -74,7 +75,8 @@ var instance = new Transaction(
     varVersion: new ModelVersion(...),  // optional
     stagedModifications: new StagedModificationsInfo(...),  // optional
     custodianEntries: new List<CustodianEntry>(),  // optional — A list of Custodian Entries associated with the transaction.
-    entityLinks: new List<TransactionEntityLink>()  // optional — Links to the entities that manage this transaction.
+    entityLinks: new List<TransactionEntityLink>(),  // optional — Links to the entities that manage this transaction.
+    sourcePortfolioId: new ResourceId(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -103,6 +105,7 @@ var instance = JsonConvert.DeserializeObject<Transaction>(json);
 - [StagedModificationsInfo](StagedModificationsInfo.md)
 - [CustodianEntry](CustodianEntry.md) — used in `CustodianEntries`
 - [TransactionEntityLink](TransactionEntityLink.md) — used in `EntityLinks`
+- [ResourceId](ResourceId.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

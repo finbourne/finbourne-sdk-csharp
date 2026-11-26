@@ -5,11 +5,11 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**CreateLauncher**](#createlauncher) | **POST** `/workflow/api/workflows/{scope}/{code}/launchers` | [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow |
-| [**DeleteLauncher**](#deletelauncher) | **DELETE** `/workflow/api/workflows/{scope}/{code}/launchers/{launcherId}` | [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow |
-| [**GetLauncher**](#getlauncher) | **GET** `/workflow/api/workflows/{scope}/{code}/launchers/{launcherId}` | [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow |
-| [**ListLaunchers**](#listlaunchers) | **GET** `/workflow/api/workflows/{scope}/{code}/launchers` | [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow |
-| [**UpdateLauncher**](#updatelauncher) | **PUT** `/workflow/api/workflows/{scope}/{code}/launchers/{launcherId}` | [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow |
+| [**CreateLauncher**](#createlauncher) | **POST** `/workflow/api/workflows/{scope}/{code}/launchers` | CreateLauncher: Create a new Launcher on a Workflow |
+| [**DeleteLauncher**](#deletelauncher) | **DELETE** `/workflow/api/workflows/{scope}/{code}/launchers/{launcherId}` | DeleteLauncher: Delete a Launcher of a Workflow |
+| [**GetLauncher**](#getlauncher) | **GET** `/workflow/api/workflows/{scope}/{code}/launchers/{launcherId}` | GetLauncher: Get a Launcher of a Workflow |
+| [**ListLaunchers**](#listlaunchers) | **GET** `/workflow/api/workflows/{scope}/{code}/launchers` | ListLaunchers: List the Launchers of a Workflow |
+| [**UpdateLauncher**](#updatelauncher) | **PUT** `/workflow/api/workflows/{scope}/{code}/launchers/{launcherId}` | UpdateLauncher: Update an existing Launcher of a Workflow |
 
 ### Example
 
@@ -58,7 +58,7 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<LaunchersApi>();
 
 > LauncherResponse CreateLauncher(string scope, string code, CreateLauncherRequest createLauncherRequest)
 
-[EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+CreateLauncher: Create a new Launcher on a Workflow
 
 ### Example
 
@@ -120,7 +120,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > DeletedEntityResponse DeleteLauncher(string scope, string code, string launcherId)
 
-[EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+DeleteLauncher: Delete a Launcher of a Workflow
 
 If the Launcher does not exist a failure will be returned
 
@@ -183,7 +183,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > LauncherResponse GetLauncher(string scope, string code, string launcherId, DateTimeOffset? asAt = null)
 
-[EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+GetLauncher: Get a Launcher of a Workflow
 
 ### Example
 
@@ -246,7 +246,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > PagedResourceListOfLauncherResponse ListLaunchers(string scope, string code, DateTimeOffset? asAt = null, string? filter = null, List<string>? sortBy = null, int? limit = null, string? page = null)
 
-[EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+ListLaunchers: List the Launchers of a Workflow
 
 ### Example
 
@@ -315,7 +315,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > LauncherResponse UpdateLauncher(string scope, string code, string launcherId, UpdateLauncherRequest updateLauncherRequest)
 
-[EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+UpdateLauncher: Update an existing Launcher of a Workflow
 
 The type of a Launcher cannot be changed
 

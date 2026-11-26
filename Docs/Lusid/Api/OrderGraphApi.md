@@ -71,7 +71,7 @@ var limit = 56;  // int? (optional)
 var filter = "\"\"";  // string? (optional)
 var propertyKeys = new List<string>?(); // List<string>? (optional)
 var useComplianceV2 = false;  // bool? (optional)
-var includeSwept = true;  // bool? (optional)
+var includeSwept = false;  // bool? (optional)
 PagedResourceListOfOrderGraphBlock result = apiInstance.ListOrderGraphBlocks(asAt, paginationToken, sortBy, limit, filter, propertyKeys, useComplianceV2, includeSwept);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
@@ -87,7 +87,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | **filter** | **string?** | query | optional | See https://support.lusid.com/docs/filtering-information-retrieved-from-lusid Default: `&quot;&quot;` |
 | **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | Must be block-level properties. See https://support.lusid.com/docs/properties |
 | **useComplianceV2** | **bool?** | query | optional | Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false) Default: `false` |
-| **includeSwept** | **bool?** | query | optional | Include Swept Order Blocks. (default: true) Default: `true` |
+| **includeSwept** | **bool?** | query | optional | Include Swept Order Blocks. (default: false) Default: `false` |
 
 ### Return type
 

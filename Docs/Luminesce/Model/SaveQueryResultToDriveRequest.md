@@ -18,6 +18,8 @@ Where (and how) to save the results of a background query to Drive: the body equ
 | **DateTimeFormat** | **string** | Optional | Format to apply for DateTime data, leaving blank gives the Luminesce Exporter default, currently &#x60;yyyy-MM-dd HH:mm:ss.fff&#x60; |
 | **LoadWaitMilliseconds** | **int** | Optional | Optional maximum additional wait period for post execution platform processing. |
 | **Formatting** | [ExportFormatting](ExportFormatting.md) | Optional | *No description available.* |
+| **Limit** | **int** | Optional | When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone |
+| **Page** | **int** | Optional | Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1 |
 
 
 ## Usage
@@ -40,7 +42,9 @@ var instance = new SaveQueryResultToDriveRequest(
     groupBy: "...",  // optional — Groups by the specified fields: a comma delimited list of 1 based numeric indexes into &#x60;select&#x60;, or repeats of its expressions. Default is null (meaning no grouping will be performed on the selected columns).
     dateTimeFormat: "...",  // optional — Format to apply for DateTime data, leaving blank gives the Luminesce Exporter default, currently &#x60;yyyy-MM-dd HH:mm:ss.fff&#x60;
     loadWaitMilliseconds: 0,  // optional — Optional maximum additional wait period for post execution platform processing.
-    formatting: new ExportFormatting(...)  // optional
+    formatting: new ExportFormatting(...),  // optional
+    limit: 0,  // optional — When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone
+    page: 0  // optional — Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1
 );
 ```
 ### Serializing to JSON

@@ -10,13 +10,15 @@ Record of an order instruction
 | **Properties** | [Dictionary&lt;string, PerpetualProperty&gt;](PerpetualProperty.md) | Optional | Client-defined properties associated with this execution. |
 | **PortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **InstrumentIdentifiers** | **Dictionary&lt;string, string&gt;** | Required | The instrument ordered. |
-| **Quantity** | **decimal?** | Optional | The quantity of given instrument ordered. |
-| **Weight** | **decimal?** | Optional | The proportion of the total portfolio value ordered for the given instrument ordered. |
+| **Quantity** | **decimal?** | Optional | The quantity of given instrument. |
+| **Weight** | **decimal?** | Optional | The proportion of the total portfolio value. |
 | **Price** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **InstrumentScope** | **string** | Optional | The scope in which the instrument lies |
 | **LusidInstrumentId** | **string** | Optional | The LUSID instrument id for the instrument ordered. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **DataModelMembership** | [DataModelMembership](DataModelMembership.md) | Optional | *No description available.* |
+| **Amount** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **InstructionType** | **string** | Optional | Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -33,13 +35,15 @@ var instance = new OrderInstruction(
     properties: new PerpetualProperty(...),  // optional — Client-defined properties associated with this execution.
     portfolioId: new ResourceId(...),  // optional
     instrumentIdentifiers: ,  // required — The instrument ordered.
-    quantity: 0.0d,  // optional — The quantity of given instrument ordered.
-    weight: 0.0d,  // optional — The proportion of the total portfolio value ordered for the given instrument ordered.
+    quantity: 0.0d,  // optional — The quantity of given instrument.
+    weight: 0.0d,  // optional — The proportion of the total portfolio value.
     price: new CurrencyAndAmount(...),  // optional
     instrumentScope: "...",  // optional — The scope in which the instrument lies
     lusidInstrumentId: "...",  // optional — The LUSID instrument id for the instrument ordered.
     varVersion: new ModelVersion(...),  // optional
     dataModelMembership: new DataModelMembership(...),  // optional
+    amount: new CurrencyAndAmount(...),  // optional
+    instructionType: "...",  // optional — Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise.
     links: new List<Link>()  // optional
 );
 ```
@@ -64,6 +68,7 @@ var instance = JsonConvert.DeserializeObject<OrderInstruction>(json);
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [ModelVersion](ModelVersion.md)
 - [DataModelMembership](DataModelMembership.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Link](Link.md)
 
 

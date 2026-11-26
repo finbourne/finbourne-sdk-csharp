@@ -7,6 +7,7 @@ Base class for the activity windows that give the date range a rec definition's 
 `RecActivityWindow` can be one of the following types:
 
 * [ContiguousActivityWindow](./ContiguousActivityWindow.md)
+* [FixedBusinessDayLookbackActivityWindow](./FixedBusinessDayLookbackActivityWindow.md)
 * [FixedPeriodLookbackActivityWindow](./FixedPeriodLookbackActivityWindow.md)
 
 ## Usage
@@ -35,6 +36,7 @@ var instance = JsonConvert.DeserializeObject<RecActivityWindow>(json);
 ## Related Models
 
 - [ContiguousActivityWindow](./ContiguousActivityWindow.md)
+- [FixedBusinessDayLookbackActivityWindow](./FixedBusinessDayLookbackActivityWindow.md)
 - [FixedPeriodLookbackActivityWindow](./FixedPeriodLookbackActivityWindow.md)
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

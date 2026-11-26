@@ -16,7 +16,7 @@ All URIs are relative to *http://localhost*
 | [**PreviewBlocks**](#previewblocks) | **POST** `/api/api/ordermanagement/$previewblocks` | PreviewBlocks: Preview the blocks a set of orders would form |
 | [**RunAllocationService**](#runallocationservice) | **POST** `/api/api/ordermanagement/allocate` | RunAllocationService: Runs the Allocation Service |
 | [**RunAllocationServiceWithWeights**](#runallocationservicewithweights) | **POST** `/api/api/ordermanagement/allocate/weighted` | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights |
-| [**SweepBlocks**](#sweepblocks) | **POST** `/api/api/ordermanagement/SweepBlocks` | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful. |
+| [**SweepBlocks**](#sweepblocks) | **POST** `/api/api/ordermanagement/sweepblocks` | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful. |
 | [**UpdateOrders**](#updateorders) | **POST** `/api/api/ordermanagement/updateorders` | [EARLY ACCESS] UpdateOrders: Update existing orders |
 | [**UpdatePlacements**](#updateplacements) | **POST** `/api/api/ordermanagement/$updateplacements` | [EARLY ACCESS] UpdatePlacements: Update existing placements |
 
@@ -596,7 +596,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 <a id="runallocationservice"></a>
 ## RunAllocationService
 
-> AllocationServiceRunResponse RunAllocationService(List<ResourceId> resourceId, string? allocationAlgorithm = null, bool? cancelAndCorrect = null)
+> AllocationServiceRunResponse RunAllocationService(List<ResourceId> resourceId, string? allocationAlgorithm = null, bool? cancelAndCorrect = null, bool? dryRun = null)
 
 RunAllocationService: Runs the Allocation Service
 
@@ -609,7 +609,8 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<OrderManagementAp
 var resourceId = new List<ResourceId>(); // List<ResourceId>
 var allocationAlgorithm = "allocationAlgorithm_example";  // string? (optional)
 var cancelAndCorrect = true;  // bool? (optional)
-AllocationServiceRunResponse result = apiInstance.RunAllocationService(resourceId, allocationAlgorithm, cancelAndCorrect);
+var dryRun = false;  // bool? (optional)
+AllocationServiceRunResponse result = apiInstance.RunAllocationService(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -620,6 +621,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | **resourceId** | [List&lt;ResourceId&gt;](../Model/ResourceId.md) | body | **required** | The List of Placement IDs for which you wish to allocate Executions. |
 | **allocationAlgorithm** | **string?** | query | optional | A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-FIFO\&quot;.  This defaults to \&quot;PR-FIFO\&quot;. |
 | **cancelAndCorrect** | **bool?** | query | optional | Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. Default: `true` |
+| **dryRun** | **bool?** | query | optional | When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. Default: `false` |
 
 ### Return type
 
@@ -644,7 +646,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<AllocationServiceRunResponse> response = apiInstance.RunAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect);
+ApiResponse<AllocationServiceRunResponse> response = apiInstance.RunAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -658,7 +660,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 <a id="runallocationservicewithweights"></a>
 ## RunAllocationServiceWithWeights
 
-> AllocationServiceRunResponse RunAllocationServiceWithWeights(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, string? allocationAlgorithm = null, bool? cancelAndCorrect = null)
+> AllocationServiceRunResponse RunAllocationServiceWithWeights(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, string? allocationAlgorithm = null, bool? cancelAndCorrect = null, bool? dryRun = null)
 
 RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights
 
@@ -671,7 +673,8 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<OrderManagementAp
 var weightedAllocationServiceRunRequest = new WeightedAllocationServiceRunRequest(); // WeightedAllocationServiceRunRequest
 var allocationAlgorithm = "allocationAlgorithm_example";  // string? (optional)
 var cancelAndCorrect = true;  // bool? (optional)
-AllocationServiceRunResponse result = apiInstance.RunAllocationServiceWithWeights(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect);
+var dryRun = false;  // bool? (optional)
+AllocationServiceRunResponse result = apiInstance.RunAllocationServiceWithWeights(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -682,6 +685,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | **weightedAllocationServiceRunRequest** | [WeightedAllocationServiceRunRequest](../Model/WeightedAllocationServiceRunRequest.md) | body | **required** | The placement IDs to allocate against, and the portfolio weights to use for the allocation split. |
 | **allocationAlgorithm** | **string?** | query | optional | A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-LF\&quot;.  Allocating with weights means the base algorithm is always pro-rata, and the orphan allocation algorithm is either Largest First or Smallest First.  This defaults to \&quot;PR-LF\&quot;. Valid values are \&quot;PR-LF\&quot;, \&quot;PR-SF\&quot;, \&quot;LF\&quot;, \&quot;SF\&quot;. |
 | **cancelAndCorrect** | **bool?** | query | optional | Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. Default: `true` |
+| **dryRun** | **bool?** | query | optional | When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. Default: `false` |
 
 ### Return type
 
@@ -706,7 +710,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<AllocationServiceRunResponse> response = apiInstance.RunAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect);
+ApiResponse<AllocationServiceRunResponse> response = apiInstance.RunAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

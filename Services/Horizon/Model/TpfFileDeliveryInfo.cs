@@ -35,7 +35,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TpfFileDeliveryInfo" /> class.
         /// </summary>
-        /// <param name="fileUuid">File delivery UUID — the identifier the retry endpoint accepts (required).</param>
+        /// <param name="fileUuid">File delivery UUID — the identifier the resend endpoint accepts (required).</param>
         /// <param name="fileName">File name (required).</param>
         /// <param name="fileHash">SHA-256 hash of the file content (required).</param>
         /// <param name="destinationPath">SFTP destination path (required).</param>
@@ -72,9 +72,9 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         }
 
         /// <summary>
-        /// File delivery UUID — the identifier the retry endpoint accepts
+        /// File delivery UUID — the identifier the resend endpoint accepts
         /// </summary>
-        /// <value>File delivery UUID — the identifier the retry endpoint accepts</value>
+        /// <value>File delivery UUID — the identifier the resend endpoint accepts</value>
         [DataMember(Name = "fileUuid", IsRequired = true, EmitDefaultValue = true)]
         public Guid FileUuid { get; set; }
 

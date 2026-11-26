@@ -36,13 +36,15 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="AllocationEventNoticeCumulative" /> class.
         /// </summary>
         /// <param name="contributions">Cumulative contributions after the event. (required).</param>
-        /// <param name="distributions">Cumulative distributions after the event. (required).</param>
+        /// <param name="distributions">Cumulative distributions after the event, tax withheld on the partner&#39;s behalf included, as the capital account&#39;s distributions row counts them. (required).</param>
         /// <param name="recallable">Cumulative recallable distributions after the event. (required).</param>
-        public AllocationEventNoticeCumulative(decimal contributions = default(decimal), decimal distributions = default(decimal), decimal recallable = default(decimal))
+        /// <param name="taxWithheld">Tax withheld from the partner&#39;s distributions to date and paid to the tax authority on its behalf: counted in the cumulative distributions, so the cash the partner actually received is distributions less this. (required).</param>
+        public AllocationEventNoticeCumulative(decimal contributions = default(decimal), decimal distributions = default(decimal), decimal recallable = default(decimal), decimal taxWithheld = default(decimal))
         {
             this.Contributions = contributions;
             this.Distributions = distributions;
             this.Recallable = recallable;
+            this.TaxWithheld = taxWithheld;
         }
 
         /// <summary>
@@ -53,9 +55,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal Contributions { get; set; }
 
         /// <summary>
-        /// Cumulative distributions after the event.
+        /// Cumulative distributions after the event, tax withheld on the partner&#39;s behalf included, as the capital account&#39;s distributions row counts them.
         /// </summary>
-        /// <value>Cumulative distributions after the event.</value>
+        /// <value>Cumulative distributions after the event, tax withheld on the partner&#39;s behalf included, as the capital account&#39;s distributions row counts them.</value>
         [DataMember(Name = "distributions", IsRequired = true, EmitDefaultValue = true)]
         public decimal Distributions { get; set; }
 
@@ -65,6 +67,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <value>Cumulative recallable distributions after the event.</value>
         [DataMember(Name = "recallable", IsRequired = true, EmitDefaultValue = true)]
         public decimal Recallable { get; set; }
+
+        /// <summary>
+        /// Tax withheld from the partner&#39;s distributions to date and paid to the tax authority on its behalf: counted in the cumulative distributions, so the cash the partner actually received is distributions less this.
+        /// </summary>
+        /// <value>Tax withheld from the partner&#39;s distributions to date and paid to the tax authority on its behalf: counted in the cumulative distributions, so the cash the partner actually received is distributions less this.</value>
+        [DataMember(Name = "taxWithheld", IsRequired = true, EmitDefaultValue = true)]
+        public decimal TaxWithheld { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -77,6 +86,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Contributions: ").Append(Contributions).Append("\n");
             sb.Append("  Distributions: ").Append(Distributions).Append("\n");
             sb.Append("  Recallable: ").Append(Recallable).Append("\n");
+            sb.Append("  TaxWithheld: ").Append(TaxWithheld).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -123,6 +133,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 (
                     this.Recallable == input.Recallable ||
                     this.Recallable.Equals(input.Recallable)
+                ) && 
+                (
+                    this.TaxWithheld == input.TaxWithheld ||
+                    this.TaxWithheld.Equals(input.TaxWithheld)
                 );
         }
 
@@ -138,6 +152,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 hashCode = (hashCode * 59) + this.Contributions.GetHashCode();
                 hashCode = (hashCode * 59) + this.Distributions.GetHashCode();
                 hashCode = (hashCode * 59) + this.Recallable.GetHashCode();
+                hashCode = (hashCode * 59) + this.TaxWithheld.GetHashCode();
                 return hashCode;
             }
         }

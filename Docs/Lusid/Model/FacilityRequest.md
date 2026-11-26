@@ -14,6 +14,9 @@
 | **Margin** | **decimal** | Required | The margin over the reference rate, expressed as a decimal. Must be zero or greater. |
 | **CommitmentFeeRate** | **decimal** | Required | The annual commitment fee rate charged on the undrawn balance, expressed as a decimal. Must be zero or greater. |
 | **DayCountConvention** | **string** | Required | The day count convention used to accrue interest. One of: Act360, Act365, Act365F, Thirty360. |
+| **AvailableFrom** | **DateTimeOffset** | Required | The first date the Facility may be drawn, inclusive. A draw dated before it is refused. Required on creation; a Facility stored without one may be drawn on any date. |
+| **MaturityDate** | **DateTimeOffset?** | Optional | The last date the Facility may be drawn, inclusive. A draw dated after it is refused; a repayment is not. Optional; omit for a Facility with no maturity. |
+| **LimitChanges** | [List&lt;FacilityLimitChange&gt;](FacilityLimitChange.md) | Optional | Changes to the committed limit after the initial limit, each in force from its effective date until the next. Each must take effect after AvailableFrom and, when set, on or before MaturityDate. A draw is held to the limit in force on its date. |
 
 
 ## Usage
@@ -33,7 +36,10 @@ var instance = new FacilityRequest(
     rateReference: "...",  // optional — The reference rate the Facility interest is based on, for example SOFR. Optional.
     margin: 0.0d,  // required — The margin over the reference rate, expressed as a decimal. Must be zero or greater.
     commitmentFeeRate: 0.0d,  // required — The annual commitment fee rate charged on the undrawn balance, expressed as a decimal. Must be zero or greater.
-    dayCountConvention: "..."  // required — The day count convention used to accrue interest. One of: Act360, Act365, Act365F, Thirty360.
+    dayCountConvention: "...",  // required — The day count convention used to accrue interest. One of: Act360, Act365, Act365F, Thirty360.
+    availableFrom: DateTimeOffset.Now,  // required — The first date the Facility may be drawn, inclusive. A draw dated before it is refused. Required on creation; a Facility stored without one may be drawn on any date.
+    maturityDate: DateTimeOffset.Now,  // optional — The last date the Facility may be drawn, inclusive. A draw dated after it is refused; a repayment is not. Optional; omit for a Facility with no maturity.
+    limitChanges: new List<FacilityLimitChange>()  // optional — Changes to the committed limit after the initial limit, each in force from its effective date until the next. Each must take effect after AvailableFrom and, when set, on or before MaturityDate. A draw is held to the limit in force on its date.
 );
 ```
 ### Serializing to JSON
@@ -48,6 +54,7 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 var instance = JsonConvert.DeserializeObject<FacilityRequest>(json);
 ```
 
+- [FacilityLimitChange](FacilityLimitChange.md) — used in `LimitChanges`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

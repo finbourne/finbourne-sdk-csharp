@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Horizon.Model
 {
     /// <summary>
-    /// Response from a replay transactions operation. For DryRun, Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ReplayTransactionsResponse.PayloadOutput carries the preview payload in the instance&#39;s configured output format (CSV or XML); for Committed it is empty.
+    /// Response from a replay transactions operation. For DryRun, &#x60;PayloadOutput&#x60; carries the preview payload in the instance&#39;s configured output format (CSV or XML) and &#x60;Outcomes&#x60; holds one entry per requested item; for Committed both are empty.
     /// </summary>
     [DataContract(Name = "ReplayTransactionsResponse")]
     public partial class ReplayTransactionsResponse : IEquatable<ReplayTransactionsResponse>, IValidatableObject
@@ -40,7 +40,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="transactionCount">transactionCount (required).</param>
         /// <param name="payloadOutput">payloadOutput (required).</param>
         /// <param name="message">message (required).</param>
-        public ReplayTransactionsResponse(string batchReferenceId = default(string), string mode = default(string), int transactionCount = default(int), string payloadOutput = default(string), string message = default(string))
+        /// <param name="outcomes">outcomes.</param>
+        public ReplayTransactionsResponse(string batchReferenceId = default(string), string mode = default(string), int transactionCount = default(int), string payloadOutput = default(string), string message = default(string), List<ReplayTransactionOutcome> outcomes = default(List<ReplayTransactionOutcome>))
         {
             // to ensure "batchReferenceId" is required (not null)
             if (batchReferenceId == null)
@@ -67,6 +68,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 throw new ArgumentNullException("message is a required property for ReplayTransactionsResponse and cannot be null");
             }
             this.Message = message;
+            this.Outcomes = outcomes;
         }
 
         /// <summary>
@@ -100,6 +102,12 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public string Message { get; set; }
 
         /// <summary>
+        /// Gets or Sets Outcomes
+        /// </summary>
+        [DataMember(Name = "outcomes", EmitDefaultValue = true)]
+        public List<ReplayTransactionOutcome> Outcomes { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -112,6 +120,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             sb.Append("  TransactionCount: ").Append(TransactionCount).Append("\n");
             sb.Append("  PayloadOutput: ").Append(PayloadOutput).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  Outcomes: ").Append(Outcomes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -170,6 +179,12 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                     this.Message == input.Message ||
                     (this.Message != null &&
                     this.Message.Equals(input.Message))
+                ) && 
+                (
+                    this.Outcomes == input.Outcomes ||
+                    this.Outcomes != null &&
+                    input.Outcomes != null &&
+                    this.Outcomes.SequenceEqual(input.Outcomes)
                 );
         }
 
@@ -198,6 +213,10 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 if (this.Message != null)
                 {
                     hashCode = (hashCode * 59) + this.Message.GetHashCode();
+                }
+                if (this.Outcomes != null)
+                {
+                    hashCode = (hashCode * 59) + this.Outcomes.GetHashCode();
                 }
                 return hashCode;
             }

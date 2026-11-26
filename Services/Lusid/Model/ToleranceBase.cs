@@ -68,6 +68,18 @@ namespace Finbourne.Sdk.Services.Lusid.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ToleranceBase" /> class
+        /// with the <see cref="CoreMatchingSetTolerance" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of CoreMatchingSetTolerance.</param>
+        public ToleranceBase(CoreMatchingSetTolerance actualInstance)
+        {
+            this.IsNullable = false;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ToleranceBase" /> class
         /// with the <see cref="CoreStringCrossTolerance" /> class
         /// </summary>
         /// <param name="actualInstance">An instance of CoreStringCrossTolerance.</param>
@@ -104,13 +116,17 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 {
                     this._actualInstance = value;
                 }
+                else if (value.GetType() == typeof(CoreMatchingSetTolerance) || value is CoreMatchingSetTolerance)
+                {
+                    this._actualInstance = value;
+                }
                 else if (value.GetType() == typeof(CoreStringCrossTolerance) || value is CoreStringCrossTolerance)
                 {
                     this._actualInstance = value;
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance");
                 }
             }
         }
@@ -143,6 +159,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public CoreDateTolerance GetCoreDateTolerance()
         {
             return (CoreDateTolerance)this.ActualInstance;
+        }
+
+        /// <summary>
+        /// Get the actual instance of `CoreMatchingSetTolerance`. If the actual instance is not `CoreMatchingSetTolerance`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of CoreMatchingSetTolerance</returns>
+        public CoreMatchingSetTolerance GetCoreMatchingSetTolerance()
+        {
+            return (CoreMatchingSetTolerance)this.ActualInstance;
         }
 
         /// <summary>
@@ -203,6 +229,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     case "CoreDateTolerance":
                         newToleranceBase = new ToleranceBase(JsonConvert.DeserializeObject<CoreDateTolerance>(jsonString, ToleranceBase.AdditionalPropertiesSerializerSettings));
                         return newToleranceBase;
+                    case "CoreMatchingSet":
+                        newToleranceBase = new ToleranceBase(JsonConvert.DeserializeObject<CoreMatchingSetTolerance>(jsonString, ToleranceBase.AdditionalPropertiesSerializerSettings));
+                        return newToleranceBase;
                     case "CoreStringCross":
                         newToleranceBase = new ToleranceBase(JsonConvert.DeserializeObject<CoreStringCrossTolerance>(jsonString, ToleranceBase.AdditionalPropertiesSerializerSettings));
                         return newToleranceBase;
@@ -210,7 +239,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                         newToleranceBase = new ToleranceBase(JsonConvert.DeserializeObject<AggregateNumericTolerance>(jsonString, ToleranceBase.AdditionalPropertiesSerializerSettings));
                         return newToleranceBase;
                     default:
-                        System.Diagnostics.Debug.WriteLine(string.Format("Failed to lookup discriminator value `{0}` for ToleranceBase. Possible values: CoreAttributeOptionality CoreDateTolerance CoreStringCross Numeric", discriminatorValue));
+                        System.Diagnostics.Debug.WriteLine(string.Format("Failed to lookup discriminator value `{0}` for ToleranceBase. Possible values: CoreAttributeOptionality CoreDateTolerance CoreMatchingSet CoreStringCross Numeric", discriminatorValue));
                         break;
                 }
             }
@@ -285,6 +314,26 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(CoreMatchingSetTolerance).GetProperty("AdditionalProperties") == null)
+                {
+                    newToleranceBase = new ToleranceBase(JsonConvert.DeserializeObject<CoreMatchingSetTolerance>(jsonString, ToleranceBase.SerializerSettings));
+                }
+                else
+                {
+                    newToleranceBase = new ToleranceBase(JsonConvert.DeserializeObject<CoreMatchingSetTolerance>(jsonString, ToleranceBase.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("CoreMatchingSetTolerance");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CoreMatchingSetTolerance: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
                 if (typeof(CoreStringCrossTolerance).GetProperty("AdditionalProperties") == null)
                 {
                     newToleranceBase = new ToleranceBase(JsonConvert.DeserializeObject<CoreStringCrossTolerance>(jsonString, ToleranceBase.SerializerSettings));
@@ -351,7 +400,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="existingValue">Existing value</param>
         /// <param name="serializer">JSON Serializer</param>
         /// <returns>The object converted from the JSON string</returns>
-        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        public override object ReadJson(JsonReader reader, System.Type objectType, object existingValue, JsonSerializer serializer)
         {
             switch(reader.TokenType) 
             {
@@ -369,7 +418,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// </summary>
         /// <param name="objectType">Object type</param>
         /// <returns>True if the object can be converted</returns>
-        public override bool CanConvert(Type objectType)
+        public override bool CanConvert(System.Type objectType)
         {
             return false;
         }

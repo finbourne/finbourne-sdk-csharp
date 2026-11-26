@@ -5,7 +5,7 @@ One row of the capital account statement with its quarter-, year- and inception-
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **RowType** | **string** | Required | The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest or EndingCapital. |
+| **RowType** | **string** | Required | The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest, EndingCapital, EqualisationInterest (equalisation interest credited to the partner&#39;s capital with no cash, reported after ending capital, which counts it, and only when there is some) or CallCredit (a memo of the call credit equalisations kept for the partner against its future calls: the quarter-to-date and year-to-date columns are its movement in each and inception to date is the credit left at the period end. It is a liability of the fund to the partner, not capital, so ending capital does not count it. Reported last, and only while a credit is left or one moved in the year). |
 | **Qtd** | **decimal** | Required | The quarter-to-date amount for the row. |
 | **Ytd** | **decimal** | Required | The year-to-date amount for the row. |
 | **Itd** | **decimal** | Required | The inception-to-date amount for the row. |
@@ -20,7 +20,7 @@ One row of the capital account statement with its quarter-, year- and inception-
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new PartnerCapitalAccountRow(
-    rowType: "...",  // required — The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest or EndingCapital.
+    rowType: "...",  // required — The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest, EndingCapital, EqualisationInterest (equalisation interest credited to the partner&#39;s capital with no cash, reported after ending capital, which counts it, and only when there is some) or CallCredit (a memo of the call credit equalisations kept for the partner against its future calls: the quarter-to-date and year-to-date columns are its movement in each and inception to date is the credit left at the period end. It is a liability of the fund to the partner, not capital, so ending capital does not count it. Reported last, and only while a credit is left or one moved in the year).
     qtd: 0.0d,  // required — The quarter-to-date amount for the row.
     ytd: 0.0d,  // required — The year-to-date amount for the row.
     itd: 0.0d,  // required — The inception-to-date amount for the row.

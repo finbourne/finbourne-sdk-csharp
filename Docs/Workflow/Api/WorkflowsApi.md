@@ -6,11 +6,11 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**CreateWorkflow**](#createworkflow) | **POST** `/workflow/api/workflows` | CreateWorkflow: Create a new Workflow |
-| [**DeleteWorkflow**](#deleteworkflow) | **DELETE** `/workflow/api/workflows/{scope}/{code}` | [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow |
+| [**DeleteWorkflow**](#deleteworkflow) | **DELETE** `/workflow/api/workflows/{scope}/{code}` | DeleteWorkflow: Delete a Workflow |
 | [**GetWorkflow**](#getworkflow) | **GET** `/workflow/api/workflows/{scope}/{code}` | GetWorkflow: Get a Workflow |
 | [**ListWorkflows**](#listworkflows) | **GET** `/workflow/api/workflows` | ListWorkflows: List Workflows |
-| [**UpdateWorkflow**](#updateworkflow) | **PUT** `/workflow/api/workflows/{scope}/{code}` | [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow |
-| [**UpsertWorkflowProperties**](#upsertworkflowproperties) | **POST** `/workflow/api/workflows/{scope}/{code}/properties` | [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. |
+| [**UpdateWorkflow**](#updateworkflow) | **PUT** `/workflow/api/workflows/{scope}/{code}` | UpdateWorkflow: Update an existing Workflow |
+| [**UpsertWorkflowProperties**](#upsertworkflowproperties) | **POST** `/workflow/api/workflows/{scope}/{code}/properties` | UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. |
 
 ### Example
 
@@ -116,7 +116,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > DeletedEntityResponse DeleteWorkflow(string scope, string code)
 
-[EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+DeleteWorkflow: Delete a Workflow
 
 ### Example
 
@@ -305,7 +305,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > WorkflowResponse UpdateWorkflow(string scope, string code, UpdateWorkflowRequest updateWorkflowRequest)
 
-[EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+UpdateWorkflow: Update an existing Workflow
 
 ### Example
 
@@ -366,7 +366,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > BatchUpsertWorkflowPropertiesResponse UpsertWorkflowProperties(string scope, string code, Dictionary<string, PerpetualProperty> requestBody, string? successMode = null)
 
-[EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
 
 ### Example
 

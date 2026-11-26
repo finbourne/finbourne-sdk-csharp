@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Horizon.Model
 {
     /// <summary>
-    /// Request to resolve a failed delivery without retry.
+    /// Request to resolve a failed delivery without resending.
     /// </summary>
     [DataContract(Name = "ResolveFailedDeliveryRequest")]
     public partial class ResolveFailedDeliveryRequest : IEquatable<ResolveFailedDeliveryRequest>, IValidatableObject
@@ -35,7 +35,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ResolveFailedDeliveryRequest" /> class.
         /// </summary>
-        /// <param name="reason">The reason for resolving the failed delivery without retrying. (required).</param>
+        /// <param name="reason">The reason for resolving the failed delivery without resending. (required).</param>
         public ResolveFailedDeliveryRequest(string reason = default(string))
         {
             // to ensure "reason" is required (not null)
@@ -47,9 +47,9 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         }
 
         /// <summary>
-        /// The reason for resolving the failed delivery without retrying.
+        /// The reason for resolving the failed delivery without resending.
         /// </summary>
-        /// <value>The reason for resolving the failed delivery without retrying.</value>
+        /// <value>The reason for resolving the failed delivery without resending.</value>
         [DataMember(Name = "reason", IsRequired = true, EmitDefaultValue = true)]
         public string Reason { get; set; }
 

@@ -50,6 +50,7 @@ A list of output transactions.
 | **UnresolvedCustodianAccounts** | [List&lt;CustodianEntry&gt;](CustodianEntry.md) | Optional | Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector. |
 | **IsExcluded** | **bool** | Optional | Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter. |
 | **EntityLinks** | [List&lt;TransactionEntityLink&gt;](TransactionEntityLink.md) | Optional | Links to the entities that manage this transaction. |
+| **SourcePortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -104,7 +105,8 @@ var instance = new OutputTransaction(
     resolvedCustodianAccounts: new List<ResolvedCustodianAccount>(),  // optional — Set of Custodian Accounts resolved from each movement on the Transaction.
     unresolvedCustodianAccounts: new List<CustodianEntry>(),  // optional — Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector.
     isExcluded: true,  // optional — Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter.
-    entityLinks: new List<TransactionEntityLink>()  // optional — Links to the entities that manage this transaction.
+    entityLinks: new List<TransactionEntityLink>(),  // optional — Links to the entities that manage this transaction.
+    sourcePortfolioId: new ResourceId(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -137,6 +139,7 @@ var instance = JsonConvert.DeserializeObject<OutputTransaction>(json);
 - [ResolvedCustodianAccount](ResolvedCustodianAccount.md) — used in `ResolvedCustodianAccounts`
 - [CustodianEntry](CustodianEntry.md) — used in `UnresolvedCustodianAccounts`
 - [TransactionEntityLink](TransactionEntityLink.md) — used in `EntityLinks`
+- [ResourceId](ResourceId.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

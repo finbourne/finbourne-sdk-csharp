@@ -36,7 +36,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="TaxExceptionItem" /> class.
         /// </summary>
         /// <param name="id">An identifier stable within a response, built from the category, portfolio and instrument. (required).</param>
-        /// <param name="category">The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation or UnclassifiedInstrument. (required).</param>
+        /// <param name="category">The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation, UnclassifiedInstrument, CostWithoutUnits or DisposalBeforeIndexationFreeze. (required).</param>
         /// <param name="severity">Error when the exception blocks the tax computation, Warning when it casts doubt on it. (required).</param>
         /// <param name="portfolio">portfolio (required).</param>
         /// <param name="instrument">The LUSID unique identifier of the instrument the exception was raised against..</param>
@@ -90,9 +90,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string Id { get; set; }
 
         /// <summary>
-        /// The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation or UnclassifiedInstrument.
+        /// The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation, UnclassifiedInstrument, CostWithoutUnits or DisposalBeforeIndexationFreeze.
         /// </summary>
-        /// <value>The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation or UnclassifiedInstrument.</value>
+        /// <value>The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation, UnclassifiedInstrument, CostWithoutUnits or DisposalBeforeIndexationFreeze.</value>
         [DataMember(Name = "category", IsRequired = true, EmitDefaultValue = true)]
         public string Category { get; set; }
 

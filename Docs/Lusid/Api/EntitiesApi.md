@@ -12,6 +12,7 @@ All URIs are relative to *http://localhost*
 | [**GetCustomEntityByEntityUniqueId**](#getcustomentitybyentityuniqueid) | **GET** `/api/api/entities/customentities/{entityUniqueId}` | GetCustomEntityByEntityUniqueId: Get a Custom Entity instance by its EntityUniqueId |
 | [**GetDataTypeByEntityUniqueId**](#getdatatypebyentityuniqueid) | **GET** `/api/api/entities/datatypes/{entityUniqueId}` | GetDataTypeByEntityUniqueId: Get DataType by EntityUniqueId |
 | [**GetEntityHistory**](#getentityhistory) | **GET** `/api/api/entities/{entityType}/{entityUniqueId}/history` | GetEntityHistory: List an entity&#39;s history information |
+| [**GetHoldingEntitlementByEntityUniqueId**](#getholdingentitlementbyentityuniqueid) | **GET** `/api/api/entities/holdingentitlements/{entityUniqueId}` | [EARLY ACCESS] GetHoldingEntitlementByEntityUniqueId: [EARLY ACCESS] Get holding entitlement by unique id |
 | [**GetInstrumentByEntityUniqueId**](#getinstrumentbyentityuniqueid) | **GET** `/api/api/entities/instruments/{entityUniqueId}` | GetInstrumentByEntityUniqueId: Get instrument by EntityUniqueId |
 | [**GetInstrumentEventByEntityUniqueId**](#getinstrumenteventbyentityuniqueid) | **GET** `/api/api/entities/instrumentevents/{entityUniqueId}` | [EARLY ACCESS] GetInstrumentEventByEntityUniqueId: Get instrument event by EntityUniqueId |
 | [**GetInstrumentEventInstructionByEntityUniqueId**](#getinstrumenteventinstructionbyentityuniqueid) | **GET** `/api/api/entities/instrumenteventinstructions/{entityUniqueId}` | GetInstrumentEventInstructionByEntityUniqueId: Get instrument event instruction by EntityUniqueId |
@@ -497,6 +498,66 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<ResourceListOfChangeInterval> response = apiInstance.GetEntityHistoryWithHttpInfo(entityType, entityUniqueId, asAt, page, limit, filter, sortBy);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="getholdingentitlementbyentityuniqueid"></a>
+## GetHoldingEntitlementByEntityUniqueId
+
+> HoldingEntitlementEntity GetHoldingEntitlementByEntityUniqueId(string entityUniqueId, DateTimeOffset? asAt = null)
+
+[EARLY ACCESS] GetHoldingEntitlementByEntityUniqueId: [EARLY ACCESS] Get holding entitlement by unique id
+
+Retrieve the definition of a holding entitlement by its entity unique id, whichever state it is in.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<EntitiesApi>();
+var entityUniqueId = "entityUniqueId_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+HoldingEntitlementEntity result = apiInstance.GetHoldingEntitlementByEntityUniqueId(entityUniqueId, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **entityUniqueId** | **string** | path | **required** | The entity unique identifier of the holding entitlement. The expected format is &#39;{portfolioEntityUniqueId}_{holdingEntitlementId}&#39;. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to retrieve the holding entitlement. Defaults to returning the latest version of the holding entitlement if not specified. |
+
+### Return type
+
+[HoldingEntitlementEntity](../Model/HoldingEntitlementEntity.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested holding entitlement entity |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetHoldingEntitlementByEntityUniqueIdWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<HoldingEntitlementEntity> response = apiInstance.GetHoldingEntitlementByEntityUniqueIdWithHttpInfo(entityUniqueId, asAt);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

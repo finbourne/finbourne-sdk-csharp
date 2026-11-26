@@ -5,7 +5,7 @@
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **Id** | **string** | Required | An identifier stable within a response, built from the category, portfolio and instrument. |
-| **Category** | **string** | Required | The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation or UnclassifiedInstrument. |
+| **Category** | **string** | Required | The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation, UnclassifiedInstrument, CostWithoutUnits or DisposalBeforeIndexationFreeze. |
 | **Severity** | **string** | Required | Error when the exception blocks the tax computation, Warning when it casts doubt on it. |
 | **Portfolio** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **Instrument** | **string** | Optional | The LUSID unique identifier of the instrument the exception was raised against. |
@@ -24,7 +24,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new TaxExceptionItem(
     id: "...",  // required — An identifier stable within a response, built from the category, portfolio and instrument.
-    category: "...",  // required — The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation or UnclassifiedInstrument.
+    category: "...",  // required — The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation, UnclassifiedInstrument, CostWithoutUnits or DisposalBeforeIndexationFreeze.
     severity: "...",  // required — Error when the exception blocks the tax computation, Warning when it casts doubt on it.
     portfolio: new ResourceId(...),  // required
     instrument: "...",  // optional — The LUSID unique identifier of the instrument the exception was raised against.

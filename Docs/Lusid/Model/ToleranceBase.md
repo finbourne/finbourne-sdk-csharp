@@ -9,6 +9,7 @@ Base class for the tolerances that relax how strictly a matching rule compares i
 * [AggregateNumericTolerance](./AggregateNumericTolerance.md)
 * [CoreAttributeOptionalityTolerance](./CoreAttributeOptionalityTolerance.md)
 * [CoreDateTolerance](./CoreDateTolerance.md)
+* [CoreMatchingSetTolerance](./CoreMatchingSetTolerance.md)
 * [CoreStringCrossTolerance](./CoreStringCrossTolerance.md)
 
 ## Usage
@@ -39,6 +40,7 @@ var instance = JsonConvert.DeserializeObject<ToleranceBase>(json);
 - [AggregateNumericTolerance](./AggregateNumericTolerance.md)
 - [CoreAttributeOptionalityTolerance](./CoreAttributeOptionalityTolerance.md)
 - [CoreDateTolerance](./CoreDateTolerance.md)
+- [CoreMatchingSetTolerance](./CoreMatchingSetTolerance.md)
 - [CoreStringCrossTolerance](./CoreStringCrossTolerance.md)
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

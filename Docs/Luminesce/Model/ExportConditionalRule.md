@@ -12,7 +12,7 @@
 | **SourceColumn** | **string** | Optional | *No description available.* |
 | **Effect** | **ExportRuleEffect** | Required | *No description available.* |
 | **Color** | **ExportRuleColor** | Optional | *No description available.* |
-| **Hex** | **string** | Optional | *No description available.* |
+| **CustomColor** | **string** | Optional | *No description available.* |
 | **Text** | **string** | Optional | *No description available.* |
 | **Format** | **string** | Optional | *No description available.* |
 | **IncludeAggregates** | **bool** | Optional | *No description available.* |
@@ -34,7 +34,7 @@ var instance = new ExportConditionalRule(
     sourceColumn: "...",  // optional
     effect: ,  // required
     color: ,  // optional
-    hex: "...",  // optional
+    customColor: "...",  // optional
     text: "...",  // optional
     format: "...",  // optional
     includeAggregates: true  // optional

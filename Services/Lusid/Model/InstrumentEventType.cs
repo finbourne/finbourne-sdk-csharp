@@ -800,7 +800,25 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Enum InflationIndexationEvent for value: InflationIndexationEvent
         /// </summary>
         [EnumMember(Value = "InflationIndexationEvent")]
-        InflationIndexationEvent = 129
+        InflationIndexationEvent = 129,
+
+        /// <summary>
+        /// Enum InterestPaymentWithPrincipalEvent for value: InterestPaymentWithPrincipalEvent
+        /// </summary>
+        [EnumMember(Value = "InterestPaymentWithPrincipalEvent")]
+        InterestPaymentWithPrincipalEvent = 130,
+
+        /// <summary>
+        /// Enum IncreaseInValueEvent for value: IncreaseInValueEvent
+        /// </summary>
+        [EnumMember(Value = "IncreaseInValueEvent")]
+        IncreaseInValueEvent = 131,
+
+        /// <summary>
+        /// Enum FlexibleRepoCollateralSubstitutionEvent for value: FlexibleRepoCollateralSubstitutionEvent
+        /// </summary>
+        [EnumMember(Value = "FlexibleRepoCollateralSubstitutionEvent")]
+        FlexibleRepoCollateralSubstitutionEvent = 132
     }
 
 }

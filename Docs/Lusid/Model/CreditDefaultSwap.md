@@ -15,6 +15,8 @@ LUSID representation of a Credit Default Swap (CDS).                This instrum
 | **ConventionName** | [FlowConventionName](FlowConventionName.md) | Optional | *No description available.* |
 | **Notional** | **decimal?** | Optional | The notional protected by the Credit Default Swap |
 | **IsNonStandard** | **bool** | Optional | By default IsNonStandard is false, and the contract follows the IMM convention: the roll and payment  frequencies must be 3M or 6M, and the start and maturity dates are rolled onto IMM dates  (the 20th of March, June, September or December).  If IsNonStandard&#x3D;true, the premium schedule uses the stated start and maturity dates. The payment  frequency can be any whole number of days, weeks, months, quarters, half-years or years, for example  1W, 1M or 4M. Term (T) and business-day (BD) frequencies are not accepted. The payment dates are  generated as for a fixed leg with a short front stub: backwards from the maturity, so a term that is not  a whole number of payment periods has a short first period. When the roll convention is a day of the  month (1 to 30) or EndOfMonth, each payment date falls on that day and the final period runs from the  last roll date to the maturity, for example a CDS on ABS paying on the 25th. Payments are adjusted to the  following business day. IMM and nth-weekday roll conventions are not accepted. |
+| **IndexConvention** | [IndexConvention](IndexConvention.md) | Optional | *No description available.* |
+| **IndexConventionName** | [FlowConventionName](FlowConventionName.md) | Optional | *No description available.* |
 | **ProtectionDetailSpecification** | [CdsProtectionDetailSpecification](CdsProtectionDetailSpecification.md) | Optional | *No description available.* |
 | **AdditionalPayments** | [List&lt;AdditionalPayment&gt;](AdditionalPayment.md) | Optional | Optional additional payments at a given date e.g. to level off an uneven swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. |
 | **TimeZoneConventions** | [TimeZoneConventions](TimeZoneConventions.md) | Optional | *No description available.* |
@@ -37,6 +39,8 @@ var instance = new CreditDefaultSwap(
     conventionName: new FlowConventionName(...),  // optional
     notional: 0.0d,  // optional — The notional protected by the Credit Default Swap
     isNonStandard: true,  // optional — By default IsNonStandard is false, and the contract follows the IMM convention: the roll and payment  frequencies must be 3M or 6M, and the start and maturity dates are rolled onto IMM dates  (the 20th of March, June, September or December).  If IsNonStandard&#x3D;true, the premium schedule uses the stated start and maturity dates. The payment  frequency can be any whole number of days, weeks, months, quarters, half-years or years, for example  1W, 1M or 4M. Term (T) and business-day (BD) frequencies are not accepted. The payment dates are  generated as for a fixed leg with a short front stub: backwards from the maturity, so a term that is not  a whole number of payment periods has a short first period. When the roll convention is a day of the  month (1 to 30) or EndOfMonth, each payment date falls on that day and the final period runs from the  last roll date to the maturity, for example a CDS on ABS paying on the 25th. Payments are adjusted to the  following business day. IMM and nth-weekday roll conventions are not accepted.
+    indexConvention: new IndexConvention(...),  // optional
+    indexConventionName: new FlowConventionName(...),  // optional
     protectionDetailSpecification: new CdsProtectionDetailSpecification(...),  // optional
     additionalPayments: new List<AdditionalPayment>(),  // optional — Optional additional payments at a given date e.g. to level off an uneven swap.  The dates must be distinct and either all payments are Pay or all payments are Receive.
     timeZoneConventions: new TimeZoneConventions(...),  // optional
@@ -57,6 +61,8 @@ var instance = JsonConvert.DeserializeObject<CreditDefaultSwap>(json);
 
 
 - [CdsFlowConventions](CdsFlowConventions.md)
+- [FlowConventionName](FlowConventionName.md)
+- [IndexConvention](IndexConvention.md)
 - [FlowConventionName](FlowConventionName.md)
 - [CdsProtectionDetailSpecification](CdsProtectionDetailSpecification.md)
 - [AdditionalPayment](AdditionalPayment.md) — used in `AdditionalPayments`

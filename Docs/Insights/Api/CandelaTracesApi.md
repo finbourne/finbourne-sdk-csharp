@@ -171,6 +171,8 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
 
+When a page cannot be returned, the response's `name` and HTTP status say what the caller should do:              - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.
+
 ### Example
 
 ```csharp
@@ -186,7 +188,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | Name | Type | In | Required | Description |
 |------|------|----|----------|-------------|
 | **traceId** | **string** | path | **required** | The identifier of the request to obtain the log for. |
-| **page** | **string?** | query | optional |  |
+| **page** | **string?** | query | optional | The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. |
 
 ### Return type
 

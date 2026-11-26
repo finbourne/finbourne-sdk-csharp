@@ -17,6 +17,7 @@ The request used to create a Fund.
 | **DecimalPlaces** | **int?** | Optional | Number of decimal places for reporting |
 | **YearEndDate** | [DayMonth](DayMonth.md) | Required | *No description available.* |
 | **Properties** | [Dictionary&lt;string, Property&gt;](Property.md) | Optional | A set of properties for the Fund. |
+| **PartnershipAccountingPortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -38,7 +39,8 @@ var instance = new FundRequest(
     inceptionDate: DateTimeOffset.Now,  // required — Inception date of the Fund
     decimalPlaces: 0,  // optional — Number of decimal places for reporting
     yearEndDate: new DayMonth(...),  // required
-    properties: new Property(...)  // optional — A set of properties for the Fund.
+    properties: new Property(...),  // optional — A set of properties for the Fund.
+    partnershipAccountingPortfolioId: new ResourceId(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -58,6 +60,7 @@ var instance = JsonConvert.DeserializeObject<FundRequest>(json);
 - [InstrumentResolutionDetail](InstrumentResolutionDetail.md) — used in `ShareClassInstruments`
 - [DayMonth](DayMonth.md)
 - [Property](Property.md) — used in `Properties`
+- [ResourceId](ResourceId.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

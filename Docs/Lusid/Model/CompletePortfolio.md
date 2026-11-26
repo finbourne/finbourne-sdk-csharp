@@ -10,8 +10,9 @@
 | **DisplayName** | **string** | Optional | The name of the portfolio. |
 | **Created** | **DateTimeOffset** | Optional | The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date. |
 | **ParentPortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **ParentPortfolioIds** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent. |
 | **IsDerived** | **bool** | Optional | Whether or not this is a derived portfolio. *(read-only)* |
-| **Type** | **string** | Optional | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition. |
+| **Type** | **string** | Optional | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Required | *No description available.* |
 | **Properties** | [List&lt;Property&gt;](Property.md) | Optional | The requested portfolio properties. These will be from the &#39;Portfolio&#39; domain. |
 | **BaseCurrency** | **string** | Optional | If the portfolio is a transaction portfolio or derived transaction portfolio, this is the base currency of the portfolio. |
@@ -33,8 +34,9 @@ var instance = new CompletePortfolio(
     displayName: "...",  // optional — The name of the portfolio.
     created: DateTimeOffset.Now,  // optional — The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date.
     parentPortfolioId: new ResourceId(...),  // optional
+    parentPortfolioIds: new List<ResourceId>(),  // optional — The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent.
     isDerived: true,  // optional — Whether or not this is a derived portfolio.
-    type: "...",  // optional — The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+    type: "...",  // optional — The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
     varVersion: new ModelVersion(...),  // required
     properties: new List<Property>(),  // optional — The requested portfolio properties. These will be from the &#39;Portfolio&#39; domain.
     baseCurrency: "...",  // optional — If the portfolio is a transaction portfolio or derived transaction portfolio, this is the base currency of the portfolio.
@@ -59,6 +61,7 @@ var instance = JsonConvert.DeserializeObject<CompletePortfolio>(json);
 
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [ResourceId](ResourceId.md) — used in `ParentPortfolioIds`
 - [ModelVersion](ModelVersion.md)
 - [Property](Property.md) — used in `Properties`
 - [Link](Link.md)

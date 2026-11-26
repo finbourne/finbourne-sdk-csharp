@@ -61,11 +61,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <param name="sourceColumn">sourceColumn.</param>
         /// <param name="effect">effect (required).</param>
         /// <param name="color">color.</param>
-        /// <param name="hex">hex.</param>
+        /// <param name="customColor">customColor.</param>
         /// <param name="text">text.</param>
         /// <param name="format">format.</param>
         /// <param name="includeAggregates">includeAggregates.</param>
-        public ExportConditionalRule(ExportRuleOperator varOperator = default(ExportRuleOperator), string value = default(string), string valueTo = default(string), string valueColumn = default(string), string valueToColumn = default(string), string sourceColumn = default(string), ExportRuleEffect effect = default(ExportRuleEffect), ExportRuleColor ?color = default(ExportRuleColor?), string hex = default(string), string text = default(string), string format = default(string), bool includeAggregates = default(bool))
+        public ExportConditionalRule(ExportRuleOperator varOperator = default(ExportRuleOperator), string value = default(string), string valueTo = default(string), string valueColumn = default(string), string valueToColumn = default(string), string sourceColumn = default(string), ExportRuleEffect effect = default(ExportRuleEffect), ExportRuleColor ?color = default(ExportRuleColor?), string customColor = default(string), string text = default(string), string format = default(string), bool includeAggregates = default(bool))
         {
             this.Operator = varOperator;
             this.Effect = effect;
@@ -75,7 +75,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             this.ValueToColumn = valueToColumn;
             this.SourceColumn = sourceColumn;
             this.Color = color;
-            this.Hex = hex;
+            this.CustomColor = customColor;
             this.Text = text;
             this.Format = format;
             this.IncludeAggregates = includeAggregates;
@@ -112,10 +112,10 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public string SourceColumn { get; set; }
 
         /// <summary>
-        /// Gets or Sets Hex
+        /// Gets or Sets CustomColor
         /// </summary>
-        [DataMember(Name = "hex", EmitDefaultValue = true)]
-        public string Hex { get; set; }
+        [DataMember(Name = "customColor", EmitDefaultValue = true)]
+        public string CustomColor { get; set; }
 
         /// <summary>
         /// Gets or Sets Text
@@ -151,7 +151,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             sb.Append("  SourceColumn: ").Append(SourceColumn).Append("\n");
             sb.Append("  Effect: ").Append(Effect).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
-            sb.Append("  Hex: ").Append(Hex).Append("\n");
+            sb.Append("  CustomColor: ").Append(CustomColor).Append("\n");
             sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("  Format: ").Append(Format).Append("\n");
             sb.Append("  IncludeAggregates: ").Append(IncludeAggregates).Append("\n");
@@ -228,9 +228,9 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     this.Color.Equals(input.Color)
                 ) && 
                 (
-                    this.Hex == input.Hex ||
-                    (this.Hex != null &&
-                    this.Hex.Equals(input.Hex))
+                    this.CustomColor == input.CustomColor ||
+                    (this.CustomColor != null &&
+                    this.CustomColor.Equals(input.CustomColor))
                 ) && 
                 (
                     this.Text == input.Text ||
@@ -280,9 +280,9 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                 }
                 hashCode = (hashCode * 59) + this.Effect.GetHashCode();
                 hashCode = (hashCode * 59) + this.Color.GetHashCode();
-                if (this.Hex != null)
+                if (this.CustomColor != null)
                 {
-                    hashCode = (hashCode * 59) + this.Hex.GetHashCode();
+                    hashCode = (hashCode * 59) + this.CustomColor.GetHashCode();
                 }
                 if (this.Text != null)
                 {
@@ -304,11 +304,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Hex (string) pattern
-            Regex regexHex = new Regex(@"^#[0-9a-fA-F]{6}$", RegexOptions.CultureInvariant);
-            if (this.Hex != null && false == regexHex.Match(this.Hex).Success)
+            // CustomColor (string) pattern
+            Regex regexCustomColor = new Regex(@"^#[0-9a-fA-F]{6}$", RegexOptions.CultureInvariant);
+            if (this.CustomColor != null && false == regexCustomColor.Match(this.CustomColor).Success)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Hex, must match a pattern of " + regexHex, new [] { "Hex" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CustomColor, must match a pattern of " + regexCustomColor, new [] { "CustomColor" });
             }
 
             yield break;

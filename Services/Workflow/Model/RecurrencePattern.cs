@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         /// </summary>
         /// <param name="timeConstraints">timeConstraints (required).</param>
         /// <param name="dateRegularity">dateRegularity (required).</param>
-        /// <param name="businessDayAdjustment">The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest (required).</param>
+        /// <param name="businessDayAdjustment">The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is.</param>
         public RecurrencePattern(TimeConstraints timeConstraints = default(TimeConstraints), DateRegularity dateRegularity = default(DateRegularity), string businessDayAdjustment = default(string))
         {
             // to ensure "timeConstraints" is required (not null)
@@ -52,11 +52,6 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                 throw new ArgumentNullException("dateRegularity is a required property for RecurrencePattern and cannot be null");
             }
             this.DateRegularity = dateRegularity;
-            // to ensure "businessDayAdjustment" is required (not null)
-            if (businessDayAdjustment == null)
-            {
-                throw new ArgumentNullException("businessDayAdjustment is a required property for RecurrencePattern and cannot be null");
-            }
             this.BusinessDayAdjustment = businessDayAdjustment;
         }
 
@@ -73,10 +68,10 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         public DateRegularity DateRegularity { get; set; }
 
         /// <summary>
-        /// The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest
+        /// The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is
         /// </summary>
-        /// <value>The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest</value>
-        [DataMember(Name = "businessDayAdjustment", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is</value>
+        [DataMember(Name = "businessDayAdjustment", EmitDefaultValue = true)]
         public string BusinessDayAdjustment { get; set; }
 
         /// <summary>

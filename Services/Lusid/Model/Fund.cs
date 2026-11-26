@@ -65,8 +65,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="varVersion">varVersion.</param>
         /// <param name="whtParameters">whtParameters.</param>
         /// <param name="valuationTemplateId">valuationTemplateId.</param>
+        /// <param name="partnershipAccountingPortfolioId">partnershipAccountingPortfolioId.</param>
         /// <param name="links">links.</param>
-        public Fund(string href = default(string), ResourceId id = default(ResourceId), string displayName = default(string), string description = default(string), string baseCurrency = default(string), string investorStructure = default(string), List<PortfolioEntityIdWithDetails> portfolioIds = default(List<PortfolioEntityIdWithDetails>), ResourceId fundConfigurationId = default(ResourceId), string shortCode = default(string), ResourceId aborId = default(ResourceId), List<InstrumentResolutionDetail> shareClassInstruments = default(List<InstrumentResolutionDetail>), string type = default(string), string taxTransparency = default(string), DateTimeOffset inceptionDate = default(DateTimeOffset), int? decimalPlaces = default(int?), DayMonth yearEndDate = default(DayMonth), NavType primaryNavType = default(NavType), List<NavType> additionalNavTypes = default(List<NavType>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool createInstrument = default(bool), string instrumentScope = default(string), List<AllocationGroup> allocationGroups = default(List<AllocationGroup>), List<ShareClass> shareClasses = default(List<ShareClass>), FundInstrument fundInstrument = default(FundInstrument), PricingMethodology pricingMethodology = default(PricingMethodology), List<ReportingPrice> reportingPrices = default(List<ReportingPrice>), DealingEstimates dealingEstimates = default(DealingEstimates), ModelVersion varVersion = default(ModelVersion), WhtParameters whtParameters = default(WhtParameters), ResourceId valuationTemplateId = default(ResourceId), List<Link> links = default(List<Link>))
+        public Fund(string href = default(string), ResourceId id = default(ResourceId), string displayName = default(string), string description = default(string), string baseCurrency = default(string), string investorStructure = default(string), List<PortfolioEntityIdWithDetails> portfolioIds = default(List<PortfolioEntityIdWithDetails>), ResourceId fundConfigurationId = default(ResourceId), string shortCode = default(string), ResourceId aborId = default(ResourceId), List<InstrumentResolutionDetail> shareClassInstruments = default(List<InstrumentResolutionDetail>), string type = default(string), string taxTransparency = default(string), DateTimeOffset inceptionDate = default(DateTimeOffset), int? decimalPlaces = default(int?), DayMonth yearEndDate = default(DayMonth), NavType primaryNavType = default(NavType), List<NavType> additionalNavTypes = default(List<NavType>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool createInstrument = default(bool), string instrumentScope = default(string), List<AllocationGroup> allocationGroups = default(List<AllocationGroup>), List<ShareClass> shareClasses = default(List<ShareClass>), FundInstrument fundInstrument = default(FundInstrument), PricingMethodology pricingMethodology = default(PricingMethodology), List<ReportingPrice> reportingPrices = default(List<ReportingPrice>), DealingEstimates dealingEstimates = default(DealingEstimates), ModelVersion varVersion = default(ModelVersion), WhtParameters whtParameters = default(WhtParameters), ResourceId valuationTemplateId = default(ResourceId), ResourceId partnershipAccountingPortfolioId = default(ResourceId), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -108,6 +109,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.VarVersion = varVersion;
             this.WhtParameters = whtParameters;
             this.ValuationTemplateId = valuationTemplateId;
+            this.PartnershipAccountingPortfolioId = partnershipAccountingPortfolioId;
             this.Links = links;
         }
 
@@ -311,6 +313,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public ResourceId ValuationTemplateId { get; set; }
 
         /// <summary>
+        /// Gets or Sets PartnershipAccountingPortfolioId
+        /// </summary>
+        [DataMember(Name = "partnershipAccountingPortfolioId", EmitDefaultValue = false)]
+        public ResourceId PartnershipAccountingPortfolioId { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -354,6 +362,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  WhtParameters: ").Append(WhtParameters).Append("\n");
             sb.Append("  ValuationTemplateId: ").Append(ValuationTemplateId).Append("\n");
+            sb.Append("  PartnershipAccountingPortfolioId: ").Append(PartnershipAccountingPortfolioId).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -547,6 +556,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.ValuationTemplateId.Equals(input.ValuationTemplateId))
                 ) && 
                 (
+                    this.PartnershipAccountingPortfolioId == input.PartnershipAccountingPortfolioId ||
+                    (this.PartnershipAccountingPortfolioId != null &&
+                    this.PartnershipAccountingPortfolioId.Equals(input.PartnershipAccountingPortfolioId))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -679,6 +693,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.ValuationTemplateId != null)
                 {
                     hashCode = (hashCode * 59) + this.ValuationTemplateId.GetHashCode();
+                }
+                if (this.PartnershipAccountingPortfolioId != null)
+                {
+                    hashCode = (hashCode * 59) + this.PartnershipAccountingPortfolioId.GetHashCode();
                 }
                 if (this.Links != null)
                 {

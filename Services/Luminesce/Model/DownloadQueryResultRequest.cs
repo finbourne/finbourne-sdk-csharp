@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Luminesce.Model
 {
     /// <summary>
-    /// How to download the results of a background query: in what format, which of them, and (so far for csv, pipe and json only) formatted as the grid shows them.
+    /// How to download the results of a background query: in what format, which of them, and formatted as the grid shows them (as far as the format supports it).
     /// </summary>
     [DataContract(Name = "DownloadQueryResultRequest")]
     public partial class DownloadQueryResultRequest : IEquatable<DownloadQueryResultRequest>, IValidatableObject
@@ -45,7 +45,9 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <param name="dateTimeFormat">Format to apply for DateTime data not otherwise formatted, leaving blank gives the Luminesce Exporter default, currently &#x60;yyyy-MM-dd HH:mm:ss.fff&#x60;.</param>
         /// <param name="loadWaitMilliseconds">Optional maximum additional wait period for post execution platform processing..</param>
         /// <param name="formatting">formatting.</param>
-        public DownloadQueryResultRequest(ExportType ?format = default(ExportType?), string sortBy = default(string), string filter = default(string), string sqlFilter = default(string), string select = default(string), string groupBy = default(string), string dateTimeFormat = default(string), int loadWaitMilliseconds = default(int), ExportFormatting formatting = default(ExportFormatting))
+        /// <param name="limit">When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone.</param>
+        /// <param name="page">Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1.</param>
+        public DownloadQueryResultRequest(ExportType ?format = default(ExportType?), string sortBy = default(string), string filter = default(string), string sqlFilter = default(string), string select = default(string), string groupBy = default(string), string dateTimeFormat = default(string), int loadWaitMilliseconds = default(int), ExportFormatting formatting = default(ExportFormatting), int limit = default(int), int page = default(int))
         {
             this.Format = format;
             this.SortBy = sortBy;
@@ -56,6 +58,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             this.DateTimeFormat = dateTimeFormat;
             this.LoadWaitMilliseconds = loadWaitMilliseconds;
             this.Formatting = formatting;
+            this.Limit = limit;
+            this.Page = page;
         }
 
         /// <summary>
@@ -114,6 +118,20 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public ExportFormatting Formatting { get; set; }
 
         /// <summary>
+        /// When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone
+        /// </summary>
+        /// <value>When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone</value>
+        [DataMember(Name = "limit", EmitDefaultValue = true)]
+        public int Limit { get; set; }
+
+        /// <summary>
+        /// Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1
+        /// </summary>
+        /// <value>Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1</value>
+        [DataMember(Name = "page", EmitDefaultValue = true)]
+        public int Page { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -130,6 +148,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             sb.Append("  DateTimeFormat: ").Append(DateTimeFormat).Append("\n");
             sb.Append("  LoadWaitMilliseconds: ").Append(LoadWaitMilliseconds).Append("\n");
             sb.Append("  Formatting: ").Append(Formatting).Append("\n");
+            sb.Append("  Limit: ").Append(Limit).Append("\n");
+            sb.Append("  Page: ").Append(Page).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -207,6 +227,14 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     this.Formatting == input.Formatting ||
                     (this.Formatting != null &&
                     this.Formatting.Equals(input.Formatting))
+                ) && 
+                (
+                    this.Limit == input.Limit ||
+                    this.Limit.Equals(input.Limit)
+                ) && 
+                (
+                    this.Page == input.Page ||
+                    this.Page.Equals(input.Page)
                 );
         }
 
@@ -249,6 +277,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                 {
                     hashCode = (hashCode * 59) + this.Formatting.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.Limit.GetHashCode();
+                hashCode = (hashCode * 59) + this.Page.GetHashCode();
                 return hashCode;
             }
         }

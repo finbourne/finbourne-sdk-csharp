@@ -42,9 +42,10 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         /// <param name="displayName">Display name for field definition.</param>
         /// <param name="description">Description for field definition.</param>
         /// <param name="category">Display group for the field. Fields sharing a category are presented together in the UI.</param>
-        /// <param name="containsUrl">Field contains url.</param>
+        /// <param name="containsUrl">Deprecated: use valueFormat \&quot;Url\&quot; instead. A field with containsUrl true is reported with valueFormat \&quot;Url\&quot;.</param>
         /// <param name="multiline">Whether the field should be rendered as a multi-line text area.</param>
-        public TaskFieldDefinition(string name = default(string), string type = default(string), ReadOnlyStates readOnlyStates = default(ReadOnlyStates), ValueConstraints valueConstraints = default(ValueConstraints), string displayName = default(string), string description = default(string), string category = default(string), bool? containsUrl = default(bool?), bool? multiline = default(bool?))
+        /// <param name="valueFormat">How the field&#39;s value should be rendered. Available values are: \&quot;Text\&quot;, \&quot;Url\&quot;, \&quot;Formula\&quot;. Defaults to \&quot;Text\&quot;.</param>
+        public TaskFieldDefinition(string name = default(string), string type = default(string), ReadOnlyStates readOnlyStates = default(ReadOnlyStates), ValueConstraints valueConstraints = default(ValueConstraints), string displayName = default(string), string description = default(string), string category = default(string), bool? containsUrl = default(bool?), bool? multiline = default(bool?), string valueFormat = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -65,6 +66,7 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             this.Category = category;
             this.ContainsUrl = containsUrl;
             this.Multiline = multiline;
+            this.ValueFormat = valueFormat;
         }
 
         /// <summary>
@@ -115,9 +117,9 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         public string Category { get; set; }
 
         /// <summary>
-        /// Field contains url
+        /// Deprecated: use valueFormat \&quot;Url\&quot; instead. A field with containsUrl true is reported with valueFormat \&quot;Url\&quot;
         /// </summary>
-        /// <value>Field contains url</value>
+        /// <value>Deprecated: use valueFormat \&quot;Url\&quot; instead. A field with containsUrl true is reported with valueFormat \&quot;Url\&quot;</value>
         [DataMember(Name = "containsUrl", EmitDefaultValue = true)]
         public bool? ContainsUrl { get; set; }
 
@@ -127,6 +129,13 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         /// <value>Whether the field should be rendered as a multi-line text area</value>
         [DataMember(Name = "multiline", EmitDefaultValue = true)]
         public bool? Multiline { get; set; }
+
+        /// <summary>
+        /// How the field&#39;s value should be rendered. Available values are: \&quot;Text\&quot;, \&quot;Url\&quot;, \&quot;Formula\&quot;. Defaults to \&quot;Text\&quot;
+        /// </summary>
+        /// <value>How the field&#39;s value should be rendered. Available values are: \&quot;Text\&quot;, \&quot;Url\&quot;, \&quot;Formula\&quot;. Defaults to \&quot;Text\&quot;</value>
+        [DataMember(Name = "valueFormat", EmitDefaultValue = true)]
+        public string ValueFormat { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -145,6 +154,7 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             sb.Append("  Category: ").Append(Category).Append("\n");
             sb.Append("  ContainsUrl: ").Append(ContainsUrl).Append("\n");
             sb.Append("  Multiline: ").Append(Multiline).Append("\n");
+            sb.Append("  ValueFormat: ").Append(ValueFormat).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -224,6 +234,11 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                     this.Multiline == input.Multiline ||
                     (this.Multiline != null &&
                     this.Multiline.Equals(input.Multiline))
+                ) && 
+                (
+                    this.ValueFormat == input.ValueFormat ||
+                    (this.ValueFormat != null &&
+                    this.ValueFormat.Equals(input.ValueFormat))
                 );
         }
 
@@ -271,6 +286,10 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                 if (this.Multiline != null)
                 {
                     hashCode = (hashCode * 59) + this.Multiline.GetHashCode();
+                }
+                if (this.ValueFormat != null)
+                {
+                    hashCode = (hashCode * 59) + this.ValueFormat.GetHashCode();
                 }
                 return hashCode;
             }

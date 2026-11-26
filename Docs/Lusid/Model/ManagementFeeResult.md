@@ -12,6 +12,8 @@ The outcome of a management fee calculation.
 | **Lines** | [List&lt;ManagementFeeLine&gt;](ManagementFeeLine.md) | Required | The fee per partner. |
 | **Totals** | [ManagementFeeTotals](ManagementFeeTotals.md) | Required | *No description available.* |
 | **BookedTransactionIds** | **List&lt;string&gt;** | Required | The identifiers of the transactions booked, if any. |
+| **FundTransactionIds** | **List&lt;string&gt;** | Optional | The identifiers of the fee transactions the run holds in the fund&#39;s own books, one per partner and fee component, when the run was booked. |
+| **Warnings** | **List&lt;string&gt;** | Optional | What booking the run noticed but did not refuse, each starting with its code, for example a payment to the manager on the fee payable in a currency other than the fee&#39;s, which settles none of the payable an offset is set against (FeePaymentCurrencyIgnored), or a prepaid period in the year to the run&#39;s period end whose split between the fee payable and the receivable from the manager is out of date, because a payment to the manager was booked, amended or cancelled since it was derived (FeePrepaidSplitStale): its balances are provisional until the period is re-split. Absent when there is nothing to warn of. |
 
 
 ## Usage
@@ -28,7 +30,9 @@ var instance = new ManagementFeeResult(
     basis: "...",  // required — The capital base the fee is charged on. Available values: Auto, CommittedCapital, InvestedCapital. Auto charges on committed capital until the investment period ends and on invested capital after.
     lines: new List<ManagementFeeLine>(),  // required — The fee per partner.
     totals: new ManagementFeeTotals(...),  // required
-    bookedTransactionIds:   // required — The identifiers of the transactions booked, if any.
+    bookedTransactionIds: ,  // required — The identifiers of the transactions booked, if any.
+    fundTransactionIds: ,  // optional — The identifiers of the fee transactions the run holds in the fund&#39;s own books, one per partner and fee component, when the run was booked.
+    warnings:   // optional — What booking the run noticed but did not refuse, each starting with its code, for example a payment to the manager on the fee payable in a currency other than the fee&#39;s, which settles none of the payable an offset is set against (FeePaymentCurrencyIgnored), or a prepaid period in the year to the run&#39;s period end whose split between the fee payable and the receivable from the manager is out of date, because a payment to the manager was booked, amended or cancelled since it was derived (FeePrepaidSplitStale): its balances are provisional until the period is re-split. Absent when there is nothing to warn of.
 );
 ```
 ### Serializing to JSON

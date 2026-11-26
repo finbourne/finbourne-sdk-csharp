@@ -15,6 +15,7 @@ A request to create or update a V3 compliance rule. A V3 rule's own record fully
 | **Measure** | [ComplianceRuleV3Measure](ComplianceRuleV3Measure.md) | Required | *No description available.* |
 | **Check** | [ComplianceRuleV3Check](ComplianceRuleV3Check.md) | Required | *No description available.* |
 | **ComputedFilter** | [ComplianceRuleV3ComputedFilter](ComplianceRuleV3ComputedFilter.md) | Optional | *No description available.* |
+| **Schedule** | **string** | Optional | Available values: PreTrade, PostTrade, PreAndPostTrade. |
 
 
 ## Usage
@@ -34,7 +35,8 @@ var instance = new UpsertComplianceRuleV3Request(
     groupBy: ,  // optional
     measure: new ComplianceRuleV3Measure(...),  // required
     check: new ComplianceRuleV3Check(...),  // required
-    computedFilter: new ComplianceRuleV3ComputedFilter(...)  // optional
+    computedFilter: new ComplianceRuleV3ComputedFilter(...),  // optional
+    schedule: "..."  // optional — Available values: PreTrade, PostTrade, PreAndPostTrade.
 );
 ```
 ### Serializing to JSON

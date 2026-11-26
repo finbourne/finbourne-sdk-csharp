@@ -1,6 +1,6 @@
 # Finbourne.Sdk.Luminesce.Model.DownloadQueryResultRequest
 
-How to download the results of a background query: in what format, which of them, and (so far for csv, pipe and json only) formatted as the grid shows them.
+How to download the results of a background query: in what format, which of them, and formatted as the grid shows them (as far as the format supports it).
 ## Properties
 
 | Name | Type | Required | Description |
@@ -14,6 +14,8 @@ How to download the results of a background query: in what format, which of them
 | **DateTimeFormat** | **string** | Optional | Format to apply for DateTime data not otherwise formatted, leaving blank gives the Luminesce Exporter default, currently &#x60;yyyy-MM-dd HH:mm:ss.fff&#x60; |
 | **LoadWaitMilliseconds** | **int** | Optional | Optional maximum additional wait period for post execution platform processing. |
 | **Formatting** | [ExportFormatting](ExportFormatting.md) | Optional | *No description available.* |
+| **Limit** | **int** | Optional | When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone |
+| **Page** | **int** | Optional | Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1 |
 
 
 ## Usage
@@ -32,7 +34,9 @@ var instance = new DownloadQueryResultRequest(
     groupBy: "...",  // optional — Groups by the specified fields: a comma delimited list of 1 based numeric indexes into &#x60;select&#x60;, or repeats of its expressions. Default is null (meaning no grouping will be performed on the selected columns).
     dateTimeFormat: "...",  // optional — Format to apply for DateTime data not otherwise formatted, leaving blank gives the Luminesce Exporter default, currently &#x60;yyyy-MM-dd HH:mm:ss.fff&#x60;
     loadWaitMilliseconds: 0,  // optional — Optional maximum additional wait period for post execution platform processing.
-    formatting: new ExportFormatting(...)  // optional
+    formatting: new ExportFormatting(...),  // optional
+    limit: 0,  // optional — When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone
+    page: 0  // optional — Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1
 );
 ```
 ### Serializing to JSON

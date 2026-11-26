@@ -13,6 +13,7 @@ The Configuration or Calculation Recipe controls how LUSID processes a given req
 | **Description** | **string** | Optional | User can assign a description to understand more humanly the recipe. |
 | **Holding** | [HoldingContext](HoldingContext.md) | Optional | *No description available.* |
 | **Translation** | [TranslationContext](TranslationContext.md) | Optional | *No description available.* |
+| **LoanOptions** | [LoanOptions](LoanOptions.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -30,7 +31,8 @@ var instance = new ConfigurationRecipe(
     aggregation: new AggregationContext(...),  // optional
     description: "...",  // optional — User can assign a description to understand more humanly the recipe.
     holding: new HoldingContext(...),  // optional
-    translation: new TranslationContext(...)  // optional
+    translation: new TranslationContext(...),  // optional
+    loanOptions: new LoanOptions(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -50,6 +52,7 @@ var instance = JsonConvert.DeserializeObject<ConfigurationRecipe>(json);
 - [AggregationContext](AggregationContext.md)
 - [HoldingContext](HoldingContext.md)
 - [TranslationContext](TranslationContext.md)
+- [LoanOptions](LoanOptions.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
