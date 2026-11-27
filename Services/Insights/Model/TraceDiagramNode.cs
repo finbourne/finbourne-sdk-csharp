@@ -34,7 +34,7 @@ namespace Finbourne.Sdk.Services.Insights.Model
         /// <param name="displayName">Display name of the node..</param>
         /// <param name="level">Depth level of the node within the diagram..</param>
         /// <param name="parent">Identifier of the node&#39;s parent. This is null for the root node..</param>
-        /// <param name="type">Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, or &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded)..</param>
+        /// <param name="type">Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded), or &#x60;AppTool&#x60; (a call an MCP App made itself, not the model)..</param>
         /// <param name="agentScope">The scope of the agent..</param>
         /// <param name="agentVersion">The version of the agent..</param>
         public TraceDiagramNode(string id = default(string), string displayName = default(string), int level = default(int), string parent = default(string), string type = default(string), string agentScope = default(string), int agentVersion = default(int))
@@ -77,9 +77,9 @@ namespace Finbourne.Sdk.Services.Insights.Model
         public string Parent { get; set; }
 
         /// <summary>
-        /// Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, or &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded).
+        /// Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded), or &#x60;AppTool&#x60; (a call an MCP App made itself, not the model).
         /// </summary>
-        /// <value>Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, or &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded).</value>
+        /// <value>Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded), or &#x60;AppTool&#x60; (a call an MCP App made itself, not the model).</value>
         [DataMember(Name = "type", EmitDefaultValue = true)]
         public string Type { get; set; }
 
