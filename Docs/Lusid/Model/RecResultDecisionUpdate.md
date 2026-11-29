@@ -8,6 +8,7 @@ The decision update within a batch review item. Omitting the object leaves the e
 | **Value** | **string** | Optional | The decision value. Null nullifies the decision. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate. |
 | **Affirm** | **bool** | Optional | Whether to affirm an existing decision (e.g. after revisions were requested). |
 | **CoreRulesExcused** | **List&lt;string&gt;** | Optional | The ruleNames of the core rules excused by a ForceMatch. Identical on every group member; non-null only for ForceMatch. |
+| **PropagateUntil** | [DateTimeOrCutLabel](DateTimeOrCutLabel.md) | Optional | A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result&#39;s instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none. |
 
 
 ## Usage
@@ -20,7 +21,8 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new RecResultDecisionUpdate(
     value: "...",  // optional — The decision value. Null nullifies the decision. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate.
     affirm: true,  // optional — Whether to affirm an existing decision (e.g. after revisions were requested).
-    coreRulesExcused:   // optional — The ruleNames of the core rules excused by a ForceMatch. Identical on every group member; non-null only for ForceMatch.
+    coreRulesExcused: ,  // optional — The ruleNames of the core rules excused by a ForceMatch. Identical on every group member; non-null only for ForceMatch.
+    propagateUntil: new DateTimeOrCutLabel(...)  // optional — A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result&#39;s instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none.
 );
 ```
 ### Serializing to JSON
@@ -35,6 +37,7 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 var instance = JsonConvert.DeserializeObject<RecResultDecisionUpdate>(json);
 ```
 
+- [DateTimeOrCutLabel](DateTimeOrCutLabel.md) — used in `PropagateUntil`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

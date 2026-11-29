@@ -9,7 +9,7 @@ An entry in the append-only log of approver decisions.
 | **Decision** | **string** | Required | The decision made. Available values: Approve, RequestRevisions. |
 | **Reason** | **string** | Optional | Rationale for the decision. |
 | **UserId** | **string** | Required | The approver who made the decision. |
-| **AsAtDecided** | **DateTimeOffset** | Required | The asAt datetime at which the decision was made. |
+| **AsAtDecided** | **DateTimeOffset** | Required | The asAt the decision used. This is the latest asAt when it was requested. |
 | **AsAtSuperseded** | **DateTimeOffset?** | Optional | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. |
 
 
@@ -25,7 +25,7 @@ var instance = new RecApprovalDecision(
     decision: "...",  // required — The decision made. Available values: Approve, RequestRevisions.
     reason: "...",  // optional — Rationale for the decision.
     userId: "...",  // required — The approver who made the decision.
-    asAtDecided: DateTimeOffset.Now,  // required — The asAt datetime at which the decision was made.
+    asAtDecided: DateTimeOffset.Now,  // required — The asAt the decision used. This is the latest asAt when it was requested.
     asAtSuperseded: DateTimeOffset.Now  // optional — The asAt datetime at which this entry was superseded. Null when it is the current standing entry.
 );
 ```

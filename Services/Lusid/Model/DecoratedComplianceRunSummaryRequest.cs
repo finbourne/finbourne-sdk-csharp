@@ -38,7 +38,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="runId">runId (required).</param>
         /// <param name="portfolioEntityIds">portfolioEntityIds.</param>
         /// <param name="propertyKeys">propertyKeys.</param>
-        public DecoratedComplianceRunSummaryRequest(ResourceId runId = default(ResourceId), List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), List<string> propertyKeys = default(List<string>))
+        /// <param name="includePortfolioResults">includePortfolioResults.</param>
+        public DecoratedComplianceRunSummaryRequest(ResourceId runId = default(ResourceId), List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), List<string> propertyKeys = default(List<string>), bool? includePortfolioResults = default(bool?))
         {
             // to ensure "runId" is required (not null)
             if (runId == null)
@@ -48,6 +49,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.RunId = runId;
             this.PortfolioEntityIds = portfolioEntityIds;
             this.PropertyKeys = propertyKeys;
+            this.IncludePortfolioResults = includePortfolioResults;
         }
 
         /// <summary>
@@ -69,6 +71,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<string> PropertyKeys { get; set; }
 
         /// <summary>
+        /// Gets or Sets IncludePortfolioResults
+        /// </summary>
+        [DataMember(Name = "includePortfolioResults", EmitDefaultValue = true)]
+        public bool? IncludePortfolioResults { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -79,6 +87,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  RunId: ").Append(RunId).Append("\n");
             sb.Append("  PortfolioEntityIds: ").Append(PortfolioEntityIds).Append("\n");
             sb.Append("  PropertyKeys: ").Append(PropertyKeys).Append("\n");
+            sb.Append("  IncludePortfolioResults: ").Append(IncludePortfolioResults).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -130,6 +139,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.PropertyKeys != null &&
                     input.PropertyKeys != null &&
                     this.PropertyKeys.SequenceEqual(input.PropertyKeys)
+                ) && 
+                (
+                    this.IncludePortfolioResults == input.IncludePortfolioResults ||
+                    (this.IncludePortfolioResults != null &&
+                    this.IncludePortfolioResults.Equals(input.IncludePortfolioResults))
                 );
         }
 
@@ -153,6 +167,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.PropertyKeys != null)
                 {
                     hashCode = (hashCode * 59) + this.PropertyKeys.GetHashCode();
+                }
+                if (this.IncludePortfolioResults != null)
+                {
+                    hashCode = (hashCode * 59) + this.IncludePortfolioResults.GetHashCode();
                 }
                 return hashCode;
             }

@@ -9,11 +9,12 @@ One partner's management fee for the period.
 | **BasisAmount** | **decimal** | Required | The capital the fee was charged on. |
 | **Rate** | **decimal** | Required | The annual fee rate applied. |
 | **DayCountFraction** | **decimal** | Required | The fraction of a year the period covers, on an ACT/365 basis. |
-| **Gross** | **decimal** | Required | The fee before offsets. |
+| **Gross** | **decimal** | Required | The fee before offsets, rounded to the minor unit of the currency the fee is charged in. |
 | **Offset** | **decimal** | Required | The offset applied to the fee. |
 | **Net** | **decimal** | Required | The fee after offsets. |
 | **CarriedForward** | **decimal** | Required | Offset in excess of the fee, carried forward to the next period. |
 | **Waived** | **bool** | Required | Whether the partner is fee-exempt and the fee was waived. |
+| **Currency** | **string** | Optional | The currency the fee is charged in and rounded to: the partner&#39;s commitment currency, or the fund&#39;s base currency when the partner names none. |
 
 
 ## Usage
@@ -28,11 +29,12 @@ var instance = new ManagementFeeLine(
     basisAmount: 0.0d,  // required — The capital the fee was charged on.
     rate: 0.0d,  // required — The annual fee rate applied.
     dayCountFraction: 0.0d,  // required — The fraction of a year the period covers, on an ACT/365 basis.
-    gross: 0.0d,  // required — The fee before offsets.
+    gross: 0.0d,  // required — The fee before offsets, rounded to the minor unit of the currency the fee is charged in.
     offset: 0.0d,  // required — The offset applied to the fee.
     net: 0.0d,  // required — The fee after offsets.
     carriedForward: 0.0d,  // required — Offset in excess of the fee, carried forward to the next period.
-    waived: true  // required — Whether the partner is fee-exempt and the fee was waived.
+    waived: true,  // required — Whether the partner is fee-exempt and the fee was waived.
+    currency: "..."  // optional — The currency the fee is charged in and rounded to: the partner&#39;s commitment currency, or the fund&#39;s base currency when the partner names none.
 );
 ```
 ### Serializing to JSON

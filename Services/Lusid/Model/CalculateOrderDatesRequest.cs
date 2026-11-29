@@ -284,25 +284,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifierType, must match a pattern of " + regexInstrumentIdentifierType, new [] { "InstrumentIdentifierType" });
             }
 
-            // InstrumentIdentifier (string) pattern
-            Regex regexInstrumentIdentifier = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
-            if (this.InstrumentIdentifier != null && false == regexInstrumentIdentifier.Match(this.InstrumentIdentifier).Success)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, must match a pattern of " + regexInstrumentIdentifier, new [] { "InstrumentIdentifier" });
-            }
-
             // InstrumentScope (string) pattern
             Regex regexInstrumentScope = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
             if (this.InstrumentScope != null && false == regexInstrumentScope.Match(this.InstrumentScope).Success)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentScope, must match a pattern of " + regexInstrumentScope, new [] { "InstrumentScope" });
-            }
-
-            // LiquidatingShareClassIdentifier (string) pattern
-            Regex regexLiquidatingShareClassIdentifier = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
-            if (this.LiquidatingShareClassIdentifier != null && false == regexLiquidatingShareClassIdentifier.Match(this.LiquidatingShareClassIdentifier).Success)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LiquidatingShareClassIdentifier, must match a pattern of " + regexLiquidatingShareClassIdentifier, new [] { "LiquidatingShareClassIdentifier" });
             }
 
             // LiquidatingShareClassIdentifierType (string) pattern

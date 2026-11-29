@@ -248,18 +248,19 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 <a id="putcustomqueriestoextractscalarparameters"></a>
 ## PutCustomQueriesToExtractScalarParameters
 
-> List&lt;ScalarParameter&gt; PutCustomQueriesToExtractScalarParameters(CustomMultiQueryRequest customMultiQueryRequest)
+> List&lt;ScalarParameter&gt; PutCustomQueriesToExtractScalarParameters(CustomMultiQueryRequest customMultiQueryRequest, bool? newWorkOnly = null)
 
 PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query
 
- Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are ignored.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+ Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are the values chosen so far, see below.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
 
 ### Example
 
 ```csharp
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<SqlDesignApi>();
 var customMultiQueryRequest = new CustomMultiQueryRequest(); // CustomMultiQueryRequest
-List<ScalarParameter> result = apiInstance.PutCustomQueriesToExtractScalarParameters(customMultiQueryRequest);
+var newWorkOnly = false;  // bool? (optional)
+List<ScalarParameter> result = apiInstance.PutCustomQueriesToExtractScalarParameters(customMultiQueryRequest, newWorkOnly);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -268,6 +269,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | Name | Type | In | Required | Description |
 |------|------|----|----------|-------------|
 | **customMultiQueryRequest** | [CustomMultiQueryRequest](../Model/CustomMultiQueryRequest.md) | body | **required** | The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; |
+| **newWorkOnly** | **bool?** | query | optional | Give only the parameters whose options have just become possible to work out (see the description) Default: `false` |
 
 ### Return type
 
@@ -292,7 +294,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<List<ScalarParameter>> response = apiInstance.PutCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest);
+ApiResponse<List<ScalarParameter>> response = apiInstance.PutCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest, newWorkOnly);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -855,18 +857,20 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 <a id="putsqltoextractscalarparameters"></a>
 ## PutSqlToExtractScalarParameters
 
-> List&lt;ScalarParameter&gt; PutSqlToExtractScalarParameters(string body)
+> List&lt;ScalarParameter&gt; PutSqlToExtractScalarParameters(string body, Dictionary<string, string>? scalarParameters = null, bool? newWorkOnly = null)
 
 PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL
 
-Extracts information about all the scalar parameters defined in the given SQL statement  > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
 
 ### Example
 
 ```csharp
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<SqlDesignApi>();
 var body = select abc, :p1:'this' as c1 from xxx where abc = :abcP:{1,2,3} or xyz in (:p2:, 'zzz');  // string
-List<ScalarParameter> result = apiInstance.PutSqlToExtractScalarParameters(body);
+var scalarParameters = new Dictionary<string, string>?(); // Dictionary<string, string>? (optional)
+var newWorkOnly = false;  // bool? (optional)
+List<ScalarParameter> result = apiInstance.PutSqlToExtractScalarParameters(body, scalarParameters, newWorkOnly);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -875,6 +879,8 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | Name | Type | In | Required | Description |
 |------|------|----|----------|-------------|
 | **body** | **string** | body | **required** | SQL query to generate the design object from |
+| **scalarParameters** | [Dictionary&lt;string, string&gt;?](../Model/string.md) | query | optional | Values chosen so far for the scalar parameters, each its own query string value (as with &#x60;api/SqlBackground&#x60;) |
+| **newWorkOnly** | **bool?** | query | optional | Give only the parameters whose options have just become possible to work out (see the description) Default: `false` |
 
 ### Return type
 
@@ -899,7 +905,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<List<ScalarParameter>> response = apiInstance.PutSqlToExtractScalarParametersWithHttpInfo(body);
+ApiResponse<List<ScalarParameter>> response = apiInstance.PutSqlToExtractScalarParametersWithHttpInfo(body, scalarParameters, newWorkOnly);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

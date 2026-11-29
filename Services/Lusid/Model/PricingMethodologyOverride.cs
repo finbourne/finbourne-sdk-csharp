@@ -35,12 +35,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PricingMethodologyOverride" /> class.
         /// </summary>
-        /// <param name="decision">The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. (required).</param>
+        /// <param name="decision">The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. (required).</param>
         /// <param name="reason">Why the fund manager overrode the methodology&#39;s decision. (required).</param>
         /// <param name="user">The user who made the override..</param>
         /// <param name="timestamp">When the override was made. (required).</param>
         /// <param name="netCashflow">The fund&#39;s net dealing cashflow the decision was taken on, in the fund currency, read as at the override&#39;s timestamp. An inflow is positive and an outflow negative. A net that moves within its swing tier leaves the decision standing, so this can differ from the audit&#39;s current netCashflow, and both are kept on the final valuation point. Null when the swing policy approves automatically, or the decision was taken before the net was recorded..</param>
-        public PricingMethodologyOverride(string decision = default(string), string reason = default(string), string user = default(string), DateTimeOffset timestamp = default(DateTimeOffset), decimal? netCashflow = default(decimal?))
+        /// <param name="tier">tier.</param>
+        public PricingMethodologyOverride(string decision = default(string), string reason = default(string), string user = default(string), DateTimeOffset timestamp = default(DateTimeOffset), decimal? netCashflow = default(decimal?), PricingMethodologyOverrideTier tier = default(PricingMethodologyOverrideTier))
         {
             // to ensure "decision" is required (not null)
             if (decision == null)
@@ -57,12 +58,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Timestamp = timestamp;
             this.User = user;
             this.NetCashflow = netCashflow;
+            this.Tier = tier;
         }
 
         /// <summary>
-        /// The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish.
+        /// The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish.
         /// </summary>
-        /// <value>The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish.</value>
+        /// <value>The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish.</value>
         [DataMember(Name = "decision", IsRequired = true, EmitDefaultValue = true)]
         public string Decision { get; set; }
 
@@ -95,6 +97,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal? NetCashflow { get; set; }
 
         /// <summary>
+        /// Gets or Sets Tier
+        /// </summary>
+        [DataMember(Name = "tier", EmitDefaultValue = false)]
+        public PricingMethodologyOverrideTier Tier { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -107,6 +115,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  User: ").Append(User).Append("\n");
             sb.Append("  Timestamp: ").Append(Timestamp).Append("\n");
             sb.Append("  NetCashflow: ").Append(NetCashflow).Append("\n");
+            sb.Append("  Tier: ").Append(Tier).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -166,6 +175,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.NetCashflow == input.NetCashflow ||
                     (this.NetCashflow != null &&
                     this.NetCashflow.Equals(input.NetCashflow))
+                ) && 
+                (
+                    this.Tier == input.Tier ||
+                    (this.Tier != null &&
+                    this.Tier.Equals(input.Tier))
                 );
         }
 
@@ -197,6 +211,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.NetCashflow != null)
                 {
                     hashCode = (hashCode * 59) + this.NetCashflow.GetHashCode();
+                }
+                if (this.Tier != null)
+                {
+                    hashCode = (hashCode * 59) + this.Tier.GetHashCode();
                 }
                 return hashCode;
             }

@@ -36,7 +36,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// Initializes a new instance of the <see cref="ReplayTransactionsRequest" /> class.
         /// </summary>
         /// <param name="transactions">The transactions to replay, each named by its portfolio. (required).</param>
-        /// <param name="mode">Replay mode - DryRun (preview only) or Committed (real send). (required).</param>
+        /// <param name="mode">Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions. (required).</param>
         public ReplayTransactionsRequest(List<ReplayTransactionItem> transactions = default(List<ReplayTransactionItem>), string mode = default(string))
         {
             // to ensure "transactions" is required (not null)
@@ -61,9 +61,9 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public List<ReplayTransactionItem> Transactions { get; set; }
 
         /// <summary>
-        /// Replay mode - DryRun (preview only) or Committed (real send).
+        /// Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions.
         /// </summary>
-        /// <value>Replay mode - DryRun (preview only) or Committed (real send).</value>
+        /// <value>Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions.</value>
         [DataMember(Name = "mode", IsRequired = true, EmitDefaultValue = true)]
         public string Mode { get; set; }
 

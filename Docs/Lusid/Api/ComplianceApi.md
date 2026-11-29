@@ -7,11 +7,13 @@ All URIs are relative to *http://localhost*
 |--------|--------------|-------------|
 | [**CreateComplianceTemplate**](#createcompliancetemplate) | **POST** `/api/api/compliance/templates/{scope}` | [EARLY ACCESS] CreateComplianceTemplate: Create a Compliance Rule Template |
 | [**DeleteComplianceRule**](#deletecompliancerule) | **DELETE** `/api/api/compliance/rules/{scope}/{code}` | [EARLY ACCESS] DeleteComplianceRule: Delete compliance rule. |
+| [**DeleteComplianceRuleGroupV3**](#deletecompliancerulegroupv3) | **DELETE** `/api/api/compliance/v3/rulegroups/{scope}/{code}` | [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group. |
 | [**DeleteComplianceRuleV3**](#deletecompliancerulev3) | **DELETE** `/api/api/compliance/v3/rules/{scope}/{code}` | [EXPERIMENTAL] DeleteComplianceRuleV3: [EXPERIMENTAL] Delete a V3 compliance rule. |
 | [**DeleteComplianceTemplate**](#deletecompliancetemplate) | **DELETE** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] DeleteComplianceTemplate: Delete a ComplianceRuleTemplate |
 | [**DescribeComplianceRuleV3**](#describecompliancerulev3) | **GET** `/api/api/compliance/v3/rules/{scope}/{code}/$describe` | [EXPERIMENTAL] DescribeComplianceRuleV3: [EXPERIMENTAL] Describe a V3 compliance rule in plain English. |
 | [**GetComplianceRule**](#getcompliancerule) | **GET** `/api/api/compliance/rules/{scope}/{code}` | [EARLY ACCESS] GetComplianceRule: Get compliance rule. |
 | [**GetComplianceRuleBreakdown**](#getcompliancerulebreakdown) | **GET** `/api/api/compliance/runs/breakdown/{runScope}/{runCode}/{ruleScope}/{ruleCode}` | [EARLY ACCESS] GetComplianceRuleBreakdown: Get the position-level breakdown for a single rule of a compliance run. |
+| [**GetComplianceRuleGroupV3**](#getcompliancerulegroupv3) | **GET** `/api/api/compliance/v3/rulegroups/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group. |
 | [**GetComplianceRuleResult**](#getcomplianceruleresult) | **GET** `/api/api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode}` | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run. |
 | [**GetComplianceRuleV3**](#getcompliancerulev3) | **GET** `/api/api/compliance/v3/rules/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule. |
 | [**GetComplianceTemplate**](#getcompliancetemplate) | **GET** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template. |
@@ -28,6 +30,7 @@ All URIs are relative to *http://localhost*
 | [**RunComplianceV3PreTrade**](#runcompliancev3pretrade) | **POST** `/api/api/compliance/v3/runs/$pretrade` | [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios. |
 | [**UpdateComplianceTemplate**](#updatecompliancetemplate) | **PUT** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate |
 | [**UpsertComplianceRule**](#upsertcompliancerule) | **POST** `/api/api/compliance/rules` | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule. |
+| [**UpsertComplianceRuleGroupV3**](#upsertcompliancerulegroupv3) | **POST** `/api/api/compliance/v3/rulegroups` | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group. |
 | [**UpsertComplianceRuleV3**](#upsertcompliancerulev3) | **POST** `/api/api/compliance/v3/rules` | [EXPERIMENTAL] UpsertComplianceRuleV3: [EXPERIMENTAL] Upsert a V3 compliance rule. |
 | [**UpsertComplianceRunSummary**](#upsertcompliancerunsummary) | **POST** `/api/api/compliance/runs/summary` | [EARLY ACCESS] UpsertComplianceRunSummary: Upsert a compliance run summary. |
 | [**ValidateComplianceRuleV3**](#validatecompliancerulev3) | **POST** `/api/api/compliance/v3/rules/$validate` | [EXPERIMENTAL] ValidateComplianceRuleV3: [EXPERIMENTAL] Validate a V3 compliance rule definition. |
@@ -184,6 +187,66 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<DeletedEntityResponse> response = apiInstance.DeleteComplianceRuleWithHttpInfo(scope, code);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="deletecompliancerulegroupv3"></a>
+## DeleteComplianceRuleGroupV3
+
+> DeletedEntityResponse DeleteComplianceRuleGroupV3(string scope, string code)
+
+[EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
+
+Use this endpoint to delete a V3 compliance rule group.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+DeletedEntityResponse result = apiInstance.DeleteComplianceRuleGroupV3(scope, code);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The rule group&#39;s scope. |
+| **code** | **string** | path | **required** | The rule group&#39;s code. |
+
+### Return type
+
+[DeletedEntityResponse](../Model/DeletedEntityResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The response from deleting a V3 compliance rule group. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the DeleteComplianceRuleGroupV3WithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<DeletedEntityResponse> response = apiInstance.DeleteComplianceRuleGroupV3WithHttpInfo(scope, code);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -504,6 +567,68 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="getcompliancerulegroupv3"></a>
+## GetComplianceRuleGroupV3
+
+> ComplianceRuleGroupV3Response GetComplianceRuleGroupV3(string scope, string code, DateTimeOffset? asAt = null)
+
+[EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
+
+Use this endpoint to retrieve a single V3 compliance rule group.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ComplianceRuleGroupV3Response result = apiInstance.GetComplianceRuleGroupV3(scope, code, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The rule group&#39;s scope. |
+| **code** | **string** | path | **required** | The rule group&#39;s code. |
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to retrieve the rule group. Default: latest. |
+
+### Return type
+
+[ComplianceRuleGroupV3Response](../Model/ComplianceRuleGroupV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested V3 compliance rule group. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetComplianceRuleGroupV3WithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceRuleGroupV3Response> response = apiInstance.GetComplianceRuleGroupV3WithHttpInfo(scope, code, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="getcomplianceruleresult"></a>
 ## GetComplianceRuleResult
 
@@ -699,7 +824,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
 
-Specify a run scope and code from a previously run compliance check to get an overview of result details.
+Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.
 
 ### Example
 
@@ -761,7 +886,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
 
-Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.
+Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule's status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.
 
 ### Example
 
@@ -1498,6 +1623,64 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<ComplianceRuleResponse> response = apiInstance.UpsertComplianceRuleWithHttpInfo(upsertComplianceRuleRequest);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="upsertcompliancerulegroupv3"></a>
+## UpsertComplianceRuleGroupV3
+
+> ComplianceRuleGroupV3Response UpsertComplianceRuleGroupV3(UpsertComplianceRuleGroupV3Request? upsertComplianceRuleGroupV3Request = null)
+
+[EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
+
+Use this endpoint to create or update a single V3 compliance rule group.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var upsertComplianceRuleGroupV3Request = new UpsertComplianceRuleGroupV3Request?(); // UpsertComplianceRuleGroupV3Request? (optional)
+ComplianceRuleGroupV3Response result = apiInstance.UpsertComplianceRuleGroupV3(upsertComplianceRuleGroupV3Request);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **upsertComplianceRuleGroupV3Request** | [UpsertComplianceRuleGroupV3Request?](../Model/UpsertComplianceRuleGroupV3Request?.md) | body | optional |  |
+
+### Return type
+
+[ComplianceRuleGroupV3Response](../Model/ComplianceRuleGroupV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The upserted V3 compliance rule group. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the UpsertComplianceRuleGroupV3WithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceRuleGroupV3Response> response = apiInstance.UpsertComplianceRuleGroupV3WithHttpInfo(upsertComplianceRuleGroupV3Request);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

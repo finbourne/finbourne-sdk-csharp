@@ -13,6 +13,7 @@ The request body for the aggregated-returns endpoint: the entity to report retur
 | **ToEffectiveAt** | [DateTimeOrCutLabel](DateTimeOrCutLabel.md) | Optional | *No description available.* |
 | **AsAt** | **DateTimeOffset?** | Optional | *No description available.* |
 | **Currency** | **string** | Optional | *No description available.* |
+| **OutputFrequency** | **string** | Optional | Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly. |
 
 
 ## Usage
@@ -30,7 +31,8 @@ var instance = new AggregatedReturnsEntityRequest(
     fromEffectiveAt: new DateTimeOrCutLabel(...),  // optional
     toEffectiveAt: new DateTimeOrCutLabel(...),  // optional
     asAt: DateTimeOffset.Now,  // optional
-    currency: "..."  // optional
+    currency: "...",  // optional
+    outputFrequency: "..."  // optional — Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly.
 );
 ```
 ### Serializing to JSON

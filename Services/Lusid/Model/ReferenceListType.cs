@@ -85,7 +85,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Enum FilteredPortfolioIdList for value: FilteredPortfolioIdList
         /// </summary>
         [EnumMember(Value = "FilteredPortfolioIdList")]
-        FilteredPortfolioIdList = 10
+        FilteredPortfolioIdList = 10,
+
+        /// <summary>
+        /// Enum StringMapList for value: StringMapList
+        /// </summary>
+        [EnumMember(Value = "StringMapList")]
+        StringMapList = 11
     }
 
 }

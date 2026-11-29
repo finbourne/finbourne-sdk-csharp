@@ -18,7 +18,7 @@ A line of a portfolio's registry: a partner register line with the fields of a h
 | **CostPortfolioCcy** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
 | **Currency** | **string** | Optional | The commitment currency of the line. |
 | **HoldingId** | **long?** | Optional | A single identifier for the line within the portfolio, constructed from the LusidInstrumentId, sub-holding keys and currency. |
-| **InvestorRecordId** | **string** | Required | The identifier of the investor record the line belongs to, as the register shows it. |
+| **InvestorRecordId** | **string** | Required | The identifier of the investor record the line belongs to, as the partners register serves it: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form. |
 | **CommitmentLineId** | **string** | Required | The identifier of the commitment (register) line, as its capital-interest instrument declares it. |
 | **Committed** | **decimal** | Required | The committed capital, in the commitment currency. |
 | **UncalledCommitment** | **decimal** | Required | The commitment not yet called, in the commitment currency. |
@@ -49,7 +49,7 @@ var instance = new RegistryLine(
     costPortfolioCcy: new CurrencyAndAmount(...),  // required
     currency: "...",  // optional — The commitment currency of the line.
     holdingId: 0L,  // optional — A single identifier for the line within the portfolio, constructed from the LusidInstrumentId, sub-holding keys and currency.
-    investorRecordId: "...",  // required — The identifier of the investor record the line belongs to, as the register shows it.
+    investorRecordId: "...",  // required — The identifier of the investor record the line belongs to, as the partners register serves it: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form.
     commitmentLineId: "...",  // required — The identifier of the commitment (register) line, as its capital-interest instrument declares it.
     committed: 0.0d,  // required — The committed capital, in the commitment currency.
     uncalledCommitment: 0.0d,  // required — The commitment not yet called, in the commitment currency.

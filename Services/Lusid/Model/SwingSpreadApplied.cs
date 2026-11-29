@@ -37,7 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// </summary>
         /// <param name="bps">The spread applied, in basis points. (required).</param>
         /// <param name="tierMatched">tierMatched (required).</param>
-        public SwingSpreadApplied(decimal bps = default(decimal), SwingSpreadTierBounds tierMatched = default(SwingSpreadTierBounds))
+        /// <param name="measure">For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and under an override that chose its tier..</param>
+        public SwingSpreadApplied(decimal bps = default(decimal), SwingSpreadTierBounds tierMatched = default(SwingSpreadTierBounds), decimal? measure = default(decimal?))
         {
             this.Bps = bps;
             // to ensure "tierMatched" is required (not null)
@@ -46,6 +47,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("tierMatched is a required property for SwingSpreadApplied and cannot be null");
             }
             this.TierMatched = tierMatched;
+            this.Measure = measure;
         }
 
         /// <summary>
@@ -62,6 +64,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public SwingSpreadTierBounds TierMatched { get; set; }
 
         /// <summary>
+        /// For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and under an override that chose its tier.
+        /// </summary>
+        /// <value>For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and under an override that chose its tier.</value>
+        [DataMember(Name = "measure", EmitDefaultValue = true)]
+        public decimal? Measure { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -71,6 +80,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("class SwingSpreadApplied {\n");
             sb.Append("  Bps: ").Append(Bps).Append("\n");
             sb.Append("  TierMatched: ").Append(TierMatched).Append("\n");
+            sb.Append("  Measure: ").Append(Measure).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -114,6 +124,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.TierMatched == input.TierMatched ||
                     (this.TierMatched != null &&
                     this.TierMatched.Equals(input.TierMatched))
+                ) && 
+                (
+                    this.Measure == input.Measure ||
+                    (this.Measure != null &&
+                    this.Measure.Equals(input.Measure))
                 );
         }
 
@@ -130,6 +145,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.TierMatched != null)
                 {
                     hashCode = (hashCode * 59) + this.TierMatched.GetHashCode();
+                }
+                if (this.Measure != null)
+                {
+                    hashCode = (hashCode * 59) + this.Measure.GetHashCode();
                 }
                 return hashCode;
             }

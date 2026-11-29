@@ -1,0 +1,73 @@
+# Finbourne.Sdk.Lusid.Model.WithholdingTaxClaim
+
+## Properties
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| **ClaimId** | **string** | Required | The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key. |
+| **PortfolioId** | [ResourceId](ResourceId.md) | Required | *No description available.* |
+| **FundId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **LusidInstrumentId** | **string** | Required | The LUSID instrument id of the instrument that paid the dividend. |
+| **SubHoldingKeys** | [Dictionary&lt;string, PerpetualProperty&gt;](PerpetualProperty.md) | Optional | The sub-holding keys of the claim. |
+| **Currency** | **string** | Required | The currency of the claim. |
+| **ClaimAmount** | **decimal** | Required | The amount of tax to reclaim, in the claim currency. |
+| **BaseCurrency** | **string** | Required | The base currency of the portfolio. |
+| **BaseAmountAtCreation** | **decimal?** | Optional | The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate. |
+| **BaseOutstandingAtCreation** | **decimal?** | Optional | The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate. |
+| **TradeDate** | **DateTimeOffset** | Required | The trade date of the dividend that created the claim. |
+| **PayDate** | **DateTimeOffset** | Required | The datetime at which the claim falls due: the contractual settlement date of its reclaim leg. |
+| **Status** | **string** | Required | The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff. |
+| **Received** | **decimal** | Required | The amount received in cash, in the claim currency. |
+| **WrittenOff** | **decimal** | Required | The amount written off, in the claim currency. |
+| **Outstanding** | **decimal** | Required | The amount still owed, in the claim currency. |
+| **AgeInDays** | **int** | Required | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. |
+| **InstructionIds** | **List&lt;string&gt;** | Required | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. |
+
+
+## Usage
+
+### Creating an instance
+
+```csharp
+using Finbourne.Sdk.Services.Lusid.Model;
+
+var instance = new WithholdingTaxClaim(
+    claimId: "...",  // required — The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key.
+    portfolioId: new ResourceId(...),  // required
+    fundId: new ResourceId(...),  // optional
+    lusidInstrumentId: "...",  // required — The LUSID instrument id of the instrument that paid the dividend.
+    subHoldingKeys: new PerpetualProperty(...),  // optional — The sub-holding keys of the claim.
+    currency: "...",  // required — The currency of the claim.
+    claimAmount: 0.0d,  // required — The amount of tax to reclaim, in the claim currency.
+    baseCurrency: "...",  // required — The base currency of the portfolio.
+    baseAmountAtCreation: 0.0d,  // optional — The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.
+    baseOutstandingAtCreation: 0.0d,  // optional — The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.
+    tradeDate: DateTimeOffset.Now,  // required — The trade date of the dividend that created the claim.
+    payDate: DateTimeOffset.Now,  // required — The datetime at which the claim falls due: the contractual settlement date of its reclaim leg.
+    status: "...",  // required — The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.
+    received: 0.0d,  // required — The amount received in cash, in the claim currency.
+    writtenOff: 0.0d,  // required — The amount written off, in the claim currency.
+    outstanding: 0.0d,  // required — The amount still owed, in the claim currency.
+    ageInDays: 0,  // required — The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date.
+    instructionIds:   // required — The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
+);
+```
+### Serializing to JSON
+
+```csharp
+var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
+```
+
+### Deserializing from JSON
+
+```csharp
+var instance = JsonConvert.DeserializeObject<WithholdingTaxClaim>(json);
+```
+
+- [ResourceId](ResourceId.md)
+- [ResourceId](ResourceId.md)
+- [PerpetualProperty](PerpetualProperty.md) — used in `SubHoldingKeys`
+
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+

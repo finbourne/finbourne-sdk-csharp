@@ -45,10 +45,13 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <param name="type">type (required).</param>
         /// <param name="value">the default value of the parameter.</param>
         /// <param name="valueOptions">Values of the parameter listed as being available for choosing from..</param>
+        /// <param name="valueOptionsColumns">Names of the columns describing each of ValueOptions, where ParameterValueOptionsQuery gave more than the one column of values (otherwise unset). The value is always the first column, these the up to 5 after it..</param>
+        /// <param name="valueOptionsDetails">What describes each of ValueOptions (in the same order), one value per ValueOptionsColumns: e.g. the name of what an id is the id of, for showing as the option rather than (or as well as) the id itself. Unset when ValueOptionsColumns is..</param>
         /// <param name="valueMustBeFromOptions">Must Value be one of ValueOptions (if any)?.</param>
         /// <param name="parameterValueOptionsQuery">SQL that might have been used for generating the options list.</param>
         /// <param name="parameterValueOptionsQueryError">Error generated but executing ParameterValueOptionsQuery, if any.</param>
-        public ScalarParameter(string name = default(string), DataType type = default(DataType), Object value = default(Object), List<Object> valueOptions = default(List<Object>), bool valueMustBeFromOptions = default(bool), string parameterValueOptionsQuery = default(string), string parameterValueOptionsQueryError = default(string))
+        /// <param name="dependsOn">Names of the other scalar parameters that ParameterValueOptionsQuery refers to (none if it refers to none). Until values for all of them are given, it is not run and ValueOptions remains unset..</param>
+        public ScalarParameter(string name = default(string), DataType type = default(DataType), Object value = default(Object), List<Object> valueOptions = default(List<Object>), List<string> valueOptionsColumns = default(List<string>), List<List<Object>> valueOptionsDetails = default(List<List<Object>>), bool valueMustBeFromOptions = default(bool), string parameterValueOptionsQuery = default(string), string parameterValueOptionsQueryError = default(string), List<string> dependsOn = default(List<string>))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -59,9 +62,12 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             this.Type = type;
             this.Value = value;
             this.ValueOptions = valueOptions;
+            this.ValueOptionsColumns = valueOptionsColumns;
+            this.ValueOptionsDetails = valueOptionsDetails;
             this.ValueMustBeFromOptions = valueMustBeFromOptions;
             this.ParameterValueOptionsQuery = parameterValueOptionsQuery;
             this.ParameterValueOptionsQueryError = parameterValueOptionsQueryError;
+            this.DependsOn = dependsOn;
         }
 
         /// <summary>
@@ -86,6 +92,20 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public List<Object> ValueOptions { get; set; }
 
         /// <summary>
+        /// Names of the columns describing each of ValueOptions, where ParameterValueOptionsQuery gave more than the one column of values (otherwise unset). The value is always the first column, these the up to 5 after it.
+        /// </summary>
+        /// <value>Names of the columns describing each of ValueOptions, where ParameterValueOptionsQuery gave more than the one column of values (otherwise unset). The value is always the first column, these the up to 5 after it.</value>
+        [DataMember(Name = "valueOptionsColumns", EmitDefaultValue = true)]
+        public List<string> ValueOptionsColumns { get; set; }
+
+        /// <summary>
+        /// What describes each of ValueOptions (in the same order), one value per ValueOptionsColumns: e.g. the name of what an id is the id of, for showing as the option rather than (or as well as) the id itself. Unset when ValueOptionsColumns is.
+        /// </summary>
+        /// <value>What describes each of ValueOptions (in the same order), one value per ValueOptionsColumns: e.g. the name of what an id is the id of, for showing as the option rather than (or as well as) the id itself. Unset when ValueOptionsColumns is.</value>
+        [DataMember(Name = "valueOptionsDetails", EmitDefaultValue = true)]
+        public List<List<Object>> ValueOptionsDetails { get; set; }
+
+        /// <summary>
         /// Must Value be one of ValueOptions (if any)?
         /// </summary>
         /// <value>Must Value be one of ValueOptions (if any)?</value>
@@ -107,6 +127,13 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public string ParameterValueOptionsQueryError { get; set; }
 
         /// <summary>
+        /// Names of the other scalar parameters that ParameterValueOptionsQuery refers to (none if it refers to none). Until values for all of them are given, it is not run and ValueOptions remains unset.
+        /// </summary>
+        /// <value>Names of the other scalar parameters that ParameterValueOptionsQuery refers to (none if it refers to none). Until values for all of them are given, it is not run and ValueOptions remains unset.</value>
+        [DataMember(Name = "dependsOn", EmitDefaultValue = true)]
+        public List<string> DependsOn { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -118,9 +145,12 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("  ValueOptions: ").Append(ValueOptions).Append("\n");
+            sb.Append("  ValueOptionsColumns: ").Append(ValueOptionsColumns).Append("\n");
+            sb.Append("  ValueOptionsDetails: ").Append(ValueOptionsDetails).Append("\n");
             sb.Append("  ValueMustBeFromOptions: ").Append(ValueMustBeFromOptions).Append("\n");
             sb.Append("  ParameterValueOptionsQuery: ").Append(ParameterValueOptionsQuery).Append("\n");
             sb.Append("  ParameterValueOptionsQueryError: ").Append(ParameterValueOptionsQueryError).Append("\n");
+            sb.Append("  DependsOn: ").Append(DependsOn).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -177,6 +207,18 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     this.ValueOptions.SequenceEqual(input.ValueOptions)
                 ) && 
                 (
+                    this.ValueOptionsColumns == input.ValueOptionsColumns ||
+                    this.ValueOptionsColumns != null &&
+                    input.ValueOptionsColumns != null &&
+                    this.ValueOptionsColumns.SequenceEqual(input.ValueOptionsColumns)
+                ) && 
+                (
+                    this.ValueOptionsDetails == input.ValueOptionsDetails ||
+                    this.ValueOptionsDetails != null &&
+                    input.ValueOptionsDetails != null &&
+                    this.ValueOptionsDetails.SequenceEqual(input.ValueOptionsDetails)
+                ) && 
+                (
                     this.ValueMustBeFromOptions == input.ValueMustBeFromOptions ||
                     this.ValueMustBeFromOptions.Equals(input.ValueMustBeFromOptions)
                 ) && 
@@ -189,6 +231,12 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     this.ParameterValueOptionsQueryError == input.ParameterValueOptionsQueryError ||
                     (this.ParameterValueOptionsQueryError != null &&
                     this.ParameterValueOptionsQueryError.Equals(input.ParameterValueOptionsQueryError))
+                ) && 
+                (
+                    this.DependsOn == input.DependsOn ||
+                    this.DependsOn != null &&
+                    input.DependsOn != null &&
+                    this.DependsOn.SequenceEqual(input.DependsOn)
                 );
         }
 
@@ -214,6 +262,14 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                 {
                     hashCode = (hashCode * 59) + this.ValueOptions.GetHashCode();
                 }
+                if (this.ValueOptionsColumns != null)
+                {
+                    hashCode = (hashCode * 59) + this.ValueOptionsColumns.GetHashCode();
+                }
+                if (this.ValueOptionsDetails != null)
+                {
+                    hashCode = (hashCode * 59) + this.ValueOptionsDetails.GetHashCode();
+                }
                 hashCode = (hashCode * 59) + this.ValueMustBeFromOptions.GetHashCode();
                 if (this.ParameterValueOptionsQuery != null)
                 {
@@ -222,6 +278,10 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                 if (this.ParameterValueOptionsQueryError != null)
                 {
                     hashCode = (hashCode * 59) + this.ParameterValueOptionsQueryError.GetHashCode();
+                }
+                if (this.DependsOn != null)
+                {
+                    hashCode = (hashCode * 59) + this.DependsOn.GetHashCode();
                 }
                 return hashCode;
             }

@@ -15,6 +15,7 @@ All URIs are relative to *http://localhost*
 | [**ListWithholdingTaxConfigurations**](#listwithholdingtaxconfigurations) | **GET** `/api/api/withholdingtax/configurations` | [EARLY ACCESS] ListWithholdingTaxConfigurations: List Withholding Tax Configurations. |
 | [**ListWithholdingTaxDatasetDefinitions**](#listwithholdingtaxdatasetdefinitions) | **GET** `/api/api/withholdingtax/datasetdefinitions` | [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. |
 | [**PatchWithholdingTaxDatasetDefinition**](#patchwithholdingtaxdatasetdefinition) | **PATCH** `/api/api/withholdingtax/datasetdefinitions/{scope}/{code}` | [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. |
+| [**QueryWithholdingTaxClaims**](#querywithholdingtaxclaims) | **POST** `/api/api/withholdingtax/claims/$query` | [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. |
 | [**ResolveWithholdingTax**](#resolvewithholdingtax) | **POST** `/api/api/withholdingtax/$resolve` | [EARLY ACCESS] ResolveWithholdingTax: Resolve the Withholding Tax rate that booking would apply. |
 | [**UpsertWithholdingTaxConfiguration**](#upsertwithholdingtaxconfiguration) | **POST** `/api/api/withholdingtax/configurations/{scope}/{code}` | [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. |
 
@@ -678,6 +679,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<WithholdingTaxDataset> response = apiInstance.PatchWithholdingTaxDatasetDefinitionWithHttpInfo(scope, code, operation);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="querywithholdingtaxclaims"></a>
+## QueryWithholdingTaxClaims
+
+> ResourceListOfWithholdingTaxClaim QueryWithholdingTaxClaims(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, DateTimeOffset? asAt = null, int? limit = null, string? page = null)
+
+[EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
+
+Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<WithholdingTaxApi>();
+var queryWithholdingTaxClaimsRequest = new QueryWithholdingTaxClaimsRequest(); // QueryWithholdingTaxClaimsRequest
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var limit = 56;  // int? (optional)
+var page = "page_example";  // string? (optional)
+ResourceListOfWithholdingTaxClaim result = apiInstance.QueryWithholdingTaxClaims(queryWithholdingTaxClaimsRequest, asAt, limit, page);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **queryWithholdingTaxClaimsRequest** | [QueryWithholdingTaxClaimsRequest](../Model/QueryWithholdingTaxClaimsRequest.md) | body | **required** | The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to list the claims. Defaults to the latest version if not specified. |
+| **limit** | **int?** | query | optional | When paginating, limit the number of returned claims to this many. Defaults to 100 if not specified. |
+| **page** | **string?** | query | optional | The pagination token to use to continue listing claims; this value is returned from the               previous call. If a pagination token is provided, the request body, limit and asAt fields must not have changed               since the original request. |
+
+### Return type
+
+[ResourceListOfWithholdingTaxClaim](../Model/ResourceListOfWithholdingTaxClaim.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Withholding Tax reclaim claims of the portfolios. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the QueryWithholdingTaxClaimsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ResourceListOfWithholdingTaxClaim> response = apiInstance.QueryWithholdingTaxClaimsWithHttpInfo(queryWithholdingTaxClaimsRequest, asAt, limit, page);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

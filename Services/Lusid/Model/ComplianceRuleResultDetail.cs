@@ -46,7 +46,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="ruleDescription">ruleDescription (required).</param>
         /// <param name="outcome">outcome (required).</param>
         /// <param name="properties">properties.</param>
-        public ComplianceRuleResultDetail(ResourceId ruleId = default(ResourceId), List<ComplianceRuleResultPortfolioDetail> affectedPortfoliosDetails = default(List<ComplianceRuleResultPortfolioDetail>), List<ResourceId> affectedOrders = default(List<ResourceId>), ResourceId templateId = default(ResourceId), string templateDescription = default(string), string templateVariation = default(string), string status = default(string), string ruleName = default(string), string ruleDescription = default(string), string outcome = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>))
+        /// <param name="portfolioResults">portfolioResults.</param>
+        /// <param name="portfolioResultsAvailable">portfolioResultsAvailable (required).</param>
+        public ComplianceRuleResultDetail(ResourceId ruleId = default(ResourceId), List<ComplianceRuleResultPortfolioDetail> affectedPortfoliosDetails = default(List<ComplianceRuleResultPortfolioDetail>), List<ResourceId> affectedOrders = default(List<ResourceId>), ResourceId templateId = default(ResourceId), string templateDescription = default(string), string templateVariation = default(string), string status = default(string), string ruleName = default(string), string ruleDescription = default(string), string outcome = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), List<ComplianceRulePortfolioResult> portfolioResults = default(List<ComplianceRulePortfolioResult>), bool portfolioResultsAvailable = default(bool))
         {
             // to ensure "ruleId" is required (not null)
             if (ruleId == null)
@@ -108,7 +110,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("outcome is a required property for ComplianceRuleResultDetail and cannot be null");
             }
             this.Outcome = outcome;
+            this.PortfolioResultsAvailable = portfolioResultsAvailable;
             this.Properties = properties;
+            this.PortfolioResults = portfolioResults;
         }
 
         /// <summary>
@@ -178,6 +182,18 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public Dictionary<string, PerpetualProperty> Properties { get; set; }
 
         /// <summary>
+        /// Gets or Sets PortfolioResults
+        /// </summary>
+        [DataMember(Name = "portfolioResults", EmitDefaultValue = true)]
+        public List<ComplianceRulePortfolioResult> PortfolioResults { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PortfolioResultsAvailable
+        /// </summary>
+        [DataMember(Name = "portfolioResultsAvailable", IsRequired = true, EmitDefaultValue = true)]
+        public bool PortfolioResultsAvailable { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -196,6 +212,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  RuleDescription: ").Append(RuleDescription).Append("\n");
             sb.Append("  Outcome: ").Append(Outcome).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
+            sb.Append("  PortfolioResults: ").Append(PortfolioResults).Append("\n");
+            sb.Append("  PortfolioResultsAvailable: ").Append(PortfolioResultsAvailable).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -288,6 +306,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Properties != null &&
                     input.Properties != null &&
                     this.Properties.SequenceEqual(input.Properties)
+                ) && 
+                (
+                    this.PortfolioResults == input.PortfolioResults ||
+                    this.PortfolioResults != null &&
+                    input.PortfolioResults != null &&
+                    this.PortfolioResults.SequenceEqual(input.PortfolioResults)
+                ) && 
+                (
+                    this.PortfolioResultsAvailable == input.PortfolioResultsAvailable ||
+                    this.PortfolioResultsAvailable.Equals(input.PortfolioResultsAvailable)
                 );
         }
 
@@ -344,6 +372,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 {
                     hashCode = (hashCode * 59) + this.Properties.GetHashCode();
                 }
+                if (this.PortfolioResults != null)
+                {
+                    hashCode = (hashCode * 59) + this.PortfolioResults.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.PortfolioResultsAvailable.GetHashCode();
                 return hashCode;
             }
         }

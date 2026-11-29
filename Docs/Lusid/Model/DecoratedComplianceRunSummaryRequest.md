@@ -8,6 +8,7 @@ Specification for retrieving a decorated compliance run summary, optionally rest
 | **RunId** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **PortfolioEntityIds** | [List&lt;PortfolioEntityId&gt;](PortfolioEntityId.md) | Optional | *No description available.* |
 | **PropertyKeys** | **List&lt;string&gt;** | Optional | *No description available.* |
+| **IncludePortfolioResults** | **bool?** | Optional | *No description available.* |
 
 
 ## Usage
@@ -20,7 +21,8 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new DecoratedComplianceRunSummaryRequest(
     runId: new ResourceId(...),  // required
     portfolioEntityIds: new List<PortfolioEntityId>(),  // optional
-    propertyKeys:   // optional
+    propertyKeys: ,  // optional
+    includePortfolioResults: true  // optional
 );
 ```
 ### Serializing to JSON

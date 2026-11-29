@@ -7,7 +7,7 @@ An entry in the append-only log of review submissions.
 |------|------|----------|-------------|
 | **UserId** | **string** | Required | The user who submitted the review. |
 | **CommentText** | **string** | Optional | An optional comment from the submitter. |
-| **AsAtSubmitted** | **DateTimeOffset** | Required | The asAt datetime at which the submission was made. |
+| **AsAtSubmitted** | **DateTimeOffset** | Required | The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it. |
 | **AsAtSuperseded** | **DateTimeOffset?** | Optional | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. |
 
 
@@ -21,7 +21,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new RecSubmission(
     userId: "...",  // required — The user who submitted the review.
     commentText: "...",  // optional — An optional comment from the submitter.
-    asAtSubmitted: DateTimeOffset.Now,  // required — The asAt datetime at which the submission was made.
+    asAtSubmitted: DateTimeOffset.Now,  // required — The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it.
     asAtSuperseded: DateTimeOffset.Now  // optional — The asAt datetime at which this entry was superseded. Null when it is the current standing entry.
 );
 ```

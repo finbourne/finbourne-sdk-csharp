@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Lusid.Model
 {
     /// <summary>
-    /// The management fee totals over every partner.
+    /// The management fee totals over every partner, when the fee-bearing partners are all charged in one currency.
     /// </summary>
     [DataContract(Name = "ManagementFeeTotals")]
     public partial class ManagementFeeTotals : IEquatable<ManagementFeeTotals>, IValidatableObject
@@ -35,7 +35,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ManagementFeeTotals" /> class.
         /// </summary>
-        /// <param name="gross">The fee before offsets. (required).</param>
+        /// <param name="gross">The fee before offsets, rounded to the minor unit of the currency the fee is charged in. (required).</param>
         /// <param name="offset">The offset applied to the fee. (required).</param>
         /// <param name="net">The fee after offsets. (required).</param>
         /// <param name="carriedForward">Offset in excess of the fee, carried forward to the next period. (required).</param>
@@ -48,9 +48,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The fee before offsets.
+        /// The fee before offsets, rounded to the minor unit of the currency the fee is charged in.
         /// </summary>
-        /// <value>The fee before offsets.</value>
+        /// <value>The fee before offsets, rounded to the minor unit of the currency the fee is charged in.</value>
         [DataMember(Name = "gross", IsRequired = true, EmitDefaultValue = true)]
         public decimal Gross { get; set; }
 

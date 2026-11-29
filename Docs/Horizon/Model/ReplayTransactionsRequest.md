@@ -6,7 +6,7 @@ Request to replay one or more transactions through a TPF instance. The instance 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **Transactions** | [List&lt;ReplayTransactionItem&gt;](ReplayTransactionItem.md) | Required | The transactions to replay, each named by its portfolio. |
-| **Mode** | **string** | Required | Replay mode - DryRun (preview only) or Committed (real send). |
+| **Mode** | **string** | Required | Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions. |
 
 
 ## Usage
@@ -18,7 +18,7 @@ using Finbourne.Sdk.Services.Horizon.Model;
 
 var instance = new ReplayTransactionsRequest(
     transactions: new List<ReplayTransactionItem>(),  // required — The transactions to replay, each named by its portfolio.
-    mode: "..."  // required — Replay mode - DryRun (preview only) or Committed (real send).
+    mode: "..."  // required — Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions.
 );
 ```
 ### Serializing to JSON

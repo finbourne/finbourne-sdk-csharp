@@ -8,7 +8,7 @@ A Valuation Point reverted to Estimate, with all of its variants. Any variant th
 | **Href** | **string** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **ValuationPointCode** | **string** | Optional | The code of the Valuation Point. |
 | **NavTypeCode** | **string** | Optional | The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with. |
-| **Status** | **string** | Required | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial. |
+| **Status** | **string** | Required | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. |
 | **ApplyClearDown** | **bool** | Optional | Indicates whether a clear down was applied when the Valuation Point was created. |
 | **EffectiveAt** | **DateTimeOffset** | Required | The effective time of the Valuation Point. |
 | **Previous** | [PreviousValuationPoint](PreviousValuationPoint.md) | Optional | *No description available.* |
@@ -28,7 +28,7 @@ var instance = new RevertValuationPointResponse(
     href: "...",  // optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     valuationPointCode: "...",  // optional — The code of the Valuation Point.
     navTypeCode: "...",  // optional — The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with.
-    status: "...",  // required — The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial.
+    status: "...",  // required — The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.
     applyClearDown: true,  // optional — Indicates whether a clear down was applied when the Valuation Point was created.
     effectiveAt: DateTimeOffset.Now,  // required — The effective time of the Valuation Point.
     previous: new PreviousValuationPoint(...),  // optional

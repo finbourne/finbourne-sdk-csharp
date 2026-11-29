@@ -12,7 +12,7 @@
 | **PreviousEntry** | [PreviousFundCalendarEntry](PreviousFundCalendarEntry.md) | Optional | *No description available.* |
 | **EffectiveAt** | **DateTimeOffset** | Optional | The effective at of the Calendar Entry. |
 | **EntryType** | **string** | Required | The type of the Fund Calendar Entry. Available values: FinalisedValuationPoint, FundEstimateValuationPoint, FundBookmark. |
-| **Status** | **string** | Optional | The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39; or &#39;Final&#39;. |
+| **Status** | **string** | Optional | The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39;, &#39;Final&#39; or, on a back-filled follower Nav Type&#39;s reporting-from point, &#39;Initialising&#39;. |
 | **ApplyClearDown** | **bool** | Optional | Set to true if that closed period should have the clear down applied. |
 | **LeaderNavTypeCode** | **string** | Optional | The code of the Nav Type that this Nav Type will follow when set. |
 | **Variants** | [List&lt;EstimateVariant&gt;](EstimateVariant.md) | Optional | The variants of the Estimate Valuation Point.  |
@@ -33,7 +33,7 @@ var instance = new FundEstimateValuationPoint(
     previousEntry: new PreviousFundCalendarEntry(...),  // optional
     effectiveAt: DateTimeOffset.Now,  // optional — The effective at of the Calendar Entry.
     entryType: "...",  // required — The type of the Fund Calendar Entry. Available values: FinalisedValuationPoint, FundEstimateValuationPoint, FundBookmark.
-    status: "...",  // optional — The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39; or &#39;Final&#39;.
+    status: "...",  // optional — The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39;, &#39;Final&#39; or, on a back-filled follower Nav Type&#39;s reporting-from point, &#39;Initialising&#39;.
     applyClearDown: true,  // optional — Set to true if that closed period should have the clear down applied.
     leaderNavTypeCode: "...",  // optional — The code of the Nav Type that this Nav Type will follow when set.
     variants: new List<EstimateVariant>(),  // optional — The variants of the Estimate Valuation Point. 

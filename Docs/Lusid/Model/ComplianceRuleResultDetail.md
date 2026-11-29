@@ -15,6 +15,8 @@
 | **RuleDescription** | **string** | Required | *No description available.* |
 | **Outcome** | **string** | Required | *No description available.* |
 | **Properties** | [Dictionary&lt;string, PerpetualProperty&gt;](PerpetualProperty.md) | Optional | *No description available.* |
+| **PortfolioResults** | [List&lt;ComplianceRulePortfolioResult&gt;](ComplianceRulePortfolioResult.md) | Optional | *No description available.* |
+| **PortfolioResultsAvailable** | **bool** | Required | *No description available.* |
 
 
 ## Usage
@@ -35,7 +37,9 @@ var instance = new ComplianceRuleResultDetail(
     ruleName: "...",  // required
     ruleDescription: "...",  // required
     outcome: "...",  // required
-    properties: new PerpetualProperty(...)  // optional
+    properties: new PerpetualProperty(...),  // optional
+    portfolioResults: new List<ComplianceRulePortfolioResult>(),  // optional
+    portfolioResultsAvailable: true  // required
 );
 ```
 ### Serializing to JSON
@@ -58,6 +62,7 @@ var instance = JsonConvert.DeserializeObject<ComplianceRuleResultDetail>(json);
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 - [PerpetualProperty](PerpetualProperty.md)
+- [ComplianceRulePortfolioResult](ComplianceRulePortfolioResult.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

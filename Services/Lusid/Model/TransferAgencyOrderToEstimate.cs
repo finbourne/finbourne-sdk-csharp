@@ -312,13 +312,6 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifierType, must match a pattern of " + regexInstrumentIdentifierType, new [] { "InstrumentIdentifierType" });
             }
 
-            // InstrumentIdentifier (string) pattern
-            Regex regexInstrumentIdentifier = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
-            if (this.InstrumentIdentifier != null && false == regexInstrumentIdentifier.Match(this.InstrumentIdentifier).Success)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, must match a pattern of " + regexInstrumentIdentifier, new [] { "InstrumentIdentifier" });
-            }
-
             // InstrumentScope (string) pattern
             Regex regexInstrumentScope = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
             if (this.InstrumentScope != null && false == regexInstrumentScope.Match(this.InstrumentScope).Success)

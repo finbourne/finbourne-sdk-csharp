@@ -1,11 +1,11 @@
 # Finbourne.Sdk.Lusid.Model.ManagementFeeTotals
 
-The management fee totals over every partner.
+The management fee totals over every partner, when the fee-bearing partners are all charged in one currency.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Gross** | **decimal** | Required | The fee before offsets. |
+| **Gross** | **decimal** | Required | The fee before offsets, rounded to the minor unit of the currency the fee is charged in. |
 | **Offset** | **decimal** | Required | The offset applied to the fee. |
 | **Net** | **decimal** | Required | The fee after offsets. |
 | **CarriedForward** | **decimal** | Required | Offset in excess of the fee, carried forward to the next period. |
@@ -19,7 +19,7 @@ The management fee totals over every partner.
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ManagementFeeTotals(
-    gross: 0.0d,  // required — The fee before offsets.
+    gross: 0.0d,  // required — The fee before offsets, rounded to the minor unit of the currency the fee is charged in.
     offset: 0.0d,  // required — The offset applied to the fee.
     net: 0.0d,  // required — The fee after offsets.
     carriedForward: 0.0d  // required — Offset in excess of the fee, carried forward to the next period.

@@ -43,7 +43,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="toEffectiveAt">toEffectiveAt.</param>
         /// <param name="asAt">asAt.</param>
         /// <param name="currency">currency.</param>
-        public AggregatedReturnsEntityRequest(AggregatedReturnsEntityId entity = default(AggregatedReturnsEntityId), ResourceId returnsId = default(ResourceId), List<ReturnsMetric> metrics = default(List<ReturnsMetric>), string period = default(string), DateTimeOrCutLabel fromEffectiveAt = default(DateTimeOrCutLabel), DateTimeOrCutLabel toEffectiveAt = default(DateTimeOrCutLabel), DateTimeOffset? asAt = default(DateTimeOffset?), string currency = default(string))
+        /// <param name="outputFrequency">Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly..</param>
+        public AggregatedReturnsEntityRequest(AggregatedReturnsEntityId entity = default(AggregatedReturnsEntityId), ResourceId returnsId = default(ResourceId), List<ReturnsMetric> metrics = default(List<ReturnsMetric>), string period = default(string), DateTimeOrCutLabel fromEffectiveAt = default(DateTimeOrCutLabel), DateTimeOrCutLabel toEffectiveAt = default(DateTimeOrCutLabel), DateTimeOffset? asAt = default(DateTimeOffset?), string currency = default(string), string outputFrequency = default(string))
         {
             // to ensure "entity" is required (not null)
             if (entity == null)
@@ -68,6 +69,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.ToEffectiveAt = toEffectiveAt;
             this.AsAt = asAt;
             this.Currency = currency;
+            this.OutputFrequency = outputFrequency;
         }
 
         /// <summary>
@@ -120,6 +122,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string Currency { get; set; }
 
         /// <summary>
+        /// Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly.
+        /// </summary>
+        /// <value>Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly.</value>
+        [DataMember(Name = "outputFrequency", EmitDefaultValue = true)]
+        public string OutputFrequency { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -135,6 +144,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  ToEffectiveAt: ").Append(ToEffectiveAt).Append("\n");
             sb.Append("  AsAt: ").Append(AsAt).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
+            sb.Append("  OutputFrequency: ").Append(OutputFrequency).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -210,6 +220,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
+                ) && 
+                (
+                    this.OutputFrequency == input.OutputFrequency ||
+                    (this.OutputFrequency != null &&
+                    this.OutputFrequency.Equals(input.OutputFrequency))
                 );
         }
 
@@ -253,6 +268,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Currency != null)
                 {
                     hashCode = (hashCode * 59) + this.Currency.GetHashCode();
+                }
+                if (this.OutputFrequency != null)
+                {
+                    hashCode = (hashCode * 59) + this.OutputFrequency.GetHashCode();
                 }
                 return hashCode;
             }
