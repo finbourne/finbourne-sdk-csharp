@@ -27,6 +27,7 @@
 | **ChargeableGainsRegime** | **string** | Optional | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. |
 | **AmortisationHorizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
 | **WhtParameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
+| **TimeZoneConventions** | [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -61,6 +62,7 @@ var instance = new PortfolioDetails(
     chargeableGainsRegime: "...",  // optional — The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.
     amortisationHorizon: new AmortisationHorizon(...),  // optional
     whtParameters: new WhtParameters(...),  // optional
+    timeZoneConventions: new PortfolioTimeZoneConventions(...),  // optional
     links: new List<Link>()  // optional
 );
 ```
@@ -86,6 +88,7 @@ var instance = JsonConvert.DeserializeObject<PortfolioDetails>(json);
 - [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md)
 - [AmortisationHorizon](AmortisationHorizon.md)
 - [WhtParameters](WhtParameters.md)
+- [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md)
 - [Link](Link.md)
 
 

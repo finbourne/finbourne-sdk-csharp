@@ -8,9 +8,9 @@ LUSID representation of a FundShareClass.  A ShareClass represents a pool of sha
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **ShortCode** | **string** | Optional | A short identifier, unique across a single fund, usually made up of the ShareClass components. Eg \&quot;A Accumulation Euro Hedged Class\&quot; could become \&quot;A Acc H EUR\&quot;. |
-| **FundShareClassType** | **string** | Optional | The type of distribution that the ShareClass will calculate. Can be either &#39;Income&#39; or &#39;Accumulation&#39; - Income classes will pay out and Accumulation classes will retain their ShareClass attributable income. Available values: Income, Accumulation. |
+| **FundShareClassType** | **string** | Optional | Deprecated - use DistributionType instead. The type of distribution that the ShareClass will calculate. Can be either &#39;Income&#39; or &#39;Accumulation&#39; - Income classes will pay out and Accumulation classes will retain their ShareClass attributable income. Available values: Income, Accumulation. |
 | **DistributionPaymentType** | **string** | Optional | The tax treatment applied to any distributions calculated within the ShareClass. Can be either &#39;Net&#39; (Distribution Calculated net of tax) or &#39;Gross&#39; (Distribution calculated gross of tax). Available values: Invalid, Gross, Net. |
-| **DistributionType** | **string** | Optional | The type of distribution calculated for the ShareClass. Can be either &#39;Income&#39; or &#39;Accumulation&#39;. Available values: Income, Accumulation. |
+| **DistributionType** | **string** | Optional | The type of distribution calculated for the ShareClass. Can be either &#39;Income&#39; or &#39;Accumulation&#39;. This is the field LUSID uses; it replaces the deprecated FundShareClassType. Available values: Income, Accumulation. |
 | **Hedging** | **string** | Optional | A flag to indicate the ShareClass is operating currency hedging as a means to limit currency risk as part of its investment strategy. Available values: Invalid, None, ApplyHedging. |
 | **DomCcy** | **string** | Required | The domestic currency of the instrument. |
 | **RoundingConventions** | [List&lt;SimpleRoundingConvention&gt;](SimpleRoundingConvention.md) | Optional | Rounding Convention used for the FundShareClass quotes |
@@ -29,9 +29,9 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new FundShareClass(
     shortCode: "...",  // optional — A short identifier, unique across a single fund, usually made up of the ShareClass components. Eg \&quot;A Accumulation Euro Hedged Class\&quot; could become \&quot;A Acc H EUR\&quot;.
-    fundShareClassType: "...",  // optional — The type of distribution that the ShareClass will calculate. Can be either &#39;Income&#39; or &#39;Accumulation&#39; - Income classes will pay out and Accumulation classes will retain their ShareClass attributable income. Available values: Income, Accumulation.
+    fundShareClassType: "...",  // optional — Deprecated - use DistributionType instead. The type of distribution that the ShareClass will calculate. Can be either &#39;Income&#39; or &#39;Accumulation&#39; - Income classes will pay out and Accumulation classes will retain their ShareClass attributable income. Available values: Income, Accumulation.
     distributionPaymentType: "...",  // optional — The tax treatment applied to any distributions calculated within the ShareClass. Can be either &#39;Net&#39; (Distribution Calculated net of tax) or &#39;Gross&#39; (Distribution calculated gross of tax). Available values: Invalid, Gross, Net.
-    distributionType: "...",  // optional — The type of distribution calculated for the ShareClass. Can be either &#39;Income&#39; or &#39;Accumulation&#39;. Available values: Income, Accumulation.
+    distributionType: "...",  // optional — The type of distribution calculated for the ShareClass. Can be either &#39;Income&#39; or &#39;Accumulation&#39;. This is the field LUSID uses; it replaces the deprecated FundShareClassType. Available values: Income, Accumulation.
     hedging: "...",  // optional — A flag to indicate the ShareClass is operating currency hedging as a means to limit currency risk as part of its investment strategy. Available values: Invalid, None, ApplyHedging.
     domCcy: "...",  // required — The domestic currency of the instrument.
     roundingConventions: new List<SimpleRoundingConvention>(),  // optional — Rounding Convention used for the FundShareClass quotes

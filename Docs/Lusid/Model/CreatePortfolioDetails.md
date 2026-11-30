@@ -11,6 +11,7 @@
 | **ChargeableGainsRegime** | **string** | Optional | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. |
 | **AmortisationHorizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
 | **WhtParameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
+| **TimeZoneConventions** | [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -27,7 +28,8 @@ var instance = new CreatePortfolioDetails(
     holdingsFungibility: "...",  // optional — Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured flag reads back as absent. Available values: Default, Enabled.
     chargeableGainsRegime: "...",  // optional — The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.
     amortisationHorizon: new AmortisationHorizon(...),  // optional
-    whtParameters: new WhtParameters(...)  // optional
+    whtParameters: new WhtParameters(...),  // optional
+    timeZoneConventions: new PortfolioTimeZoneConventions(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -49,6 +51,7 @@ var instance = JsonConvert.DeserializeObject<CreatePortfolioDetails>(json);
 - [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md)
 - [AmortisationHorizon](AmortisationHorizon.md)
 - [WhtParameters](WhtParameters.md)
+- [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

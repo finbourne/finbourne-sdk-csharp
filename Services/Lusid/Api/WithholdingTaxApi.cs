@@ -31,6 +31,37 @@ namespace Finbourne.Sdk.Services.Lusid.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
+        /// </summary>
+        /// <remarks>
+        /// Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>BatchDeleteRelationalDataResponse</returns>
+        BatchDeleteRelationalDataResponse BatchDeleteWithholdingTaxDeMinimisCutOffs(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
+        /// </summary>
+        /// <remarks>
+        /// Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of BatchDeleteRelationalDataResponse</returns>
+        Finbourne.Sdk.Client.ApiResponse<BatchDeleteRelationalDataResponse> BatchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EARLY ACCESS] BatchDeleteWithholdingTaxRates: Batch delete Withholding Tax rate rows from a rate dataset.
         /// </summary>
         /// <remarks>
@@ -63,6 +94,37 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of BatchDeleteRelationalDataResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<BatchDeleteRelationalDataResponse> BatchDeleteWithholdingTaxRatesWithHttpInfo(string scope, string code, Dictionary<string, DeleteWithholdingTaxRateRequest> requestBody, string? successMode = default(string?), string? ruleSource = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
+        /// </summary>
+        /// <remarks>
+        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to upsert, keyed by a correlation id echoed back in the response.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>BatchUpsertWithholdingTaxDeMinimisCutOffsResponse</returns>
+        BatchUpsertWithholdingTaxDeMinimisCutOffsResponse BatchUpsertWithholdingTaxDeMinimisCutOffs(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
+        /// </summary>
+        /// <remarks>
+        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to upsert, keyed by a correlation id echoed back in the response.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of BatchUpsertWithholdingTaxDeMinimisCutOffsResponse</returns>
+        Finbourne.Sdk.Client.ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> BatchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] BatchUpsertWithholdingTaxRates: Batch upsert Withholding Tax rate rows, applying the write-time gates before any row lands.
         /// </summary>
@@ -122,6 +184,31 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>ApiResponse of WithholdingTaxDatasetDefinitions</returns>
         Finbourne.Sdk.Client.ApiResponse<WithholdingTaxDatasetDefinitions> CreateWithholdingTaxDatasetDefinitionsWithHttpInfo(CreateWithholdingTaxDatasetDefinitionsRequest createWithholdingTaxDatasetDefinitionsRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
+        /// </summary>
+        /// <remarks>
+        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>WithholdingTaxDataset</returns>
+        WithholdingTaxDataset CreateWithholdingTaxDeMinimisCutOffDatasetDefinition(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
+        /// </summary>
+        /// <remarks>
+        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of WithholdingTaxDataset</returns>
+        Finbourne.Sdk.Client.ApiResponse<WithholdingTaxDataset> CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EARLY ACCESS] DeleteWithholdingTaxConfiguration: Delete a Withholding Tax Configuration.
         /// </summary>
         /// <remarks>
@@ -152,7 +239,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+        /// Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to be deleted.</param>
@@ -166,7 +253,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+        /// Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to be deleted.</param>
@@ -208,7 +295,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+        /// Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition.</param>
@@ -223,7 +310,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+        /// Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition.</param>
@@ -270,7 +357,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
         /// </summary>
         /// <remarks>
-        /// List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+        /// List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to list the dataset definitions. Defaults to returning the latest version of each definition if not specified. (optional)</param>
@@ -287,7 +374,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
         /// </summary>
         /// <remarks>
-        /// List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+        /// List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to list the dataset definitions. Defaults to returning the latest version of each definition if not specified. (optional)</param>
@@ -303,7 +390,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+        /// Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to amend.</param>
@@ -318,7 +405,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+        /// Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to amend.</param>
@@ -429,6 +516,39 @@ namespace Finbourne.Sdk.Services.Lusid.Api
     {
         #region Asynchronous Operations
         /// <summary>
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
+        /// </summary>
+        /// <remarks>
+        /// Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of BatchDeleteRelationalDataResponse</returns>
+        System.Threading.Tasks.Task<BatchDeleteRelationalDataResponse> BatchDeleteWithholdingTaxDeMinimisCutOffsAsync(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
+        /// </summary>
+        /// <remarks>
+        /// Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (BatchDeleteRelationalDataResponse)</returns>
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<BatchDeleteRelationalDataResponse>> BatchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfoAsync(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EARLY ACCESS] BatchDeleteWithholdingTaxRates: Batch delete Withholding Tax rate rows from a rate dataset.
         /// </summary>
         /// <remarks>
@@ -463,6 +583,39 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (BatchDeleteRelationalDataResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<BatchDeleteRelationalDataResponse>> BatchDeleteWithholdingTaxRatesWithHttpInfoAsync(string scope, string code, Dictionary<string, DeleteWithholdingTaxRateRequest> requestBody, string? successMode = default(string?), string? ruleSource = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
+        /// </summary>
+        /// <remarks>
+        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to upsert, keyed by a correlation id echoed back in the response.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of BatchUpsertWithholdingTaxDeMinimisCutOffsResponse</returns>
+        System.Threading.Tasks.Task<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> BatchUpsertWithholdingTaxDeMinimisCutOffsAsync(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
+        /// </summary>
+        /// <remarks>
+        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to upsert, keyed by a correlation id echoed back in the response.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (BatchUpsertWithholdingTaxDeMinimisCutOffsResponse)</returns>
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse>> BatchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfoAsync(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] BatchUpsertWithholdingTaxRates: Batch upsert Withholding Tax rate rows, applying the write-time gates before any row lands.
         /// </summary>
@@ -526,6 +679,33 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>Task of ApiResponse (WithholdingTaxDatasetDefinitions)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<WithholdingTaxDatasetDefinitions>> CreateWithholdingTaxDatasetDefinitionsWithHttpInfoAsync(CreateWithholdingTaxDatasetDefinitionsRequest createWithholdingTaxDatasetDefinitionsRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
+        /// </summary>
+        /// <remarks>
+        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of WithholdingTaxDataset</returns>
+        System.Threading.Tasks.Task<WithholdingTaxDataset> CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionAsync(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
+        /// </summary>
+        /// <remarks>
+        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (WithholdingTaxDataset)</returns>
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<WithholdingTaxDataset>> CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfoAsync(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EARLY ACCESS] DeleteWithholdingTaxConfiguration: Delete a Withholding Tax Configuration.
         /// </summary>
         /// <remarks>
@@ -558,7 +738,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+        /// Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to be deleted.</param>
@@ -573,7 +753,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+        /// Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to be deleted.</param>
@@ -618,7 +798,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+        /// Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition.</param>
@@ -634,7 +814,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+        /// Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition.</param>
@@ -684,7 +864,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
         /// </summary>
         /// <remarks>
-        /// List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+        /// List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to list the dataset definitions. Defaults to returning the latest version of each definition if not specified. (optional)</param>
@@ -702,7 +882,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
         /// </summary>
         /// <remarks>
-        /// List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+        /// List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to list the dataset definitions. Defaults to returning the latest version of each definition if not specified. (optional)</param>
@@ -719,7 +899,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+        /// Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to amend.</param>
@@ -735,7 +915,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
         /// </summary>
         /// <remarks>
-        /// Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+        /// Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to amend.</param>
@@ -935,6 +1115,288 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>BatchDeleteRelationalDataResponse</returns>
+        public BatchDeleteRelationalDataResponse BatchDeleteWithholdingTaxDeMinimisCutOffs(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<BatchDeleteRelationalDataResponse> localVarResponse = BatchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of BatchDeleteRelationalDataResponse</returns>
+        public Finbourne.Sdk.Client.ApiResponse<BatchDeleteRelationalDataResponse> BatchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling WithholdingTaxApi->BatchDeleteWithholdingTaxDeMinimisCutOffs");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling WithholdingTaxApi->BatchDeleteWithholdingTaxDeMinimisCutOffs");
+            }
+
+            // verify the required parameter 'requestBody' is set
+            if (requestBody == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'requestBody' when calling WithholdingTaxApi->BatchDeleteWithholdingTaxDeMinimisCutOffs");
+            }
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json",
+                "application/json",
+                "text/json",
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            if (successMode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "successMode", successMode));
+            }
+            localVarRequestOptions.Data = requestBody;
+
+            localVarRequestOptions.Operation = "WithholdingTaxApi.BatchDeleteWithholdingTaxDeMinimisCutOffs";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BatchDeleteRelationalDataResponse, AbstractOpenAPISchema>("/api/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchDelete", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BatchDeleteWithholdingTaxDeMinimisCutOffs", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of BatchDeleteRelationalDataResponse</returns>
+        public async System.Threading.Tasks.Task<BatchDeleteRelationalDataResponse> BatchDeleteWithholdingTaxDeMinimisCutOffsAsync(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<BatchDeleteRelationalDataResponse> localVarResponse = await BatchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfoAsync(scope, code, requestBody, successMode, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (BatchDeleteRelationalDataResponse)</returns>
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<BatchDeleteRelationalDataResponse>> BatchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfoAsync(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling WithholdingTaxApi->BatchDeleteWithholdingTaxDeMinimisCutOffs");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling WithholdingTaxApi->BatchDeleteWithholdingTaxDeMinimisCutOffs");
+            }
+
+            // verify the required parameter 'requestBody' is set
+            if (requestBody == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'requestBody' when calling WithholdingTaxApi->BatchDeleteWithholdingTaxDeMinimisCutOffs");
+            }
+
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json", 
+                "application/json", 
+                "text/json", 
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            if (successMode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "successMode", successMode));
+            }
+            localVarRequestOptions.Data = requestBody;
+
+            localVarRequestOptions.Operation = "WithholdingTaxApi.BatchDeleteWithholdingTaxDeMinimisCutOffs";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BatchDeleteRelationalDataResponse, AbstractOpenAPISchema>("/api/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchDelete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BatchDeleteWithholdingTaxDeMinimisCutOffs", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>
@@ -1222,6 +1684,288 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("BatchDeleteWithholdingTaxRates", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to upsert, keyed by a correlation id echoed back in the response.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>BatchUpsertWithholdingTaxDeMinimisCutOffsResponse</returns>
+        public BatchUpsertWithholdingTaxDeMinimisCutOffsResponse BatchUpsertWithholdingTaxDeMinimisCutOffs(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> localVarResponse = BatchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to upsert, keyed by a correlation id echoed back in the response.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of BatchUpsertWithholdingTaxDeMinimisCutOffsResponse</returns>
+        public Finbourne.Sdk.Client.ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> BatchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling WithholdingTaxApi->BatchUpsertWithholdingTaxDeMinimisCutOffs");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling WithholdingTaxApi->BatchUpsertWithholdingTaxDeMinimisCutOffs");
+            }
+
+            // verify the required parameter 'requestBody' is set
+            if (requestBody == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'requestBody' when calling WithholdingTaxApi->BatchUpsertWithholdingTaxDeMinimisCutOffs");
+            }
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json",
+                "application/json",
+                "text/json",
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            if (successMode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "successMode", successMode));
+            }
+            localVarRequestOptions.Data = requestBody;
+
+            localVarRequestOptions.Operation = "WithholdingTaxApi.BatchUpsertWithholdingTaxDeMinimisCutOffs";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse, AbstractOpenAPISchema>("/api/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchUpsert", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BatchUpsertWithholdingTaxDeMinimisCutOffs", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to upsert, keyed by a correlation id echoed back in the response.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of BatchUpsertWithholdingTaxDeMinimisCutOffsResponse</returns>
+        public async System.Threading.Tasks.Task<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> BatchUpsertWithholdingTaxDeMinimisCutOffsAsync(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> localVarResponse = await BatchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfoAsync(scope, code, requestBody, successMode, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
+        /// <param name="requestBody">The cut-offs to upsert, keyed by a correlation id echoed back in the response.</param>
+        /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (BatchUpsertWithholdingTaxDeMinimisCutOffsResponse)</returns>
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse>> BatchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfoAsync(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling WithholdingTaxApi->BatchUpsertWithholdingTaxDeMinimisCutOffs");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling WithholdingTaxApi->BatchUpsertWithholdingTaxDeMinimisCutOffs");
+            }
+
+            // verify the required parameter 'requestBody' is set
+            if (requestBody == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'requestBody' when calling WithholdingTaxApi->BatchUpsertWithholdingTaxDeMinimisCutOffs");
+            }
+
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json", 
+                "application/json", 
+                "text/json", 
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            if (successMode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "successMode", successMode));
+            }
+            localVarRequestOptions.Data = requestBody;
+
+            localVarRequestOptions.Operation = "WithholdingTaxApi.BatchUpsertWithholdingTaxDeMinimisCutOffs";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse, AbstractOpenAPISchema>("/api/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchUpsert", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BatchUpsertWithholdingTaxDeMinimisCutOffs", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
@@ -1760,6 +2504,240 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>WithholdingTaxDataset</returns>
+        public WithholdingTaxDataset CreateWithholdingTaxDeMinimisCutOffDatasetDefinition(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<WithholdingTaxDataset> localVarResponse = CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(createWithholdingTaxDeMinimisCutOffDatasetRequest, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of WithholdingTaxDataset</returns>
+        public Finbourne.Sdk.Client.ApiResponse<WithholdingTaxDataset> CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'createWithholdingTaxDeMinimisCutOffDatasetRequest' is set
+            if (createWithholdingTaxDeMinimisCutOffDatasetRequest == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'createWithholdingTaxDeMinimisCutOffDatasetRequest' when calling WithholdingTaxApi->CreateWithholdingTaxDeMinimisCutOffDatasetDefinition");
+            }
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json",
+                "application/json",
+                "text/json",
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.Data = createWithholdingTaxDeMinimisCutOffDatasetRequest;
+
+            localVarRequestOptions.Operation = "WithholdingTaxApi.CreateWithholdingTaxDeMinimisCutOffDatasetDefinition";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<WithholdingTaxDataset, AbstractOpenAPISchema>("/api/api/withholdingtax/datasetdefinitions/deminimiscutoff", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateWithholdingTaxDeMinimisCutOffDatasetDefinition", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of WithholdingTaxDataset</returns>
+        public async System.Threading.Tasks.Task<WithholdingTaxDataset> CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionAsync(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<WithholdingTaxDataset> localVarResponse = await CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfoAsync(createWithholdingTaxDeMinimisCutOffDatasetRequest, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (WithholdingTaxDataset)</returns>
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<WithholdingTaxDataset>> CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfoAsync(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'createWithholdingTaxDeMinimisCutOffDatasetRequest' is set
+            if (createWithholdingTaxDeMinimisCutOffDatasetRequest == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'createWithholdingTaxDeMinimisCutOffDatasetRequest' when calling WithholdingTaxApi->CreateWithholdingTaxDeMinimisCutOffDatasetDefinition");
+            }
+
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json", 
+                "application/json", 
+                "text/json", 
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.Data = createWithholdingTaxDeMinimisCutOffDatasetRequest;
+
+            localVarRequestOptions.Operation = "WithholdingTaxApi.CreateWithholdingTaxDeMinimisCutOffDatasetDefinition";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<WithholdingTaxDataset, AbstractOpenAPISchema>("/api/api/withholdingtax/datasetdefinitions/deminimiscutoff", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateWithholdingTaxDeMinimisCutOffDatasetDefinition", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// [EARLY ACCESS] DeleteWithholdingTaxConfiguration: Delete a Withholding Tax Configuration. Delete the Withholding Tax Configuration at the given scope and code. Rejected if a portfolio, fund or share  class still references the configuration, rather than orphaning those references.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2004,7 +2982,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+        /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to be deleted.</param>
@@ -2019,7 +2997,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+        /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -2124,7 +3102,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+        /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to be deleted.</param>
@@ -2140,7 +3118,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+        /// [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -2504,7 +3482,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition. Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+        /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition. Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition.</param>
@@ -2520,7 +3498,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition. Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+        /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition. Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -2630,7 +3608,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition. Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+        /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition. Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition.</param>
@@ -2647,7 +3625,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition. Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+        /// [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition. Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3028,7 +4006,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+        /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to list the dataset definitions. Defaults to returning the latest version of each definition if not specified. (optional)</param>
@@ -3046,7 +4024,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+        /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3160,7 +4138,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+        /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to list the dataset definitions. Defaults to returning the latest version of each definition if not specified. (optional)</param>
@@ -3179,7 +4157,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+        /// [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3296,7 +4274,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+        /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to amend.</param>
@@ -3312,7 +4290,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+        /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3429,7 +4407,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+        /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the dataset definition to amend.</param>
@@ -3446,7 +4424,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+        /// [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

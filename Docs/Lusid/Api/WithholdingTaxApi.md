@@ -5,9 +5,12 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**BatchDeleteWithholdingTaxDeMinimisCutOffs**](#batchdeletewithholdingtaxdeminimiscutoffs) | **POST** `/api/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchDelete` | [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. |
 | [**BatchDeleteWithholdingTaxRates**](#batchdeletewithholdingtaxrates) | **POST** `/api/api/withholdingtax/rates/{scope}/{code}/$batchDelete` | [EARLY ACCESS] BatchDeleteWithholdingTaxRates: Batch delete Withholding Tax rate rows from a rate dataset. |
+| [**BatchUpsertWithholdingTaxDeMinimisCutOffs**](#batchupsertwithholdingtaxdeminimiscutoffs) | **POST** `/api/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchUpsert` | [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. |
 | [**BatchUpsertWithholdingTaxRates**](#batchupsertwithholdingtaxrates) | **POST** `/api/api/withholdingtax/rates/{scope}/{code}/$batchUpsert` | [EARLY ACCESS] BatchUpsertWithholdingTaxRates: Batch upsert Withholding Tax rate rows, applying the write-time gates before any row lands. |
 | [**CreateWithholdingTaxDatasetDefinitions**](#createwithholdingtaxdatasetdefinitions) | **POST** `/api/api/withholdingtax/datasetdefinitions` | [EARLY ACCESS] CreateWithholdingTaxDatasetDefinitions: Create the Withholding Tax dataset definitions. |
+| [**CreateWithholdingTaxDeMinimisCutOffDatasetDefinition**](#createwithholdingtaxdeminimiscutoffdatasetdefinition) | **POST** `/api/api/withholdingtax/datasetdefinitions/deminimiscutoff` | [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. |
 | [**DeleteWithholdingTaxConfiguration**](#deletewithholdingtaxconfiguration) | **DELETE** `/api/api/withholdingtax/configurations/{scope}/{code}` | [EARLY ACCESS] DeleteWithholdingTaxConfiguration: Delete a Withholding Tax Configuration. |
 | [**DeleteWithholdingTaxDatasetDefinition**](#deletewithholdingtaxdatasetdefinition) | **DELETE** `/api/api/withholdingtax/datasetdefinitions/{scope}/{code}` | [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition. |
 | [**GetWithholdingTaxConfiguration**](#getwithholdingtaxconfiguration) | **GET** `/api/api/withholdingtax/configurations/{scope}/{code}` | [EARLY ACCESS] GetWithholdingTaxConfiguration: Get a Withholding Tax Configuration. |
@@ -58,6 +61,70 @@ File.WriteAllText(
 
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<WithholdingTaxApi>();
 ```
+
+---
+
+<a id="batchdeletewithholdingtaxdeminimiscutoffs"></a>
+## BatchDeleteWithholdingTaxDeMinimisCutOffs
+
+> BatchDeleteRelationalDataResponse BatchDeleteWithholdingTaxDeMinimisCutOffs(string scope, string code, Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = null)
+
+[EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
+
+Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<WithholdingTaxApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var requestBody = new Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest>(); // Dictionary<string, DeleteWithholdingTaxDeMinimisCutOffRequest>
+var successMode = "\"Atomic\"";  // string? (optional)
+BatchDeleteRelationalDataResponse result = apiInstance.BatchDeleteWithholdingTaxDeMinimisCutOffs(scope, code, requestBody, successMode);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The Scope of the cut-off dataset&#39;s relational dataset definition. |
+| **code** | **string** | path | **required** | The Code of the cut-off dataset&#39;s relational dataset definition. |
+| **requestBody** | [Dictionary&lt;string, DeleteWithholdingTaxDeMinimisCutOffRequest&gt;](../Model/DeleteWithholdingTaxDeMinimisCutOffRequest.md) | body | **required** | The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt. |
+| **successMode** | **string?** | query | optional | Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. Default: `&quot;Atomic&quot;` |
+
+### Return type
+
+[BatchDeleteRelationalDataResponse](../Model/BatchDeleteRelationalDataResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the BatchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<BatchDeleteRelationalDataResponse> response = apiInstance.BatchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 
@@ -117,6 +184,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<BatchDeleteRelationalDataResponse> response = apiInstance.BatchDeleteWithholdingTaxRatesWithHttpInfo(scope, code, requestBody, successMode, ruleSource);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="batchupsertwithholdingtaxdeminimiscutoffs"></a>
+## BatchUpsertWithholdingTaxDeMinimisCutOffs
+
+> BatchUpsertWithholdingTaxDeMinimisCutOffsResponse BatchUpsertWithholdingTaxDeMinimisCutOffs(string scope, string code, Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, string? successMode = null)
+
+[EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
+
+Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim's fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<WithholdingTaxApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var requestBody = new Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest>(); // Dictionary<string, UpsertWithholdingTaxDeMinimisCutOffRequest>
+var successMode = "\"Atomic\"";  // string? (optional)
+BatchUpsertWithholdingTaxDeMinimisCutOffsResponse result = apiInstance.BatchUpsertWithholdingTaxDeMinimisCutOffs(scope, code, requestBody, successMode);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The Scope of the cut-off dataset&#39;s relational dataset definition. |
+| **code** | **string** | path | **required** | The Code of the cut-off dataset&#39;s relational dataset definition. |
+| **requestBody** | [Dictionary&lt;string, UpsertWithholdingTaxDeMinimisCutOffRequest&gt;](../Model/UpsertWithholdingTaxDeMinimisCutOffRequest.md) | body | **required** | The cut-offs to upsert, keyed by a correlation id echoed back in the response. |
+| **successMode** | **string?** | query | optional | Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. Default: `&quot;Atomic&quot;` |
+
+### Return type
+
+[BatchUpsertWithholdingTaxDeMinimisCutOffsResponse](../Model/BatchUpsertWithholdingTaxDeMinimisCutOffsResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Withholding Tax de minimis cut-offs that were upserted. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the BatchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> response = apiInstance.BatchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -251,6 +382,64 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="createwithholdingtaxdeminimiscutoffdatasetdefinition"></a>
+## CreateWithholdingTaxDeMinimisCutOffDatasetDefinition
+
+> WithholdingTaxDataset CreateWithholdingTaxDeMinimisCutOffDatasetDefinition(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest)
+
+[EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
+
+Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim's fund. It is compared with the claim's outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<WithholdingTaxApi>();
+var createWithholdingTaxDeMinimisCutOffDatasetRequest = new CreateWithholdingTaxDeMinimisCutOffDatasetRequest(); // CreateWithholdingTaxDeMinimisCutOffDatasetRequest
+WithholdingTaxDataset result = apiInstance.CreateWithholdingTaxDeMinimisCutOffDatasetDefinition(createWithholdingTaxDeMinimisCutOffDatasetRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **createWithholdingTaxDeMinimisCutOffDatasetRequest** | [CreateWithholdingTaxDeMinimisCutOffDatasetRequest](../Model/CreateWithholdingTaxDeMinimisCutOffDatasetRequest.md) | body | **required** | The scope and code of the de minimis cut-off dataset to create. |
+
+### Return type
+
+[WithholdingTaxDataset](../Model/WithholdingTaxDataset.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The created de minimis cut-off dataset definition. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<WithholdingTaxDataset> response = apiInstance.CreateWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(createWithholdingTaxDeMinimisCutOffDatasetRequest);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="deletewithholdingtaxconfiguration"></a>
 ## DeleteWithholdingTaxConfiguration
 
@@ -318,7 +507,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
 
-Delete one Withholding Tax relational dataset definition, subject to the platform's own rules on what may be  changed on a populated dataset.
+Delete one Withholding Tax relational dataset definition of any kind, subject to the platform's own rules on  what may be changed on a populated dataset.
 
 ### Example
 
@@ -440,7 +629,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.
 
-Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
 
 ### Example
 
@@ -568,7 +757,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
 
-List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
 
 ### Example
 
@@ -634,7 +823,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
 
-Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform's own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \"/dimensions/-\", insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform's own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \"/dimensions/-\", insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
 
 ### Example
 

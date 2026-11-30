@@ -42,8 +42,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="instrumentId">instrumentId.</param>
         /// <param name="instrumentType">instrumentType.</param>
         /// <param name="instrumentName">instrumentName.</param>
-        /// <param name="tradeDate">tradeDate.</param>
-        /// <param name="settlementDate">settlementDate.</param>
+        /// <param name="tradeDate">Trade date and time of the transaction, in UTC; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day the run then stored..</param>
+        /// <param name="settlementDate">Settlement date and time of the transaction, in UTC; null when it has none, the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day stored..</param>
         /// <param name="status">The batch element&#39;s processing state as the worker left it, not the outcome; read PublicationStatus for that. (required).</param>
         /// <param name="skipReason">skipReason.</param>
         /// <param name="failureReason">failureReason.</param>
@@ -54,7 +54,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="instrumentScope">The scope the build resolved the instrument in; null for rows built before it was recorded..</param>
         /// <param name="outcome">The same value as PublicationStatus under the name the screens use; PublicationStatus stays for existing clients. (required).</param>
         /// <param name="eventType">The TPF event type that triggered this publication (New, Amended, Cancelled, ...); Queued for an element not yet built; null otherwise..</param>
-        public TransactionResponse(string transactionId = default(string), string publicationStatus = default(string), string portfolioScope = default(string), string portfolioCode = default(string), string instrumentId = default(string), string instrumentType = default(string), string instrumentName = default(string), DateTimeOffset? tradeDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), string status = default(string), string skipReason = default(string), string failureReason = default(string), string outputFileName = default(string), DateTimeOffset? sentAt = default(DateTimeOffset?), List<DestinationResponse> destinations = default(List<DestinationResponse>), string failureStage = default(string), string instrumentScope = default(string), string outcome = default(string), string eventType = default(string))
+        /// <param name="latestEntryTime">When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, for an element not built yet, and for older rows..</param>
+        public TransactionResponse(string transactionId = default(string), string publicationStatus = default(string), string portfolioScope = default(string), string portfolioCode = default(string), string instrumentId = default(string), string instrumentType = default(string), string instrumentName = default(string), DateTimeOffset? tradeDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), string status = default(string), string skipReason = default(string), string failureReason = default(string), string outputFileName = default(string), DateTimeOffset? sentAt = default(DateTimeOffset?), List<DestinationResponse> destinations = default(List<DestinationResponse>), string failureStage = default(string), string instrumentScope = default(string), string outcome = default(string), string eventType = default(string), DateTimeOffset? latestEntryTime = default(DateTimeOffset?))
         {
             // to ensure "transactionId" is required (not null)
             if (transactionId == null)
@@ -100,6 +101,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             this.FailureStage = failureStage;
             this.InstrumentScope = instrumentScope;
             this.EventType = eventType;
+            this.LatestEntryTime = latestEntryTime;
         }
 
         /// <summary>
@@ -146,14 +148,16 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public string InstrumentName { get; set; }
 
         /// <summary>
-        /// Gets or Sets TradeDate
+        /// Trade date and time of the transaction, in UTC; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day the run then stored.
         /// </summary>
+        /// <value>Trade date and time of the transaction, in UTC; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day the run then stored.</value>
         [DataMember(Name = "tradeDate", EmitDefaultValue = true)]
         public DateTimeOffset? TradeDate { get; set; }
 
         /// <summary>
-        /// Gets or Sets SettlementDate
+        /// Settlement date and time of the transaction, in UTC; null when it has none, the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day stored.
         /// </summary>
+        /// <value>Settlement date and time of the transaction, in UTC; null when it has none, the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day stored.</value>
         [DataMember(Name = "settlementDate", EmitDefaultValue = true)]
         public DateTimeOffset? SettlementDate { get; set; }
 
@@ -222,6 +226,13 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public string EventType { get; set; }
 
         /// <summary>
+        /// When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, for an element not built yet, and for older rows.
+        /// </summary>
+        /// <value>When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, for an element not built yet, and for older rows.</value>
+        [DataMember(Name = "latestEntryTime", EmitDefaultValue = true)]
+        public DateTimeOffset? LatestEntryTime { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -248,6 +259,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             sb.Append("  InstrumentScope: ").Append(InstrumentScope).Append("\n");
             sb.Append("  Outcome: ").Append(Outcome).Append("\n");
             sb.Append("  EventType: ").Append(EventType).Append("\n");
+            sb.Append("  LatestEntryTime: ").Append(LatestEntryTime).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -378,6 +390,11 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                     this.EventType == input.EventType ||
                     (this.EventType != null &&
                     this.EventType.Equals(input.EventType))
+                ) && 
+                (
+                    this.LatestEntryTime == input.LatestEntryTime ||
+                    (this.LatestEntryTime != null &&
+                    this.LatestEntryTime.Equals(input.LatestEntryTime))
                 );
         }
 
@@ -465,6 +482,10 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 if (this.EventType != null)
                 {
                     hashCode = (hashCode * 59) + this.EventType.GetHashCode();
+                }
+                if (this.LatestEntryTime != null)
+                {
+                    hashCode = (hashCode * 59) + this.LatestEntryTime.GetHashCode();
                 }
                 return hashCode;
             }

@@ -33,8 +33,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="transactionIds">One or more LUSID transaction IDs to search for (max 50, each 1 to 256 characters). Values are OR&#39;d. An empty ID, or one with leading or trailing whitespace, is rejected with 400, as LUSID never stores one..</param>
         /// <param name="instrumentIdentifiers">One or more instrument identifiers to search for (max 50). Values are OR&#39;d. Accepts LusidInstrumentId, Isin, Figi, Ticker, Cusip, Sedol or ClientInternal values. Every value is matched exactly against the stored instrument id; non-LUID values are also resolved against LUSID instruments in the default scope, whose own matching rules (including case) apply..</param>
         /// <param name="instanceId">Instance ID to filter by. Omit or leave null to search all instances the caller has access to..</param>
-        /// <param name="from">Start of the date range (inclusive). Defaults to 30 days ago if neither From nor To is provided..</param>
-        /// <param name="to">End of the date range (inclusive). Defaults to now if not provided..</param>
+        /// <param name="from">First day of the range, inclusive. From and To are calendar days in the offset each is sent with, time of day ignored: send the user&#39;s offset (e.g. 2026-10-26T00:00:00-04:00) for their days, or Z for UTC days. A row is in range when its tradeDate is between From&#39;s 00:00 and the end of To&#39;s day, so a row with no tradeDate never is. A row recorded before tradeDate kept its time of day carries midnight UTC, so it can fall on the previous day west of UTC. A search by transactionIds or instrumentIdentifiers may omit either bound or both, and an omitted bound is open: only From returns rows from From onwards, only To rows up to To, and neither every matching row whatever its date. A search with no identifiers must send both..</param>
+        /// <param name="to">Last day of the range, inclusive, in the offset it is sent with. Optional for a search by identifiers; see From..</param>
         /// <param name="limit">Maximum number of results to return per page..</param>
         /// <param name="page">Pagination token from a previous response NextPage or PreviousPage. Omit for the first page..</param>
         /// <param name="status">Publication statuses to filter by: one or more of Sent, Skipped, Failed separated by &#39;|&#39;, in any case, for example \&quot;Failed|Skipped\&quot;. A value outside that set is rejected. Optional..</param>
@@ -76,16 +76,16 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// Start of the date range (inclusive). Defaults to 30 days ago if neither From nor To is provided.
+        /// First day of the range, inclusive. From and To are calendar days in the offset each is sent with, time of day ignored: send the user&#39;s offset (e.g. 2026-10-26T00:00:00-04:00) for their days, or Z for UTC days. A row is in range when its tradeDate is between From&#39;s 00:00 and the end of To&#39;s day, so a row with no tradeDate never is. A row recorded before tradeDate kept its time of day carries midnight UTC, so it can fall on the previous day west of UTC. A search by transactionIds or instrumentIdentifiers may omit either bound or both, and an omitted bound is open: only From returns rows from From onwards, only To rows up to To, and neither every matching row whatever its date. A search with no identifiers must send both.
         /// </summary>
-        /// <value>Start of the date range (inclusive). Defaults to 30 days ago if neither From nor To is provided.</value>
+        /// <value>First day of the range, inclusive. From and To are calendar days in the offset each is sent with, time of day ignored: send the user&#39;s offset (e.g. 2026-10-26T00:00:00-04:00) for their days, or Z for UTC days. A row is in range when its tradeDate is between From&#39;s 00:00 and the end of To&#39;s day, so a row with no tradeDate never is. A row recorded before tradeDate kept its time of day carries midnight UTC, so it can fall on the previous day west of UTC. A search by transactionIds or instrumentIdentifiers may omit either bound or both, and an omitted bound is open: only From returns rows from From onwards, only To rows up to To, and neither every matching row whatever its date. A search with no identifiers must send both.</value>
         [DataMember(Name = "from", EmitDefaultValue = true)]
         public DateTimeOffset? From { get; set; }
 
         /// <summary>
-        /// End of the date range (inclusive). Defaults to now if not provided.
+        /// Last day of the range, inclusive, in the offset it is sent with. Optional for a search by identifiers; see From.
         /// </summary>
-        /// <value>End of the date range (inclusive). Defaults to now if not provided.</value>
+        /// <value>Last day of the range, inclusive, in the offset it is sent with. Optional for a search by identifiers; see From.</value>
         [DataMember(Name = "to", EmitDefaultValue = true)]
         public DateTimeOffset? To { get; set; }
 
