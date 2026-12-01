@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="InstalmentCallEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">The date on which the call cash and the replacement units settle..</param>
+        /// <param name="paymentDate">The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="recordDate">The date on which entitlement is struck. Optional; when absent, entitlement strikes on the payment date..</param>
         /// <param name="responseDeadlineDate">The deadline by which the holder must instruct. Required when the participation type is  MandatoryWithChoices; must be null when it is Mandatory..</param>
         /// <param name="marketDeadlineDate">The deadline by which the custodian must forward instructions to the market. Required when the  participation type is MandatoryWithChoices; must be null when it is Mandatory..</param>
@@ -83,9 +83,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date on which the call cash and the replacement units settle.
+        /// The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date on which the call cash and the replacement units settle.</value>
+        /// <value>The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 

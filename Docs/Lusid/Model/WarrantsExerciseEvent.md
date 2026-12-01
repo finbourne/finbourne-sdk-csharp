@@ -7,9 +7,9 @@ Warrants Exercise (EXWA) — the holder's election to exercise an outstanding wa
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **PaymentDate** | **DateTimeOffset** | Optional | The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd. |
-| **PeriodOfActionStart** | **DateTimeOffset** | Optional | Start of the exercise window. |
-| **PeriodOfActionEnd** | **DateTimeOffset** | Optional | End of the exercise window. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PeriodOfActionStart** | **DateTimeOffset** | Optional | Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PeriodOfActionEnd** | **DateTimeOffset** | Optional | End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **ResponseDeadlineDate** | **DateTimeOffset?** | Optional | Holder response deadline. Required when participation is MandatoryWithChoices. |
 | **MarketDeadlineDate** | **DateTimeOffset?** | Optional | Market deadline. Required when participation is MandatoryWithChoices. |
 | **EarlyResponseDeadline** | **DateTimeOffset?** | Optional | Early response deadline. Optional; populated by some vendor wires. |
@@ -32,9 +32,9 @@ Warrants Exercise (EXWA) — the holder's election to exercise an outstanding wa
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new WarrantsExerciseEvent(
-    paymentDate: DateTimeOffset.Now,  // optional — The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.
-    periodOfActionStart: DateTimeOffset.Now,  // optional — Start of the exercise window.
-    periodOfActionEnd: DateTimeOffset.Now,  // optional — End of the exercise window.
+    paymentDate: DateTimeOffset.Now,  // optional — The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    periodOfActionStart: DateTimeOffset.Now,  // optional — Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    periodOfActionEnd: DateTimeOffset.Now,  // optional — End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     responseDeadlineDate: DateTimeOffset.Now,  // optional — Holder response deadline. Required when participation is MandatoryWithChoices.
     marketDeadlineDate: DateTimeOffset.Now,  // optional — Market deadline. Required when participation is MandatoryWithChoices.
     earlyResponseDeadline: DateTimeOffset.Now,  // optional — Early response deadline. Optional; populated by some vendor wires.

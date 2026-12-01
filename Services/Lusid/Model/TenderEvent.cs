@@ -40,7 +40,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="announcementDate">The date the tender is announced..</param>
         /// <param name="exDate">The ex date (entitlement date) of the event. Optional: if not supplied, it is set to the earliest of the record date, response deadline, market deadline and payment date that is present..</param>
         /// <param name="recordDate">Date you have to be the holder of record in order to participate in the tender..</param>
-        /// <param name="paymentDate">The payment date of the event..</param>
+        /// <param name="paymentDate">The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="newInstrument">newInstrument.</param>
         /// <param name="fractionalUnitsCashPrice">The cash price paid in lieu of fractionalUnits..</param>
         /// <param name="fractionalUnitsCashCurrency">The currency of the cash paid in lieu of fractionalUnits..</param>
@@ -117,9 +117,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public DateTimeOffset? RecordDate { get; set; }
 
         /// <summary>
-        /// The payment date of the event.
+        /// The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The payment date of the event.</value>
+        /// <value>The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 

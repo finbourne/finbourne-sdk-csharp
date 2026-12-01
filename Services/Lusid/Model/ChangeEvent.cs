@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeEvent" /> class.
         /// </summary>
-        /// <param name="recordDate">The record date — the eligibility cutoff. Holders of record on this date enter the  change..</param>
-        /// <param name="paymentDate">The payment date — the date the change fires and the paired StockMovement  transactions land..</param>
+        /// <param name="recordDate">The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="paymentDate">The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="newInstrument">newInstrument (required).</param>
         /// <param name="unitsRatio">unitsRatio (required).</param>
         /// <param name="changeType">The nature of the change — one of \&quot;Certificates\&quot;, \&quot;Name\&quot;, or \&quot;Terms\&quot;. Available values: Certificates, Name, Terms. (required).</param>
@@ -77,16 +77,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The record date — the eligibility cutoff. Holders of record on this date enter the  change.
+        /// The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The record date — the eligibility cutoff. Holders of record on this date enter the  change.</value>
+        /// <value>The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "recordDate", EmitDefaultValue = false)]
         public DateTimeOffset RecordDate { get; set; }
 
         /// <summary>
-        /// The payment date — the date the change fires and the paired StockMovement  transactions land.
+        /// The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The payment date — the date the change fires and the paired StockMovement  transactions land.</value>
+        /// <value>The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 

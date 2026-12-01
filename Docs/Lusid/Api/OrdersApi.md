@@ -5,8 +5,8 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeleteOrder**](#deleteorder) | **DELETE** `/api/api/orders/{scope}/{code}` | [EARLY ACCESS] DeleteOrder: Delete order |
-| [**GetOrder**](#getorder) | **GET** `/api/api/orders/{scope}/{code}` | [EARLY ACCESS] GetOrder: Get Order |
+| [**DeleteOrder**](#deleteorder) | **DELETE** `/api/api/orders/{scope}/{code}` | DeleteOrder: Delete order |
+| [**GetOrder**](#getorder) | **GET** `/api/api/orders/{scope}/{code}` | GetOrder: Get Order |
 | [**ListOrders**](#listorders) | **GET** `/api/api/orders` | ListOrders: List Orders |
 | [**UpsertOrders**](#upsertorders) | **POST** `/api/api/orders` | UpsertOrders: Upsert Order |
 
@@ -57,7 +57,7 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<OrdersApi>();
 
 > DeletedEntityResponse DeleteOrder(string scope, string code)
 
-[EARLY ACCESS] DeleteOrder: Delete order
+DeleteOrder: Delete order
 
 Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -117,7 +117,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > Order GetOrder(string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetOrder: Get Order
+GetOrder: Get Order
 
 Fetch an Order that matches the specified identifier.
 

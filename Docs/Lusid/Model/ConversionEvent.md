@@ -7,8 +7,8 @@ Conversion Event (CONV) - Conversion of securities (generally convertible bonds 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **RecordDate** | **DateTimeOffset** | Optional | Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate. |
-| **PaymentDate** | **DateTimeOffset** | Optional | Required. Date on which the movement is due to take place (cash and/or securities). |
+| **RecordDate** | **DateTimeOffset** | Optional | Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | Required. Date on which the movement is due to take place (cash and/or securities).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **NewInstrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
 | **ResponseDeadlineDate** | **DateTimeOffset?** | Optional | Date/time that the account servicer has set as the deadline to respond,  with instructions, to an outstanding event. Not required. |
 | **MarketDeadlineDate** | **DateTimeOffset?** | Optional | Date/time which the issuer or issuer&#39;s agent has set as the deadline to respond,  with an instruction, to an outstanding offer or privilege. Not required. |
@@ -36,8 +36,8 @@ Conversion Event (CONV) - Conversion of securities (generally convertible bonds 
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ConversionEvent(
-    recordDate: DateTimeOffset.Now,  // optional — Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.
-    paymentDate: DateTimeOffset.Now,  // optional — Required. Date on which the movement is due to take place (cash and/or securities).
+    recordDate: DateTimeOffset.Now,  // optional — Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — Required. Date on which the movement is due to take place (cash and/or securities).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     newInstrument: new NewInstrument(...),  // required
     responseDeadlineDate: DateTimeOffset.Now,  // optional — Date/time that the account servicer has set as the deadline to respond,  with instructions, to an outstanding event. Not required.
     marketDeadlineDate: DateTimeOffset.Now,  // optional — Date/time which the issuer or issuer&#39;s agent has set as the deadline to respond,  with an instruction, to an outstanding offer or privilege. Not required.

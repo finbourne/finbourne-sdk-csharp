@@ -8,9 +8,9 @@ A scrip dividend issued to shareholders.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | Date on which the dividend was announced / declared. |
-| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate. |
+| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **RecordDate** | **DateTimeOffset?** | Optional | Date you have to be the holder of record in order to participate in the tender. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The date the company pays out dividends to shareholders. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **FractionalUnitsCashPrice** | **decimal?** | Optional | The cash price per unit paid in lieu when fractional units can not be distributed. |
 | **FractionalUnitsCashCurrency** | **string** | Optional | The currency of the cash paid in lieu of fractional units. |
 | **FractionalUnitsRoundingConvention** | **string** | Optional | The convention used to round the fractional units entitlement. Defaults to Floor. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding. |
@@ -28,9 +28,9 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ScripDividendEvent(
     announcementDate: DateTimeOffset.Now,  // optional — Date on which the dividend was announced / declared.
-    exDate: DateTimeOffset.Now,  // optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.
+    exDate: DateTimeOffset.Now,  // optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     recordDate: DateTimeOffset.Now,  // optional — Date you have to be the holder of record in order to participate in the tender.
-    paymentDate: DateTimeOffset.Now,  // optional — The date the company pays out dividends to shareholders.
+    paymentDate: DateTimeOffset.Now,  // optional — The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     fractionalUnitsCashPrice: 0.0d,  // optional — The cash price per unit paid in lieu when fractional units can not be distributed.
     fractionalUnitsCashCurrency: "...",  // optional — The currency of the cash paid in lieu of fractional units.
     fractionalUnitsRoundingConvention: "...",  // optional — The convention used to round the fractional units entitlement. Defaults to Floor. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding.

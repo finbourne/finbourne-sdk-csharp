@@ -7,8 +7,8 @@ Definition of a PIK Bond Interest Event  This is an event that describes the pai
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ExDate** | **DateTimeOffset** | Optional | The ex date (entitlement date) of the interest |
-| **PaymentDate** | **DateTimeOffset** | Optional | The date on which the securities are delivered |
+| **ExDate** | **DateTimeOffset** | Optional | The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Currency** | **string** | Required | The currency in which the interest amount is expressed |
 | **CouponPerUnit** | **decimal?** | Optional | The interest amount, in cash terms, per unit of the held bond&#39;s current face |
 | **NewInstrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
@@ -31,8 +31,8 @@ Definition of a PIK Bond Interest Event  This is an event that describes the pai
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new PikBondInterestEvent(
-    exDate: DateTimeOffset.Now,  // optional — The ex date (entitlement date) of the interest
-    paymentDate: DateTimeOffset.Now,  // optional — The date on which the securities are delivered
+    exDate: DateTimeOffset.Now,  // optional — The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency: "...",  // required — The currency in which the interest amount is expressed
     couponPerUnit: 0.0d,  // optional — The interest amount, in cash terms, per unit of the held bond&#39;s current face
     newInstrument: new NewInstrument(...),  // required

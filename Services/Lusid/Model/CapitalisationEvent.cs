@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CapitalisationEvent" /> class.
         /// </summary>
-        /// <param name="effectiveDate">The date the next factor applies (:98A::EFFD). Required..</param>
+        /// <param name="effectiveDate">The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="paymentDate">The payment date (:98A::PAYD). Optional and informational; it may fall before effectiveDate..</param>
         /// <param name="recordDate">The record date (:98A::RDTE). Optional and informational; when supplied it must not fall after  effectiveDate..</param>
         /// <param name="previousFactor">The factor, current principal per unit of nominal, in force before the event (:92A::PRFC). Optional, but  supplied together with nextFactor or not at all; greater than 0 when supplied. An event without the  factors is stored as economically incomplete..</param>
@@ -58,9 +58,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date the next factor applies (:98A::EFFD). Required.
+        /// The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the next factor applies (:98A::EFFD). Required.</value>
+        /// <value>The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "effectiveDate", EmitDefaultValue = false)]
         public DateTimeOffset EffectiveDate { get; set; }
 

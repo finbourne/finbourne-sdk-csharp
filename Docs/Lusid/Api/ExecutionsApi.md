@@ -5,8 +5,8 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeleteExecution**](#deleteexecution) | **DELETE** `/api/api/executions/{scope}/{code}` | [EARLY ACCESS] DeleteExecution: Delete execution |
-| [**GetExecution**](#getexecution) | **GET** `/api/api/executions/{scope}/{code}` | [EARLY ACCESS] GetExecution: Get Execution |
+| [**DeleteExecution**](#deleteexecution) | **DELETE** `/api/api/executions/{scope}/{code}` | DeleteExecution: Delete execution |
+| [**GetExecution**](#getexecution) | **GET** `/api/api/executions/{scope}/{code}` | GetExecution: Get Execution |
 | [**ListExecutions**](#listexecutions) | **GET** `/api/api/executions` | ListExecutions: List Executions |
 | [**UpsertExecutions**](#upsertexecutions) | **POST** `/api/api/executions` | UpsertExecutions: Upsert Execution |
 
@@ -57,7 +57,7 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ExecutionsApi>();
 
 > DeletedEntityResponse DeleteExecution(string scope, string code)
 
-[EARLY ACCESS] DeleteExecution: Delete execution
+DeleteExecution: Delete execution
 
 Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -117,7 +117,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > Execution GetExecution(string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetExecution: Get Execution
+GetExecution: Get Execution
 
 Fetch a Execution that matches the specified identifier
 

@@ -7,7 +7,7 @@ A Bankruptcy (BRUP) event recording the legal status of a company unable to meet
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **EffectiveDate** | **DateTimeOffset** | Optional | Date of the bankruptcy filing or court ruling. |
+| **EffectiveDate** | **DateTimeOffset** | Optional | Date of the bankruptcy filing or court ruling.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **NotificationType** | **string** | Required | Notification type: NEWM (new announcement), REPL (replacement/correction), or CANC (proceedings dismissed). Available values: NEWM, REPL, CANC. |
 | **ClaimFilingDeadline** | **DateTimeOffset?** | Optional | Date by which creditors must file a proof of claim. Optional — null when not applicable.  If provided, overrides EffectiveDate as the settle date of the resulting virtual transactions. |
 | **Narrative** | **string** | Optional | Free-text detail: court, jurisdiction, trustee, plan reference. Optional. |
@@ -30,7 +30,7 @@ A Bankruptcy (BRUP) event recording the legal status of a company unable to meet
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new BankruptcyEvent(
-    effectiveDate: DateTimeOffset.Now,  // optional — Date of the bankruptcy filing or court ruling.
+    effectiveDate: DateTimeOffset.Now,  // optional — Date of the bankruptcy filing or court ruling.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     notificationType: "...",  // required — Notification type: NEWM (new announcement), REPL (replacement/correction), or CANC (proceedings dismissed). Available values: NEWM, REPL, CANC.
     claimFilingDeadline: DateTimeOffset.Now,  // optional — Date by which creditors must file a proof of claim. Optional — null when not applicable.  If provided, overrides EffectiveDate as the settle date of the resulting virtual transactions.
     narrative: "...",  // optional — Free-text detail: court, jurisdiction, trustee, plan reference. Optional.

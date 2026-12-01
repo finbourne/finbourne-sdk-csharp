@@ -7,7 +7,7 @@ The movement of a proportion of a CapitalInterest line's capital balances from o
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Date** | **DateTimeOffset** | Optional | The date the transfer takes effect. |
+| **Date** | **DateTimeOffset** | Optional | The date the transfer takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Direction** | **string** | Required | Which side of the transfer this event books: &#39;Out&#39; on the source line or &#39;In&#39; on the destination line. Available values: Out, In. |
 | **Fraction** | **decimal** | Required | The fraction of the source line being transferred. Must be greater than zero and at most one;  a fraction of one moves the whole line. |
 | **FromLineId** | **string** | Required | The identifier of the line the balances move from. |
@@ -48,7 +48,7 @@ The movement of a proportion of a CapitalInterest line's capital balances from o
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new CapitalInterestTransferEvent(
-    date: DateTimeOffset.Now,  // optional — The date the transfer takes effect.
+    date: DateTimeOffset.Now,  // optional — The date the transfer takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     direction: "...",  // required — Which side of the transfer this event books: &#39;Out&#39; on the source line or &#39;In&#39; on the destination line. Available values: Out, In.
     fraction: 0.0d,  // required — The fraction of the source line being transferred. Must be greater than zero and at most one;  a fraction of one moves the whole line.
     fromLineId: "...",  // required — The identifier of the line the balances move from.

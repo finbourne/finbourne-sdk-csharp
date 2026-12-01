@@ -38,7 +38,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="FacilityDrawEvent" /> class.
         /// </summary>
         /// <param name="facilityId">The code of the facility on the fund that the event relates to. (required).</param>
-        /// <param name="date">The date the draw is made..</param>
+        /// <param name="date">The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="amount">The principal drawn, in the facility currency. Must be positive. (required).</param>
         /// <param name="currency">The currency of the facility, in which the amount is denominated. (required).</param>
         /// <param name="purpose">What the draw funds: a deal identifier or an expense description. Optional..</param>
@@ -71,9 +71,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string FacilityId { get; set; }
 
         /// <summary>
-        /// The date the draw is made.
+        /// The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the draw is made.</value>
+        /// <value>The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "date", EmitDefaultValue = false)]
         public DateTimeOffset Date { get; set; }
 

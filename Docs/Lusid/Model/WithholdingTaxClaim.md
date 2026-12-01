@@ -22,6 +22,7 @@
 | **Outstanding** | **decimal** | Required | The amount still owed, in the claim currency. |
 | **AgeInDays** | **int** | Required | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. |
 | **InstructionIds** | **List&lt;string&gt;** | Required | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. |
+| **CorrectedUpBy** | **decimal?** | Optional | The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes. |
 
 
 ## Usage
@@ -49,7 +50,8 @@ var instance = new WithholdingTaxClaim(
     writtenOff: 0.0d,  // required — The amount written off, in the claim currency.
     outstanding: 0.0d,  // required — The amount still owed, in the claim currency.
     ageInDays: 0,  // required — The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date.
-    instructionIds:   // required — The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
+    instructionIds: ,  // required — The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
+    correctedUpBy: 0.0d  // optional — The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
 );
 ```
 ### Serializing to JSON

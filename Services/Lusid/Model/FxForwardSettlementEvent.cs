@@ -37,13 +37,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="FxForwardSettlementEvent" /> class.
         /// </summary>
-        /// <param name="maturityDate">Maturity date of the forward.</param>
+        /// <param name="maturityDate">Maturity date of the forward  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="domAmountPerUnit">Amount per unit in the DomCcy (domestic currency) (required).</param>
         /// <param name="domCcy">The domestic currency of the forward (required).</param>
         /// <param name="fgnAmountPerUnit">Amount per unit in the FgnCcy (foreign currency) (required).</param>
         /// <param name="fgnCcy">The foreign currency of the forward. (required).</param>
         /// <param name="isNdf">Is this settlement corresponding to a deliverable forward, or an NDF (required).</param>
-        /// <param name="fixingDate">Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings..</param>
+        /// <param name="fixingDate">Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true). For an NDF it must be strictly earlier  than MaturityDate; a FixingDate equal to MaturityDate is rejected.  Date of the FxRate fixings..</param>
         /// <param name="settlementCcy">Optional.  If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency..</param>
         /// <param name="cashFlowPerUnit">Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  CashFlow per unit.  Paid in the SettlementCcy..</param>
         /// <param name="domesticToForeignRate">Domestic currency to foreign currency FX rate.  Not required, only used to override quotes..</param>
@@ -76,9 +76,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// Maturity date of the forward
+        /// Maturity date of the forward  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Maturity date of the forward</value>
+        /// <value>Maturity date of the forward  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "maturityDate", EmitDefaultValue = false)]
         public DateTimeOffset MaturityDate { get; set; }
 
@@ -118,9 +118,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public bool IsNdf { get; set; }
 
         /// <summary>
-        /// Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings.
+        /// Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true). For an NDF it must be strictly earlier  than MaturityDate; a FixingDate equal to MaturityDate is rejected.  Date of the FxRate fixings.
         /// </summary>
-        /// <value>Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings.</value>
+        /// <value>Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true). For an NDF it must be strictly earlier  than MaturityDate; a FixingDate equal to MaturityDate is rejected.  Date of the FxRate fixings.</value>
         [DataMember(Name = "fixingDate", EmitDefaultValue = true)]
         public DateTimeOffset? FixingDate { get; set; }
 

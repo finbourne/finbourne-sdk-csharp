@@ -7,13 +7,13 @@ Settlement for FX Forward, including NDF and deliverable.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **MaturityDate** | **DateTimeOffset** | Optional | Maturity date of the forward |
+| **MaturityDate** | **DateTimeOffset** | Optional | Maturity date of the forward  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **DomAmountPerUnit** | **decimal** | Required | Amount per unit in the DomCcy (domestic currency) |
 | **DomCcy** | **string** | Required | The domestic currency of the forward |
 | **FgnAmountPerUnit** | **decimal** | Required | Amount per unit in the FgnCcy (foreign currency) |
 | **FgnCcy** | **string** | Required | The foreign currency of the forward. |
 | **IsNdf** | **bool** | Required | Is this settlement corresponding to a deliverable forward, or an NDF |
-| **FixingDate** | **DateTimeOffset?** | Optional | Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings. |
+| **FixingDate** | **DateTimeOffset?** | Optional | Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true). For an NDF it must be strictly earlier  than MaturityDate; a FixingDate equal to MaturityDate is rejected.  Date of the FxRate fixings. |
 | **SettlementCcy** | **string** | Optional | Optional.  If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency. |
 | **CashFlowPerUnit** | **decimal?** | Optional | Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  CashFlow per unit.  Paid in the SettlementCcy. |
 | **DomesticToForeignRate** | **decimal?** | Optional | Domestic currency to foreign currency FX rate.  Not required, only used to override quotes. |
@@ -30,13 +30,13 @@ Settlement for FX Forward, including NDF and deliverable.
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new FxForwardSettlementEvent(
-    maturityDate: DateTimeOffset.Now,  // optional — Maturity date of the forward
+    maturityDate: DateTimeOffset.Now,  // optional — Maturity date of the forward  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     domAmountPerUnit: 0.0d,  // required — Amount per unit in the DomCcy (domestic currency)
     domCcy: "...",  // required — The domestic currency of the forward
     fgnAmountPerUnit: 0.0d,  // required — Amount per unit in the FgnCcy (foreign currency)
     fgnCcy: "...",  // required — The foreign currency of the forward.
     isNdf: true,  // required — Is this settlement corresponding to a deliverable forward, or an NDF
-    fixingDate: DateTimeOffset.Now,  // optional — Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings.
+    fixingDate: DateTimeOffset.Now,  // optional — Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true). For an NDF it must be strictly earlier  than MaturityDate; a FixingDate equal to MaturityDate is rejected.  Date of the FxRate fixings.
     settlementCcy: "...",  // optional — Optional.  If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency.
     cashFlowPerUnit: 0.0d,  // optional — Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  CashFlow per unit.  Paid in the SettlementCcy.
     domesticToForeignRate: 0.0d,  // optional — Domestic currency to foreign currency FX rate.  Not required, only used to override quotes.

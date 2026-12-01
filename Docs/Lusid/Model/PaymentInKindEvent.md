@@ -7,8 +7,8 @@ A Payment in Kind (PINK) event recording that a ComplexBond has paid a coupon in
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The payment date of the in-kind coupon this marker records. |
+| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The payment date of the in-kind coupon this marker records.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | Date on which the issuer announced the payment in kind. Optional and informational. |
 | **RecordDate** | **DateTimeOffset?** | Optional | Date on which the holder of record is struck. Optional and informational; when supplied it must fall  on or between ExDate and PaymentDate. |
 | **Currency** | **string** | Optional | Currency of the coupon that was paid in kind. Optional and informational. |
@@ -23,8 +23,8 @@ A Payment in Kind (PINK) event recording that a ComplexBond has paid a coupon in
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new PaymentInKindEvent(
-    exDate: DateTimeOffset.Now,  // optional — The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.
-    paymentDate: DateTimeOffset.Now,  // optional — The payment date of the in-kind coupon this marker records.
+    exDate: DateTimeOffset.Now,  // optional — The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The payment date of the in-kind coupon this marker records.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     announcementDate: DateTimeOffset.Now,  // optional — Date on which the issuer announced the payment in kind. Optional and informational.
     recordDate: DateTimeOffset.Now,  // optional — Date on which the holder of record is struck. Optional and informational; when supplied it must fall  on or between ExDate and PaymentDate.
     currency: "...",  // optional — Currency of the coupon that was paid in kind. Optional and informational.

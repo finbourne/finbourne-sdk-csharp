@@ -40,7 +40,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="closeOutAmount">The amount to be closed out early. Required. Must be strictly positive. (required).</param>
         /// <param name="closeOutCcy">The currency corresponding to the amount to be closed out early. Required. (required).</param>
         /// <param name="closeOutToOtherRate">The rate between close out amount and other amount. Optional. If provided, must be strictly positive..</param>
-        /// <param name="effectiveDate">The date of the event..</param>
+        /// <param name="effectiveDate">The date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="closeOutTolerance">Tolerance for inferring a full close-out. Optional. When set, and the recomputed close-out quantity is  within this tolerance of the holding&#39;s units, the full holding is closed out so the holding nets to zero;  otherwise the recomputed quantity is used. When absent, the recomputed quantity is always used, which may  leave a residual holding.  For example, if the tolerance is set to 0.01 and the calculated value returns 99.99 against a true  sub-holding of 100, the full holding will be closed out and no residual will be produced..</param>
         /// <param name="otherAmount">The other amount to be closed out early. Optional. If provided, must be strictly positive..</param>
         /// <param name="otherCcy">The currency corresponding to the other amount to be closed out early. Optional..</param>
@@ -93,9 +93,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal? CloseOutToOtherRate { get; set; }
 
         /// <summary>
-        /// The date of the event.
+        /// The date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date of the event.</value>
+        /// <value>The date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "effectiveDate", EmitDefaultValue = false)]
         public DateTimeOffset EffectiveDate { get; set; }
 

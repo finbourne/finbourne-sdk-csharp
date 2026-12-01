@@ -38,9 +38,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="IntermediateSecuritiesDistributionEvent" /> class.
         /// </summary>
         /// <param name="announcementDate">Optional.  The date the spin-off is announced..</param>
-        /// <param name="exDate">The first date on which the holder of record has entitled ownership of the new shares..</param>
+        /// <param name="exDate">The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="recordDate">Optional.  Date you have to be the holder of record in order to receive the additional shares..</param>
-        /// <param name="paymentDate">Date on which the distribution of shares takes place..</param>
+        /// <param name="paymentDate">Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="newInstrument">newInstrument (required).</param>
         /// <param name="unitsRatio">unitsRatio (required).</param>
         /// <param name="costFactor">Optional. The fraction of cost that is transferred from the existing shares to the new shares..</param>
@@ -83,9 +83,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public DateTimeOffset? AnnouncementDate { get; set; }
 
         /// <summary>
-        /// The first date on which the holder of record has entitled ownership of the new shares.
+        /// The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The first date on which the holder of record has entitled ownership of the new shares.</value>
+        /// <value>The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "exDate", EmitDefaultValue = false)]
         public DateTimeOffset ExDate { get; set; }
 
@@ -97,9 +97,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public DateTimeOffset? RecordDate { get; set; }
 
         /// <summary>
-        /// Date on which the distribution of shares takes place.
+        /// Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date on which the distribution of shares takes place.</value>
+        /// <value>Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 

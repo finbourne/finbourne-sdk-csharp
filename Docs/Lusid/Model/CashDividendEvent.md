@@ -7,8 +7,8 @@ A cash distribution paid out to shareholders.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **PaymentDate** | **DateTimeOffset** | Optional | The date the company begins distributing the dividend. |
-| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the dividend is not owed to the buying party. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. |
+| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. |
 | **CashElections** | [List&lt;CashElection&gt;](CashElection.md) | Required | Possible elections for this event, each keyed with a unique identifier. |
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | Date on which the dividend is announced by the company. |
 | **RecordDate** | **DateTimeOffset?** | Optional | Date you have to be the holder of record in order to participate in the tender. |
@@ -23,8 +23,8 @@ A cash distribution paid out to shareholders.
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new CashDividendEvent(
-    paymentDate: DateTimeOffset.Now,  // optional — The date the company begins distributing the dividend.
-    exDate: DateTimeOffset.Now,  // optional — The first business day on which the dividend is not owed to the buying party.
+    paymentDate: DateTimeOffset.Now,  // optional — The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
+    exDate: DateTimeOffset.Now,  // optional — The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
     cashElections: new List<CashElection>(),  // required — Possible elections for this event, each keyed with a unique identifier.
     announcementDate: DateTimeOffset.Now,  // optional — Date on which the dividend is announced by the company.
     recordDate: DateTimeOffset.Now,  // optional — Date you have to be the holder of record in order to participate in the tender.

@@ -7,8 +7,8 @@ Interest Payment event (INTR). A cash distribution of interest from a debt issue
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **RecordDate** | **DateTimeOffset** | Optional | The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel). |
-| **PaymentDate** | **DateTimeOffset** | Optional | The date the interest is paid to noteholders. Required. Also the effective date of the event. |
+| **RecordDate** | **DateTimeOffset** | Optional | The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **ResponseDeadline** | **DateTimeOffset?** | Optional | The holder-instruction deadline. Required for MandatoryWithChoices; must be null for Mandatory. |
 | **MarketDeadline** | **DateTimeOffset?** | Optional | The market-organisation deadline. Required for MandatoryWithChoices; must be null for Mandatory. |
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | The date the event was announced by the issuer. Optional. |
@@ -25,8 +25,8 @@ Interest Payment event (INTR). A cash distribution of interest from a debt issue
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new InterestPaymentEvent(
-    recordDate: DateTimeOffset.Now,  // optional — The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).
-    paymentDate: DateTimeOffset.Now,  // optional — The date the interest is paid to noteholders. Required. Also the effective date of the event.
+    recordDate: DateTimeOffset.Now,  // optional — The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     responseDeadline: DateTimeOffset.Now,  // optional — The holder-instruction deadline. Required for MandatoryWithChoices; must be null for Mandatory.
     marketDeadline: DateTimeOffset.Now,  // optional — The market-organisation deadline. Required for MandatoryWithChoices; must be null for Mandatory.
     announcementDate: DateTimeOffset.Now,  // optional — The date the event was announced by the issuer. Optional.

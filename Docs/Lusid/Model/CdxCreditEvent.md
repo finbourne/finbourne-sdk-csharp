@@ -7,7 +7,7 @@ Definition of a credit event for credit default swap index (CDX) instruments.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **EffectiveDate** | **DateTimeOffset** | Optional | The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation. |
+| **EffectiveDate** | **DateTimeOffset** | Optional | The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **AuctionDate** | **DateTimeOffset?** | Optional | The date of the credit event auction - i.e. date on which the defaulted debt is sold via auction, and a recovery rate determined. |
 | **RecoveryRate** | **decimal?** | Optional | The fraction of the defaulted debt that can be recovered. |
 | **ConstituentWeight** | **decimal** | Required | The relative weight of the CDX constituent. |
@@ -24,7 +24,7 @@ Definition of a credit event for credit default swap index (CDX) instruments.
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new CdxCreditEvent(
-    effectiveDate: DateTimeOffset.Now,  // optional — The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.
+    effectiveDate: DateTimeOffset.Now,  // optional — The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     auctionDate: DateTimeOffset.Now,  // optional — The date of the credit event auction - i.e. date on which the defaulted debt is sold via auction, and a recovery rate determined.
     recoveryRate: 0.0d,  // optional — The fraction of the defaulted debt that can be recovered.
     constituentWeight: 0.0d,  // required — The relative weight of the CDX constituent.

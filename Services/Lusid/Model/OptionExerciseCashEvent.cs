@@ -41,11 +41,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="exerciseDate">The exercise date of the option..</param>
         /// <param name="deliveryDate">The delivery date of the option..</param>
         /// <param name="exerciseType">The optionality type of the underlying option. Available values: None, European, Bermudan, American. (required).</param>
-        /// <param name="maturityDate">The maturity date of the option..</param>
+        /// <param name="maturityDate">The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="moneyness">The moneyness of the option. Available values: Unknown, InTheMoney, OutOfTheMoney, AtTheMoney..</param>
-        /// <param name="optionExerciseElections">Option exercise election for this OptionExercisePhysicalEvent..</param>
+        /// <param name="optionExerciseElections">Option exercise election for this OptionExercisePhysicalEvent. (required).</param>
         /// <param name="optionType">Type of optionality that is present. Available values: None, Call, Put. (required).</param>
-        /// <param name="startDate">The start date of the option..</param>
+        /// <param name="startDate">The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="strikeCurrency">The strike currency of the equity option. (required).</param>
         /// <param name="strikePerUnit">The strike of the equity option times the number of shares to exchange if exercised. (required).</param>
         /// <param name="underlyingValuePerUnit">The underlying price times the number of shares to exchange if exercised..</param>
@@ -58,6 +58,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("exerciseType is a required property for OptionExerciseCashEvent and cannot be null");
             }
             this.ExerciseType = exerciseType;
+            // to ensure "optionExerciseElections" is required (not null)
+            if (optionExerciseElections == null)
+            {
+                throw new ArgumentNullException("optionExerciseElections is a required property for OptionExerciseCashEvent and cannot be null");
+            }
+            this.OptionExerciseElections = optionExerciseElections;
             // to ensure "optionType" is required (not null)
             if (optionType == null)
             {
@@ -77,7 +83,6 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.DeliveryDate = deliveryDate;
             this.MaturityDate = maturityDate;
             this.Moneyness = moneyness;
-            this.OptionExerciseElections = optionExerciseElections;
             this.StartDate = startDate;
             this.UnderlyingValuePerUnit = underlyingValuePerUnit;
         }
@@ -111,9 +116,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string ExerciseType { get; set; }
 
         /// <summary>
-        /// The maturity date of the option.
+        /// The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The maturity date of the option.</value>
+        /// <value>The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "maturityDate", EmitDefaultValue = false)]
         public DateTimeOffset MaturityDate { get; set; }
 
@@ -128,7 +133,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Option exercise election for this OptionExercisePhysicalEvent.
         /// </summary>
         /// <value>Option exercise election for this OptionExercisePhysicalEvent.</value>
-        [DataMember(Name = "optionExerciseElections", EmitDefaultValue = true)]
+        [DataMember(Name = "optionExerciseElections", IsRequired = true, EmitDefaultValue = true)]
         public List<OptionExerciseElection> OptionExerciseElections { get; set; }
 
         /// <summary>
@@ -139,9 +144,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string OptionType { get; set; }
 
         /// <summary>
-        /// The start date of the option.
+        /// The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The start date of the option.</value>
+        /// <value>The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "startDate", EmitDefaultValue = false)]
         public DateTimeOffset StartDate { get; set; }
 

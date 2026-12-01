@@ -35,19 +35,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CorporateActionTransitionComponent" /> class.
         /// </summary>
-        /// <param name="instrumentScope">The scope in which the instrument lies. (required).</param>
+        /// <param name="instrumentScope">The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument..</param>
         /// <param name="instrumentIdentifiers">Unique instrument identifiers (required).</param>
         /// <param name="instrumentUid">LUSID&#39;s internal unique instrument identifier, resolved from the instrument identifiers (required).</param>
         /// <param name="unitsFactor">The factor to scale units by (required).</param>
         /// <param name="costFactor">The factor to scale cost by (required).</param>
         public CorporateActionTransitionComponent(string instrumentScope = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string instrumentUid = default(string), decimal unitsFactor = default(decimal), decimal costFactor = default(decimal))
         {
-            // to ensure "instrumentScope" is required (not null)
-            if (instrumentScope == null)
-            {
-                throw new ArgumentNullException("instrumentScope is a required property for CorporateActionTransitionComponent and cannot be null");
-            }
-            this.InstrumentScope = instrumentScope;
             // to ensure "instrumentIdentifiers" is required (not null)
             if (instrumentIdentifiers == null)
             {
@@ -62,13 +56,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.InstrumentUid = instrumentUid;
             this.UnitsFactor = unitsFactor;
             this.CostFactor = costFactor;
+            this.InstrumentScope = instrumentScope;
         }
 
         /// <summary>
-        /// The scope in which the instrument lies.
+        /// The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument.
         /// </summary>
-        /// <value>The scope in which the instrument lies.</value>
-        [DataMember(Name = "instrumentScope", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument.</value>
+        [DataMember(Name = "instrumentScope", EmitDefaultValue = true)]
         public string InstrumentScope { get; set; }
 
         /// <summary>

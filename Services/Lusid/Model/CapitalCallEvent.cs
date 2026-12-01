@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CapitalCallEvent" /> class.
         /// </summary>
-        /// <param name="date">The date the capital call takes effect..</param>
+        /// <param name="date">The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="amount">The total amount of committed capital called. Must be positive. When slot amounts are  supplied they must sum to this total. (required).</param>
         /// <param name="investmentAmount">The part of the call that funds investments. Optional slot; must not be negative..</param>
         /// <param name="managementFeeAmount">The part of the call that pays management fees. Optional slot; must not be negative..</param>
@@ -72,9 +72,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date the capital call takes effect.
+        /// The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the capital call takes effect.</value>
+        /// <value>The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "date", EmitDefaultValue = false)]
         public DateTimeOffset Date { get; set; }
 

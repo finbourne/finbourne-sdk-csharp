@@ -8,9 +8,9 @@ IntermediateSecuritiesDistribution event (RHDI), representing the distribution o
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | Optional.  The date the spin-off is announced. |
-| **ExDate** | **DateTimeOffset** | Optional | The first date on which the holder of record has entitled ownership of the new shares. |
+| **ExDate** | **DateTimeOffset** | Optional | The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **RecordDate** | **DateTimeOffset?** | Optional | Optional.  Date you have to be the holder of record in order to receive the additional shares. |
-| **PaymentDate** | **DateTimeOffset** | Optional | Date on which the distribution of shares takes place. |
+| **PaymentDate** | **DateTimeOffset** | Optional | Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **NewInstrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
 | **UnitsRatio** | [UnitsRatio](UnitsRatio.md) | Required | *No description available.* |
 | **CostFactor** | **decimal?** | Optional | Optional. The fraction of cost that is transferred from the existing shares to the new shares. |
@@ -30,9 +30,9 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new IntermediateSecuritiesDistributionEvent(
     announcementDate: DateTimeOffset.Now,  // optional — Optional.  The date the spin-off is announced.
-    exDate: DateTimeOffset.Now,  // optional — The first date on which the holder of record has entitled ownership of the new shares.
+    exDate: DateTimeOffset.Now,  // optional — The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     recordDate: DateTimeOffset.Now,  // optional — Optional.  Date you have to be the holder of record in order to receive the additional shares.
-    paymentDate: DateTimeOffset.Now,  // optional — Date on which the distribution of shares takes place.
+    paymentDate: DateTimeOffset.Now,  // optional — Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     newInstrument: new NewInstrument(...),  // required
     unitsRatio: new UnitsRatio(...),  // required
     costFactor: 0.0d,  // optional — Optional. The fraction of cost that is transferred from the existing shares to the new shares.

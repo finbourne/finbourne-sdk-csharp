@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CommodityForwardCashSettlementEvent" /> class.
         /// </summary>
-        /// <param name="maturityDate">The single settlement / maturity date of the forward. Required..</param>
+        /// <param name="maturityDate">The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="domCcy">Settlement currency of the forward. Required. (required).</param>
         /// <param name="cashFlowPerUnit">The pre-netted settlement amount per unit (current forward price minus strike), supplied  externally via the quote store, after the instrument price scale factor. Optional — absent until the  settlement price has been loaded.  Negative when the position is out of the money..</param>
         /// <param name="cashFlowAmount">The realised cash amount, calculated as CashFlowPerUnit multiplied by the eligible balance.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Carries the sign of CashFlowPerUnit..</param>
@@ -59,9 +59,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The single settlement / maturity date of the forward. Required.
+        /// The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The single settlement / maturity date of the forward. Required.</value>
+        /// <value>The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "maturityDate", EmitDefaultValue = false)]
         public DateTimeOffset MaturityDate { get; set; }
 

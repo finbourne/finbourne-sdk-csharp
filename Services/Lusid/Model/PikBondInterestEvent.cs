@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PikBondInterestEvent" /> class.
         /// </summary>
-        /// <param name="exDate">The ex date (entitlement date) of the interest.</param>
-        /// <param name="paymentDate">The date on which the securities are delivered.</param>
+        /// <param name="exDate">The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="paymentDate">The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="currency">The currency in which the interest amount is expressed (required).</param>
         /// <param name="couponPerUnit">The interest amount, in cash terms, per unit of the held bond&#39;s current face.</param>
         /// <param name="newInstrument">newInstrument (required).</param>
@@ -80,16 +80,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The ex date (entitlement date) of the interest
+        /// The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The ex date (entitlement date) of the interest</value>
+        /// <value>The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "exDate", EmitDefaultValue = false)]
         public DateTimeOffset ExDate { get; set; }
 
         /// <summary>
-        /// The date on which the securities are delivered
+        /// The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date on which the securities are delivered</value>
+        /// <value>The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 

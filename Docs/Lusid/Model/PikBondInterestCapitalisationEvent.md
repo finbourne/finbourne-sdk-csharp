@@ -7,8 +7,8 @@ Definition of a PIK Bond Interest Capitalisation Event  This is an event that de
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ExDate** | **DateTimeOffset** | Optional | The ex date (entitlement date) of the coupon |
-| **PaymentDate** | **DateTimeOffset** | Optional | The payment date of the coupon |
+| **ExDate** | **DateTimeOffset** | Optional | The ex date (entitlement date) of the coupon  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The payment date of the coupon  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Currency** | **string** | Required | The currency in which the coupon is denominated |
 | **CouponPerUnit** | **decimal?** | Optional | The capitalised coupon amount per unit of the held bond&#39;s current face. Never rounded. |
 | **FaceRoundingConvention** | **string** | Optional | How the face credited to a holding is rounded once CouponPerUnit has been scaled by the holding&#39;s  current face. Defaults to null, which leaves it unrounded. Carried from the bond&#39;s PikSchedule; the  per-unit coupon itself is never rounded. BuyUp is one of the available values but is rejected for  this event: a capitalisation has no cash leg to fund the next whole unit from. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding. |
@@ -24,8 +24,8 @@ Definition of a PIK Bond Interest Capitalisation Event  This is an event that de
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new PikBondInterestCapitalisationEvent(
-    exDate: DateTimeOffset.Now,  // optional — The ex date (entitlement date) of the coupon
-    paymentDate: DateTimeOffset.Now,  // optional — The payment date of the coupon
+    exDate: DateTimeOffset.Now,  // optional — The ex date (entitlement date) of the coupon  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The payment date of the coupon  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency: "...",  // required — The currency in which the coupon is denominated
     couponPerUnit: 0.0d,  // optional — The capitalised coupon amount per unit of the held bond&#39;s current face. Never rounded.
     faceRoundingConvention: "...",  // optional — How the face credited to a holding is rounded once CouponPerUnit has been scaled by the holding&#39;s  current face. Defaults to null, which leaves it unrounded. Carried from the bond&#39;s PikSchedule; the  per-unit coupon itself is never rounded. BuyUp is one of the available values but is rejected for  this event: a capitalisation has no cash leg to fund the next whole unit from. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding.

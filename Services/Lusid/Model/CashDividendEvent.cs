@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CashDividendEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">The date the company begins distributing the dividend..</param>
-        /// <param name="exDate">The first business day on which the dividend is not owed to the buying party..</param>
+        /// <param name="paymentDate">The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request..</param>
+        /// <param name="exDate">The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request..</param>
         /// <param name="cashElections">Possible elections for this event, each keyed with a unique identifier. (required).</param>
         /// <param name="announcementDate">Date on which the dividend is announced by the company..</param>
         /// <param name="recordDate">Date you have to be the holder of record in order to participate in the tender..</param>
@@ -59,16 +59,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date the company begins distributing the dividend.
+        /// The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
         /// </summary>
-        /// <value>The date the company begins distributing the dividend.</value>
+        /// <value>The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
-        /// The first business day on which the dividend is not owed to the buying party.
+        /// The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
         /// </summary>
-        /// <value>The first business day on which the dividend is not owed to the buying party.</value>
+        /// <value>The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.</value>
         [DataMember(Name = "exDate", EmitDefaultValue = false)]
         public DateTimeOffset ExDate { get; set; }
 

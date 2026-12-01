@@ -8,8 +8,8 @@ A payment to shareholders that consists of additional shares rather than cash.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | Date on which the dividend was announced / declared. |
-| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The date the company pays out dividends to shareholders. |
+| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **RecordDate** | **DateTimeOffset?** | Optional | Date you have to be the holder of record in order to participate in the tender. |
 | **FractionalUnitsCashPrice** | **decimal?** | Optional | The cash price paid in lieu of fractionalUnits. |
 | **FractionalUnitsCashCurrency** | **string** | Optional | The currency of the cash paid in lieu of fractionalUnits. |
@@ -28,8 +28,8 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new StockDividendEvent(
     announcementDate: DateTimeOffset.Now,  // optional — Date on which the dividend was announced / declared.
-    exDate: DateTimeOffset.Now,  // optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.
-    paymentDate: DateTimeOffset.Now,  // optional — The date the company pays out dividends to shareholders.
+    exDate: DateTimeOffset.Now,  // optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     recordDate: DateTimeOffset.Now,  // optional — Date you have to be the holder of record in order to participate in the tender.
     fractionalUnitsCashPrice: 0.0d,  // optional — The cash price paid in lieu of fractionalUnits.
     fractionalUnitsCashCurrency: "...",  // optional — The currency of the cash paid in lieu of fractionalUnits.

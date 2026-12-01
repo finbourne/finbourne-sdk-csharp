@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BankruptcyEvent" /> class.
         /// </summary>
-        /// <param name="effectiveDate">Date of the bankruptcy filing or court ruling..</param>
+        /// <param name="effectiveDate">Date of the bankruptcy filing or court ruling.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="notificationType">Notification type: NEWM (new announcement), REPL (replacement/correction), or CANC (proceedings dismissed). Available values: NEWM, REPL, CANC. (required).</param>
         /// <param name="claimFilingDeadline">Date by which creditors must file a proof of claim. Optional — null when not applicable.  If provided, overrides EffectiveDate as the settle date of the resulting virtual transactions..</param>
         /// <param name="narrative">Free-text detail: court, jurisdiction, trustee, plan reference. Optional..</param>
@@ -73,9 +73,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// Date of the bankruptcy filing or court ruling.
+        /// Date of the bankruptcy filing or court ruling.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date of the bankruptcy filing or court ruling.</value>
+        /// <value>Date of the bankruptcy filing or court ruling.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "effectiveDate", EmitDefaultValue = false)]
         public DateTimeOffset EffectiveDate { get; set; }
 

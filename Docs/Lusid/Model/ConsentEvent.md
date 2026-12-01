@@ -8,9 +8,9 @@ A consent solicitation (CONS) or a bondholder meeting's fee (BMET): voluntary wh
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **ConsentType** | **string** | Optional | The type of consent solicitation. Optional; omitting it records Unknown.                Supported string (enumeration) values are: [ChangeInTerms, DueAndPayable, Unknown]. Available values: ChangeInTerms, DueAndPayable, Unknown. |
-| **RecordDate** | **DateTimeOffset** | Optional | The entitlement determination date. |
-| **ResponseDeadline** | **DateTimeOffset** | Optional | The last date to submit instructions. |
-| **MarketDeadline** | **DateTimeOffset** | Optional | The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline. |
+| **RecordDate** | **DateTimeOffset** | Optional | The entitlement determination date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **ResponseDeadline** | **DateTimeOffset** | Optional | The last date to submit instructions.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **MarketDeadline** | **DateTimeOffset** | Optional | The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **EarlyResponseDeadline** | **DateTimeOffset?** | Optional | Deadline for instructions that qualify for an early fee. Optional. When set, must be earlier than ResponseDeadline. Must be null on a Mandatory event. |
 | **PaymentDate** | **DateTimeOffset?** | Optional | Date on which the fee is paid. Required when a CashOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null. |
 | **CashOfferElections** | [List&lt;CashOfferElection&gt;](CashOfferElection.md) | Optional | Options that pay a cash fee to the holder who chooses them, whatever the vote: for example a fee for voting against, for a split vote or for an ineligible-holder confirmation. Keys are free-form and unique across all election lists. The price is quoted per 1,000 of face for bonds (the current notional at the record date: amortised face for a ComplexBond, inflation-adjusted face for an InflationLinkedBond) and per unit for equities and simple instruments. On a Mandatory event, exactly one, both default and chosen. |
@@ -30,9 +30,9 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ConsentEvent(
     consentType: "...",  // optional — The type of consent solicitation. Optional; omitting it records Unknown.                Supported string (enumeration) values are: [ChangeInTerms, DueAndPayable, Unknown]. Available values: ChangeInTerms, DueAndPayable, Unknown.
-    recordDate: DateTimeOffset.Now,  // optional — The entitlement determination date.
-    responseDeadline: DateTimeOffset.Now,  // optional — The last date to submit instructions.
-    marketDeadline: DateTimeOffset.Now,  // optional — The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.
+    recordDate: DateTimeOffset.Now,  // optional — The entitlement determination date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    responseDeadline: DateTimeOffset.Now,  // optional — The last date to submit instructions.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    marketDeadline: DateTimeOffset.Now,  // optional — The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     earlyResponseDeadline: DateTimeOffset.Now,  // optional — Deadline for instructions that qualify for an early fee. Optional. When set, must be earlier than ResponseDeadline. Must be null on a Mandatory event.
     paymentDate: DateTimeOffset.Now,  // optional — Date on which the fee is paid. Required when a CashOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null.
     cashOfferElections: new List<CashOfferElection>(),  // optional — Options that pay a cash fee to the holder who chooses them, whatever the vote: for example a fee for voting against, for a split vote or for an ineligible-holder confirmation. Keys are free-form and unique across all election lists. The price is quoted per 1,000 of face for bonds (the current notional at the record date: amortised face for a ComplexBond, inflation-adjusted face for an InflationLinkedBond) and per unit for equities and simple instruments. On a Mandatory event, exactly one, both default and chosen.

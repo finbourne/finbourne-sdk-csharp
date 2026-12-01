@@ -6,19 +6,19 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**BookTransactions**](#booktransactions) | **POST** `/api/api/ordermanagement/booktransactions` | BookTransactions: Books transactions using specific allocations as a source. |
-| [**CancelOrders**](#cancelorders) | **POST** `/api/api/ordermanagement/cancelorders` | [EARLY ACCESS] CancelOrders: Cancel existing orders |
-| [**CancelOrdersAndMoveRemaining**](#cancelordersandmoveremaining) | **POST** `/api/api/ordermanagement/cancelordersandmoveremaining` | [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks |
-| [**CancelPlacements**](#cancelplacements) | **POST** `/api/api/ordermanagement/$cancelplacements` | [EARLY ACCESS] CancelPlacements: Cancel existing placements |
+| [**CancelOrders**](#cancelorders) | **POST** `/api/api/ordermanagement/cancelorders` | CancelOrders: Cancel existing orders |
+| [**CancelOrdersAndMoveRemaining**](#cancelordersandmoveremaining) | **POST** `/api/api/ordermanagement/cancelordersandmoveremaining` | CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks |
+| [**CancelPlacements**](#cancelplacements) | **POST** `/api/api/ordermanagement/$cancelplacements` | CancelPlacements: Cancel existing placements |
 | [**CreateOrders**](#createorders) | **POST** `/api/api/ordermanagement/createorders` | CreateOrders: Create Orders and create/update Block |
 | [**GetOrderHistory**](#getorderhistory) | **GET** `/api/api/ordermanagement/order/{scope}/{code}/$history` | GetOrderHistory: Get the history of an order and related entity changes |
-| [**MoveOrders**](#moveorders) | **POST** `/api/api/ordermanagement/moveorders` | [EARLY ACCESS] MoveOrders: Move orders to new or existing block |
-| [**PlaceBlocks**](#placeblocks) | **POST** `/api/api/ordermanagement/placeblocks` | [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests. |
+| [**MoveOrders**](#moveorders) | **POST** `/api/api/ordermanagement/moveorders` | MoveOrders: Move orders to new or existing block |
+| [**PlaceBlocks**](#placeblocks) | **POST** `/api/api/ordermanagement/placeblocks` | PlaceBlocks: Places blocks for a given list of placement requests. |
 | [**PreviewBlocks**](#previewblocks) | **POST** `/api/api/ordermanagement/$previewblocks` | PreviewBlocks: Preview the blocks a set of orders would form |
 | [**RunAllocationService**](#runallocationservice) | **POST** `/api/api/ordermanagement/allocate` | RunAllocationService: Runs the Allocation Service |
 | [**RunAllocationServiceWithWeights**](#runallocationservicewithweights) | **POST** `/api/api/ordermanagement/allocate/weighted` | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights |
 | [**SweepBlocks**](#sweepblocks) | **POST** `/api/api/ordermanagement/sweepblocks` | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful. |
-| [**UpdateOrders**](#updateorders) | **POST** `/api/api/ordermanagement/updateorders` | [EARLY ACCESS] UpdateOrders: Update existing orders |
-| [**UpdatePlacements**](#updateplacements) | **POST** `/api/api/ordermanagement/$updateplacements` | [EARLY ACCESS] UpdatePlacements: Update existing placements |
+| [**UpdateOrders**](#updateorders) | **POST** `/api/api/ordermanagement/updateorders` | UpdateOrders: Update existing orders |
+| [**UpdatePlacements**](#updateplacements) | **POST** `/api/api/ordermanagement/$updateplacements` | UpdatePlacements: Update existing placements |
 
 ### Example
 
@@ -129,7 +129,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > CancelOrdersResponse CancelOrders(Dictionary<string, ResourceId> requestBody)
 
-[EARLY ACCESS] CancelOrders: Cancel existing orders
+CancelOrders: Cancel existing orders
 
 The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -187,7 +187,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > CancelOrdersAndMoveRemainingResponse CancelOrdersAndMoveRemaining(Dictionary<string, CancelOrdersAndMoveRemainingRequest> requestBody)
 
-[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
 
 Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
 
@@ -245,7 +245,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > CancelPlacementsResponse CancelPlacements(Dictionary<string, ResourceId> requestBody)
 
-[EARLY ACCESS] CancelPlacements: Cancel existing placements
+CancelPlacements: Cancel existing placements
 
 The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -424,7 +424,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > ResourceListOfMovedOrderToDifferentBlockResponse MoveOrders(MoveOrdersToDifferentBlocksRequest moveOrdersToDifferentBlocksRequest)
 
-[EARLY ACCESS] MoveOrders: Move orders to new or existing block
+MoveOrders: Move orders to new or existing block
 
 Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
 
@@ -482,7 +482,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > ResourceListOfPlacement PlaceBlocks(PlaceBlocksRequest? placeBlocksRequest = null)
 
-[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+PlaceBlocks: Places blocks for a given list of placement requests.
 
 The referenced block's existence will be verified.
 
@@ -784,7 +784,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > UpdateOrdersResponse UpdateOrders(Dictionary<string, OrderUpdateRequest> requestBody)
 
-[EARLY ACCESS] UpdateOrders: Update existing orders
+UpdateOrders: Update existing orders
 
 The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -842,7 +842,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > UpdatePlacementsResponse UpdatePlacements(Dictionary<string, PlacementUpdateRequest> requestBody)
 
-[EARLY ACCESS] UpdatePlacements: Update existing placements
+UpdatePlacements: Update existing placements
 
 The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 

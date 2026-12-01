@@ -36,11 +36,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="TransactionTypeCalculation" /> class.
         /// </summary>
         /// <param name="type">The type of calculation to perform (required).</param>
-        /// <param name="side">The side to which the calculation is applied.</param>
+        /// <param name="side">The side to which the calculation is applied. For a PriceComponents calculation, the optional gross side: the residual is that side&#39;s amount less the total of the price components. Omit it when the type has no residual, such as a distribution..</param>
         /// <param name="formula">The formula used to derive the total consideration amount when it is not provided on the transaction.</param>
         /// <param name="transactionFeeId">transactionFeeId.</param>
         /// <param name="transactionFeeCapitalisation">transactionFeeCapitalisation.</param>
-        public TransactionTypeCalculation(string type = default(string), string side = default(string), string formula = default(string), ResourceId transactionFeeId = default(ResourceId), TransactionFeeCapitalisation transactionFeeCapitalisation = default(TransactionFeeCapitalisation))
+        /// <param name="units">The units the per-unit price component rates are multiplied by. Only valid on PriceComponents calculations. Available values: Transaction (the transaction&#39;s units, the default) or UnitsInIssue (the share class&#39;s units in issue at the valuation point). Available values: Transaction, UnitsInIssue..</param>
+        public TransactionTypeCalculation(string type = default(string), string side = default(string), string formula = default(string), ResourceId transactionFeeId = default(ResourceId), TransactionFeeCapitalisation transactionFeeCapitalisation = default(TransactionFeeCapitalisation), string units = default(string))
         {
             // to ensure "type" is required (not null)
             if (type == null)
@@ -52,6 +53,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Formula = formula;
             this.TransactionFeeId = transactionFeeId;
             this.TransactionFeeCapitalisation = transactionFeeCapitalisation;
+            this.Units = units;
         }
 
         /// <summary>
@@ -62,9 +64,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string Type { get; set; }
 
         /// <summary>
-        /// The side to which the calculation is applied
+        /// The side to which the calculation is applied. For a PriceComponents calculation, the optional gross side: the residual is that side&#39;s amount less the total of the price components. Omit it when the type has no residual, such as a distribution.
         /// </summary>
-        /// <value>The side to which the calculation is applied</value>
+        /// <value>The side to which the calculation is applied. For a PriceComponents calculation, the optional gross side: the residual is that side&#39;s amount less the total of the price components. Omit it when the type has no residual, such as a distribution.</value>
         [DataMember(Name = "side", EmitDefaultValue = true)]
         public string Side { get; set; }
 
@@ -88,6 +90,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public TransactionFeeCapitalisation TransactionFeeCapitalisation { get; set; }
 
         /// <summary>
+        /// The units the per-unit price component rates are multiplied by. Only valid on PriceComponents calculations. Available values: Transaction (the transaction&#39;s units, the default) or UnitsInIssue (the share class&#39;s units in issue at the valuation point). Available values: Transaction, UnitsInIssue.
+        /// </summary>
+        /// <value>The units the per-unit price component rates are multiplied by. Only valid on PriceComponents calculations. Available values: Transaction (the transaction&#39;s units, the default) or UnitsInIssue (the share class&#39;s units in issue at the valuation point). Available values: Transaction, UnitsInIssue.</value>
+        [DataMember(Name = "units", EmitDefaultValue = true)]
+        public string Units { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -100,6 +109,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Formula: ").Append(Formula).Append("\n");
             sb.Append("  TransactionFeeId: ").Append(TransactionFeeId).Append("\n");
             sb.Append("  TransactionFeeCapitalisation: ").Append(TransactionFeeCapitalisation).Append("\n");
+            sb.Append("  Units: ").Append(Units).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -159,6 +169,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.TransactionFeeCapitalisation == input.TransactionFeeCapitalisation ||
                     (this.TransactionFeeCapitalisation != null &&
                     this.TransactionFeeCapitalisation.Equals(input.TransactionFeeCapitalisation))
+                ) && 
+                (
+                    this.Units == input.Units ||
+                    (this.Units != null &&
+                    this.Units.Equals(input.Units))
                 );
         }
 
@@ -190,6 +205,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.TransactionFeeCapitalisation != null)
                 {
                     hashCode = (hashCode * 59) + this.TransactionFeeCapitalisation.GetHashCode();
+                }
+                if (this.Units != null)
+                {
+                    hashCode = (hashCode * 59) + this.Units.GetHashCode();
                 }
                 return hashCode;
             }

@@ -7,7 +7,7 @@ Indicates when an issuer has defaulted on an obligation due to technical default
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **EffectiveDate** | **DateTimeOffset** | Optional | The date the bond default occurred. |
+| **EffectiveDate** | **DateTimeOffset** | Optional | The date the bond default occurred.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **DefaultReason** | **string** | Optional | Why the issuer defaulted, in the client&#39;s own words. Free text, with no effect on any calculation.  This field is optional. |
 | **SuppressionDetails** | [BondDefaultSuppressionDetails](BondDefaultSuppressionDetails.md) | Optional | *No description available.* |
 | **SuppressionDetailsSpecified** | **bool?** | Optional | Whether SuppressionDetails was supplied at all, which an absent section and an empty one cannot  otherwise be told apart by when the percentages are read as separate columns. An absent section  suppresses coupons and principal outright; an empty one suppresses nothing.  Setting this to false while also supplying a percentage is contradictory. The percentages win and  the section is treated as present, because honouring the false would silently discard values the  caller explicitly sent. |
@@ -22,7 +22,7 @@ Indicates when an issuer has defaulted on an obligation due to technical default
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new BondDefaultEvent(
-    effectiveDate: DateTimeOffset.Now,  // optional — The date the bond default occurred.
+    effectiveDate: DateTimeOffset.Now,  // optional — The date the bond default occurred.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     defaultReason: "...",  // optional — Why the issuer defaulted, in the client&#39;s own words. Free text, with no effect on any calculation.  This field is optional.
     suppressionDetails: new BondDefaultSuppressionDetails(...),  // optional
     suppressionDetailsSpecified: true,  // optional — Whether SuppressionDetails was supplied at all, which an absent section and an empty one cannot  otherwise be told apart by when the percentages are read as separate columns. An absent section  suppresses coupons and principal outright; an empty one suppresses nothing.  Setting this to false while also supplying a percentage is contradictory. The percentages win and  the section is treated as present, because honouring the false would silently discard values the  caller explicitly sent.

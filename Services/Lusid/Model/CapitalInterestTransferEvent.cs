@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CapitalInterestTransferEvent" /> class.
         /// </summary>
-        /// <param name="date">The date the transfer takes effect..</param>
+        /// <param name="date">The date the transfer takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="direction">Which side of the transfer this event books: &#39;Out&#39; on the source line or &#39;In&#39; on the destination line. Available values: Out, In. (required).</param>
         /// <param name="fraction">The fraction of the source line being transferred. Must be greater than zero and at most one;  a fraction of one moves the whole line. (required).</param>
         /// <param name="fromLineId">The identifier of the line the balances move from. (required).</param>
@@ -119,9 +119,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date the transfer takes effect.
+        /// The date the transfer takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the transfer takes effect.</value>
+        /// <value>The date the transfer takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "date", EmitDefaultValue = false)]
         public DateTimeOffset Date { get; set; }
 

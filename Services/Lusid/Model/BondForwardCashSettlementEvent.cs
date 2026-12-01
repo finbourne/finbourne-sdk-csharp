@@ -39,7 +39,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// </summary>
         /// <param name="agreedCleanPrice">The agreed price, percent of par, carried from the definition. (required).</param>
         /// <param name="contractSize">Face amount per unit, carried from the definition. It scales the payoff, so it is rejected where it  differs from the instrument&#39;s own value. (required).</param>
-        /// <param name="maturityDate">The forward&#39;s contractual settlement date, on which the price difference fixes..</param>
+        /// <param name="maturityDate">The forward&#39;s contractual settlement date, on which the price difference fixes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="referencePrice">The underlying&#39;s clean price, percent of par, at the settlement date. Null resolves from the  underlying&#39;s quote; a supplied value wins and the quote is not consulted..</param>
         /// <param name="settlementAmountPerUnit">Output only: the net settlement per unit, computed from the reference price, the agreed price and  the contract size. A supplied value is overwritten. Negative is valid and means the holder pays..</param>
         /// <param name="settlementCurrency">Currency the net amount settles in, being the forward&#39;s domestic currency. (required).</param>
@@ -77,9 +77,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal ContractSize { get; set; }
 
         /// <summary>
-        /// The forward&#39;s contractual settlement date, on which the price difference fixes.
+        /// The forward&#39;s contractual settlement date, on which the price difference fixes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The forward&#39;s contractual settlement date, on which the price difference fixes.</value>
+        /// <value>The forward&#39;s contractual settlement date, on which the price difference fixes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "maturityDate", EmitDefaultValue = false)]
         public DateTimeOffset MaturityDate { get; set; }
 

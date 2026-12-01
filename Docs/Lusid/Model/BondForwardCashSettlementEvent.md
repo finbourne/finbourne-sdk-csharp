@@ -9,7 +9,7 @@ Cash settlement of a BondForward at its settlement date:  the forward closes aga
 |------|------|----------|-------------|
 | **AgreedCleanPrice** | **decimal** | Required | The agreed price, percent of par, carried from the definition. |
 | **ContractSize** | **decimal** | Required | Face amount per unit, carried from the definition. It scales the payoff, so it is rejected where it  differs from the instrument&#39;s own value. |
-| **MaturityDate** | **DateTimeOffset** | Optional | The forward&#39;s contractual settlement date, on which the price difference fixes. |
+| **MaturityDate** | **DateTimeOffset** | Optional | The forward&#39;s contractual settlement date, on which the price difference fixes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **ReferencePrice** | **decimal?** | Optional | The underlying&#39;s clean price, percent of par, at the settlement date. Null resolves from the  underlying&#39;s quote; a supplied value wins and the quote is not consulted. |
 | **SettlementAmountPerUnit** | **decimal?** | Optional | Output only: the net settlement per unit, computed from the reference price, the agreed price and  the contract size. A supplied value is overwritten. Negative is valid and means the holder pays. |
 | **SettlementCurrency** | **string** | Required | Currency the net amount settles in, being the forward&#39;s domestic currency. |
@@ -27,7 +27,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new BondForwardCashSettlementEvent(
     agreedCleanPrice: 0.0d,  // required — The agreed price, percent of par, carried from the definition.
     contractSize: 0.0d,  // required — Face amount per unit, carried from the definition. It scales the payoff, so it is rejected where it  differs from the instrument&#39;s own value.
-    maturityDate: DateTimeOffset.Now,  // optional — The forward&#39;s contractual settlement date, on which the price difference fixes.
+    maturityDate: DateTimeOffset.Now,  // optional — The forward&#39;s contractual settlement date, on which the price difference fixes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     referencePrice: 0.0d,  // optional — The underlying&#39;s clean price, percent of par, at the settlement date. Null resolves from the  underlying&#39;s quote; a supplied value wins and the quote is not consulted.
     settlementAmountPerUnit: 0.0d,  // optional — Output only: the net settlement per unit, computed from the reference price, the agreed price and  the contract size. A supplied value is overwritten. Negative is valid and means the holder pays.
     settlementCurrency: "...",  // required — Currency the net amount settles in, being the forward&#39;s domestic currency.

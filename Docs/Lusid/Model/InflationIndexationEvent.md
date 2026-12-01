@@ -8,7 +8,7 @@ The day-on-day change in the indexed face of an inflation-linked bond, as its in
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **Currency** | **string** | Required | The bond&#39;s domestic currency. |
-| **EventDate** | **DateTimeOffset** | Optional | The instant from which the new index ratio applies: the bond&#39;s local midnight on the indexation day. On an  event LUSID generates it is returned in UTC, and the event id names the bond&#39;s local calendar day. An  upserted event may give it with any offset; it is normalised to UTC when stored. |
+| **EventDate** | **DateTimeOffset** | Optional | The instant from which the new index ratio applies: the bond&#39;s local midnight on the indexation day. On an  event LUSID generates it is returned in UTC, and the event id names the bond&#39;s local calendar day. An  upserted event may give it with any offset; it is normalised to UTC when stored.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **IndexRatioAfter** | **decimal** | Required | The bond&#39;s un-floored inflation index ratio on the event date. |
 | **IndexRatioBefore** | **decimal** | Required | The bond&#39;s un-floored inflation index ratio on the day before the event date. |
 | **IndexedFaceChangePerUnit** | **decimal** | Required | The day&#39;s change in indexed face per unit: the un-indexed face per unit multiplied by  (index ratio after minus index ratio before). |
@@ -24,7 +24,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new InflationIndexationEvent(
     currency: "...",  // required — The bond&#39;s domestic currency.
-    eventDate: DateTimeOffset.Now,  // optional — The instant from which the new index ratio applies: the bond&#39;s local midnight on the indexation day. On an  event LUSID generates it is returned in UTC, and the event id names the bond&#39;s local calendar day. An  upserted event may give it with any offset; it is normalised to UTC when stored.
+    eventDate: DateTimeOffset.Now,  // optional — The instant from which the new index ratio applies: the bond&#39;s local midnight on the indexation day. On an  event LUSID generates it is returned in UTC, and the event id names the bond&#39;s local calendar day. An  upserted event may give it with any offset; it is normalised to UTC when stored.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     indexRatioAfter: 0.0d,  // required — The bond&#39;s un-floored inflation index ratio on the event date.
     indexRatioBefore: 0.0d,  // required — The bond&#39;s un-floored inflation index ratio on the day before the event date.
     indexedFaceChangePerUnit: 0.0d,  // required — The day&#39;s change in indexed face per unit: the un-indexed face per unit multiplied by  (index ratio after minus index ratio before).

@@ -7,7 +7,7 @@ The investor's payment against a capital call on a CapitalInterest. Booked separ
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Date** | **DateTimeOffset** | Optional | The date the receipt is paid. |
+| **Date** | **DateTimeOffset** | Optional | The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Amount** | **decimal** | Required | The total amount paid against the call. Must be positive. When slot amounts are supplied they  must sum to this total. |
 | **CallEventId** | **string** | Required | The identifier of the capital call event this receipt pays. |
 | **InvestmentAmount** | **decimal?** | Optional | The part of the receipt that pays the investment slot of the call. Optional slot; must not be negative. |
@@ -32,7 +32,7 @@ The investor's payment against a capital call on a CapitalInterest. Booked separ
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new CapitalCallReceiptEvent(
-    date: DateTimeOffset.Now,  // optional — The date the receipt is paid.
+    date: DateTimeOffset.Now,  // optional — The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     amount: 0.0d,  // required — The total amount paid against the call. Must be positive. When slot amounts are supplied they  must sum to this total.
     callEventId: "...",  // required — The identifier of the capital call event this receipt pays.
     investmentAmount: 0.0d,  // optional — The part of the receipt that pays the investment slot of the call. Optional slot; must not be negative.

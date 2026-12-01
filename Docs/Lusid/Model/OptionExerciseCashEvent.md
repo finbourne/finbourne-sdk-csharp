@@ -11,11 +11,11 @@ Event for cash option exercises.
 | **ExerciseDate** | **DateTimeOffset?** | Optional | The exercise date of the option. |
 | **DeliveryDate** | **DateTimeOffset?** | Optional | The delivery date of the option. |
 | **ExerciseType** | **string** | Required | The optionality type of the underlying option. Available values: None, European, Bermudan, American. |
-| **MaturityDate** | **DateTimeOffset** | Optional | The maturity date of the option. |
+| **MaturityDate** | **DateTimeOffset** | Optional | The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Moneyness** | **string** | Optional | The moneyness of the option. Available values: Unknown, InTheMoney, OutOfTheMoney, AtTheMoney. |
-| **OptionExerciseElections** | [List&lt;OptionExerciseElection&gt;](OptionExerciseElection.md) | Optional | Option exercise election for this OptionExercisePhysicalEvent. |
+| **OptionExerciseElections** | [List&lt;OptionExerciseElection&gt;](OptionExerciseElection.md) | Required | Option exercise election for this OptionExercisePhysicalEvent. |
 | **OptionType** | **string** | Required | Type of optionality that is present. Available values: None, Call, Put. |
-| **StartDate** | **DateTimeOffset** | Optional | The start date of the option. |
+| **StartDate** | **DateTimeOffset** | Optional | The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **StrikeCurrency** | **string** | Required | The strike currency of the equity option. |
 | **StrikePerUnit** | **decimal** | Required | The strike of the equity option times the number of shares to exchange if exercised. |
 | **UnderlyingValuePerUnit** | **decimal?** | Optional | The underlying price times the number of shares to exchange if exercised. |
@@ -34,11 +34,11 @@ var instance = new OptionExerciseCashEvent(
     exerciseDate: DateTimeOffset.Now,  // optional — The exercise date of the option.
     deliveryDate: DateTimeOffset.Now,  // optional — The delivery date of the option.
     exerciseType: "...",  // required — The optionality type of the underlying option. Available values: None, European, Bermudan, American.
-    maturityDate: DateTimeOffset.Now,  // optional — The maturity date of the option.
+    maturityDate: DateTimeOffset.Now,  // optional — The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     moneyness: "...",  // optional — The moneyness of the option. Available values: Unknown, InTheMoney, OutOfTheMoney, AtTheMoney.
-    optionExerciseElections: new List<OptionExerciseElection>(),  // optional — Option exercise election for this OptionExercisePhysicalEvent.
+    optionExerciseElections: new List<OptionExerciseElection>(),  // required — Option exercise election for this OptionExercisePhysicalEvent.
     optionType: "...",  // required — Type of optionality that is present. Available values: None, Call, Put.
-    startDate: DateTimeOffset.Now,  // optional — The start date of the option.
+    startDate: DateTimeOffset.Now,  // optional — The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     strikeCurrency: "...",  // required — The strike currency of the equity option.
     strikePerUnit: 0.0d,  // required — The strike of the equity option times the number of shares to exchange if exercised.
     underlyingValuePerUnit: 0.0d,  // optional — The underlying price times the number of shares to exchange if exercised.

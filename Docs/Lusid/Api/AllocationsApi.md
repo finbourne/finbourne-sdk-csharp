@@ -5,8 +5,8 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeleteAllocation**](#deleteallocation) | **DELETE** `/api/api/allocations/{scope}/{code}` | [EARLY ACCESS] DeleteAllocation: Delete allocation |
-| [**GetAllocation**](#getallocation) | **GET** `/api/api/allocations/{scope}/{code}` | [EARLY ACCESS] GetAllocation: Get Allocation |
+| [**DeleteAllocation**](#deleteallocation) | **DELETE** `/api/api/allocations/{scope}/{code}` | DeleteAllocation: Delete allocation |
+| [**GetAllocation**](#getallocation) | **GET** `/api/api/allocations/{scope}/{code}` | GetAllocation: Get Allocation |
 | [**ListAllocations**](#listallocations) | **GET** `/api/api/allocations` | ListAllocations: List Allocations |
 | [**UpsertAllocations**](#upsertallocations) | **POST** `/api/api/allocations` | UpsertAllocations: Upsert Allocations |
 
@@ -57,7 +57,7 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<AllocationsApi>()
 
 > DeletedEntityResponse DeleteAllocation(string scope, string code)
 
-[EARLY ACCESS] DeleteAllocation: Delete allocation
+DeleteAllocation: Delete allocation
 
 Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -117,7 +117,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > Allocation GetAllocation(string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetAllocation: Get Allocation
+GetAllocation: Get Allocation
 
 Fetch an Allocation matching the provided identifier
 

@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DepositInterestPaymentEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">Date that the interest is due to be paid..</param>
-        /// <param name="exDate">Date that the accrued interest is calculated up until..</param>
+        /// <param name="paymentDate">Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="exDate">Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="currency">Currency of the repayment. (required).</param>
         /// <param name="fraction">Fraction of the accrued interest to be paid, between 0 and 1 inclusive. Defaults to 1 if not set..</param>
         /// <param name="lapseElections">Election for controlling whether the interest is paid. Stored but not yet acted on, so a chosen  lapse election does not stop the payment. Optional; if provided, exactly one..</param>
@@ -59,16 +59,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// Date that the interest is due to be paid.
+        /// Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date that the interest is due to be paid.</value>
+        /// <value>Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
-        /// Date that the accrued interest is calculated up until.
+        /// Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date that the accrued interest is calculated up until.</value>
+        /// <value>Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "exDate", EmitDefaultValue = false)]
         public DateTimeOffset ExDate { get; set; }
 

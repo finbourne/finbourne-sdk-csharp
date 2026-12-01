@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="InterestPaymentEvent" /> class.
         /// </summary>
-        /// <param name="recordDate">The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel)..</param>
-        /// <param name="paymentDate">The date the interest is paid to noteholders. Required. Also the effective date of the event..</param>
+        /// <param name="recordDate">The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="paymentDate">The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="responseDeadline">The holder-instruction deadline. Required for MandatoryWithChoices; must be null for Mandatory..</param>
         /// <param name="marketDeadline">The market-organisation deadline. Required for MandatoryWithChoices; must be null for Mandatory..</param>
         /// <param name="announcementDate">The date the event was announced by the issuer. Optional..</param>
@@ -63,16 +63,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).
+        /// The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).</value>
+        /// <value>The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "recordDate", EmitDefaultValue = false)]
         public DateTimeOffset RecordDate { get; set; }
 
         /// <summary>
-        /// The date the interest is paid to noteholders. Required. Also the effective date of the event.
+        /// The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the interest is paid to noteholders. Required. Also the effective date of the event.</value>
+        /// <value>The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 

@@ -38,8 +38,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="FacilityInterestEvent" /> class.
         /// </summary>
         /// <param name="facilityId">The code of the facility on the fund that the event relates to. (required).</param>
-        /// <param name="periodStart">The first day of the accrual period..</param>
-        /// <param name="date">The last day of the accrual period; the date the interest is booked..</param>
+        /// <param name="periodStart">The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="date">The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="outstanding">The drawn balance the interest accrues on, in the facility currency. Must be positive. (required).</param>
         /// <param name="rate">The annual interest rate of the facility (reference rate plus margin) as a decimal fraction, e.g. 0.06 for 6%. (required).</param>
         /// <param name="dayCountConvention">The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360. (required).</param>
@@ -80,16 +80,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string FacilityId { get; set; }
 
         /// <summary>
-        /// The first day of the accrual period.
+        /// The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The first day of the accrual period.</value>
+        /// <value>The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "periodStart", EmitDefaultValue = false)]
         public DateTimeOffset PeriodStart { get; set; }
 
         /// <summary>
-        /// The last day of the accrual period; the date the interest is booked.
+        /// The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The last day of the accrual period; the date the interest is booked.</value>
+        /// <value>The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "date", EmitDefaultValue = false)]
         public DateTimeOffset Date { get; set; }
 

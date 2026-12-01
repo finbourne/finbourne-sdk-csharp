@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OddLotSalePurchaseEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">The date on which the sale cash, or the buy-up cash and units, settle..</param>
-        /// <param name="marketDeadlineDate">The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate..</param>
+        /// <param name="paymentDate">The date on which the sale cash, or the buy-up cash and units, settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="marketDeadlineDate">The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="responseDeadlineDate">The account servicer&#39;s deadline for instructions. Optional; when set, must be on or before  MarketDeadlineDate. Defaults to MarketDeadlineDate when not supplied..</param>
         /// <param name="prorationRate">The fraction of the instructed quantity the issuer accepts on every election without its own rate in  ElectionProrationRates. Defaults to 1. Must be greater than 0 and less than or equal to 1..</param>
         /// <param name="electionProrationRates">Optional proration rate per option, keyed by election key. An entry overrides ProrationRate for that  election; an option without an entry uses ProrationRate. Each key must name a CashOfferElection or  SubscribeElection of this event, once, with a rate greater than 0 and less than or equal to 1..</param>
@@ -64,16 +64,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date on which the sale cash, or the buy-up cash and units, settle.
+        /// The date on which the sale cash, or the buy-up cash and units, settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date on which the sale cash, or the buy-up cash and units, settle.</value>
+        /// <value>The date on which the sale cash, or the buy-up cash and units, settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
-        /// The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.
+        /// The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.</value>
+        /// <value>The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "marketDeadlineDate", EmitDefaultValue = false)]
         public DateTimeOffset MarketDeadlineDate { get; set; }
 

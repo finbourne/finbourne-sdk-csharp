@@ -7,7 +7,7 @@ Cash settlement of a cash-delivery CommodityForward at maturity. The cash flow p
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **MaturityDate** | **DateTimeOffset** | Optional | The single settlement / maturity date of the forward. Required. |
+| **MaturityDate** | **DateTimeOffset** | Optional | The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **DomCcy** | **string** | Required | Settlement currency of the forward. Required. |
 | **CashFlowPerUnit** | **decimal?** | Optional | The pre-netted settlement amount per unit (current forward price minus strike), supplied  externally via the quote store, after the instrument price scale factor. Optional — absent until the  settlement price has been loaded.  Negative when the position is out of the money. |
 | **CashFlowAmount** | **decimal?** | Optional | The realised cash amount, calculated as CashFlowPerUnit multiplied by the eligible balance.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Carries the sign of CashFlowPerUnit. |
@@ -23,7 +23,7 @@ Cash settlement of a cash-delivery CommodityForward at maturity. The cash flow p
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new CommodityForwardCashSettlementEvent(
-    maturityDate: DateTimeOffset.Now,  // optional — The single settlement / maturity date of the forward. Required.
+    maturityDate: DateTimeOffset.Now,  // optional — The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     domCcy: "...",  // required — Settlement currency of the forward. Required.
     cashFlowPerUnit: 0.0d,  // optional — The pre-netted settlement amount per unit (current forward price minus strike), supplied  externally via the quote store, after the instrument price scale factor. Optional — absent until the  settlement price has been loaded.  Negative when the position is out of the money.
     cashFlowAmount: 0.0d,  // optional — The realised cash amount, calculated as CashFlowPerUnit multiplied by the eligible balance.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Carries the sign of CashFlowPerUnit.

@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ReverseStockSplitEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">Date on which the stock split takes effect..</param>
-        /// <param name="exDate">The first date on which the shares will trade at the post-split price..</param>
+        /// <param name="paymentDate">Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="exDate">The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="unitsRatio">unitsRatio (required).</param>
         /// <param name="recordDate">Date you have to be the holder of record in order to have their shares merged..</param>
         /// <param name="announcementDate">Date the reverse stock split was announced..</param>
@@ -67,16 +67,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// Date on which the stock split takes effect.
+        /// Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date on which the stock split takes effect.</value>
+        /// <value>Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
-        /// The first date on which the shares will trade at the post-split price.
+        /// The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The first date on which the shares will trade at the post-split price.</value>
+        /// <value>The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "exDate", EmitDefaultValue = false)]
         public DateTimeOffset ExDate { get; set; }
 

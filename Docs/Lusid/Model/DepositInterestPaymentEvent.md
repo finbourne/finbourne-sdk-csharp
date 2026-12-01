@@ -7,8 +7,8 @@ Event to signify the repayment of interest accrued against a deposit holding. No
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **PaymentDate** | **DateTimeOffset** | Optional | Date that the interest is due to be paid. |
-| **ExDate** | **DateTimeOffset** | Optional | Date that the accrued interest is calculated up until. |
+| **PaymentDate** | **DateTimeOffset** | Optional | Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **ExDate** | **DateTimeOffset** | Optional | Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Currency** | **string** | Required | Currency of the repayment. |
 | **Fraction** | **decimal** | Optional | Fraction of the accrued interest to be paid, between 0 and 1 inclusive. Defaults to 1 if not set. |
 | **LapseElections** | [List&lt;LapseElection&gt;](LapseElection.md) | Optional | Election for controlling whether the interest is paid. Stored but not yet acted on, so a chosen  lapse election does not stop the payment. Optional; if provided, exactly one. |
@@ -23,8 +23,8 @@ Event to signify the repayment of interest accrued against a deposit holding. No
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new DepositInterestPaymentEvent(
-    paymentDate: DateTimeOffset.Now,  // optional — Date that the interest is due to be paid.
-    exDate: DateTimeOffset.Now,  // optional — Date that the accrued interest is calculated up until.
+    paymentDate: DateTimeOffset.Now,  // optional — Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    exDate: DateTimeOffset.Now,  // optional — Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency: "...",  // required — Currency of the repayment.
     fraction: 0.0d,  // optional — Fraction of the accrued interest to be paid, between 0 and 1 inclusive. Defaults to 1 if not set.
     lapseElections: new List<LapseElection>(),  // optional — Election for controlling whether the interest is paid. Stored but not yet acted on, so a chosen  lapse election does not stop the payment. Optional; if provided, exactly one.

@@ -38,7 +38,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="InvestorLoanFacilityReinitialisationEvent" /> class.
         /// </summary>
         /// <param name="contractAllocations">Investor-level state per contract per tax lot - the balance, and the accrued interest on it where  that is stated rather than derived. Each entry names its own contract, so a tax lot holding a balance  on two contracts appears twice. May be omitted for a fully undrawn lot named in TaxLotStates..</param>
-        /// <param name="date">Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this..</param>
+        /// <param name="date">Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="portfolioScope">Scope of the portfolio whose lots the event corrects. (required).</param>
         /// <param name="portfolioCode">Code of the portfolio whose lots the event corrects. (required).</param>
         /// <param name="taxLotStates">Facility-level state per tax lot - cost, and the facility&#39;s own accrual on its undrawn amount. Keyed  on the tax lot alone, so a lot holding balances on several contracts has one entry here and one  ContractAllocation per contract..</param>
@@ -71,9 +71,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<LoanFacilityTaxLotAllocation> ContractAllocations { get; set; }
 
         /// <summary>
-        /// Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.
+        /// Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.</value>
+        /// <value>Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "date", EmitDefaultValue = false)]
         public DateTimeOffset Date { get; set; }
 

@@ -8,8 +8,8 @@ Interest accrued on the drawn balance of a fund-level credit facility for a peri
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **FacilityId** | **string** | Required | The code of the facility on the fund that the event relates to. |
-| **PeriodStart** | **DateTimeOffset** | Optional | The first day of the accrual period. |
-| **Date** | **DateTimeOffset** | Optional | The last day of the accrual period; the date the interest is booked. |
+| **PeriodStart** | **DateTimeOffset** | Optional | The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **Date** | **DateTimeOffset** | Optional | The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Outstanding** | **decimal** | Required | The drawn balance the interest accrues on, in the facility currency. Must be positive. |
 | **Rate** | **decimal** | Required | The annual interest rate of the facility (reference rate plus margin) as a decimal fraction, e.g. 0.06 for 6%. |
 | **DayCountConvention** | **string** | Required | The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360. |
@@ -26,8 +26,8 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new FacilityInterestEvent(
     facilityId: "...",  // required — The code of the facility on the fund that the event relates to.
-    periodStart: DateTimeOffset.Now,  // optional — The first day of the accrual period.
-    date: DateTimeOffset.Now,  // optional — The last day of the accrual period; the date the interest is booked.
+    periodStart: DateTimeOffset.Now,  // optional — The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    date: DateTimeOffset.Now,  // optional — The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     outstanding: 0.0d,  // required — The drawn balance the interest accrues on, in the facility currency. Must be positive.
     rate: 0.0d,  // required — The annual interest rate of the facility (reference rate plus margin) as a decimal fraction, e.g. 0.06 for 6%.
     dayCountConvention: "...",  // required — The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360.

@@ -7,8 +7,8 @@ A scheduled exchange of a TotalReturnSwap: a funding-leg coupon or notional exch
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ExDate** | **DateTimeOffset** | Optional | The date the holding must be held on to be entitled to the flow. Required. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The date the flow pays. Required. |
+| **ExDate** | **DateTimeOffset** | Optional | The date the holding must be held on to be entitled to the flow.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date the flow pays.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Currency** | **string** | Required | The currency the flow pays in. Required. |
 | **Component** | **string** | Required | Which exchange of the swap the flow settles. Required.                Supported string (enumeration) values are: [FundingPayment, FundingNotional, AssetIncome, AssetPrincipal, PriceReturn]. |
 | **FlowType** | **string** | Required | The type of the underlying cash flow the event settles. A component can gather several flow types  paying on one date (an asset-backed bond&#39;s coupon, interest deferral and interest shortfall are all  asset income), so the flow type is what tells them apart. Required.                Supported string (enumeration) values are: [Coupon, Notional, Premium, Principal, Protection, Cash, Dividend, Interest, PrincipalWriteOff, InterestDeferred, InterestShortfall, MarkToMarket, InterestInKind]. |
@@ -26,8 +26,8 @@ A scheduled exchange of a TotalReturnSwap: a funding-leg coupon or notional exch
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new TotalReturnSwapCashFlowEvent(
-    exDate: DateTimeOffset.Now,  // optional — The date the holding must be held on to be entitled to the flow. Required.
-    paymentDate: DateTimeOffset.Now,  // optional — The date the flow pays. Required.
+    exDate: DateTimeOffset.Now,  // optional — The date the holding must be held on to be entitled to the flow.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The date the flow pays.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency: "...",  // required — The currency the flow pays in. Required.
     component: "...",  // required — Which exchange of the swap the flow settles. Required.                Supported string (enumeration) values are: [FundingPayment, FundingNotional, AssetIncome, AssetPrincipal, PriceReturn].
     flowType: "...",  // required — The type of the underlying cash flow the event settles. A component can gather several flow types  paying on one date (an asset-backed bond&#39;s coupon, interest deferral and interest shortfall are all  asset income), so the flow type is what tells them apart. Required.                Supported string (enumeration) values are: [Coupon, Notional, Premium, Principal, Protection, Cash, Dividend, Interest, PrincipalWriteOff, InterestDeferred, InterestShortfall, MarkToMarket, InterestInKind].

@@ -7,8 +7,8 @@ Odd Lot Sale/Purchase Event (ODLT): a voluntary offer under which the holder of 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **PaymentDate** | **DateTimeOffset** | Optional | The date on which the sale cash, or the buy-up cash and units, settle. |
-| **MarketDeadlineDate** | **DateTimeOffset** | Optional | The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date on which the sale cash, or the buy-up cash and units, settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **MarketDeadlineDate** | **DateTimeOffset** | Optional | The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **ResponseDeadlineDate** | **DateTimeOffset?** | Optional | The account servicer&#39;s deadline for instructions. Optional; when set, must be on or before  MarketDeadlineDate. Defaults to MarketDeadlineDate when not supplied. |
 | **ProrationRate** | **decimal** | Optional | The fraction of the instructed quantity the issuer accepts on every election without its own rate in  ElectionProrationRates. Defaults to 1. Must be greater than 0 and less than or equal to 1. |
 | **ElectionProrationRates** | [List&lt;ElectionProrationRate&gt;](ElectionProrationRate.md) | Optional | Optional proration rate per option, keyed by election key. An entry overrides ProrationRate for that  election; an option without an entry uses ProrationRate. Each key must name a CashOfferElection or  SubscribeElection of this event, once, with a rate greater than 0 and less than or equal to 1. |
@@ -28,8 +28,8 @@ Odd Lot Sale/Purchase Event (ODLT): a voluntary offer under which the holder of 
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new OddLotSalePurchaseEvent(
-    paymentDate: DateTimeOffset.Now,  // optional — The date on which the sale cash, or the buy-up cash and units, settle.
-    marketDeadlineDate: DateTimeOffset.Now,  // optional — The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.
+    paymentDate: DateTimeOffset.Now,  // optional — The date on which the sale cash, or the buy-up cash and units, settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    marketDeadlineDate: DateTimeOffset.Now,  // optional — The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     responseDeadlineDate: DateTimeOffset.Now,  // optional — The account servicer&#39;s deadline for instructions. Optional; when set, must be on or before  MarketDeadlineDate. Defaults to MarketDeadlineDate when not supplied.
     prorationRate: 0.0d,  // optional — The fraction of the instructed quantity the issuer accepts on every election without its own rate in  ElectionProrationRates. Defaults to 1. Must be greater than 0 and less than or equal to 1.
     electionProrationRates: new List<ElectionProrationRate>(),  // optional — Optional proration rate per option, keyed by election key. An entry overrides ProrationRate for that  election; an option without an entry uses ProrationRate. Each key must name a CashOfferElection or  SubscribeElection of this event, once, with a rate greater than 0 and less than or equal to 1.

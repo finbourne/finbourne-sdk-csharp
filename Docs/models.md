@@ -2373,6 +2373,8 @@
 * [SortOrder](Lusid/Model/SortOrder.md)
 * [SpecificHoldingPricingInfo](Lusid/Model/SpecificHoldingPricingInfo.md)
 * [SpinOffEvent](Lusid/Model/SpinOffEvent.md)
+* [SplitMapping](Lusid/Model/SplitMapping.md)
+* [SplitRateRounding](Lusid/Model/SplitRateRounding.md)
 * [StagedModification](Lusid/Model/StagedModification.md)
 * [StagedModificationDecision](Lusid/Model/StagedModificationDecision.md)
 * [StagedModificationDecisionRequest](Lusid/Model/StagedModificationDecisionRequest.md)

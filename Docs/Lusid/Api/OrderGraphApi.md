@@ -6,7 +6,7 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**ListOrderGraphBlocks**](#listordergraphblocks) | **GET** `/api/api/ordergraph/blocks` | ListOrderGraphBlocks: Lists blocks that pass the filter provided, and builds a summary picture of the state of their associated order entities. |
-| [**ListOrderGraphPlacementChildren**](#listordergraphplacementchildren) | **GET** `/api/api/ordergraph/placementchildren/{scope}/{code}` | [EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities. |
+| [**ListOrderGraphPlacementChildren**](#listordergraphplacementchildren) | **GET** `/api/api/ordergraph/placementchildren/{scope}/{code}` | ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities. |
 | [**ListOrderGraphPlacements**](#listordergraphplacements) | **GET** `/api/api/ordergraph/placements` | ListOrderGraphPlacements: Lists placements that pass the filter provided, and builds a summary picture of the state of their associated order entities. |
 
 ### Example
@@ -128,7 +128,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > PagedResourceListOfOrderGraphPlacement ListOrderGraphPlacementChildren(string scope, string code, DateTimeOffset? asAt = null, string? paginationToken = null, List<string>? sortBy = null, int? limit = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
+ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
 
 Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement's quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.
 

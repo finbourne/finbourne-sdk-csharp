@@ -37,10 +37,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ClassActionEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">Date on which the settlement distribution is paid to the holder..</param>
-        /// <param name="filingDeadline">Court-set deadline for submitting a proof of claim..</param>
-        /// <param name="classPeriodStart">Lower bound of the eligibility window (inclusive)..</param>
-        /// <param name="classPeriodEnd">Upper bound of the eligibility window (inclusive)..</param>
+        /// <param name="paymentDate">Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="filingDeadline">Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="classPeriodStart">Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="classPeriodEnd">Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="exDate">Date from which the security trades without the settlement right.  Null for most class actions where no ex date is defined..</param>
         /// <param name="recordDate">Date at which positions are struck for notification scope. Informational only..</param>
         /// <param name="announcementDate">Settlement public-announcement or court-approval date..</param>
@@ -64,30 +64,30 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// Date on which the settlement distribution is paid to the holder.
+        /// Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date on which the settlement distribution is paid to the holder.</value>
+        /// <value>Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
-        /// Court-set deadline for submitting a proof of claim.
+        /// Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Court-set deadline for submitting a proof of claim.</value>
+        /// <value>Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "filingDeadline", EmitDefaultValue = false)]
         public DateTimeOffset FilingDeadline { get; set; }
 
         /// <summary>
-        /// Lower bound of the eligibility window (inclusive).
+        /// Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Lower bound of the eligibility window (inclusive).</value>
+        /// <value>Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "classPeriodStart", EmitDefaultValue = false)]
         public DateTimeOffset ClassPeriodStart { get; set; }
 
         /// <summary>
-        /// Upper bound of the eligibility window (inclusive).
+        /// Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Upper bound of the eligibility window (inclusive).</value>
+        /// <value>Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "classPeriodEnd", EmitDefaultValue = false)]
         public DateTimeOffset ClassPeriodEnd { get; set; }
 

@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="StripBondCashflowEvent" /> class.
         /// </summary>
-        /// <param name="exDate">The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required..</param>
-        /// <param name="paymentDate">The payment date. Required..</param>
+        /// <param name="exDate">The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="paymentDate">The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="currency">The parent&#39;s payment currency. Required. (required).</param>
         /// <param name="cashFlowPerUnit">The strip&#39;s cash per unit of original face on this date: the summed parent amount divided by the parent&#39;s  initial notional. Required. (required).</param>
         /// <param name="paymentsPerYear">The parent&#39;s payments per year, 12 for a monthly parent. The nominal annual yield over this is the  periodic yield a receipt is split on. Required. (required).</param>
@@ -65,16 +65,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required.
+        /// The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required.</value>
+        /// <value>The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "exDate", EmitDefaultValue = false)]
         public DateTimeOffset ExDate { get; set; }
 
         /// <summary>
-        /// The payment date. Required.
+        /// The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The payment date. Required.</value>
+        /// <value>The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 

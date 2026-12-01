@@ -7,7 +7,7 @@ How a rule reduces its filtered (and optionally grouped) subject rows to the sin
 |------|------|----------|-------------|
 | **Metric** | **string** | Optional | *No description available.* |
 | **Aggregate** | **string** | Required | Available values: Sum, Min, Max, Average, Count, CountDistinct, WeightedSum, SumAbsolute. |
-| **Denominator** | **string** | Optional | Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal. |
+| **Denominator** | **string** | Optional | Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal. |
 | **DenominatorMetric** | **string** | Optional | *No description available.* |
 | **WeightMetric** | **string** | Optional | *No description available.* |
 | **DenominatorProperty** | **string** | Optional | *No description available.* |
@@ -24,7 +24,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new ComplianceRuleV3Measure(
     metric: "...",  // optional
     aggregate: "...",  // required — Available values: Sum, Min, Max, Average, Count, CountDistinct, WeightedSum, SumAbsolute.
-    denominator: "...",  // optional — Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal.
+    denominator: "...",  // optional — Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal.
     denominatorMetric: "...",  // optional
     weightMetric: "...",  // optional
     denominatorProperty: "...",  // optional

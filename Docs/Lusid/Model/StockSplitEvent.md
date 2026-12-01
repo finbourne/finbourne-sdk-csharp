@@ -7,8 +7,8 @@ A split in the company's shares. Shareholders are given additional company share
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **PaymentDate** | **DateTimeOffset** | Optional | Date on which the stock split takes effect. |
-| **ExDate** | **DateTimeOffset** | Optional | The first date on which the shares will trade at the post-split price. |
+| **PaymentDate** | **DateTimeOffset** | Optional | Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **ExDate** | **DateTimeOffset** | Optional | The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **UnitsRatio** | [UnitsRatio](UnitsRatio.md) | Required | *No description available.* |
 | **RecordDate** | **DateTimeOffset?** | Optional | Date you have to be the holder of record in order to receive the additional shares. |
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | Date the stock split was announced. |
@@ -28,8 +28,8 @@ A split in the company's shares. Shareholders are given additional company share
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new StockSplitEvent(
-    paymentDate: DateTimeOffset.Now,  // optional — Date on which the stock split takes effect.
-    exDate: DateTimeOffset.Now,  // optional — The first date on which the shares will trade at the post-split price.
+    paymentDate: DateTimeOffset.Now,  // optional — Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    exDate: DateTimeOffset.Now,  // optional — The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     unitsRatio: new UnitsRatio(...),  // required
     recordDate: DateTimeOffset.Now,  // optional — Date you have to be the holder of record in order to receive the additional shares.
     announcementDate: DateTimeOffset.Now,  // optional — Date the stock split was announced.

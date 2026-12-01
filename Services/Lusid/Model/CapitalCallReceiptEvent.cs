@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CapitalCallReceiptEvent" /> class.
         /// </summary>
-        /// <param name="date">The date the receipt is paid..</param>
+        /// <param name="date">The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="amount">The total amount paid against the call. Must be positive. When slot amounts are supplied they  must sum to this total. (required).</param>
         /// <param name="callEventId">The identifier of the capital call event this receipt pays. (required).</param>
         /// <param name="investmentAmount">The part of the receipt that pays the investment slot of the call. Optional slot; must not be negative..</param>
@@ -77,9 +77,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date the receipt is paid.
+        /// The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the receipt is paid.</value>
+        /// <value>The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "date", EmitDefaultValue = false)]
         public DateTimeOffset Date { get; set; }
 

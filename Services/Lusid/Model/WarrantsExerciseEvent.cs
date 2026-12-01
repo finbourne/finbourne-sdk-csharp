@@ -37,9 +37,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WarrantsExerciseEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd..</param>
-        /// <param name="periodOfActionStart">Start of the exercise window..</param>
-        /// <param name="periodOfActionEnd">End of the exercise window..</param>
+        /// <param name="paymentDate">The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="periodOfActionStart">Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="periodOfActionEnd">End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="responseDeadlineDate">Holder response deadline. Required when participation is MandatoryWithChoices..</param>
         /// <param name="marketDeadlineDate">Market deadline. Required when participation is MandatoryWithChoices..</param>
         /// <param name="earlyResponseDeadline">Early response deadline. Optional; populated by some vendor wires..</param>
@@ -72,23 +72,23 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.
+        /// The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.</value>
+        /// <value>The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
-        /// Start of the exercise window.
+        /// Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Start of the exercise window.</value>
+        /// <value>Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "periodOfActionStart", EmitDefaultValue = false)]
         public DateTimeOffset PeriodOfActionStart { get; set; }
 
         /// <summary>
-        /// End of the exercise window.
+        /// End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>End of the exercise window.</value>
+        /// <value>End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "periodOfActionEnd", EmitDefaultValue = false)]
         public DateTimeOffset PeriodOfActionEnd { get; set; }
 

@@ -5,10 +5,10 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeleteBlock**](#deleteblock) | **DELETE** `/api/api/blocks/{scope}/{code}` | [EARLY ACCESS] DeleteBlock: Delete block |
-| [**GetBlock**](#getblock) | **GET** `/api/api/blocks/{scope}/{code}` | [EARLY ACCESS] GetBlock: Get Block |
-| [**ListBlocks**](#listblocks) | **GET** `/api/api/blocks` | [EARLY ACCESS] ListBlocks: List Blocks |
-| [**UpsertBlocks**](#upsertblocks) | **POST** `/api/api/blocks` | [EARLY ACCESS] UpsertBlocks: Upsert Block |
+| [**DeleteBlock**](#deleteblock) | **DELETE** `/api/api/blocks/{scope}/{code}` | DeleteBlock: Delete block |
+| [**GetBlock**](#getblock) | **GET** `/api/api/blocks/{scope}/{code}` | GetBlock: Get Block |
+| [**ListBlocks**](#listblocks) | **GET** `/api/api/blocks` | ListBlocks: List Blocks |
+| [**UpsertBlocks**](#upsertblocks) | **POST** `/api/api/blocks` | UpsertBlocks: Upsert Block |
 
 ### Example
 
@@ -57,7 +57,7 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<BlocksApi>();
 
 > DeletedEntityResponse DeleteBlock(string scope, string code)
 
-[EARLY ACCESS] DeleteBlock: Delete block
+DeleteBlock: Delete block
 
 Delete an block. Deletion will be valid from the block's creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -117,7 +117,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > Block GetBlock(string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetBlock: Get Block
+GetBlock: Get Block
 
 Fetch a Block that matches the specified identifier
 
@@ -181,7 +181,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > PagedResourceListOfBlock ListBlocks(DateTimeOffset? asAt = null, string? page = null, List<string>? sortBy = null, int? limit = null, string? filter = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] ListBlocks: List Blocks
+ListBlocks: List Blocks
 
 Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
 
@@ -249,7 +249,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > ResourceListOfBlock UpsertBlocks(BlockSetRequest? blockSetRequest = null)
 
-[EARLY ACCESS] UpsertBlocks: Upsert Block
+UpsertBlocks: Upsert Block
 
 Upsert; update existing blocks with given ids, or create new blocks otherwise.
 

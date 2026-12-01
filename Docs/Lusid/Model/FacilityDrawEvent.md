@@ -8,7 +8,7 @@ A drawdown on a fund-level credit facility recorded against a CapitalInterest: c
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **FacilityId** | **string** | Required | The code of the facility on the fund that the event relates to. |
-| **Date** | **DateTimeOffset** | Optional | The date the draw is made. |
+| **Date** | **DateTimeOffset** | Optional | The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Amount** | **decimal** | Required | The principal drawn, in the facility currency. Must be positive. |
 | **Currency** | **string** | Required | The currency of the facility, in which the amount is denominated. |
 | **Purpose** | **string** | Optional | What the draw funds: a deal identifier or an expense description. Optional. |
@@ -24,7 +24,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new FacilityDrawEvent(
     facilityId: "...",  // required — The code of the facility on the fund that the event relates to.
-    date: DateTimeOffset.Now,  // optional — The date the draw is made.
+    date: DateTimeOffset.Now,  // optional — The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     amount: 0.0d,  // required — The principal drawn, in the facility currency. Must be positive.
     currency: "...",  // required — The currency of the facility, in which the amount is denominated.
     purpose: "...",  // optional — What the draw funds: a deal identifier or an expense description. Optional.

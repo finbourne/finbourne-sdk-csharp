@@ -7,7 +7,7 @@ Instalment Call Event (PPMT) — the issuer calls the next instalment due on a p
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **PaymentDate** | **DateTimeOffset** | Optional | The date on which the call cash and the replacement units settle. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **RecordDate** | **DateTimeOffset?** | Optional | The date on which entitlement is struck. Optional; when absent, entitlement strikes on the payment date. |
 | **ResponseDeadlineDate** | **DateTimeOffset?** | Optional | The deadline by which the holder must instruct. Required when the participation type is  MandatoryWithChoices; must be null when it is Mandatory. |
 | **MarketDeadlineDate** | **DateTimeOffset?** | Optional | The deadline by which the custodian must forward instructions to the market. Required when the  participation type is MandatoryWithChoices; must be null when it is Mandatory. |
@@ -30,7 +30,7 @@ Instalment Call Event (PPMT) — the issuer calls the next instalment due on a p
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new InstalmentCallEvent(
-    paymentDate: DateTimeOffset.Now,  // optional — The date on which the call cash and the replacement units settle.
+    paymentDate: DateTimeOffset.Now,  // optional — The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     recordDate: DateTimeOffset.Now,  // optional — The date on which entitlement is struck. Optional; when absent, entitlement strikes on the payment date.
     responseDeadlineDate: DateTimeOffset.Now,  // optional — The deadline by which the holder must instruct. Required when the participation type is  MandatoryWithChoices; must be null when it is Mandatory.
     marketDeadlineDate: DateTimeOffset.Now,  // optional — The deadline by which the custodian must forward instructions to the market. Required when the  participation type is MandatoryWithChoices; must be null when it is Mandatory.

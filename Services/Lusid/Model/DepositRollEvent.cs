@@ -37,8 +37,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DepositRollEvent" /> class.
         /// </summary>
-        /// <param name="entitlementDate">The entitlement date of the roll event..</param>
-        /// <param name="settlementDate">The settlement date of the roll event..</param>
+        /// <param name="entitlementDate">The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="settlementDate">The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="principalUpdates">principalUpdates (required).</param>
         /// <param name="interestUpdates">interestUpdates (required).</param>
         /// <param name="newSchedule">newSchedule.</param>
@@ -64,16 +64,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The entitlement date of the roll event.
+        /// The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The entitlement date of the roll event.</value>
+        /// <value>The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "entitlementDate", EmitDefaultValue = false)]
         public DateTimeOffset EntitlementDate { get; set; }
 
         /// <summary>
-        /// The settlement date of the roll event.
+        /// The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The settlement date of the roll event.</value>
+        /// <value>The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "settlementDate", EmitDefaultValue = false)]
         public DateTimeOffset SettlementDate { get; set; }
 

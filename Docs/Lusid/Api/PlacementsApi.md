@@ -5,10 +5,10 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeletePlacement**](#deleteplacement) | **DELETE** `/api/api/placements/{scope}/{code}` | [EARLY ACCESS] DeletePlacement: Delete placement |
-| [**GetPlacement**](#getplacement) | **GET** `/api/api/placements/{scope}/{code}` | [EARLY ACCESS] GetPlacement: Get Placement |
-| [**ListPlacements**](#listplacements) | **GET** `/api/api/placements` | [EARLY ACCESS] ListPlacements: List Placements |
-| [**UpsertPlacements**](#upsertplacements) | **POST** `/api/api/placements` | [EARLY ACCESS] UpsertPlacements: Upsert Placement |
+| [**DeletePlacement**](#deleteplacement) | **DELETE** `/api/api/placements/{scope}/{code}` | DeletePlacement: Delete placement |
+| [**GetPlacement**](#getplacement) | **GET** `/api/api/placements/{scope}/{code}` | GetPlacement: Get Placement |
+| [**ListPlacements**](#listplacements) | **GET** `/api/api/placements` | ListPlacements: List Placements |
+| [**UpsertPlacements**](#upsertplacements) | **POST** `/api/api/placements` | UpsertPlacements: Upsert Placement |
 
 ### Example
 
@@ -57,7 +57,7 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PlacementsApi>();
 
 > DeletedEntityResponse DeletePlacement(string scope, string code)
 
-[EARLY ACCESS] DeletePlacement: Delete placement
+DeletePlacement: Delete placement
 
 Delete an placement. Deletion will be valid from the placement's creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -117,7 +117,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > Placement GetPlacement(string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetPlacement: Get Placement
+GetPlacement: Get Placement
 
 Fetch a Placement that matches the specified identifier
 
@@ -181,7 +181,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > PagedResourceListOfPlacement ListPlacements(DateTimeOffset? asAt = null, string? page = null, List<string>? sortBy = null, int? limit = null, string? filter = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] ListPlacements: List Placements
+ListPlacements: List Placements
 
 Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
 
@@ -249,7 +249,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > ResourceListOfPlacement UpsertPlacements(PlacementSetRequest? placementSetRequest = null)
 
-[EARLY ACCESS] UpsertPlacements: Upsert Placement
+UpsertPlacements: Upsert Placement
 
 Upsert; update existing placements with given ids, or create new placements otherwise.
 

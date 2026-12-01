@@ -7,10 +7,10 @@ Partial Redemption Without Reduction of Nominal Value (PRED, AMI-SeCo SCoRE sect
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ExDate** | **DateTimeOffset** | Optional | The entitlement date of the paydown. A PRED notification carries a record date (:98A::RDTE) and no ex-date;  the record date goes here. Required. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The date the principal is paid and the date the next factor takes effect (:98A::PAYD). Required; on or  after exDate. |
+| **ExDate** | **DateTimeOffset** | Optional | The entitlement date of the paydown. A PRED notification carries a record date (:98A::RDTE) and no ex-date;  the record date goes here.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date the principal is paid and the date the next factor takes effect (:98A::PAYD). Required; on or  after exDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Currency** | **string** | Required | The ISO 4217 code of the currency in which the principal is paid (:11A::OPTN). Required. |
-| **PrincipalPerUnit** | **decimal?** | Optional | The principal repaid per unit of original face (AMI-SeCo RATE, per 1 of original face; a percentage is  divided by 100). Required and strictly positive. It may differ from previousFactor minus nextFactor,  because a write-off or an interest deferral in the same period moves the factor too. |
+| **PrincipalPerUnit** | **decimal** | Required | The principal repaid per unit of original face (AMI-SeCo RATE, per 1 of original face; a percentage is  divided by 100). Required and strictly positive. It may differ from previousFactor minus nextFactor,  because a write-off or an interest deferral in the same period moves the factor too. |
 | **PreviousFactor** | **decimal?** | Optional | The pool factor in force until paymentDate (:92A::PRFC). Required, together with nextFactor, so the  notified pool factor reduction can be reconciled against the custodian&#39;s factor file. |
 | **NextFactor** | **decimal?** | Optional | The pool factor in force from paymentDate (:92A::NWFC). Required, together with previousFactor; strictly  positive and below previousFactor. |
 | **PricePerUnit** | **decimal?** | Optional | The price per 1 of principal repaid (:90A::OFFR or :90B::OFFR), with 1 representing par; PRCT/98 is sent as  0.98. Optional; a null is read as 1, so an omitted price is par. |
@@ -25,10 +25,10 @@ Partial Redemption Without Reduction of Nominal Value (PRED, AMI-SeCo SCoRE sect
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new PartialRedemptionWithoutReductionOfNominalValueEvent(
-    exDate: DateTimeOffset.Now,  // optional — The entitlement date of the paydown. A PRED notification carries a record date (:98A::RDTE) and no ex-date;  the record date goes here. Required.
-    paymentDate: DateTimeOffset.Now,  // optional — The date the principal is paid and the date the next factor takes effect (:98A::PAYD). Required; on or  after exDate.
+    exDate: DateTimeOffset.Now,  // optional — The entitlement date of the paydown. A PRED notification carries a record date (:98A::RDTE) and no ex-date;  the record date goes here.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The date the principal is paid and the date the next factor takes effect (:98A::PAYD). Required; on or  after exDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency: "...",  // required — The ISO 4217 code of the currency in which the principal is paid (:11A::OPTN). Required.
-    principalPerUnit: 0.0d,  // optional — The principal repaid per unit of original face (AMI-SeCo RATE, per 1 of original face; a percentage is  divided by 100). Required and strictly positive. It may differ from previousFactor minus nextFactor,  because a write-off or an interest deferral in the same period moves the factor too.
+    principalPerUnit: 0.0d,  // required — The principal repaid per unit of original face (AMI-SeCo RATE, per 1 of original face; a percentage is  divided by 100). Required and strictly positive. It may differ from previousFactor minus nextFactor,  because a write-off or an interest deferral in the same period moves the factor too.
     previousFactor: 0.0d,  // optional — The pool factor in force until paymentDate (:92A::PRFC). Required, together with nextFactor, so the  notified pool factor reduction can be reconciled against the custodian&#39;s factor file.
     nextFactor: 0.0d,  // optional — The pool factor in force from paymentDate (:92A::NWFC). Required, together with previousFactor; strictly  positive and below previousFactor.
     pricePerUnit: 0.0d,  // optional — The price per 1 of principal repaid (:90A::OFFR or :90B::OFFR), with 1 representing par; PRCT/98 is sent as  0.98. Optional; a null is read as 1, so an omitted price is par.

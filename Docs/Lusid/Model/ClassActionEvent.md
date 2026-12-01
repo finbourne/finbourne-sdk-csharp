@@ -7,10 +7,10 @@ Class Action Event (CLSA) — a voluntary corporate action under which security 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **PaymentDate** | **DateTimeOffset** | Optional | Date on which the settlement distribution is paid to the holder. |
-| **FilingDeadline** | **DateTimeOffset** | Optional | Court-set deadline for submitting a proof of claim. |
-| **ClassPeriodStart** | **DateTimeOffset** | Optional | Lower bound of the eligibility window (inclusive). |
-| **ClassPeriodEnd** | **DateTimeOffset** | Optional | Upper bound of the eligibility window (inclusive). |
+| **PaymentDate** | **DateTimeOffset** | Optional | Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **FilingDeadline** | **DateTimeOffset** | Optional | Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **ClassPeriodStart** | **DateTimeOffset** | Optional | Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **ClassPeriodEnd** | **DateTimeOffset** | Optional | Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **ExDate** | **DateTimeOffset?** | Optional | Date from which the security trades without the settlement right.  Null for most class actions where no ex date is defined. |
 | **RecordDate** | **DateTimeOffset?** | Optional | Date at which positions are struck for notification scope. Informational only. |
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | Settlement public-announcement or court-approval date. |
@@ -28,10 +28,10 @@ Class Action Event (CLSA) — a voluntary corporate action under which security 
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ClassActionEvent(
-    paymentDate: DateTimeOffset.Now,  // optional — Date on which the settlement distribution is paid to the holder.
-    filingDeadline: DateTimeOffset.Now,  // optional — Court-set deadline for submitting a proof of claim.
-    classPeriodStart: DateTimeOffset.Now,  // optional — Lower bound of the eligibility window (inclusive).
-    classPeriodEnd: DateTimeOffset.Now,  // optional — Upper bound of the eligibility window (inclusive).
+    paymentDate: DateTimeOffset.Now,  // optional — Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    filingDeadline: DateTimeOffset.Now,  // optional — Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    classPeriodStart: DateTimeOffset.Now,  // optional — Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    classPeriodEnd: DateTimeOffset.Now,  // optional — Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     exDate: DateTimeOffset.Now,  // optional — Date from which the security trades without the settlement right.  Null for most class actions where no ex date is defined.
     recordDate: DateTimeOffset.Now,  // optional — Date at which positions are struck for notification scope. Informational only.
     announcementDate: DateTimeOffset.Now,  // optional — Settlement public-announcement or court-approval date.

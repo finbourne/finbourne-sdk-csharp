@@ -9,8 +9,8 @@ DVOP
 |------|------|----------|-------------|
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | Date on which the dividend was announced / declared. |
 | **CashElections** | [List&lt;CashElection&gt;](CashElection.md) | Required | CashElection for this DividendReinvestmentEvent |
-| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The date the company pays out dividends to shareholders. |
+| **ExDate** | **DateTimeOffset** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **RecordDate** | **DateTimeOffset?** | Optional | Date you have to be the holder of record in order to participate in the tender. |
 | **SecurityElections** | [List&lt;SecurityElection&gt;](SecurityElection.md) | Required | SecurityElection for this DividendReinvestmentEvent |
 | **SecuritySettlementDate** | **DateTimeOffset?** | Optional | The settlement date of the additional units.  Equal to the PaymentDate if not provided. |
@@ -27,8 +27,8 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new DividendOptionEvent(
     announcementDate: DateTimeOffset.Now,  // optional — Date on which the dividend was announced / declared.
     cashElections: new List<CashElection>(),  // required — CashElection for this DividendReinvestmentEvent
-    exDate: DateTimeOffset.Now,  // optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.
-    paymentDate: DateTimeOffset.Now,  // optional — The date the company pays out dividends to shareholders.
+    exDate: DateTimeOffset.Now,  // optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     recordDate: DateTimeOffset.Now,  // optional — Date you have to be the holder of record in order to participate in the tender.
     securityElections: new List<SecurityElection>(),  // required — SecurityElection for this DividendReinvestmentEvent
     securitySettlementDate: DateTimeOffset.Now,  // optional — The settlement date of the additional units.  Equal to the PaymentDate if not provided.

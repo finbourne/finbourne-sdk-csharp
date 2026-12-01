@@ -7,8 +7,8 @@ A StripBond's receipt of one (payment date, ex date) pair of its parent's flows:
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ExDate** | **DateTimeOffset** | Optional | The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The payment date. Required. |
+| **ExDate** | **DateTimeOffset** | Optional | The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Currency** | **string** | Required | The parent&#39;s payment currency. Required. |
 | **CashFlowPerUnit** | **decimal** | Required | The strip&#39;s cash per unit of original face on this date: the summed parent amount divided by the parent&#39;s  initial notional. Required. |
 | **PaymentsPerYear** | **int** | Required | The parent&#39;s payments per year, 12 for a monthly parent. The nominal annual yield over this is the  periodic yield a receipt is split on. Required. |
@@ -26,8 +26,8 @@ A StripBond's receipt of one (payment date, ex date) pair of its parent's flows:
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new StripBondCashflowEvent(
-    exDate: DateTimeOffset.Now,  // optional — The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required.
-    paymentDate: DateTimeOffset.Now,  // optional — The payment date. Required.
+    exDate: DateTimeOffset.Now,  // optional — The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency: "...",  // required — The parent&#39;s payment currency. Required.
     cashFlowPerUnit: 0.0d,  // required — The strip&#39;s cash per unit of original face on this date: the summed parent amount divided by the parent&#39;s  initial notional. Required.
     paymentsPerYear: 0,  // required — The parent&#39;s payments per year, 12 for a monthly parent. The nominal annual yield over this is the  periodic yield a receipt is split on. Required.

@@ -7,8 +7,8 @@ Event used to represent a roll on a FlexibleDeposit instrument. Its interest upd
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **EntitlementDate** | **DateTimeOffset** | Optional | The entitlement date of the roll event. |
-| **SettlementDate** | **DateTimeOffset** | Optional | The settlement date of the roll event. |
+| **EntitlementDate** | **DateTimeOffset** | Optional | The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **SettlementDate** | **DateTimeOffset** | Optional | The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **PrincipalUpdates** | [RollPrincipalUpdates](RollPrincipalUpdates.md) | Required | *No description available.* |
 | **InterestUpdates** | [RollInterestUpdates](RollInterestUpdates.md) | Required | *No description available.* |
 | **NewSchedule** | [Schedule](Schedule.md) | Optional | *No description available.* |
@@ -23,8 +23,8 @@ Event used to represent a roll on a FlexibleDeposit instrument. Its interest upd
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new DepositRollEvent(
-    entitlementDate: DateTimeOffset.Now,  // optional — The entitlement date of the roll event.
-    settlementDate: DateTimeOffset.Now,  // optional — The settlement date of the roll event.
+    entitlementDate: DateTimeOffset.Now,  // optional — The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    settlementDate: DateTimeOffset.Now,  // optional — The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     principalUpdates: new RollPrincipalUpdates(...),  // required
     interestUpdates: new RollInterestUpdates(...),  // required
     newSchedule: new Schedule(...),  // optional

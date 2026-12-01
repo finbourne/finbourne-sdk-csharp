@@ -7,8 +7,8 @@ Change event (CHAN) — a reorganisation in which an instrument's certificates, 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **RecordDate** | **DateTimeOffset** | Optional | The record date — the eligibility cutoff. Holders of record on this date enter the  change. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The payment date — the date the change fires and the paired StockMovement  transactions land. |
+| **RecordDate** | **DateTimeOffset** | Optional | The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **NewInstrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
 | **UnitsRatio** | [UnitsRatio](UnitsRatio.md) | Required | *No description available.* |
 | **ChangeType** | **string** | Required | The nature of the change — one of \&quot;Certificates\&quot;, \&quot;Name\&quot;, or \&quot;Terms\&quot;. Available values: Certificates, Name, Terms. |
@@ -27,8 +27,8 @@ Change event (CHAN) — a reorganisation in which an instrument's certificates, 
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ChangeEvent(
-    recordDate: DateTimeOffset.Now,  // optional — The record date — the eligibility cutoff. Holders of record on this date enter the  change.
-    paymentDate: DateTimeOffset.Now,  // optional — The payment date — the date the change fires and the paired StockMovement  transactions land.
+    recordDate: DateTimeOffset.Now,  // optional — The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    paymentDate: DateTimeOffset.Now,  // optional — The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     newInstrument: new NewInstrument(...),  // required
     unitsRatio: new UnitsRatio(...),  // required
     changeType: "...",  // required — The nature of the change — one of \&quot;Certificates\&quot;, \&quot;Name\&quot;, or \&quot;Terms\&quot;. Available values: Certificates, Name, Terms.

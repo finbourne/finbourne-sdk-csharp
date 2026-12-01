@@ -7,7 +7,7 @@ Bond option termination — the underlying bond of a BondOption was redeemed ear
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **TerminationDate** | **DateTimeOffset** | Optional | The date the option terminates, being the effective date of the underlying bond&#39;s early redemption. |
+| **TerminationDate** | **DateTimeOffset** | Optional | The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **CallPrice** | **decimal** | Required | The price the underlying bond was actually redeemed at, as a percentage of par. Must be supplied:  it comes from the underlying&#39;s own redemption and cannot be inferred from the option. |
 | **SettlementCurrency** | **string** | Required | The currency the residual settlement is paid in, being the option&#39;s domestic currency. |
 | **DomCcy** | **string** | Required | The domestic currency of the option. |
@@ -23,7 +23,7 @@ Bond option termination — the underlying bond of a BondOption was redeemed ear
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new BondOptionTerminationEvent(
-    terminationDate: DateTimeOffset.Now,  // optional — The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.
+    terminationDate: DateTimeOffset.Now,  // optional — The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     callPrice: 0.0d,  // required — The price the underlying bond was actually redeemed at, as a percentage of par. Must be supplied:  it comes from the underlying&#39;s own redemption and cannot be inferred from the option.
     settlementCurrency: "...",  // required — The currency the residual settlement is paid in, being the option&#39;s domestic currency.
     domCcy: "...",  // required — The domestic currency of the option.

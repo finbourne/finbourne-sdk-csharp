@@ -7,7 +7,7 @@ Capitalisation (CAPI, AMI-SeCo SCoRE section 4.10): an increase in the current p
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **EffectiveDate** | **DateTimeOffset** | Optional | The date the next factor applies (:98A::EFFD). Required. |
+| **EffectiveDate** | **DateTimeOffset** | Optional | The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **PaymentDate** | **DateTimeOffset?** | Optional | The payment date (:98A::PAYD). Optional and informational; it may fall before effectiveDate. |
 | **RecordDate** | **DateTimeOffset?** | Optional | The record date (:98A::RDTE). Optional and informational; when supplied it must not fall after  effectiveDate. |
 | **PreviousFactor** | **decimal?** | Optional | The factor, current principal per unit of nominal, in force before the event (:92A::PRFC). Optional, but  supplied together with nextFactor or not at all; greater than 0 when supplied. An event without the  factors is stored as economically incomplete. |
@@ -25,7 +25,7 @@ Capitalisation (CAPI, AMI-SeCo SCoRE section 4.10): an increase in the current p
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new CapitalisationEvent(
-    effectiveDate: DateTimeOffset.Now,  // optional — The date the next factor applies (:98A::EFFD). Required.
+    effectiveDate: DateTimeOffset.Now,  // optional — The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     paymentDate: DateTimeOffset.Now,  // optional — The payment date (:98A::PAYD). Optional and informational; it may fall before effectiveDate.
     recordDate: DateTimeOffset.Now,  // optional — The record date (:98A::RDTE). Optional and informational; when supplied it must not fall after  effectiveDate.
     previousFactor: 0.0d,  // optional — The factor, current principal per unit of nominal, in force before the event (:92A::PRFC). Optional, but  supplied together with nextFactor or not at all; greater than 0 when supplied. An event without the  factors is stored as economically incomplete.

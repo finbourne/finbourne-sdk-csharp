@@ -10,7 +10,7 @@ Early close out event - Ending an OTC instrument early.
 | **CloseOutAmount** | **decimal** | Required | The amount to be closed out early. Required. Must be strictly positive. |
 | **CloseOutCcy** | **string** | Required | The currency corresponding to the amount to be closed out early. Required. |
 | **CloseOutToOtherRate** | **decimal?** | Optional | The rate between close out amount and other amount. Optional. If provided, must be strictly positive. |
-| **EffectiveDate** | **DateTimeOffset** | Optional | The date of the event. |
+| **EffectiveDate** | **DateTimeOffset** | Optional | The date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **CloseOutTolerance** | **decimal?** | Optional | Tolerance for inferring a full close-out. Optional. When set, and the recomputed close-out quantity is  within this tolerance of the holding&#39;s units, the full holding is closed out so the holding nets to zero;  otherwise the recomputed quantity is used. When absent, the recomputed quantity is always used, which may  leave a residual holding.  For example, if the tolerance is set to 0.01 and the calculated value returns 99.99 against a true  sub-holding of 100, the full holding will be closed out and no residual will be produced. |
 | **OtherAmount** | **decimal?** | Optional | The other amount to be closed out early. Optional. If provided, must be strictly positive. |
 | **OtherCcy** | **string** | Optional | The currency corresponding to the other amount to be closed out early. Optional. |
@@ -30,7 +30,7 @@ var instance = new EarlyCloseOutEvent(
     closeOutAmount: 0.0d,  // required — The amount to be closed out early. Required. Must be strictly positive.
     closeOutCcy: "...",  // required — The currency corresponding to the amount to be closed out early. Required.
     closeOutToOtherRate: 0.0d,  // optional — The rate between close out amount and other amount. Optional. If provided, must be strictly positive.
-    effectiveDate: DateTimeOffset.Now,  // optional — The date of the event.
+    effectiveDate: DateTimeOffset.Now,  // optional — The date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     closeOutTolerance: 0.0d,  // optional — Tolerance for inferring a full close-out. Optional. When set, and the recomputed close-out quantity is  within this tolerance of the holding&#39;s units, the full holding is closed out so the holding nets to zero;  otherwise the recomputed quantity is used. When absent, the recomputed quantity is always used, which may  leave a residual holding.  For example, if the tolerance is set to 0.01 and the calculated value returns 99.99 against a true  sub-holding of 100, the full holding will be closed out and no residual will be produced.
     otherAmount: 0.0d,  // optional — The other amount to be closed out early. Optional. If provided, must be strictly positive.
     otherCcy: "...",  // optional — The currency corresponding to the other amount to be closed out early. Optional.

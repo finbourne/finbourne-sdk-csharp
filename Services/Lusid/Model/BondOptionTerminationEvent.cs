@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BondOptionTerminationEvent" /> class.
         /// </summary>
-        /// <param name="terminationDate">The date the option terminates, being the effective date of the underlying bond&#39;s early redemption..</param>
+        /// <param name="terminationDate">The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="callPrice">The price the underlying bond was actually redeemed at, as a percentage of par. Must be supplied:  it comes from the underlying&#39;s own redemption and cannot be inferred from the option. (required).</param>
         /// <param name="settlementCurrency">The currency the residual settlement is paid in, being the option&#39;s domestic currency. (required).</param>
         /// <param name="domCcy">The domestic currency of the option. (required).</param>
@@ -64,9 +64,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.
+        /// The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.</value>
+        /// <value>The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "terminationDate", EmitDefaultValue = false)]
         public DateTimeOffset TerminationDate { get; set; }
 

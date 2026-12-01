@@ -7,7 +7,7 @@ A call of committed capital on a CapitalInterest: a notice that reduces the inve
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Date** | **DateTimeOffset** | Optional | The date the capital call takes effect. |
+| **Date** | **DateTimeOffset** | Optional | The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Amount** | **decimal** | Required | The total amount of committed capital called. Must be positive. When slot amounts are  supplied they must sum to this total. |
 | **InvestmentAmount** | **decimal?** | Optional | The part of the call that funds investments. Optional slot; must not be negative. |
 | **ManagementFeeAmount** | **decimal?** | Optional | The part of the call that pays management fees. Optional slot; must not be negative. |
@@ -32,7 +32,7 @@ A call of committed capital on a CapitalInterest: a notice that reduces the inve
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new CapitalCallEvent(
-    date: DateTimeOffset.Now,  // optional — The date the capital call takes effect.
+    date: DateTimeOffset.Now,  // optional — The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     amount: 0.0d,  // required — The total amount of committed capital called. Must be positive. When slot amounts are  supplied they must sum to this total.
     investmentAmount: 0.0d,  // optional — The part of the call that funds investments. Optional slot; must not be negative.
     managementFeeAmount: 0.0d,  // optional — The part of the call that pays management fees. Optional slot; must not be negative.

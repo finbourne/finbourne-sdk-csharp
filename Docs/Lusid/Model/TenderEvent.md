@@ -10,7 +10,7 @@ Tender Event (TEND).
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | The date the tender is announced. |
 | **ExDate** | **DateTimeOffset?** | Optional | The ex date (entitlement date) of the event. Optional: if not supplied, it is set to the earliest of the record date, response deadline, market deadline and payment date that is present. |
 | **RecordDate** | **DateTimeOffset?** | Optional | Date you have to be the holder of record in order to participate in the tender. |
-| **PaymentDate** | **DateTimeOffset** | Optional | The payment date of the event. |
+| **PaymentDate** | **DateTimeOffset** | Optional | The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **NewInstrument** | [NewInstrument](NewInstrument.md) | Optional | *No description available.* |
 | **FractionalUnitsCashPrice** | **decimal?** | Optional | The cash price paid in lieu of fractionalUnits. |
 | **FractionalUnitsCashCurrency** | **string** | Optional | The currency of the cash paid in lieu of fractionalUnits. |
@@ -47,7 +47,7 @@ var instance = new TenderEvent(
     announcementDate: DateTimeOffset.Now,  // optional — The date the tender is announced.
     exDate: DateTimeOffset.Now,  // optional — The ex date (entitlement date) of the event. Optional: if not supplied, it is set to the earliest of the record date, response deadline, market deadline and payment date that is present.
     recordDate: DateTimeOffset.Now,  // optional — Date you have to be the holder of record in order to participate in the tender.
-    paymentDate: DateTimeOffset.Now,  // optional — The payment date of the event.
+    paymentDate: DateTimeOffset.Now,  // optional — The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     newInstrument: new NewInstrument(...),  // optional
     fractionalUnitsCashPrice: 0.0d,  // optional — The cash price paid in lieu of fractionalUnits.
     fractionalUnitsCashCurrency: "...",  // optional — The currency of the cash paid in lieu of fractionalUnits.

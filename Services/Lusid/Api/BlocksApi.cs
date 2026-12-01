@@ -31,7 +31,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// [EARLY ACCESS] DeleteBlock: Delete block
+        /// DeleteBlock: Delete block
         /// </summary>
         /// <remarks>
         /// Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
@@ -45,7 +45,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         DeletedEntityResponse DeleteBlock(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteBlock: Delete block
+        /// DeleteBlock: Delete block
         /// </summary>
         /// <remarks>
         /// Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
@@ -58,7 +58,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>ApiResponse of DeletedEntityResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<DeletedEntityResponse> DeleteBlockWithHttpInfo(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] GetBlock: Get Block
+        /// GetBlock: Get Block
         /// </summary>
         /// <remarks>
         /// Fetch a Block that matches the specified identifier
@@ -74,7 +74,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         Block GetBlock(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] GetBlock: Get Block
+        /// GetBlock: Get Block
         /// </summary>
         /// <remarks>
         /// Fetch a Block that matches the specified identifier
@@ -89,7 +89,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>ApiResponse of Block</returns>
         Finbourne.Sdk.Client.ApiResponse<Block> GetBlockWithHttpInfo(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] ListBlocks: List Blocks
+        /// ListBlocks: List Blocks
         /// </summary>
         /// <remarks>
         /// Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
@@ -107,7 +107,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         PagedResourceListOfBlock ListBlocks(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? filter = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] ListBlocks: List Blocks
+        /// ListBlocks: List Blocks
         /// </summary>
         /// <remarks>
         /// Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
@@ -124,7 +124,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>ApiResponse of PagedResourceListOfBlock</returns>
         Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfBlock> ListBlocksWithHttpInfo(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? filter = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] UpsertBlocks: Upsert Block
+        /// UpsertBlocks: Upsert Block
         /// </summary>
         /// <remarks>
         /// Upsert; update existing blocks with given ids, or create new blocks otherwise.
@@ -137,7 +137,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         ResourceListOfBlock UpsertBlocks(BlockSetRequest? blockSetRequest = default(BlockSetRequest?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertBlocks: Upsert Block
+        /// UpsertBlocks: Upsert Block
         /// </summary>
         /// <remarks>
         /// Upsert; update existing blocks with given ids, or create new blocks otherwise.
@@ -158,7 +158,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// [EARLY ACCESS] DeleteBlock: Delete block
+        /// DeleteBlock: Delete block
         /// </summary>
         /// <remarks>
         /// Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
@@ -173,7 +173,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         System.Threading.Tasks.Task<DeletedEntityResponse> DeleteBlockAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteBlock: Delete block
+        /// DeleteBlock: Delete block
         /// </summary>
         /// <remarks>
         /// Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
@@ -187,7 +187,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>Task of ApiResponse (DeletedEntityResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<DeletedEntityResponse>> DeleteBlockWithHttpInfoAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] GetBlock: Get Block
+        /// GetBlock: Get Block
         /// </summary>
         /// <remarks>
         /// Fetch a Block that matches the specified identifier
@@ -204,7 +204,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         System.Threading.Tasks.Task<Block> GetBlockAsync(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] GetBlock: Get Block
+        /// GetBlock: Get Block
         /// </summary>
         /// <remarks>
         /// Fetch a Block that matches the specified identifier
@@ -220,7 +220,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>Task of ApiResponse (Block)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<Block>> GetBlockWithHttpInfoAsync(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] ListBlocks: List Blocks
+        /// ListBlocks: List Blocks
         /// </summary>
         /// <remarks>
         /// Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
@@ -239,7 +239,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         System.Threading.Tasks.Task<PagedResourceListOfBlock> ListBlocksAsync(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? filter = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] ListBlocks: List Blocks
+        /// ListBlocks: List Blocks
         /// </summary>
         /// <remarks>
         /// Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
@@ -257,7 +257,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>Task of ApiResponse (PagedResourceListOfBlock)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<PagedResourceListOfBlock>> ListBlocksWithHttpInfoAsync(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? filter = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] UpsertBlocks: Upsert Block
+        /// UpsertBlocks: Upsert Block
         /// </summary>
         /// <remarks>
         /// Upsert; update existing blocks with given ids, or create new blocks otherwise.
@@ -271,7 +271,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         System.Threading.Tasks.Task<ResourceListOfBlock> UpsertBlocksAsync(BlockSetRequest? blockSetRequest = default(BlockSetRequest?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertBlocks: Upsert Block
+        /// UpsertBlocks: Upsert Block
         /// </summary>
         /// <remarks>
         /// Upsert; update existing blocks with given ids, or create new blocks otherwise.
@@ -378,7 +378,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteBlock: Delete block Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
+        /// DeleteBlock: Delete block Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The block scope.</param>
@@ -393,7 +393,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteBlock: Delete block Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
+        /// DeleteBlock: Delete block Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -498,7 +498,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteBlock: Delete block Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
+        /// DeleteBlock: Delete block Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The block scope.</param>
@@ -514,7 +514,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeleteBlock: Delete block Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
+        /// DeleteBlock: Delete block Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -622,7 +622,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetBlock: Get Block Fetch a Block that matches the specified identifier
+        /// GetBlock: Get Block Fetch a Block that matches the specified identifier
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope to which the block belongs.</param>
@@ -639,7 +639,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetBlock: Get Block Fetch a Block that matches the specified identifier
+        /// GetBlock: Get Block Fetch a Block that matches the specified identifier
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -754,7 +754,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetBlock: Get Block Fetch a Block that matches the specified identifier
+        /// GetBlock: Get Block Fetch a Block that matches the specified identifier
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope to which the block belongs.</param>
@@ -772,7 +772,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetBlock: Get Block Fetch a Block that matches the specified identifier
+        /// GetBlock: Get Block Fetch a Block that matches the specified identifier
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -890,7 +890,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListBlocks: List Blocks Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
+        /// ListBlocks: List Blocks Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified. (optional)</param>
@@ -909,7 +909,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListBlocks: List Blocks Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
+        /// ListBlocks: List Blocks Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1028,7 +1028,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListBlocks: List Blocks Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
+        /// ListBlocks: List Blocks Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified. (optional)</param>
@@ -1048,7 +1048,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListBlocks: List Blocks Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
+        /// ListBlocks: List Blocks Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1170,7 +1170,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertBlocks: Upsert Block Upsert; update existing blocks with given ids, or create new blocks otherwise.
+        /// UpsertBlocks: Upsert Block Upsert; update existing blocks with given ids, or create new blocks otherwise.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockSetRequest">The collection of block requests. (optional)</param>
@@ -1184,7 +1184,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertBlocks: Upsert Block Upsert; update existing blocks with given ids, or create new blocks otherwise.
+        /// UpsertBlocks: Upsert Block Upsert; update existing blocks with given ids, or create new blocks otherwise.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1279,7 +1279,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertBlocks: Upsert Block Upsert; update existing blocks with given ids, or create new blocks otherwise.
+        /// UpsertBlocks: Upsert Block Upsert; update existing blocks with given ids, or create new blocks otherwise.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockSetRequest">The collection of block requests. (optional)</param>
@@ -1294,7 +1294,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertBlocks: Upsert Block Upsert; update existing blocks with given ids, or create new blocks otherwise.
+        /// UpsertBlocks: Upsert Block Upsert; update existing blocks with given ids, or create new blocks otherwise.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

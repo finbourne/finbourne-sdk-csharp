@@ -53,7 +53,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="outstanding">The amount still owed, in the claim currency. (required).</param>
         /// <param name="ageInDays">The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. (required).</param>
         /// <param name="instructionIds">The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. (required).</param>
-        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>))
+        /// <param name="correctedUpBy">The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes..</param>
+        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal? correctedUpBy = default(decimal?))
         {
             // to ensure "claimId" is required (not null)
             if (claimId == null)
@@ -108,6 +109,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.SubHoldingKeys = subHoldingKeys;
             this.BaseAmountAtCreation = baseAmountAtCreation;
             this.BaseOutstandingAtCreation = baseOutstandingAtCreation;
+            this.CorrectedUpBy = correctedUpBy;
         }
 
         /// <summary>
@@ -235,6 +237,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<string> InstructionIds { get; set; }
 
         /// <summary>
+        /// The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
+        /// </summary>
+        /// <value>The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.</value>
+        [DataMember(Name = "correctedUpBy", EmitDefaultValue = true)]
+        public decimal? CorrectedUpBy { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -260,6 +269,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Outstanding: ").Append(Outstanding).Append("\n");
             sb.Append("  AgeInDays: ").Append(AgeInDays).Append("\n");
             sb.Append("  InstructionIds: ").Append(InstructionIds).Append("\n");
+            sb.Append("  CorrectedUpBy: ").Append(CorrectedUpBy).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -381,6 +391,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.InstructionIds != null &&
                     input.InstructionIds != null &&
                     this.InstructionIds.SequenceEqual(input.InstructionIds)
+                ) && 
+                (
+                    this.CorrectedUpBy == input.CorrectedUpBy ||
+                    (this.CorrectedUpBy != null &&
+                    this.CorrectedUpBy.Equals(input.CorrectedUpBy))
                 );
         }
 
@@ -449,6 +464,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.InstructionIds != null)
                 {
                     hashCode = (hashCode * 59) + this.InstructionIds.GetHashCode();
+                }
+                if (this.CorrectedUpBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.CorrectedUpBy.GetHashCode();
                 }
                 return hashCode;
             }

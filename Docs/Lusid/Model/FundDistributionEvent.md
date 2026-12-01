@@ -7,7 +7,7 @@ A distribution from the fund to the holder of a CapitalInterest. A recallable di
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Date** | **DateTimeOffset** | Optional | The date the distribution takes effect. |
+| **Date** | **DateTimeOffset** | Optional | The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **Amount** | **decimal** | Required | The total amount distributed. Must be positive. When slot amounts are supplied they must sum to this total. |
 | **IsRecallable** | **bool** | Optional | Legacy flag, used only when no slot amount is supplied: true when the fund may recall the whole  distributed amount, so the distribution restores unfunded capital rather than permanently returning  it. Defaults to false. Must not be combined with slot amounts. |
 | **ReturnOfCapitalAmount** | **decimal?** | Optional | The part of the distribution that returns capital. Optional slot; must not be negative. |
@@ -38,7 +38,7 @@ A distribution from the fund to the holder of a CapitalInterest. A recallable di
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new FundDistributionEvent(
-    date: DateTimeOffset.Now,  // optional — The date the distribution takes effect.
+    date: DateTimeOffset.Now,  // optional — The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     amount: 0.0d,  // required — The total amount distributed. Must be positive. When slot amounts are supplied they must sum to this total.
     isRecallable: true,  // optional — Legacy flag, used only when no slot amount is supplied: true when the fund may recall the whole  distributed amount, so the distribution restores unfunded capital rather than permanently returning  it. Defaults to false. Must not be combined with slot amounts.
     returnOfCapitalAmount: 0.0d,  // optional — The part of the distribution that returns capital. Optional slot; must not be negative.

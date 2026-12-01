@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="FutureMarkToMarketEvent" /> class.
         /// </summary>
-        /// <param name="effectiveDate">The date of the mark to market event..</param>
+        /// <param name="effectiveDate">The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="settlementCurrency">The currency in which the Future contract is paid. (required).</param>
         /// <param name="notionalAmountPerUnit">The notional value of the contract on the effective date..</param>
         /// <param name="paymentDate">The date the variation margin is paid: the effective date plus the future&#39;s mark to market settlement offset.  This is an optional field; when absent the variation margin is paid on the effective date..</param>
@@ -57,9 +57,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date of the mark to market event.
+        /// The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date of the mark to market event.</value>
+        /// <value>The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "effectiveDate", EmitDefaultValue = false)]
         public DateTimeOffset EffectiveDate { get; set; }
 

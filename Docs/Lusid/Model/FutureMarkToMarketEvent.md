@@ -7,7 +7,7 @@ Definition of a Future Mark to Market Event.  Represents 'Mark to Market' daily 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **EffectiveDate** | **DateTimeOffset** | Optional | The date of the mark to market event. |
+| **EffectiveDate** | **DateTimeOffset** | Optional | The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **SettlementCurrency** | **string** | Required | The currency in which the Future contract is paid. |
 | **NotionalAmountPerUnit** | **decimal?** | Optional | The notional value of the contract on the effective date. |
 | **PaymentDate** | **DateTimeOffset?** | Optional | The date the variation margin is paid: the effective date plus the future&#39;s mark to market settlement offset.  This is an optional field; when absent the variation margin is paid on the effective date. |
@@ -22,7 +22,7 @@ Definition of a Future Mark to Market Event.  Represents 'Mark to Market' daily 
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new FutureMarkToMarketEvent(
-    effectiveDate: DateTimeOffset.Now,  // optional — The date of the mark to market event.
+    effectiveDate: DateTimeOffset.Now,  // optional — The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     settlementCurrency: "...",  // required — The currency in which the Future contract is paid.
     notionalAmountPerUnit: 0.0d,  // optional — The notional value of the contract on the effective date.
     paymentDate: DateTimeOffset.Now,  // optional — The date the variation margin is paid: the effective date plus the future&#39;s mark to market settlement offset.  This is an optional field; when absent the variation margin is paid on the effective date.

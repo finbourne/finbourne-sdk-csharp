@@ -38,8 +38,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="PartialDefeasanceEvent" /> class.
         /// </summary>
         /// <param name="refundedFraction">The issue-level fraction allocated to the refunded (pre-refunded / escrowed) portion. Strictly  in the half-open interval (0, 1]; the non-refunded fraction is the derived complement. This is a  required field. (required).</param>
-        /// <param name="effectiveDate">The date the defeasance status takes effect on the position. This is a required field..</param>
-        /// <param name="actualPayDate">The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field..</param>
+        /// <param name="effectiveDate">The date the defeasance status takes effect on the position.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="actualPayDate">The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="refundedInstrument">refundedInstrument.</param>
         /// <param name="newSecuritiesIndicator">Optional audit field preserving the wire-side codeword used for the refunded portion.  Supported string (enumeration) values are: [REFU, DEFE]. Both encodings carry identical semantics. Available values: REFU, DEFE..</param>
         /// <param name="additionalBusinessProcess">Optional variant indicator. Supported string (enumeration) values are: [PPRE]. Absence (null)  encodes the default Partial Defeasance variant. Available values: PPRE..</param>
@@ -71,16 +71,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal RefundedFraction { get; set; }
 
         /// <summary>
-        /// The date the defeasance status takes effect on the position. This is a required field.
+        /// The date the defeasance status takes effect on the position.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the defeasance status takes effect on the position. This is a required field.</value>
+        /// <value>The date the defeasance status takes effect on the position.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "effectiveDate", EmitDefaultValue = false)]
         public DateTimeOffset EffectiveDate { get; set; }
 
         /// <summary>
-        /// The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field.
+        /// The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field.</value>
+        /// <value>The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "actualPayDate", EmitDefaultValue = false)]
         public DateTimeOffset ActualPayDate { get; set; }
 

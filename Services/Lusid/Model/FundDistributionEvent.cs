@@ -37,7 +37,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="FundDistributionEvent" /> class.
         /// </summary>
-        /// <param name="date">The date the distribution takes effect..</param>
+        /// <param name="date">The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="amount">The total amount distributed. Must be positive. When slot amounts are supplied they must sum to this total. (required).</param>
         /// <param name="isRecallable">Legacy flag, used only when no slot amount is supplied: true when the fund may recall the whole  distributed amount, so the distribution restores unfunded capital rather than permanently returning  it. Defaults to false. Must not be combined with slot amounts..</param>
         /// <param name="returnOfCapitalAmount">The part of the distribution that returns capital. Optional slot; must not be negative..</param>
@@ -84,9 +84,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         }
 
         /// <summary>
-        /// The date the distribution takes effect.
+        /// The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the distribution takes effect.</value>
+        /// <value>The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "date", EmitDefaultValue = false)]
         public DateTimeOffset Date { get; set; }
 

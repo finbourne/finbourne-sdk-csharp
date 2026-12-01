@@ -37,9 +37,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="LoanPrincipalRepaymentEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">Date that the Principal is due to be paid..</param>
+        /// <param name="paymentDate">Date that the Principal is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="currency">Currency of the repayment. (required).</param>
-        /// <param name="lapseElections">Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided..</param>
+        /// <param name="lapseElections">Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided. (required).</param>
         /// <param name="fraction">Fraction of the outstanding settled principal balance to be repaid. Must be between 0 and 1, inclusive.  Defaults to 1 if not set. Ignored if the field Amount is set to a value different than zero..</param>
         /// <param name="amount">Amount to be repaid (independent of the fraction).  This field is not used at all if not set or set to 0, in this case the fraction field will be used instead.  Otherwise, the fraction field is ignored..</param>
         /// <param name="withInterest">If set to true, then active contracts whose balance is reduced by the repayment will have  their accrued interest repaid proportionally to the balance reduction..</param>
@@ -52,18 +52,23 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("currency is a required property for LoanPrincipalRepaymentEvent and cannot be null");
             }
             this.Currency = currency;
+            // to ensure "lapseElections" is required (not null)
+            if (lapseElections == null)
+            {
+                throw new ArgumentNullException("lapseElections is a required property for LoanPrincipalRepaymentEvent and cannot be null");
+            }
+            this.LapseElections = lapseElections;
             this.InstrumentEventType = instrumentEventType;
             this.PaymentDate = paymentDate;
-            this.LapseElections = lapseElections;
             this.Fraction = fraction;
             this.Amount = amount;
             this.WithInterest = withInterest;
         }
 
         /// <summary>
-        /// Date that the Principal is due to be paid.
+        /// Date that the Principal is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date that the Principal is due to be paid.</value>
+        /// <value>Date that the Principal is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
@@ -78,7 +83,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided.
         /// </summary>
         /// <value>Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided.</value>
-        [DataMember(Name = "lapseElections", EmitDefaultValue = true)]
+        [DataMember(Name = "lapseElections", IsRequired = true, EmitDefaultValue = true)]
         public List<LapseElection> LapseElections { get; set; }
 
         /// <summary>

@@ -38,9 +38,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="ConsentEvent" /> class.
         /// </summary>
         /// <param name="consentType">The type of consent solicitation. Optional; omitting it records Unknown.                Supported string (enumeration) values are: [ChangeInTerms, DueAndPayable, Unknown]. Available values: ChangeInTerms, DueAndPayable, Unknown..</param>
-        /// <param name="recordDate">The entitlement determination date..</param>
-        /// <param name="responseDeadline">The last date to submit instructions..</param>
-        /// <param name="marketDeadline">The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline..</param>
+        /// <param name="recordDate">The entitlement determination date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="responseDeadline">The last date to submit instructions.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="marketDeadline">The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="earlyResponseDeadline">Deadline for instructions that qualify for an early fee. Optional. When set, must be earlier than ResponseDeadline. Must be null on a Mandatory event..</param>
         /// <param name="paymentDate">Date on which the fee is paid. Required when a CashOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null..</param>
         /// <param name="cashOfferElections">Options that pay a cash fee to the holder who chooses them, whatever the vote: for example a fee for voting against, for a split vote or for an ineligible-holder confirmation. Keys are free-form and unique across all election lists. The price is quoted per 1,000 of face for bonds (the current notional at the record date: amortised face for a ComplexBond, inflation-adjusted face for an InflationLinkedBond) and per unit for equities and simple instruments. On a Mandatory event, exactly one, both default and chosen..</param>
@@ -73,23 +73,23 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string ConsentType { get; set; }
 
         /// <summary>
-        /// The entitlement determination date.
+        /// The entitlement determination date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The entitlement determination date.</value>
+        /// <value>The entitlement determination date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "recordDate", EmitDefaultValue = false)]
         public DateTimeOffset RecordDate { get; set; }
 
         /// <summary>
-        /// The last date to submit instructions.
+        /// The last date to submit instructions.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The last date to submit instructions.</value>
+        /// <value>The last date to submit instructions.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "responseDeadline", EmitDefaultValue = false)]
         public DateTimeOffset ResponseDeadline { get; set; }
 
         /// <summary>
-        /// The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.
+        /// The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.</value>
+        /// <value>The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "marketDeadline", EmitDefaultValue = false)]
         public DateTimeOffset MarketDeadline { get; set; }
 

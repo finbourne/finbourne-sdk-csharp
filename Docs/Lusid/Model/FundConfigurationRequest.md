@@ -18,6 +18,7 @@
 | **PartnershipAccounting** | [PartnershipAccountingConfiguration](PartnershipAccountingConfiguration.md) | Optional | *No description available.* |
 | **FundTerms** | [FundTerms](FundTerms.md) | Optional | *No description available.* |
 | **Closings** | [List&lt;FundClosing&gt;](FundClosing.md) | Optional | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. |
+| **SplitMappings** | [List&lt;SplitMapping&gt;](SplitMapping.md) | Optional | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. |
 
 
 ## Usage
@@ -41,7 +42,8 @@ var instance = new FundConfigurationRequest(
     apportionmentMethodProperty: new ApportionmentMethodProperty(...),  // optional
     partnershipAccounting: new PartnershipAccountingConfiguration(...),  // optional
     fundTerms: new FundTerms(...),  // optional
-    closings: new List<FundClosing>()  // optional — The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration.
+    closings: new List<FundClosing>(),  // optional — The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration.
+    splitMappings: new List<SplitMapping>()  // optional — How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
 );
 ```
 ### Serializing to JSON
@@ -66,6 +68,7 @@ var instance = JsonConvert.DeserializeObject<FundConfigurationRequest>(json);
 - [PartnershipAccountingConfiguration](PartnershipAccountingConfiguration.md)
 - [FundTerms](FundTerms.md)
 - [FundClosing](FundClosing.md) — used in `Closings`
+- [SplitMapping](SplitMapping.md) — used in `SplitMappings`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
