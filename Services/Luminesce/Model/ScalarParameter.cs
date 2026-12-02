@@ -48,10 +48,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// <param name="valueOptionsColumns">Names of the columns describing each of ValueOptions, where ParameterValueOptionsQuery gave more than the one column of values (otherwise unset). The value is always the first column, these the up to 5 after it..</param>
         /// <param name="valueOptionsDetails">What describes each of ValueOptions (in the same order), one value per ValueOptionsColumns: e.g. the name of what an id is the id of, for showing as the option rather than (or as well as) the id itself. Unset when ValueOptionsColumns is..</param>
         /// <param name="valueMustBeFromOptions">Must Value be one of ValueOptions (if any)?.</param>
+        /// <param name="allowsMultipleValues">May the parameter be given several values (chosen from ValueOptions, if ValueMustBeFromOptions): set only when it may, as &#x60;true&#x60;. They are given as a JSON array, e.g. &#x60;[2, 3, 7]&#x60; or &#x60;[\&quot;a\&quot;, \&quot;b\&quot;]&#x60;; any other value is just the one, and &#x60;[]&#x60; is none..</param>
         /// <param name="parameterValueOptionsQuery">SQL that might have been used for generating the options list.</param>
         /// <param name="parameterValueOptionsQueryError">Error generated but executing ParameterValueOptionsQuery, if any.</param>
         /// <param name="dependsOn">Names of the other scalar parameters that ParameterValueOptionsQuery refers to (none if it refers to none). Until values for all of them are given, it is not run and ValueOptions remains unset..</param>
-        public ScalarParameter(string name = default(string), DataType type = default(DataType), Object value = default(Object), List<Object> valueOptions = default(List<Object>), List<string> valueOptionsColumns = default(List<string>), List<List<Object>> valueOptionsDetails = default(List<List<Object>>), bool valueMustBeFromOptions = default(bool), string parameterValueOptionsQuery = default(string), string parameterValueOptionsQueryError = default(string), List<string> dependsOn = default(List<string>))
+        public ScalarParameter(string name = default(string), DataType type = default(DataType), Object value = default(Object), List<Object> valueOptions = default(List<Object>), List<string> valueOptionsColumns = default(List<string>), List<List<Object>> valueOptionsDetails = default(List<List<Object>>), bool valueMustBeFromOptions = default(bool), bool? allowsMultipleValues = default(bool?), string parameterValueOptionsQuery = default(string), string parameterValueOptionsQueryError = default(string), List<string> dependsOn = default(List<string>))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -65,6 +66,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             this.ValueOptionsColumns = valueOptionsColumns;
             this.ValueOptionsDetails = valueOptionsDetails;
             this.ValueMustBeFromOptions = valueMustBeFromOptions;
+            this.AllowsMultipleValues = allowsMultipleValues;
             this.ParameterValueOptionsQuery = parameterValueOptionsQuery;
             this.ParameterValueOptionsQueryError = parameterValueOptionsQueryError;
             this.DependsOn = dependsOn;
@@ -113,6 +115,13 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public bool ValueMustBeFromOptions { get; set; }
 
         /// <summary>
+        /// May the parameter be given several values (chosen from ValueOptions, if ValueMustBeFromOptions): set only when it may, as &#x60;true&#x60;. They are given as a JSON array, e.g. &#x60;[2, 3, 7]&#x60; or &#x60;[\&quot;a\&quot;, \&quot;b\&quot;]&#x60;; any other value is just the one, and &#x60;[]&#x60; is none.
+        /// </summary>
+        /// <value>May the parameter be given several values (chosen from ValueOptions, if ValueMustBeFromOptions): set only when it may, as &#x60;true&#x60;. They are given as a JSON array, e.g. &#x60;[2, 3, 7]&#x60; or &#x60;[\&quot;a\&quot;, \&quot;b\&quot;]&#x60;; any other value is just the one, and &#x60;[]&#x60; is none.</value>
+        [DataMember(Name = "allowsMultipleValues", EmitDefaultValue = true)]
+        public bool? AllowsMultipleValues { get; set; }
+
+        /// <summary>
         /// SQL that might have been used for generating the options list
         /// </summary>
         /// <value>SQL that might have been used for generating the options list</value>
@@ -148,6 +157,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             sb.Append("  ValueOptionsColumns: ").Append(ValueOptionsColumns).Append("\n");
             sb.Append("  ValueOptionsDetails: ").Append(ValueOptionsDetails).Append("\n");
             sb.Append("  ValueMustBeFromOptions: ").Append(ValueMustBeFromOptions).Append("\n");
+            sb.Append("  AllowsMultipleValues: ").Append(AllowsMultipleValues).Append("\n");
             sb.Append("  ParameterValueOptionsQuery: ").Append(ParameterValueOptionsQuery).Append("\n");
             sb.Append("  ParameterValueOptionsQueryError: ").Append(ParameterValueOptionsQueryError).Append("\n");
             sb.Append("  DependsOn: ").Append(DependsOn).Append("\n");
@@ -223,6 +233,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     this.ValueMustBeFromOptions.Equals(input.ValueMustBeFromOptions)
                 ) && 
                 (
+                    this.AllowsMultipleValues == input.AllowsMultipleValues ||
+                    (this.AllowsMultipleValues != null &&
+                    this.AllowsMultipleValues.Equals(input.AllowsMultipleValues))
+                ) && 
+                (
                     this.ParameterValueOptionsQuery == input.ParameterValueOptionsQuery ||
                     (this.ParameterValueOptionsQuery != null &&
                     this.ParameterValueOptionsQuery.Equals(input.ParameterValueOptionsQuery))
@@ -271,6 +286,10 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     hashCode = (hashCode * 59) + this.ValueOptionsDetails.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.ValueMustBeFromOptions.GetHashCode();
+                if (this.AllowsMultipleValues != null)
+                {
+                    hashCode = (hashCode * 59) + this.AllowsMultipleValues.GetHashCode();
+                }
                 if (this.ParameterValueOptionsQuery != null)
                 {
                     hashCode = (hashCode * 59) + this.ParameterValueOptionsQuery.GetHashCode();
