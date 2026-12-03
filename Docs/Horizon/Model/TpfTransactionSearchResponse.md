@@ -29,6 +29,7 @@ TPF send history record
 | **InstrumentId** | **string** | Optional | InstrumentId showing instrument id of transaction |
 | **InstrumentScope** | **string** | Optional | The scope the build resolved the instrument in; null for rows built before it was recorded |
 | **LatestEntryTime** | **DateTimeOffset?** | Optional | When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, and for older rows |
+| **IsLatestForReplay** | **bool** | Required | True for the one row the replay endpoint judges this transaction on: the newest row for the transaction ID in the row&#39;s own portfolio scope and code on this instance, passing over a Skipped row written because a replay could not replay the transaction. The row&#39;s own portfolio is the one recorded on the row, not the portfolio shown from the batched transaction, so a row with no portfolio of its own is never marked. It is worked out over all of the instance&#39;s rows, whatever the date range, status, filter, sort or page, so at most one row per transaction, portfolio and instance is marked, and none when every row is such a Skipped row. Not filterable or sortable. Unrelated to latestEntryTime |
 
 
 ## Usage
@@ -62,7 +63,8 @@ var instance = new TpfTransactionSearchResponse(
     sentAt: DateTimeOffset.Now,  // optional — When the transaction was sent, which is when its file reached a destination. Empty for Skipped and Failed rows
     instrumentId: "...",  // optional — InstrumentId showing instrument id of transaction
     instrumentScope: "...",  // optional — The scope the build resolved the instrument in; null for rows built before it was recorded
-    latestEntryTime: DateTimeOffset.Now  // optional — When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, and for older rows
+    latestEntryTime: DateTimeOffset.Now,  // optional — When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, and for older rows
+    isLatestForReplay: true  // required — True for the one row the replay endpoint judges this transaction on: the newest row for the transaction ID in the row&#39;s own portfolio scope and code on this instance, passing over a Skipped row written because a replay could not replay the transaction. The row&#39;s own portfolio is the one recorded on the row, not the portfolio shown from the batched transaction, so a row with no portfolio of its own is never marked. It is worked out over all of the instance&#39;s rows, whatever the date range, status, filter, sort or page, so at most one row per transaction, portfolio and instance is marked, and none when every row is such a Skipped row. Not filterable or sortable. Unrelated to latestEntryTime
 );
 ```
 ### Serializing to JSON

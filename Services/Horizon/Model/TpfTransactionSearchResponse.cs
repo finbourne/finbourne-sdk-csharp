@@ -59,7 +59,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="instrumentId">InstrumentId showing instrument id of transaction.</param>
         /// <param name="instrumentScope">The scope the build resolved the instrument in; null for rows built before it was recorded.</param>
         /// <param name="latestEntryTime">When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, and for older rows.</param>
-        public TpfTransactionSearchResponse(string transactionId = default(string), Guid instanceId = default(Guid), string instanceName = default(string), Guid batchId = default(Guid), Guid runId = default(Guid), DateTimeOffset runStartTime = default(DateTimeOffset), string publicationStatus = default(string), string outcome = default(string), string eventType = default(string), string instrumentName = default(string), string instrumentType = default(string), DateTimeOffset? tradeDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), string skipReason = default(string), string fileName = default(string), List<string> destinations = default(List<string>), string portfolioCode = default(string), string portfolioScope = default(string), string failureReason = default(string), string failureStage = default(string), DateTimeOffset? sentAt = default(DateTimeOffset?), string instrumentId = default(string), string instrumentScope = default(string), DateTimeOffset? latestEntryTime = default(DateTimeOffset?))
+        /// <param name="isLatestForReplay">True for the one row the replay endpoint judges this transaction on: the newest row for the transaction ID in the row&#39;s own portfolio scope and code on this instance, passing over a Skipped row written because a replay could not replay the transaction. The row&#39;s own portfolio is the one recorded on the row, not the portfolio shown from the batched transaction, so a row with no portfolio of its own is never marked. It is worked out over all of the instance&#39;s rows, whatever the date range, status, filter, sort or page, so at most one row per transaction, portfolio and instance is marked, and none when every row is such a Skipped row. Not filterable or sortable. Unrelated to latestEntryTime (required).</param>
+        public TpfTransactionSearchResponse(string transactionId = default(string), Guid instanceId = default(Guid), string instanceName = default(string), Guid batchId = default(Guid), Guid runId = default(Guid), DateTimeOffset runStartTime = default(DateTimeOffset), string publicationStatus = default(string), string outcome = default(string), string eventType = default(string), string instrumentName = default(string), string instrumentType = default(string), DateTimeOffset? tradeDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), string skipReason = default(string), string fileName = default(string), List<string> destinations = default(List<string>), string portfolioCode = default(string), string portfolioScope = default(string), string failureReason = default(string), string failureStage = default(string), DateTimeOffset? sentAt = default(DateTimeOffset?), string instrumentId = default(string), string instrumentScope = default(string), DateTimeOffset? latestEntryTime = default(DateTimeOffset?), bool isLatestForReplay = default(bool))
         {
             // to ensure "transactionId" is required (not null)
             if (transactionId == null)
@@ -101,6 +102,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 throw new ArgumentNullException("instrumentType is a required property for TpfTransactionSearchResponse and cannot be null");
             }
             this.InstrumentType = instrumentType;
+            this.IsLatestForReplay = isLatestForReplay;
             this.EventType = eventType;
             this.TradeDate = tradeDate;
             this.SettlementDate = settlementDate;
@@ -286,6 +288,13 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public DateTimeOffset? LatestEntryTime { get; set; }
 
         /// <summary>
+        /// True for the one row the replay endpoint judges this transaction on: the newest row for the transaction ID in the row&#39;s own portfolio scope and code on this instance, passing over a Skipped row written because a replay could not replay the transaction. The row&#39;s own portfolio is the one recorded on the row, not the portfolio shown from the batched transaction, so a row with no portfolio of its own is never marked. It is worked out over all of the instance&#39;s rows, whatever the date range, status, filter, sort or page, so at most one row per transaction, portfolio and instance is marked, and none when every row is such a Skipped row. Not filterable or sortable. Unrelated to latestEntryTime
+        /// </summary>
+        /// <value>True for the one row the replay endpoint judges this transaction on: the newest row for the transaction ID in the row&#39;s own portfolio scope and code on this instance, passing over a Skipped row written because a replay could not replay the transaction. The row&#39;s own portfolio is the one recorded on the row, not the portfolio shown from the batched transaction, so a row with no portfolio of its own is never marked. It is worked out over all of the instance&#39;s rows, whatever the date range, status, filter, sort or page, so at most one row per transaction, portfolio and instance is marked, and none when every row is such a Skipped row. Not filterable or sortable. Unrelated to latestEntryTime</value>
+        [DataMember(Name = "isLatestForReplay", IsRequired = true, EmitDefaultValue = true)]
+        public bool IsLatestForReplay { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -317,6 +326,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             sb.Append("  InstrumentId: ").Append(InstrumentId).Append("\n");
             sb.Append("  InstrumentScope: ").Append(InstrumentScope).Append("\n");
             sb.Append("  LatestEntryTime: ").Append(LatestEntryTime).Append("\n");
+            sb.Append("  IsLatestForReplay: ").Append(IsLatestForReplay).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -472,6 +482,10 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                     this.LatestEntryTime == input.LatestEntryTime ||
                     (this.LatestEntryTime != null &&
                     this.LatestEntryTime.Equals(input.LatestEntryTime))
+                ) && 
+                (
+                    this.IsLatestForReplay == input.IsLatestForReplay ||
+                    this.IsLatestForReplay.Equals(input.IsLatestForReplay)
                 );
         }
 
@@ -580,6 +594,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 {
                     hashCode = (hashCode * 59) + this.LatestEntryTime.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.IsLatestForReplay.GetHashCode();
                 return hashCode;
             }
         }
