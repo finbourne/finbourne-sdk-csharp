@@ -8,8 +8,8 @@ A request to run one or more V3 compliance rules against one or more individual 
 | **RuleIds** | [List&lt;ResourceId&gt;](ResourceId.md) | Required | *No description available.* |
 | **PortfolioIds** | [List&lt;ResourceId&gt;](ResourceId.md) | Required | *No description available.* |
 | **RecipeId** | [ResourceId](ResourceId.md) | Required | *No description available.* |
-| **EffectiveAt** | **DateTimeOffset?** | Optional | *No description available.* |
-| **AsAt** | **DateTimeOffset?** | Optional | *No description available.* |
+| **EvaluationEffectiveAt** | **DateTimeOffset?** | Optional | *No description available.* |
+| **EvaluationAsAt** | **DateTimeOffset?** | Optional | *No description available.* |
 
 
 ## Usage
@@ -23,8 +23,8 @@ var instance = new RunComplianceV3Request(
     ruleIds: new List<ResourceId>(),  // required
     portfolioIds: new List<ResourceId>(),  // required
     recipeId: new ResourceId(...),  // required
-    effectiveAt: DateTimeOffset.Now,  // optional
-    asAt: DateTimeOffset.Now  // optional
+    evaluationEffectiveAt: DateTimeOffset.Now,  // optional
+    evaluationAsAt: DateTimeOffset.Now  // optional
 );
 ```
 ### Serializing to JSON

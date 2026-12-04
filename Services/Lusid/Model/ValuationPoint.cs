@@ -50,8 +50,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="varVersion">varVersion.</param>
         /// <param name="stagedModifications">stagedModifications.</param>
         /// <param name="bucketSetSeeds">The bucket set seeds set on this variant of the Valuation Point. Null when it has none..</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none..</param>
         /// <param name="links">links.</param>
-        public ValuationPoint(string href = default(string), string valuationPointCode = default(string), string variant = default(string), string name = default(string), string status = default(string), bool applyClearDown = default(bool), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset queryAsAt = default(DateTimeOffset), DateTimeOffset holdingsAsAt = default(DateTimeOffset), DateTimeOffset valuationAsAt = default(DateTimeOffset), PreviousValuationPoint previous = default(PreviousValuationPoint), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<Link> links = default(List<Link>))
+        public ValuationPoint(string href = default(string), string valuationPointCode = default(string), string variant = default(string), string name = default(string), string status = default(string), bool applyClearDown = default(bool), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset queryAsAt = default(DateTimeOffset), DateTimeOffset holdingsAsAt = default(DateTimeOffset), DateTimeOffset valuationAsAt = default(DateTimeOffset), PreviousValuationPoint previous = default(PreviousValuationPoint), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), List<Link> links = default(List<Link>))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -73,6 +74,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.VarVersion = varVersion;
             this.StagedModifications = stagedModifications;
             this.BucketSetSeeds = bucketSetSeeds;
+            this.ApplyDeemedDisposals = applyDeemedDisposals;
             this.Links = links;
         }
 
@@ -179,6 +181,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<BucketSetSeed> BucketSetSeeds { get; set; }
 
         /// <summary>
+        /// The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+        /// </summary>
+        /// <value>The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.</value>
+        [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
+        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -207,6 +216,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  StagedModifications: ").Append(StagedModifications).Append("\n");
             sb.Append("  BucketSetSeeds: ").Append(BucketSetSeeds).Append("\n");
+            sb.Append("  ApplyDeemedDisposals: ").Append(ApplyDeemedDisposals).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -320,6 +330,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.BucketSetSeeds.SequenceEqual(input.BucketSetSeeds)
                 ) && 
                 (
+                    this.ApplyDeemedDisposals == input.ApplyDeemedDisposals ||
+                    this.ApplyDeemedDisposals != null &&
+                    input.ApplyDeemedDisposals != null &&
+                    this.ApplyDeemedDisposals.SequenceEqual(input.ApplyDeemedDisposals)
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -392,6 +408,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.BucketSetSeeds != null)
                 {
                     hashCode = (hashCode * 59) + this.BucketSetSeeds.GetHashCode();
+                }
+                if (this.ApplyDeemedDisposals != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyDeemedDisposals.GetHashCode();
                 }
                 if (this.Links != null)
                 {

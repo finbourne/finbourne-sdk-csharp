@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Lusid.Model
 {
     /// <summary>
-    /// How far the allocation pass over a run&#39;s base calls got: whether it ran, how many calls it proposed collateral  for, and what it left out.
+    /// How far the allocation pass over a run&#39;s base calls got: whether it ran, how many calls it proposed collateral  for, how many swaps of posted collateral it found, and what it left out.
     /// </summary>
     [DataContract(Name = "MarginRunAllocation")]
     public partial class MarginRunAllocation : IEquatable<MarginRunAllocation>, IValidatableObject
@@ -38,7 +38,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="status">How far the allocation pass got. One of Pending, Completed, Skipped or Failed. (required).</param>
         /// <param name="allocatedCallCount">How many calls the pass proposed collateral for. (required).</param>
         /// <param name="detail">Which calls the pass could not allocate and why, or why it failed. Null when every call that moves our collateral was allocated..</param>
-        public MarginRunAllocation(string status = default(string), int allocatedCallCount = default(int), string detail = default(string))
+        /// <param name="substitutionCount">How many swaps of posted collateral for cheaper free collateral the pass found. Zero when no agreement opted in or none had a worthwhile swap. (required).</param>
+        public MarginRunAllocation(string status = default(string), int allocatedCallCount = default(int), string detail = default(string), int substitutionCount = default(int))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -47,6 +48,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             }
             this.Status = status;
             this.AllocatedCallCount = allocatedCallCount;
+            this.SubstitutionCount = substitutionCount;
             this.Detail = detail;
         }
 
@@ -72,6 +74,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string Detail { get; set; }
 
         /// <summary>
+        /// How many swaps of posted collateral for cheaper free collateral the pass found. Zero when no agreement opted in or none had a worthwhile swap.
+        /// </summary>
+        /// <value>How many swaps of posted collateral for cheaper free collateral the pass found. Zero when no agreement opted in or none had a worthwhile swap.</value>
+        [DataMember(Name = "substitutionCount", IsRequired = true, EmitDefaultValue = true)]
+        public int SubstitutionCount { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -82,6 +91,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  AllocatedCallCount: ").Append(AllocatedCallCount).Append("\n");
             sb.Append("  Detail: ").Append(Detail).Append("\n");
+            sb.Append("  SubstitutionCount: ").Append(SubstitutionCount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -130,6 +140,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Detail == input.Detail ||
                     (this.Detail != null &&
                     this.Detail.Equals(input.Detail))
+                ) && 
+                (
+                    this.SubstitutionCount == input.SubstitutionCount ||
+                    this.SubstitutionCount.Equals(input.SubstitutionCount)
                 );
         }
 
@@ -151,6 +165,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 {
                     hashCode = (hashCode * 59) + this.Detail.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.SubstitutionCount.GetHashCode();
                 return hashCode;
             }
         }

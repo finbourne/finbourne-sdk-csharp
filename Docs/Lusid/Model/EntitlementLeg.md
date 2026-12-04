@@ -5,7 +5,7 @@ One child position or cash movement produced by a holding entitlement.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **LegId** | **string** | Optional | The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces |
+| **LegId** | **string** | Optional | The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain &#39;-&#39; |
 | **InstrumentScope** | **string** | Optional | The scope of the instrument this leg receives. Given together with the instrument identifier |
 | **InstrumentId** | **string** | Optional | The LUSID instrument identifier of the instrument this leg receives. Required for CarryCost, ReceiveAndSell, ReceiveInterestInKind and ReceiveDividendInKind, optional for RealiseAtAmount where its absence settles the proceeds to cash, and absent for every treatment that produces no position |
 | **Units** | **decimal?** | Optional | The units this leg receives. Required where the leg names an instrument and absent where it does not |
@@ -26,7 +26,7 @@ One child position or cash movement produced by a holding entitlement.
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new EntitlementLeg(
-    legId: "...",  // optional — The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces
+    legId: "...",  // optional — The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain &#39;-&#39;
     instrumentScope: "...",  // optional — The scope of the instrument this leg receives. Given together with the instrument identifier
     instrumentId: "...",  // optional — The LUSID instrument identifier of the instrument this leg receives. Required for CarryCost, ReceiveAndSell, ReceiveInterestInKind and ReceiveDividendInKind, optional for RealiseAtAmount where its absence settles the proceeds to cash, and absent for every treatment that produces no position
     units: 0.0d,  // optional — The units this leg receives. Required where the leg names an instrument and absent where it does not

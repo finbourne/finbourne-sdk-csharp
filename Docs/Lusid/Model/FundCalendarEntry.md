@@ -18,6 +18,7 @@
 | **ApplyClearDown** | **bool** | Required | Set to true if that closed period should have the clear down applied. |
 | **HoldingsAsAtOverride** | **DateTimeOffset?** | Optional | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. |
 | **ValuationsAsAtOverride** | **DateTimeOffset?** | Optional | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. |
+| **ApplyDeemedDisposals** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. |
 | **Properties** | [Dictionary&lt;string, Property&gt;](Property.md) | Optional | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Required | *No description available.* |
 | **Href** | **string** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime. |
@@ -47,6 +48,7 @@ var instance = new FundCalendarEntry(
     applyClearDown: true,  // required — Set to true if that closed period should have the clear down applied.
     holdingsAsAtOverride: DateTimeOffset.Now,  // optional — The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt.
     valuationsAsAtOverride: DateTimeOffset.Now,  // optional — The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.
+    applyDeemedDisposals: new List<ResourceId>(),  // optional — The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
     properties: new Property(...),  // optional — The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain.
     varVersion: new ModelVersion(...),  // required
     href: "...",  // optional — The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime.
@@ -68,6 +70,7 @@ var instance = JsonConvert.DeserializeObject<FundCalendarEntry>(json);
 
 - [ResourceId](ResourceId.md)
 - [PreviousFundCalendarEntry](PreviousFundCalendarEntry.md)
+- [ResourceId](ResourceId.md) — used in `ApplyDeemedDisposals`
 - [Property](Property.md) — used in `Properties`
 - [ModelVersion](ModelVersion.md)
 - [StagedModificationsInfo](StagedModificationsInfo.md)

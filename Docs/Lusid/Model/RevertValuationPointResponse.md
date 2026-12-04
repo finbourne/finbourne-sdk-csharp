@@ -10,6 +10,7 @@ A Valuation Point reverted to Estimate, with all of its variants. Any variant th
 | **NavTypeCode** | **string** | Optional | The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with. |
 | **Status** | **string** | Required | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. |
 | **ApplyClearDown** | **bool** | Optional | Indicates whether a clear down was applied when the Valuation Point was created. |
+| **ApplyDeemedDisposals** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. |
 | **EffectiveAt** | **DateTimeOffset** | Required | The effective time of the Valuation Point. |
 | **Previous** | [PreviousValuationPoint](PreviousValuationPoint.md) | Optional | *No description available.* |
 | **Variants** | [List&lt;EstimateVariant&gt;](EstimateVariant.md) | Optional | The variants of the Estimate Valuation Point.  |
@@ -30,6 +31,7 @@ var instance = new RevertValuationPointResponse(
     navTypeCode: "...",  // optional — The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with.
     status: "...",  // required — The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.
     applyClearDown: true,  // optional — Indicates whether a clear down was applied when the Valuation Point was created.
+    applyDeemedDisposals: new List<ResourceId>(),  // optional — The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
     effectiveAt: DateTimeOffset.Now,  // required — The effective time of the Valuation Point.
     previous: new PreviousValuationPoint(...),  // optional
     variants: new List<EstimateVariant>(),  // optional — The variants of the Estimate Valuation Point. 
@@ -49,6 +51,7 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 var instance = JsonConvert.DeserializeObject<RevertValuationPointResponse>(json);
 ```
 
+- [ResourceId](ResourceId.md) — used in `ApplyDeemedDisposals`
 - [PreviousValuationPoint](PreviousValuationPoint.md)
 - [EstimateVariant](EstimateVariant.md) — used in `Variants`
 - [StagedModificationsInfo](StagedModificationsInfo.md)

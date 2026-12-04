@@ -38,9 +38,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="ruleIds">ruleIds (required).</param>
         /// <param name="portfolioIds">portfolioIds (required).</param>
         /// <param name="recipeId">recipeId (required).</param>
-        /// <param name="effectiveAt">effectiveAt.</param>
-        /// <param name="asAt">asAt.</param>
-        public RunComplianceV3Request(List<ResourceId> ruleIds = default(List<ResourceId>), List<ResourceId> portfolioIds = default(List<ResourceId>), ResourceId recipeId = default(ResourceId), DateTimeOffset? effectiveAt = default(DateTimeOffset?), DateTimeOffset? asAt = default(DateTimeOffset?))
+        /// <param name="evaluationEffectiveAt">evaluationEffectiveAt.</param>
+        /// <param name="evaluationAsAt">evaluationAsAt.</param>
+        public RunComplianceV3Request(List<ResourceId> ruleIds = default(List<ResourceId>), List<ResourceId> portfolioIds = default(List<ResourceId>), ResourceId recipeId = default(ResourceId), DateTimeOffset? evaluationEffectiveAt = default(DateTimeOffset?), DateTimeOffset? evaluationAsAt = default(DateTimeOffset?))
         {
             // to ensure "ruleIds" is required (not null)
             if (ruleIds == null)
@@ -60,8 +60,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("recipeId is a required property for RunComplianceV3Request and cannot be null");
             }
             this.RecipeId = recipeId;
-            this.EffectiveAt = effectiveAt;
-            this.AsAt = asAt;
+            this.EvaluationEffectiveAt = evaluationEffectiveAt;
+            this.EvaluationAsAt = evaluationAsAt;
         }
 
         /// <summary>
@@ -83,16 +83,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public ResourceId RecipeId { get; set; }
 
         /// <summary>
-        /// Gets or Sets EffectiveAt
+        /// Gets or Sets EvaluationEffectiveAt
         /// </summary>
-        [DataMember(Name = "effectiveAt", EmitDefaultValue = true)]
-        public DateTimeOffset? EffectiveAt { get; set; }
+        [DataMember(Name = "evaluationEffectiveAt", EmitDefaultValue = true)]
+        public DateTimeOffset? EvaluationEffectiveAt { get; set; }
 
         /// <summary>
-        /// Gets or Sets AsAt
+        /// Gets or Sets EvaluationAsAt
         /// </summary>
-        [DataMember(Name = "asAt", EmitDefaultValue = true)]
-        public DateTimeOffset? AsAt { get; set; }
+        [DataMember(Name = "evaluationAsAt", EmitDefaultValue = true)]
+        public DateTimeOffset? EvaluationAsAt { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -105,8 +105,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  RuleIds: ").Append(RuleIds).Append("\n");
             sb.Append("  PortfolioIds: ").Append(PortfolioIds).Append("\n");
             sb.Append("  RecipeId: ").Append(RecipeId).Append("\n");
-            sb.Append("  EffectiveAt: ").Append(EffectiveAt).Append("\n");
-            sb.Append("  AsAt: ").Append(AsAt).Append("\n");
+            sb.Append("  EvaluationEffectiveAt: ").Append(EvaluationEffectiveAt).Append("\n");
+            sb.Append("  EvaluationAsAt: ").Append(EvaluationAsAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -160,14 +160,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.RecipeId.Equals(input.RecipeId))
                 ) && 
                 (
-                    this.EffectiveAt == input.EffectiveAt ||
-                    (this.EffectiveAt != null &&
-                    this.EffectiveAt.Equals(input.EffectiveAt))
+                    this.EvaluationEffectiveAt == input.EvaluationEffectiveAt ||
+                    (this.EvaluationEffectiveAt != null &&
+                    this.EvaluationEffectiveAt.Equals(input.EvaluationEffectiveAt))
                 ) && 
                 (
-                    this.AsAt == input.AsAt ||
-                    (this.AsAt != null &&
-                    this.AsAt.Equals(input.AsAt))
+                    this.EvaluationAsAt == input.EvaluationAsAt ||
+                    (this.EvaluationAsAt != null &&
+                    this.EvaluationAsAt.Equals(input.EvaluationAsAt))
                 );
         }
 
@@ -192,13 +192,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 {
                     hashCode = (hashCode * 59) + this.RecipeId.GetHashCode();
                 }
-                if (this.EffectiveAt != null)
+                if (this.EvaluationEffectiveAt != null)
                 {
-                    hashCode = (hashCode * 59) + this.EffectiveAt.GetHashCode();
+                    hashCode = (hashCode * 59) + this.EvaluationEffectiveAt.GetHashCode();
                 }
-                if (this.AsAt != null)
+                if (this.EvaluationAsAt != null)
                 {
-                    hashCode = (hashCode * 59) + this.AsAt.GetHashCode();
+                    hashCode = (hashCode * 59) + this.EvaluationAsAt.GetHashCode();
                 }
                 return hashCode;
             }

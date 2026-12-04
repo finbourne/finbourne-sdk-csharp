@@ -23,6 +23,8 @@ The request used to raise or replace an Allocation Event. The event is computed 
 | **NoticeDate** | **DateTimeOffset?** | Optional | The date the notice went to investors. |
 | **DueDate** | **DateTimeOffset?** | Optional | The date the investors&#39; cash is due. |
 | **SettlementDate** | **DateTimeOffset?** | Optional | The date the postings settle. Defaults to the event date. |
+| **DefaultedEventId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **Defaulters** | [List&lt;AllocationEventDefaulterRequest&gt;](AllocationEventDefaulterRequest.md) | Optional | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. |
 
 
 ## Usage
@@ -50,7 +52,9 @@ var instance = new AllocationEventRequest(
     replaces: new ResourceId(...),  // optional
     noticeDate: DateTimeOffset.Now,  // optional — The date the notice went to investors.
     dueDate: DateTimeOffset.Now,  // optional — The date the investors&#39; cash is due.
-    settlementDate: DateTimeOffset.Now  // optional — The date the postings settle. Defaults to the event date.
+    settlementDate: DateTimeOffset.Now,  // optional — The date the postings settle. Defaults to the event date.
+    defaultedEventId: new ResourceId(...),  // optional
+    defaulters: new List<AllocationEventDefaulterRequest>()  // optional — For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
 );
 ```
 ### Serializing to JSON
@@ -73,6 +77,8 @@ var instance = JsonConvert.DeserializeObject<AllocationEventRequest>(json);
 - [AllocationEventUseOfProceeds](AllocationEventUseOfProceeds.md) — used in `UseOfProceeds`
 - [AllocationEventDealFunding](AllocationEventDealFunding.md)
 - [ResourceId](ResourceId.md)
+- [ResourceId](ResourceId.md)
+- [AllocationEventDefaulterRequest](AllocationEventDefaulterRequest.md) — used in `Defaulters`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

@@ -5,25 +5,32 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**CloseComplianceBreachesV3**](#closecompliancebreachesv3) | **POST** `/api/api/compliance/v3/breaches/$close` | [EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches. |
 | [**CreateComplianceTemplate**](#createcompliancetemplate) | **POST** `/api/api/compliance/templates/{scope}` | [EARLY ACCESS] CreateComplianceTemplate: Create a Compliance Rule Template |
 | [**DeleteComplianceRule**](#deletecompliancerule) | **DELETE** `/api/api/compliance/rules/{scope}/{code}` | [EARLY ACCESS] DeleteComplianceRule: Delete compliance rule. |
 | [**DeleteComplianceRuleGroupV3**](#deletecompliancerulegroupv3) | **DELETE** `/api/api/compliance/v3/rulegroups/{scope}/{code}` | [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group. |
 | [**DeleteComplianceRuleV3**](#deletecompliancerulev3) | **DELETE** `/api/api/compliance/v3/rules/{scope}/{code}` | [EXPERIMENTAL] DeleteComplianceRuleV3: [EXPERIMENTAL] Delete a V3 compliance rule. |
 | [**DeleteComplianceTemplate**](#deletecompliancetemplate) | **DELETE** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] DeleteComplianceTemplate: Delete a ComplianceRuleTemplate |
 | [**DescribeComplianceRuleV3**](#describecompliancerulev3) | **GET** `/api/api/compliance/v3/rules/{scope}/{code}/$describe` | [EXPERIMENTAL] DescribeComplianceRuleV3: [EXPERIMENTAL] Describe a V3 compliance rule in plain English. |
+| [**GetComplianceBreachV3**](#getcompliancebreachv3) | **GET** `/api/api/compliance/v3/breaches/{scope}/{code}` | [EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach. |
 | [**GetComplianceRule**](#getcompliancerule) | **GET** `/api/api/compliance/rules/{scope}/{code}` | [EARLY ACCESS] GetComplianceRule: Get compliance rule. |
 | [**GetComplianceRuleBreakdown**](#getcompliancerulebreakdown) | **GET** `/api/api/compliance/runs/breakdown/{runScope}/{runCode}/{ruleScope}/{ruleCode}` | [EARLY ACCESS] GetComplianceRuleBreakdown: Get the position-level breakdown for a single rule of a compliance run. |
 | [**GetComplianceRuleGroupV3**](#getcompliancerulegroupv3) | **GET** `/api/api/compliance/v3/rulegroups/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group. |
 | [**GetComplianceRuleResult**](#getcomplianceruleresult) | **GET** `/api/api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode}` | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run. |
 | [**GetComplianceRuleV3**](#getcompliancerulev3) | **GET** `/api/api/compliance/v3/rules/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule. |
+| [**GetComplianceRunV3**](#getcompliancerunv3) | **GET** `/api/api/compliance/v3/runs/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run. |
 | [**GetComplianceTemplate**](#getcompliancetemplate) | **GET** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template. |
 | [**GetDecoratedComplianceRunSummary**](#getdecoratedcompliancerunsummary) | **GET** `/api/api/compliance/runs/summary/{scope}/{code}/$decorate` | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run. |
 | [**GetFilteredDecoratedComplianceRunSummary**](#getfiltereddecoratedcompliancerunsummary) | **POST** `/api/api/compliance/runs/summary/$decorate` | [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups. |
+| [**GetLatestComplianceRunV3PortfolioResult**](#getlatestcompliancerunv3portfolioresult) | **GET** `/api/api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest` | [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio. |
+| [**ListComplianceBreachesV3**](#listcompliancebreachesv3) | **GET** `/api/api/compliance/v3/breaches` | [EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches. |
 | [**ListComplianceRules**](#listcompliancerules) | **GET** `/api/api/compliance/rules` | [EARLY ACCESS] ListComplianceRules: List compliance rules. |
 | [**ListComplianceRulesV3**](#listcompliancerulesv3) | **GET** `/api/api/compliance/v3/rules` | [EXPERIMENTAL] ListComplianceRulesV3: [EXPERIMENTAL] List V3 compliance rules. |
+| [**ListComplianceRunV3PortfolioResults**](#listcompliancerunv3portfolioresults) | **GET** `/api/api/compliance/v3/runs/portfolioresults` | [EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results. |
 | [**ListComplianceRuns**](#listcomplianceruns) | **GET** `/api/api/compliance/runs` | [EARLY ACCESS] ListComplianceRuns: List historical compliance run identifiers. |
+| [**ListComplianceRunsV3**](#listcompliancerunsv3) | **GET** `/api/api/compliance/v3/runs` | [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs. |
 | [**ListComplianceTemplates**](#listcompliancetemplates) | **GET** `/api/api/compliance/templates` | [EARLY ACCESS] ListComplianceTemplates: List compliance templates. |
-| [**ListOrderBreachHistory**](#listorderbreachhistory) | **GET** `/api/api/compliance/runs/breaches` | [EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches. |
+| [**ListOrderBreachHistory**](#listorderbreachhistory) | **GET** `/api/api/compliance/runs/breaches` | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches. |
 | [**RunCompliance**](#runcompliance) | **POST** `/api/api/compliance/runs` | [EARLY ACCESS] RunCompliance: Run a compliance check. |
 | [**RunCompliancePreview**](#runcompliancepreview) | **POST** `/api/api/compliance/preview/runs` | [EARLY ACCESS] RunCompliancePreview: Run a compliance check. |
 | [**RunComplianceV3**](#runcompliancev3) | **POST** `/api/api/compliance/v3/runs` | [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios. |
@@ -74,6 +81,64 @@ File.WriteAllText(
 
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
 ```
+
+---
+
+<a id="closecompliancebreachesv3"></a>
+## CloseComplianceBreachesV3
+
+> CloseComplianceBreachesV3Response CloseComplianceBreachesV3(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request)
+
+[EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.
+
+Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var closeComplianceBreachesV3Request = new CloseComplianceBreachesV3Request(); // CloseComplianceBreachesV3Request
+CloseComplianceBreachesV3Response result = apiInstance.CloseComplianceBreachesV3(closeComplianceBreachesV3Request);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **closeComplianceBreachesV3Request** | [CloseComplianceBreachesV3Request](../Model/CloseComplianceBreachesV3Request.md) | body | **required** | The breaches to close. |
+
+### Return type
+
+[CloseComplianceBreachesV3Response](../Model/CloseComplianceBreachesV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The breaches closed, and those that could not be. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the CloseComplianceBreachesV3WithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<CloseComplianceBreachesV3Response> response = apiInstance.CloseComplianceBreachesV3WithHttpInfo(closeComplianceBreachesV3Request);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 
@@ -439,6 +504,70 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="getcompliancebreachv3"></a>
+## GetComplianceBreachV3
+
+> ComplianceBreachV3Response GetComplianceBreachV3(string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
+
+[EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.
+
+Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var propertyKeys = new List<string>?(); // List<string>? (optional)
+ComplianceBreachV3Response result = apiInstance.GetComplianceBreachV3(scope, code, asAt, propertyKeys);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The breach&#39;s scope. |
+| **code** | **string** | path | **required** | The breach&#39;s code. |
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to retrieve the breach. Default: latest. |
+| **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. |
+
+### Return type
+
+[ComplianceBreachV3Response](../Model/ComplianceBreachV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested V3 compliance breach. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetComplianceBreachV3WithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceBreachV3Response> response = apiInstance.GetComplianceBreachV3WithHttpInfo(scope, code, asAt, propertyKeys);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="getcompliancerule"></a>
 ## GetComplianceRule
 
@@ -755,6 +884,68 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="getcompliancerunv3"></a>
+## GetComplianceRunV3
+
+> ComplianceRunV3Info GetComplianceRunV3(string scope, string code, DateTimeOffset? asAt = null)
+
+[EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
+
+Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run's  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ComplianceRunV3Info result = apiInstance.GetComplianceRunV3(scope, code, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The run&#39;s scope. |
+| **code** | **string** | path | **required** | The run&#39;s code. |
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to retrieve the run. Default: latest. |
+
+### Return type
+
+[ComplianceRunV3Info](../Model/ComplianceRunV3Info.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The saved V3 compliance run. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetComplianceRunV3WithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceRunV3Info> response = apiInstance.GetComplianceRunV3WithHttpInfo(scope, code, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="getcompliancetemplate"></a>
 ## GetComplianceTemplate
 
@@ -937,6 +1128,146 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="getlatestcompliancerunv3portfolioresult"></a>
+## GetLatestComplianceRunV3PortfolioResult
+
+> ComplianceRunV3PortfolioResultInfo GetLatestComplianceRunV3PortfolioResult(string portfolioScope, string portfolioCode, DateTimeOffset? asAt = null, DateTimeOffset? instigatedFrom = null, DateTimeOffset? instigatedTo = null)
+
+[EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
+
+Use this endpoint to retrieve a portfolio's most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var portfolioScope = "portfolioScope_example";  // string
+var portfolioCode = "portfolioCode_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var instigatedFrom = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var instigatedTo = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ComplianceRunV3PortfolioResultInfo result = apiInstance.GetLatestComplianceRunV3PortfolioResult(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **portfolioScope** | **string** | path | **required** | The portfolio&#39;s scope. |
+| **portfolioCode** | **string** | path | **required** | The portfolio&#39;s code. |
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to retrieve the result. Default: latest. |
+| **instigatedFrom** | **DateTimeOffset?** | query | optional | Optional. Only consider runs started at or after this datetime. |
+| **instigatedTo** | **DateTimeOffset?** | query | optional | Optional. Only consider runs started at or before this datetime. |
+
+### Return type
+
+[ComplianceRunV3PortfolioResultInfo](../Model/ComplianceRunV3PortfolioResultInfo.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The portfolio&#39;s latest Standard pre-trade V3 compliance result. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetLatestComplianceRunV3PortfolioResultWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceRunV3PortfolioResultInfo> response = apiInstance.GetLatestComplianceRunV3PortfolioResultWithHttpInfo(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="listcompliancebreachesv3"></a>
+## ListComplianceBreachesV3
+
+> PagedResourceListOfComplianceBreachV3Response ListComplianceBreachesV3(DateTimeOffset? asAt = null, bool? includeClosed = null, DateTimeOffset? fromEffectiveAt = null, DateTimeOffset? toEffectiveAt = null, string? page = null, List<string>? sortBy = null, int? limit = null, string? filter = null, List<string>? propertyKeys = null)
+
+[EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.
+
+Use this endpoint to list the post-trade compliance breaches in the client's scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var includeClosed = false;  // bool? (optional)
+var fromEffectiveAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var toEffectiveAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var page = "page_example";  // string? (optional)
+var sortBy = new List<string>?(); // List<string>? (optional)
+var limit = 56;  // int? (optional)
+var filter = "filter_example";  // string? (optional)
+var propertyKeys = new List<string>?(); // List<string>? (optional)
+PagedResourceListOfComplianceBreachV3Response result = apiInstance.ListComplianceBreachesV3(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to list the breaches. Default: latest. |
+| **includeClosed** | **bool?** | query | optional | Optional. Whether to include closed breaches. Default: false. Default: `false` |
+| **fromEffectiveAt** | **DateTimeOffset?** | query | optional | Optional. Only breaches first raised at or after this datetime. |
+| **toEffectiveAt** | **DateTimeOffset?** | query | optional | Optional. Only breaches first raised at or before this datetime. |
+| **page** | **string?** | query | optional | Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. |
+| **sortBy** | [List&lt;string&gt;?](../Model/string.md) | query | optional | Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. |
+| **limit** | **int?** | query | optional | Optional. When paginating, limit the number of returned results to this many. |
+| **filter** | **string?** | query | optional | Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. |
+| **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. |
+
+### Return type
+
+[PagedResourceListOfComplianceBreachV3Response](../Model/PagedResourceListOfComplianceBreachV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The list of V3 compliance breaches. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ListComplianceBreachesV3WithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PagedResourceListOfComplianceBreachV3Response> response = apiInstance.ListComplianceBreachesV3WithHttpInfo(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="listcompliancerules"></a>
 ## ListComplianceRules
 
@@ -1069,6 +1400,72 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="listcompliancerunv3portfolioresults"></a>
+## ListComplianceRunV3PortfolioResults
+
+> PagedResourceListOfComplianceRunV3PortfolioResultInfo ListComplianceRunV3PortfolioResults(DateTimeOffset? asAt = null, string? page = null, int? limit = null, string? filter = null, List<string>? sortBy = null)
+
+[EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.
+
+Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var page = "page_example";  // string? (optional)
+var limit = 56;  // int? (optional)
+var filter = "filter_example";  // string? (optional)
+var sortBy = new List<string>?(); // List<string>? (optional)
+PagedResourceListOfComplianceRunV3PortfolioResultInfo result = apiInstance.ListComplianceRunV3PortfolioResults(asAt, page, limit, filter, sortBy);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to list the results. Default: latest. |
+| **page** | **string?** | query | optional | Optional. The pagination token from a previous call. |
+| **limit** | **int?** | query | optional | Optional. When paginating, limit the number of returned results to this many. |
+| **filter** | **string?** | query | optional | Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. |
+| **sortBy** | [List&lt;string&gt;?](../Model/string.md) | query | optional | Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. |
+
+### Return type
+
+[PagedResourceListOfComplianceRunV3PortfolioResultInfo](../Model/PagedResourceListOfComplianceRunV3PortfolioResultInfo.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The list of saved V3 compliance run portfolio results. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ListComplianceRunV3PortfolioResultsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PagedResourceListOfComplianceRunV3PortfolioResultInfo> response = apiInstance.ListComplianceRunV3PortfolioResultsWithHttpInfo(asAt, page, limit, filter, sortBy);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="listcomplianceruns"></a>
 ## ListComplianceRuns
 
@@ -1125,6 +1522,76 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<PagedResourceListOfComplianceRunInfoV2> response = apiInstance.ListComplianceRunsWithHttpInfo(asAt, page, limit, filter, sortBy);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="listcompliancerunsv3"></a>
+## ListComplianceRunsV3
+
+> PagedResourceListOfComplianceRunV3Info ListComplianceRunsV3(DateTimeOffset? asAt = null, string? page = null, int? limit = null, string? filter = null, List<string>? sortBy = null, string? portfolioScope = null, string? portfolioCode = null)
+
+[EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
+
+Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var page = "page_example";  // string? (optional)
+var limit = 56;  // int? (optional)
+var filter = "filter_example";  // string? (optional)
+var sortBy = new List<string>?(); // List<string>? (optional)
+var portfolioScope = "portfolioScope_example";  // string? (optional)
+var portfolioCode = "portfolioCode_example";  // string? (optional)
+PagedResourceListOfComplianceRunV3Info result = apiInstance.ListComplianceRunsV3(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to list the runs. Default: latest. |
+| **page** | **string?** | query | optional | Optional. The pagination token from a previous call. |
+| **limit** | **int?** | query | optional | Optional. When paginating, limit the number of returned results to this many. |
+| **filter** | **string?** | query | optional | Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. |
+| **sortBy** | [List&lt;string&gt;?](../Model/string.md) | query | optional | Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. |
+| **portfolioScope** | **string?** | query | optional | Optional. With portfolioCode, list only the runs that cover this portfolio. |
+| **portfolioCode** | **string?** | query | optional | Optional. With portfolioScope, list only the runs that cover this portfolio. |
+
+### Return type
+
+[PagedResourceListOfComplianceRunV3Info](../Model/PagedResourceListOfComplianceRunV3Info.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The list of saved V3 compliance runs. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ListComplianceRunsV3WithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PagedResourceListOfComplianceRunV3Info> response = apiInstance.ListComplianceRunsV3WithHttpInfo(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -1204,7 +1671,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 > PagedResourceListOfOrderBreachHistory ListOrderBreachHistory(DateTimeOffset? asAt = null, string? page = null, int? limit = null, string? filter = null, List<string>? sortBy = null)
 
-[EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.
+[EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
 
 Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.
 

@@ -53,7 +53,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="noticeDate">The date the notice went to investors..</param>
         /// <param name="dueDate">The date the investors&#39; cash is due..</param>
         /// <param name="settlementDate">The date the postings settle. Defaults to the event date..</param>
-        public AllocationEventRequest(string code = default(string), ResourceId allocationMapId = default(ResourceId), string eventType = default(string), decimal amount = default(decimal), string currency = default(string), DateTimeOffset eventDate = default(DateTimeOffset), string description = default(string), List<AllocationMapBasisValue> basisValues = default(List<AllocationMapBasisValue>), List<AllocationEventComponent> components = default(List<AllocationEventComponent>), List<AllocationEventTransfer> transfers = default(List<AllocationEventTransfer>), AllocationEventEqualisation equalisation = default(AllocationEventEqualisation), List<AllocationEventUseOfProceeds> useOfProceeds = default(List<AllocationEventUseOfProceeds>), AllocationEventDealFunding dealFunding = default(AllocationEventDealFunding), DateTimeOffset? effectiveAt = default(DateTimeOffset?), ResourceId replaces = default(ResourceId), DateTimeOffset? noticeDate = default(DateTimeOffset?), DateTimeOffset? dueDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?))
+        /// <param name="defaultedEventId">defaultedEventId.</param>
+        /// <param name="defaulters">For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none..</param>
+        public AllocationEventRequest(string code = default(string), ResourceId allocationMapId = default(ResourceId), string eventType = default(string), decimal amount = default(decimal), string currency = default(string), DateTimeOffset eventDate = default(DateTimeOffset), string description = default(string), List<AllocationMapBasisValue> basisValues = default(List<AllocationMapBasisValue>), List<AllocationEventComponent> components = default(List<AllocationEventComponent>), List<AllocationEventTransfer> transfers = default(List<AllocationEventTransfer>), AllocationEventEqualisation equalisation = default(AllocationEventEqualisation), List<AllocationEventUseOfProceeds> useOfProceeds = default(List<AllocationEventUseOfProceeds>), AllocationEventDealFunding dealFunding = default(AllocationEventDealFunding), DateTimeOffset? effectiveAt = default(DateTimeOffset?), ResourceId replaces = default(ResourceId), DateTimeOffset? noticeDate = default(DateTimeOffset?), DateTimeOffset? dueDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), ResourceId defaultedEventId = default(ResourceId), List<AllocationEventDefaulterRequest> defaulters = default(List<AllocationEventDefaulterRequest>))
         {
             // to ensure "code" is required (not null)
             if (code == null)
@@ -93,6 +95,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.NoticeDate = noticeDate;
             this.DueDate = dueDate;
             this.SettlementDate = settlementDate;
+            this.DefaultedEventId = defaultedEventId;
+            this.Defaulters = defaulters;
         }
 
         /// <summary>
@@ -218,6 +222,19 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public DateTimeOffset? SettlementDate { get; set; }
 
         /// <summary>
+        /// Gets or Sets DefaultedEventId
+        /// </summary>
+        [DataMember(Name = "defaultedEventId", EmitDefaultValue = false)]
+        public ResourceId DefaultedEventId { get; set; }
+
+        /// <summary>
+        /// For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
+        /// </summary>
+        /// <value>For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.</value>
+        [DataMember(Name = "defaulters", EmitDefaultValue = true)]
+        public List<AllocationEventDefaulterRequest> Defaulters { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -243,6 +260,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  NoticeDate: ").Append(NoticeDate).Append("\n");
             sb.Append("  DueDate: ").Append(DueDate).Append("\n");
             sb.Append("  SettlementDate: ").Append(SettlementDate).Append("\n");
+            sb.Append("  DefaultedEventId: ").Append(DefaultedEventId).Append("\n");
+            sb.Append("  Defaulters: ").Append(Defaulters).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -370,6 +389,17 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.SettlementDate == input.SettlementDate ||
                     (this.SettlementDate != null &&
                     this.SettlementDate.Equals(input.SettlementDate))
+                ) && 
+                (
+                    this.DefaultedEventId == input.DefaultedEventId ||
+                    (this.DefaultedEventId != null &&
+                    this.DefaultedEventId.Equals(input.DefaultedEventId))
+                ) && 
+                (
+                    this.Defaulters == input.Defaulters ||
+                    this.Defaulters != null &&
+                    input.Defaulters != null &&
+                    this.Defaulters.SequenceEqual(input.Defaulters)
                 );
         }
 
@@ -450,6 +480,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.SettlementDate != null)
                 {
                     hashCode = (hashCode * 59) + this.SettlementDate.GetHashCode();
+                }
+                if (this.DefaultedEventId != null)
+                {
+                    hashCode = (hashCode * 59) + this.DefaultedEventId.GetHashCode();
+                }
+                if (this.Defaulters != null)
+                {
+                    hashCode = (hashCode * 59) + this.Defaulters.GetHashCode();
                 }
                 return hashCode;
             }

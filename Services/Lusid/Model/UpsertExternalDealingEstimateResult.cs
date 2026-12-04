@@ -35,13 +35,15 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="late">late.</param>
         /// <param name="upsertedEstimates">upsertedEstimates.</param>
         /// <param name="deletedEstimates">deletedEstimates.</param>
-        public UpsertExternalDealingEstimateResult(ResourceId fundId = default(ResourceId), DateTimeOffset dealingPoint = default(DateTimeOffset), bool late = default(bool), List<ResourceId> upsertedEstimates = default(List<ResourceId>), List<ResourceId> deletedEstimates = default(List<ResourceId>))
+        /// <param name="mode">mode.</param>
+        public UpsertExternalDealingEstimateResult(ResourceId fundId = default(ResourceId), DateTimeOffset dealingPoint = default(DateTimeOffset), bool late = default(bool), List<ResourceId> upsertedEstimates = default(List<ResourceId>), List<ResourceId> deletedEstimates = default(List<ResourceId>), string mode = default(string))
         {
             this.FundId = fundId;
             this.DealingPoint = dealingPoint;
             this.Late = late;
             this.UpsertedEstimates = upsertedEstimates;
             this.DeletedEstimates = deletedEstimates;
+            this.Mode = mode;
         }
 
         /// <summary>
@@ -75,6 +77,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<ResourceId> DeletedEstimates { get; set; }
 
         /// <summary>
+        /// Gets or Sets Mode
+        /// </summary>
+        [DataMember(Name = "mode", EmitDefaultValue = true)]
+        public string Mode { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -87,6 +95,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Late: ").Append(Late).Append("\n");
             sb.Append("  UpsertedEstimates: ").Append(UpsertedEstimates).Append("\n");
             sb.Append("  DeletedEstimates: ").Append(DeletedEstimates).Append("\n");
+            sb.Append("  Mode: ").Append(Mode).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -147,6 +156,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.DeletedEstimates != null &&
                     input.DeletedEstimates != null &&
                     this.DeletedEstimates.SequenceEqual(input.DeletedEstimates)
+                ) && 
+                (
+                    this.Mode == input.Mode ||
+                    (this.Mode != null &&
+                    this.Mode.Equals(input.Mode))
                 );
         }
 
@@ -175,6 +189,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.DeletedEstimates != null)
                 {
                     hashCode = (hashCode * 59) + this.DeletedEstimates.GetHashCode();
+                }
+                if (this.Mode != null)
+                {
+                    hashCode = (hashCode * 59) + this.Mode.GetHashCode();
                 }
                 return hashCode;
             }

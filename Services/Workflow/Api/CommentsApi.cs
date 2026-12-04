@@ -31,7 +31,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+        /// CreateTaskComment: Add a Comment to a Task
         /// </summary>
         /// <remarks>
         /// Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
@@ -45,7 +45,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         TaskComment CreateTaskComment(string id, CreateTaskCommentRequest createTaskCommentRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+        /// CreateTaskComment: Add a Comment to a Task
         /// </summary>
         /// <remarks>
         /// Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
@@ -58,7 +58,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>ApiResponse of TaskComment</returns>
         Finbourne.Sdk.Client.ApiResponse<TaskComment> CreateTaskCommentWithHttpInfo(string id, CreateTaskCommentRequest createTaskCommentRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+        /// ListTaskComments: List the Comments of a Task
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The Id of the Task that owns the Comments</param>
@@ -72,7 +72,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         PagedResourceListOfTaskComment ListTaskComments(string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+        /// ListTaskComments: List the Comments of a Task
         /// </summary>
         /// <remarks>
         /// 
@@ -97,7 +97,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+        /// CreateTaskComment: Add a Comment to a Task
         /// </summary>
         /// <remarks>
         /// Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
@@ -112,7 +112,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<TaskComment> CreateTaskCommentAsync(string id, CreateTaskCommentRequest createTaskCommentRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+        /// CreateTaskComment: Add a Comment to a Task
         /// </summary>
         /// <remarks>
         /// Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
@@ -126,7 +126,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         /// <returns>Task of ApiResponse (TaskComment)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<TaskComment>> CreateTaskCommentWithHttpInfoAsync(string id, CreateTaskCommentRequest createTaskCommentRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+        /// ListTaskComments: List the Comments of a Task
         /// </summary>
         /// <remarks>
         /// 
@@ -144,7 +144,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         System.Threading.Tasks.Task<PagedResourceListOfTaskComment> ListTaskCommentsAsync(string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+        /// ListTaskComments: List the Comments of a Task
         /// </summary>
         /// <remarks>
         /// 
@@ -255,7 +255,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
+        /// CreateTaskComment: Add a Comment to a Task Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The Id of the Task to add the Comment to</param>
@@ -270,7 +270,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
+        /// CreateTaskComment: Add a Comment to a Task Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -377,7 +377,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
+        /// CreateTaskComment: Add a Comment to a Task Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The Id of the Task to add the Comment to</param>
@@ -393,7 +393,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
+        /// CreateTaskComment: Add a Comment to a Task Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -503,7 +503,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ListTaskComments: List the Comments of a Task 
+        /// ListTaskComments: List the Comments of a Task 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The Id of the Task that owns the Comments</param>
@@ -521,7 +521,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ListTaskComments: List the Comments of a Task 
+        /// ListTaskComments: List the Comments of a Task 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -636,7 +636,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ListTaskComments: List the Comments of a Task 
+        /// ListTaskComments: List the Comments of a Task 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The Id of the Task that owns the Comments</param>
@@ -655,7 +655,7 @@ namespace Finbourne.Sdk.Services.Workflow.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ListTaskComments: List the Comments of a Task 
+        /// ListTaskComments: List the Comments of a Task 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

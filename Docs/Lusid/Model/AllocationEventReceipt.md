@@ -19,6 +19,10 @@ One receipt of cash against a booked capital call, as recorded.
 | **PostingId** | **string** | Optional | The identifier of the receipt posting on the investor&#39;s line. |
 | **SettledLineId** | **string** | Optional | The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept. |
 | **Reference** | **string** | Optional | The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one. |
+| **Stands** | **bool** | Optional | Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing. |
+| **IsCure** | **bool** | Optional | Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state. |
+| **Cured** | **decimal** | Optional | How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt. |
+| **ReversedOn** | **DateTimeOffset?** | Optional | The date the receipt&#39;s reversal was posted at, when it has been reversed. |
 
 
 ## Usage
@@ -42,7 +46,11 @@ var instance = new AllocationEventReceipt(
     shortfallWrittenOff: 0.0d,  // optional — Any small shortfall within the map&#39;s tolerance that was written off rather than left outstanding.
     postingId: "...",  // optional — The identifier of the receipt posting on the investor&#39;s line.
     settledLineId: "...",  // optional — The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept.
-    reference: "..."  // optional — The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one.
+    reference: "...",  // optional — The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one.
+    stands: true,  // optional — Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing.
+    isCure: true,  // optional — Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state.
+    cured: 0.0d,  // optional — How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt.
+    reversedOn: DateTimeOffset.Now  // optional — The date the receipt&#39;s reversal was posted at, when it has been reversed.
 );
 ```
 ### Serializing to JSON

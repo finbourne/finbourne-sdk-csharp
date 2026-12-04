@@ -40,7 +40,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="complete">complete.</param>
         /// <param name="sentAt">sentAt.</param>
         /// <param name="lines">lines (required).</param>
-        public UpsertExternalDealingEstimatesRequest(DateTimeOffset dealingPoint = default(DateTimeOffset), ExternalDealingEstimateSource source = default(ExternalDealingEstimateSource), bool complete = default(bool), DateTimeOffset? sentAt = default(DateTimeOffset?), Dictionary<string, ExternalDealingEstimateLine> lines = default(Dictionary<string, ExternalDealingEstimateLine>))
+        /// <param name="mode">Available values: Replace, Add..</param>
+        public UpsertExternalDealingEstimatesRequest(DateTimeOffset dealingPoint = default(DateTimeOffset), ExternalDealingEstimateSource source = default(ExternalDealingEstimateSource), bool complete = default(bool), DateTimeOffset? sentAt = default(DateTimeOffset?), Dictionary<string, ExternalDealingEstimateLine> lines = default(Dictionary<string, ExternalDealingEstimateLine>), string mode = default(string))
         {
             this.DealingPoint = dealingPoint;
             // to ensure "source" is required (not null)
@@ -57,6 +58,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Lines = lines;
             this.Complete = complete;
             this.SentAt = sentAt;
+            this.Mode = mode;
         }
 
         /// <summary>
@@ -90,6 +92,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public Dictionary<string, ExternalDealingEstimateLine> Lines { get; set; }
 
         /// <summary>
+        /// Available values: Replace, Add.
+        /// </summary>
+        /// <value>Available values: Replace, Add.</value>
+        [DataMember(Name = "mode", EmitDefaultValue = true)]
+        public string Mode { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -102,6 +111,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Complete: ").Append(Complete).Append("\n");
             sb.Append("  SentAt: ").Append(SentAt).Append("\n");
             sb.Append("  Lines: ").Append(Lines).Append("\n");
+            sb.Append("  Mode: ").Append(Mode).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -161,6 +171,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Lines != null &&
                     input.Lines != null &&
                     this.Lines.SequenceEqual(input.Lines)
+                ) && 
+                (
+                    this.Mode == input.Mode ||
+                    (this.Mode != null &&
+                    this.Mode.Equals(input.Mode))
                 );
         }
 
@@ -189,6 +204,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Lines != null)
                 {
                     hashCode = (hashCode * 59) + this.Lines.GetHashCode();
+                }
+                if (this.Mode != null)
+                {
+                    hashCode = (hashCode * 59) + this.Mode.GetHashCode();
                 }
                 return hashCode;
             }

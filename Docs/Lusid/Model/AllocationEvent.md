@@ -39,6 +39,9 @@ One economic event shared across the participants of an Allocation Map: raised a
 | **Receipts** | [List&lt;AllocationEventReceipt&gt;](AllocationEventReceipt.md) | Optional | The cash received against the event, in the order it was recorded. |
 | **RefundPayments** | [List&lt;AllocationEventRefundPayment&gt;](AllocationEventRefundPayment.md) | Optional | The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded. |
 | **Transferees** | [List&lt;AllocationEventTransferee&gt;](AllocationEventTransferee.md) | Optional | For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event. |
+| **DefaultedEventId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **Defaulters** | [List&lt;AllocationEventDefaulter&gt;](AllocationEventDefaulter.md) | Optional | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. |
+| **UncoveredShortfall** | **decimal?** | Optional | For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -84,6 +87,9 @@ var instance = new AllocationEvent(
     receipts: new List<AllocationEventReceipt>(),  // optional — The cash received against the event, in the order it was recorded.
     refundPayments: new List<AllocationEventRefundPayment>(),  // optional — The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded.
     transferees: new List<AllocationEventTransferee>(),  // optional — For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event.
+    defaultedEventId: new ResourceId(...),  // optional
+    defaulters: new List<AllocationEventDefaulter>(),  // optional — For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
+    uncoveredShortfall: 0.0d,  // optional — For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults.
     links: new List<Link>()  // optional
 );
 ```
@@ -118,6 +124,8 @@ var instance = JsonConvert.DeserializeObject<AllocationEvent>(json);
 - [AllocationEventReceipt](AllocationEventReceipt.md) — used in `Receipts`
 - [AllocationEventRefundPayment](AllocationEventRefundPayment.md) — used in `RefundPayments`
 - [AllocationEventTransferee](AllocationEventTransferee.md) — used in `Transferees`
+- [ResourceId](ResourceId.md)
+- [AllocationEventDefaulter](AllocationEventDefaulter.md) — used in `Defaulters`
 - [Link](Link.md)
 
 

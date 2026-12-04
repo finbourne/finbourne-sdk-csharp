@@ -54,7 +54,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="ageInDays">The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. (required).</param>
         /// <param name="instructionIds">The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. (required).</param>
         /// <param name="correctedUpBy">The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes..</param>
-        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal? correctedUpBy = default(decimal?))
+        /// <param name="held">The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none..</param>
+        /// <param name="overreceivedBy">The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash..</param>
+        /// <param name="windfall">The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed..</param>
+        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal? correctedUpBy = default(decimal?), decimal held = default(decimal), decimal? overreceivedBy = default(decimal?), decimal windfall = default(decimal))
         {
             // to ensure "claimId" is required (not null)
             if (claimId == null)
@@ -110,6 +113,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.BaseAmountAtCreation = baseAmountAtCreation;
             this.BaseOutstandingAtCreation = baseOutstandingAtCreation;
             this.CorrectedUpBy = correctedUpBy;
+            this.Held = held;
+            this.OverreceivedBy = overreceivedBy;
+            this.Windfall = windfall;
         }
 
         /// <summary>
@@ -244,6 +250,27 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal? CorrectedUpBy { get; set; }
 
         /// <summary>
+        /// The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.
+        /// </summary>
+        /// <value>The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.</value>
+        [DataMember(Name = "held", EmitDefaultValue = true)]
+        public decimal Held { get; set; }
+
+        /// <summary>
+        /// The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
+        /// </summary>
+        /// <value>The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.</value>
+        [DataMember(Name = "overreceivedBy", EmitDefaultValue = true)]
+        public decimal? OverreceivedBy { get; set; }
+
+        /// <summary>
+        /// The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
+        /// </summary>
+        /// <value>The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.</value>
+        [DataMember(Name = "windfall", EmitDefaultValue = true)]
+        public decimal Windfall { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -270,6 +297,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  AgeInDays: ").Append(AgeInDays).Append("\n");
             sb.Append("  InstructionIds: ").Append(InstructionIds).Append("\n");
             sb.Append("  CorrectedUpBy: ").Append(CorrectedUpBy).Append("\n");
+            sb.Append("  Held: ").Append(Held).Append("\n");
+            sb.Append("  OverreceivedBy: ").Append(OverreceivedBy).Append("\n");
+            sb.Append("  Windfall: ").Append(Windfall).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -396,6 +426,19 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.CorrectedUpBy == input.CorrectedUpBy ||
                     (this.CorrectedUpBy != null &&
                     this.CorrectedUpBy.Equals(input.CorrectedUpBy))
+                ) && 
+                (
+                    this.Held == input.Held ||
+                    this.Held.Equals(input.Held)
+                ) && 
+                (
+                    this.OverreceivedBy == input.OverreceivedBy ||
+                    (this.OverreceivedBy != null &&
+                    this.OverreceivedBy.Equals(input.OverreceivedBy))
+                ) && 
+                (
+                    this.Windfall == input.Windfall ||
+                    this.Windfall.Equals(input.Windfall)
                 );
         }
 
@@ -469,6 +512,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 {
                     hashCode = (hashCode * 59) + this.CorrectedUpBy.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.Held.GetHashCode();
+                if (this.OverreceivedBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.OverreceivedBy.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.Windfall.GetHashCode();
                 return hashCode;
             }
         }

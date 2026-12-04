@@ -38,7 +38,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="reason">Why the booked event is being reversed. (required).</param>
         /// <param name="effectiveAt">The date to post the mirror entries at. Defaults to the original event date unless that period is closed, when it defaults to the current date..</param>
         /// <param name="backdated">Whether to post the mirror entries at the original event date even when that period is closed. Defaults to false..</param>
-        public AllocationEventReverseRequest(string reason = default(string), DateTimeOffset? effectiveAt = default(DateTimeOffset?), bool backdated = default(bool))
+        /// <param name="receiptReference">The reference, or posting id, of a cure receipt on the event to reverse instead of the event: the defaulter&#39;s receipt against its defaulted receivable. Its cash becomes a refund payable to the defaulter and the Default&#39;s defaulted receivable and overcall are restored. Refused while a refund payment the cure gave rise to stands..</param>
+        /// <param name="refundPaymentReference">The reference of a refund payment on the event to reverse instead of the event: the refund becomes payable again and its cash comes back into the books..</param>
+        public AllocationEventReverseRequest(string reason = default(string), DateTimeOffset? effectiveAt = default(DateTimeOffset?), bool backdated = default(bool), string receiptReference = default(string), string refundPaymentReference = default(string))
         {
             // to ensure "reason" is required (not null)
             if (reason == null)
@@ -48,6 +50,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Reason = reason;
             this.EffectiveAt = effectiveAt;
             this.Backdated = backdated;
+            this.ReceiptReference = receiptReference;
+            this.RefundPaymentReference = refundPaymentReference;
         }
 
         /// <summary>
@@ -72,6 +76,20 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public bool Backdated { get; set; }
 
         /// <summary>
+        /// The reference, or posting id, of a cure receipt on the event to reverse instead of the event: the defaulter&#39;s receipt against its defaulted receivable. Its cash becomes a refund payable to the defaulter and the Default&#39;s defaulted receivable and overcall are restored. Refused while a refund payment the cure gave rise to stands.
+        /// </summary>
+        /// <value>The reference, or posting id, of a cure receipt on the event to reverse instead of the event: the defaulter&#39;s receipt against its defaulted receivable. Its cash becomes a refund payable to the defaulter and the Default&#39;s defaulted receivable and overcall are restored. Refused while a refund payment the cure gave rise to stands.</value>
+        [DataMember(Name = "receiptReference", EmitDefaultValue = true)]
+        public string ReceiptReference { get; set; }
+
+        /// <summary>
+        /// The reference of a refund payment on the event to reverse instead of the event: the refund becomes payable again and its cash comes back into the books.
+        /// </summary>
+        /// <value>The reference of a refund payment on the event to reverse instead of the event: the refund becomes payable again and its cash comes back into the books.</value>
+        [DataMember(Name = "refundPaymentReference", EmitDefaultValue = true)]
+        public string RefundPaymentReference { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -82,6 +100,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Reason: ").Append(Reason).Append("\n");
             sb.Append("  EffectiveAt: ").Append(EffectiveAt).Append("\n");
             sb.Append("  Backdated: ").Append(Backdated).Append("\n");
+            sb.Append("  ReceiptReference: ").Append(ReceiptReference).Append("\n");
+            sb.Append("  RefundPaymentReference: ").Append(RefundPaymentReference).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -130,6 +150,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 (
                     this.Backdated == input.Backdated ||
                     this.Backdated.Equals(input.Backdated)
+                ) && 
+                (
+                    this.ReceiptReference == input.ReceiptReference ||
+                    (this.ReceiptReference != null &&
+                    this.ReceiptReference.Equals(input.ReceiptReference))
+                ) && 
+                (
+                    this.RefundPaymentReference == input.RefundPaymentReference ||
+                    (this.RefundPaymentReference != null &&
+                    this.RefundPaymentReference.Equals(input.RefundPaymentReference))
                 );
         }
 
@@ -151,6 +181,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     hashCode = (hashCode * 59) + this.EffectiveAt.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Backdated.GetHashCode();
+                if (this.ReceiptReference != null)
+                {
+                    hashCode = (hashCode * 59) + this.ReceiptReference.GetHashCode();
+                }
+                if (this.RefundPaymentReference != null)
+                {
+                    hashCode = (hashCode * 59) + this.RefundPaymentReference.GetHashCode();
+                }
                 return hashCode;
             }
         }

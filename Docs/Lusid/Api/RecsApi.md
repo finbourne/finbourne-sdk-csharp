@@ -578,7 +578,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | **scope** | **string** | path | **required** | The scope of the rec definition. |
 | **code** | **string** | path | **required** | The code of the rec definition. Together with the scope this uniquely identifies the rec definition. |
 | **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. |
-| **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. |
+| **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. |
 
 ### Return type
 

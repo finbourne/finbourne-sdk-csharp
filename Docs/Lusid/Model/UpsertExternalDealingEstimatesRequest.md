@@ -10,6 +10,7 @@ One dealing point's dealing estimates for the fund named in the route, as a thir
 | **Complete** | **bool** | Optional | *No description available.* |
 | **SentAt** | **DateTimeOffset?** | Optional | *No description available.* |
 | **Lines** | [Dictionary&lt;string, ExternalDealingEstimateLine&gt;](ExternalDealingEstimateLine.md) | Required | *No description available.* |
+| **Mode** | **string** | Optional | Available values: Replace, Add. |
 
 
 ## Usage
@@ -24,7 +25,8 @@ var instance = new UpsertExternalDealingEstimatesRequest(
     source: new ExternalDealingEstimateSource(...),  // required
     complete: true,  // optional
     sentAt: DateTimeOffset.Now,  // optional
-    lines: new ExternalDealingEstimateLine(...)  // required
+    lines: new ExternalDealingEstimateLine(...),  // required
+    mode: "..."  // optional — Available values: Replace, Add.
 );
 ```
 ### Serializing to JSON

@@ -8,6 +8,7 @@ All URIs are relative to *http://localhost*
 | [**CreateProcessingGroup**](#createprocessinggroup) | **POST** `/api/api/processinggroups/{scope}` | [EXPERIMENTAL] CreateProcessingGroup: Create a Processing Group. |
 | [**DeleteProcessingGroup**](#deleteprocessinggroup) | **DELETE** `/api/api/processinggroups/{scope}/{code}` | [EXPERIMENTAL] DeleteProcessingGroup: Delete a Processing Group. |
 | [**GetProcessingGroup**](#getprocessinggroup) | **GET** `/api/api/processinggroups/{scope}/{code}` | [EXPERIMENTAL] GetProcessingGroup: Get a Processing Group. |
+| [**GetProcessingGroupNavPoints**](#getprocessinggroupnavpoints) | **GET** `/api/api/processinggroups/{scope}/{code}/$navpoints` | [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each. |
 | [**GetProcessingGroupNextScheduledDetails**](#getprocessinggroupnextscheduleddetails) | **GET** `/api/api/processinggroups/{scope}/{code}/schedule/$next` | [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. |
 | [**GetResolvedProcessingGroupSchedule**](#getresolvedprocessinggroupschedule) | **GET** `/api/api/processinggroups/{scope}/{code}/schedule/$dates` | [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. |
 | [**ListProcessingGroups**](#listprocessinggroups) | **GET** `/api/api/processinggroups` | [EXPERIMENTAL] ListProcessingGroups: List Processing Groups. |
@@ -239,6 +240,72 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="getprocessinggroupnavpoints"></a>
+## GetProcessingGroupNavPoints
+
+> ProcessingGroupNavPoints GetProcessingGroupNavPoints(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = null)
+
+[EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+
+Resolve the Processing Group's NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group's internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ProcessingGroupApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var fromEffectiveAt = "fromEffectiveAt_example";  // DateTimeOrCutLabel
+var toEffectiveAt = "toEffectiveAt_example";  // DateTimeOrCutLabel
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ProcessingGroupNavPoints result = apiInstance.GetProcessingGroupNavPoints(scope, code, fromEffectiveAt, toEffectiveAt, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Processing Group. |
+| **code** | **string** | path | **required** | The code of the Processing Group. |
+| **fromEffectiveAt** | **DateTimeOrCutLabel** | query | **required** | The inclusive start of the date range of the NAV points. |
+| **toEffectiveAt** | **DateTimeOrCutLabel** | query | **required** | The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. |
+
+### Return type
+
+[ProcessingGroupNavPoints](../Model/ProcessingGroupNavPoints.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The NAV points within the range, each with the members due at it. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetProcessingGroupNavPointsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ProcessingGroupNavPoints> response = apiInstance.GetProcessingGroupNavPointsWithHttpInfo(scope, code, fromEffectiveAt, toEffectiveAt, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="getprocessinggroupnextscheduleddetails"></a>
 ## GetProcessingGroupNextScheduledDetails
 
@@ -246,7 +313,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
 
-Return the first execution date strictly after the given date, bounded by the schedule's end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
 
 ### Example
 
@@ -311,7 +378,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
 
-Resolve the Processing Group's schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+Resolve the Processing Group's schedule lines into the NAV points that fall within the given range, applying  each line's tenor, roll convention, business-day convention, holiday calendars and times of day in the group's  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
 
 ### Example
 
@@ -445,7 +512,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
 
-Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
 
 ### Example
 

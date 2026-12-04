@@ -42,9 +42,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="holdingsAsAtOverride">The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt..</param>
         /// <param name="valuationsAsAtOverride">The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt..</param>
         /// <param name="dateOfLastPcaScan">The last date a PCA scan was conducted for a Valuation Point.</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none..</param>
         /// <param name="properties">The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain..</param>
         /// <param name="varVersion">varVersion (required).</param>
-        public EstimateVariant(string variant = default(string), string displayName = default(string), string description = default(string), DateTimeOffset asAt = default(DateTimeOffset), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? dateOfLastPcaScan = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion))
+        public EstimateVariant(string variant = default(string), string displayName = default(string), string description = default(string), DateTimeOffset asAt = default(DateTimeOffset), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? dateOfLastPcaScan = default(DateTimeOffset?), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion))
         {
             // to ensure "displayName" is required (not null)
             if (displayName == null)
@@ -64,6 +65,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.HoldingsAsAtOverride = holdingsAsAtOverride;
             this.ValuationsAsAtOverride = valuationsAsAtOverride;
             this.DateOfLastPcaScan = dateOfLastPcaScan;
+            this.ApplyDeemedDisposals = applyDeemedDisposals;
             this.Properties = properties;
         }
 
@@ -117,6 +119,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public DateTimeOffset? DateOfLastPcaScan { get; set; }
 
         /// <summary>
+        /// The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+        /// </summary>
+        /// <value>The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.</value>
+        [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
+        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+
+        /// <summary>
         /// The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain.
         /// </summary>
         /// <value>The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain.</value>
@@ -144,6 +153,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  HoldingsAsAtOverride: ").Append(HoldingsAsAtOverride).Append("\n");
             sb.Append("  ValuationsAsAtOverride: ").Append(ValuationsAsAtOverride).Append("\n");
             sb.Append("  DateOfLastPcaScan: ").Append(DateOfLastPcaScan).Append("\n");
+            sb.Append("  ApplyDeemedDisposals: ").Append(ApplyDeemedDisposals).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("}\n");
@@ -217,6 +227,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.DateOfLastPcaScan.Equals(input.DateOfLastPcaScan))
                 ) && 
                 (
+                    this.ApplyDeemedDisposals == input.ApplyDeemedDisposals ||
+                    this.ApplyDeemedDisposals != null &&
+                    input.ApplyDeemedDisposals != null &&
+                    this.ApplyDeemedDisposals.SequenceEqual(input.ApplyDeemedDisposals)
+                ) && 
+                (
                     this.Properties == input.Properties ||
                     this.Properties != null &&
                     input.Properties != null &&
@@ -265,6 +281,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.DateOfLastPcaScan != null)
                 {
                     hashCode = (hashCode * 59) + this.DateOfLastPcaScan.GetHashCode();
+                }
+                if (this.ApplyDeemedDisposals != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyDeemedDisposals.GetHashCode();
                 }
                 if (this.Properties != null)
                 {

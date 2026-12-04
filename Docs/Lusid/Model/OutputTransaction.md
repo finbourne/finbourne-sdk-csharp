@@ -28,8 +28,9 @@ A list of output transactions.
 | **CancelDateTime** | **DateTimeOffset?** | Optional | If the transaction has been cancelled, the asAt datetime that the transaction was cancelled. |
 | **RealisedGainLoss** | [List&lt;RealisedGainLoss&gt;](RealisedGainLoss.md) | Optional | The collection of realised gains or losses resulting from relevant transactions e.g. a sale transaction. The cost used in calculating the realised gain or loss is determined by the accounting method defined when the transaction portfolio is created. |
 | **HoldingIds** | **List&lt;long&gt;** | Optional | The collection of single identifiers for the holding within the portfolio. The holdingId is constructed from the LusidInstrumentId, sub-holding keys and currrency and is unique within the portfolio. |
-| **SourceType** | **string** | Optional | The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal. |
+| **SourceType** | **string** | Optional | The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement. |
 | **SourceInstrumentEventId** | **string** | Optional | The unique ID of the instrument event that the transaction is related to. |
+| **SourceHoldingEntitlementId** | **string** | Optional | The unique ID of the holding entitlement that the transaction is from. |
 | **CustodianAccount** | [CustodianAccount](CustodianAccount.md) | Optional | *No description available.* |
 | **TransactionGroupId** | **string** | Optional | The identifier for grouping economic events across multiple transactions |
 | **ResolvedTransactionTypeDetails** | [TransactionTypeDetails](TransactionTypeDetails.md) | Optional | *No description available.* |
@@ -84,8 +85,9 @@ var instance = new OutputTransaction(
     cancelDateTime: DateTimeOffset.Now,  // optional — If the transaction has been cancelled, the asAt datetime that the transaction was cancelled.
     realisedGainLoss: new List<RealisedGainLoss>(),  // optional — The collection of realised gains or losses resulting from relevant transactions e.g. a sale transaction. The cost used in calculating the realised gain or loss is determined by the accounting method defined when the transaction portfolio is created.
     holdingIds: ,  // optional — The collection of single identifiers for the holding within the portfolio. The holdingId is constructed from the LusidInstrumentId, sub-holding keys and currrency and is unique within the portfolio.
-    sourceType: "...",  // optional — The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal.
+    sourceType: "...",  // optional — The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement.
     sourceInstrumentEventId: "...",  // optional — The unique ID of the instrument event that the transaction is related to.
+    sourceHoldingEntitlementId: "...",  // optional — The unique ID of the holding entitlement that the transaction is from.
     custodianAccount: new CustodianAccount(...),  // optional
     transactionGroupId: "...",  // optional — The identifier for grouping economic events across multiple transactions
     resolvedTransactionTypeDetails: new TransactionTypeDetails(...),  // optional

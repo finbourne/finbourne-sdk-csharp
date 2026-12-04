@@ -19,6 +19,7 @@
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **StagedModifications** | [StagedModificationsInfo](StagedModificationsInfo.md) | Optional | *No description available.* |
 | **BucketSetSeeds** | [List&lt;BucketSetSeed&gt;](BucketSetSeed.md) | Optional | The bucket set seeds set on this variant of the Valuation Point. Null when it has none. |
+| **ApplyDeemedDisposals** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -45,6 +46,7 @@ var instance = new ValuationPoint(
     varVersion: new ModelVersion(...),  // optional
     stagedModifications: new StagedModificationsInfo(...),  // optional
     bucketSetSeeds: new List<BucketSetSeed>(),  // optional — The bucket set seeds set on this variant of the Valuation Point. Null when it has none.
+    applyDeemedDisposals: new List<ResourceId>(),  // optional — The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
     links: new List<Link>()  // optional
 );
 ```
@@ -65,6 +67,7 @@ var instance = JsonConvert.DeserializeObject<ValuationPoint>(json);
 - [ModelVersion](ModelVersion.md)
 - [StagedModificationsInfo](StagedModificationsInfo.md)
 - [BucketSetSeed](BucketSetSeed.md) — used in `BucketSetSeeds`
+- [ResourceId](ResourceId.md) — used in `ApplyDeemedDisposals`
 - [Link](Link.md)
 
 

@@ -37,9 +37,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// </summary>
         /// <param name="investorRecordId">The investor record the refund is paid to. (required).</param>
         /// <param name="amount">The amount paid, in the event currency. Must be positive, no finer than the currency&#39;s minor unit, and no more than the refund still payable to the investor record on the event. (required).</param>
-        /// <param name="paidDate">The date the cash was paid out. Not before the receipt that created the refund payable. (required).</param>
+        /// <param name="paidDate">The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it). (required).</param>
         /// <param name="reference">The caller&#39;s reference for the payment, for instance a payment instruction id. Posting the same reference again returns the event unchanged and writes nothing. (required).</param>
-        public AllocationEventRefundPaymentRequest(string investorRecordId = default(string), decimal amount = default(decimal), DateTimeOffset paidDate = default(DateTimeOffset), string reference = default(string))
+        /// <param name="commitmentLineId">The commitment line whose refund is paid. Optional when only one of the investor record&#39;s lines has a refund owed on the event; required when several do..</param>
+        public AllocationEventRefundPaymentRequest(string investorRecordId = default(string), decimal amount = default(decimal), DateTimeOffset paidDate = default(DateTimeOffset), string reference = default(string), string commitmentLineId = default(string))
         {
             // to ensure "investorRecordId" is required (not null)
             if (investorRecordId == null)
@@ -55,6 +56,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("reference is a required property for AllocationEventRefundPaymentRequest and cannot be null");
             }
             this.Reference = reference;
+            this.CommitmentLineId = commitmentLineId;
         }
 
         /// <summary>
@@ -72,9 +74,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal Amount { get; set; }
 
         /// <summary>
-        /// The date the cash was paid out. Not before the receipt that created the refund payable.
+        /// The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).
         /// </summary>
-        /// <value>The date the cash was paid out. Not before the receipt that created the refund payable.</value>
+        /// <value>The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).</value>
         [DataMember(Name = "paidDate", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset PaidDate { get; set; }
 
@@ -84,6 +86,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <value>The caller&#39;s reference for the payment, for instance a payment instruction id. Posting the same reference again returns the event unchanged and writes nothing.</value>
         [DataMember(Name = "reference", IsRequired = true, EmitDefaultValue = true)]
         public string Reference { get; set; }
+
+        /// <summary>
+        /// The commitment line whose refund is paid. Optional when only one of the investor record&#39;s lines has a refund owed on the event; required when several do.
+        /// </summary>
+        /// <value>The commitment line whose refund is paid. Optional when only one of the investor record&#39;s lines has a refund owed on the event; required when several do.</value>
+        [DataMember(Name = "commitmentLineId", EmitDefaultValue = true)]
+        public string CommitmentLineId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -97,6 +106,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Amount: ").Append(Amount).Append("\n");
             sb.Append("  PaidDate: ").Append(PaidDate).Append("\n");
             sb.Append("  Reference: ").Append(Reference).Append("\n");
+            sb.Append("  CommitmentLineId: ").Append(CommitmentLineId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -150,6 +160,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Reference == input.Reference ||
                     (this.Reference != null &&
                     this.Reference.Equals(input.Reference))
+                ) && 
+                (
+                    this.CommitmentLineId == input.CommitmentLineId ||
+                    (this.CommitmentLineId != null &&
+                    this.CommitmentLineId.Equals(input.CommitmentLineId))
                 );
         }
 
@@ -174,6 +189,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Reference != null)
                 {
                     hashCode = (hashCode * 59) + this.Reference.GetHashCode();
+                }
+                if (this.CommitmentLineId != null)
+                {
+                    hashCode = (hashCode * 59) + this.CommitmentLineId.GetHashCode();
                 }
                 return hashCode;
             }

@@ -9,6 +9,7 @@
 | **Late** | **bool** | Optional | *No description available.* |
 | **UpsertedEstimates** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | *No description available.* |
 | **DeletedEstimates** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | *No description available.* |
+| **Mode** | **string** | Optional | *No description available.* |
 
 
 ## Usage
@@ -23,7 +24,8 @@ var instance = new UpsertExternalDealingEstimateResult(
     dealingPoint: DateTimeOffset.Now,  // optional
     late: true,  // optional
     upsertedEstimates: new List<ResourceId>(),  // optional
-    deletedEstimates: new List<ResourceId>()  // optional
+    deletedEstimates: new List<ResourceId>(),  // optional
+    mode: "..."  // optional
 );
 ```
 ### Serializing to JSON
