@@ -848,7 +848,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Enum CashOnAccountEvent for value: CashOnAccountEvent
         /// </summary>
         [EnumMember(Value = "CashOnAccountEvent")]
-        CashOnAccountEvent = 137
+        CashOnAccountEvent = 137,
+
+        /// <summary>
+        /// Enum InformationNoticeEvent for value: InformationNoticeEvent
+        /// </summary>
+        [EnumMember(Value = "InformationNoticeEvent")]
+        InformationNoticeEvent = 138
     }
 
 }

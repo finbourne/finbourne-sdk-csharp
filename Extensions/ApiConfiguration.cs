@@ -80,6 +80,12 @@ namespace Finbourne.Sdk.Extensions
         public int? RetryBackoffMs { get; set; }
 
         /// <summary>
+        /// Whether methods that return a Stream (e.g. file downloads) stream the response body from the network
+        /// instead of reading it all into a MemoryStream first. If left unset the body is read into memory.
+        /// </summary>
+        public bool? StreamDownloads { get; set; }
+
+        /// <summary>
         /// Additional headers to include on every request
         /// </summary>
         public IDictionary<string, string>? AdditionalHeaders { get; set; }

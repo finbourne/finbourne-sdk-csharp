@@ -35,6 +35,7 @@ All URIs are relative to *http://localhost*
 | [**ListPortfoliosForScope**](#listportfoliosforscope) | **GET** `/api/api/portfolios/{scope}` | ListPortfoliosForScope: List portfolios for scope |
 | [**PatchPortfolio**](#patchportfolio) | **PATCH** `/api/api/portfolios/{scope}/{code}` | PatchPortfolio: Patch portfolio. |
 | [**PatchPortfolioAccessMetadata**](#patchportfolioaccessmetadata) | **PATCH** `/api/api/portfolios/{scope}/{code}/metadata` | [EARLY ACCESS] PatchPortfolioAccessMetadata: Patch Access Metadata rules for a Portfolio. |
+| [**QueryApplicableHoldingEntitlements**](#queryapplicableholdingentitlements) | **POST** `/api/api/portfolios/{scope}/{code}/holdingentitlements/$queryApplicable` | [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements |
 | [**UpdatePortfolio**](#updateportfolio) | **PUT** `/api/api/portfolios/{scope}/{code}` | UpdatePortfolio: Update portfolio |
 | [**UpsertHoldingEntitlements**](#upsertholdingentitlements) | **POST** `/api/api/portfolios/{scope}/{code}/holdingentitlements` | [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements |
 | [**UpsertInstrumentEventInstructions**](#upsertinstrumenteventinstructions) | **POST** `/api/api/portfolios/{scope}/{code}/instrumenteventinstructions` | [EARLY ACCESS] UpsertInstrumentEventInstructions: Upsert Instrument Event Instructions |
@@ -2136,6 +2137,74 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<Dictionary<string, List<AccessMetadataValue>>> response = apiInstance.PatchPortfolioAccessMetadataWithHttpInfo(scope, code, accessMetadataOperation, effectiveAt, effectiveUntil);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="queryapplicableholdingentitlements"></a>
+## QueryApplicableHoldingEntitlements
+
+> ResourceListOfApplicableHoldingEntitlement QueryApplicableHoldingEntitlements(string scope, string code, DateTimeOffset? asAt = null, int? limit = null, string? page = null, QueryApplicableHoldingEntitlementsRequest? queryApplicableHoldingEntitlementsRequest = null)
+
+[EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
+
+Returns, for each holding entitlement of a particular portfolio and its hierarchy with an ex date in the window, the  transactions it booked, or why it booked nothing.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PortfoliosApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var limit = 100;  // int? (optional)
+var page = "page_example";  // string? (optional)
+var queryApplicableHoldingEntitlementsRequest = new QueryApplicableHoldingEntitlementsRequest?(); // QueryApplicableHoldingEntitlementsRequest? (optional)
+ResourceListOfApplicableHoldingEntitlement result = apiInstance.QueryApplicableHoldingEntitlements(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the portfolio. |
+| **code** | **string** | path | **required** | The code of the portfolio. Together with the scope this uniquely identifies the portfolio. |
+| **asAt** | **DateTimeOffset?** | query | optional | The as at time to use. Defaults to latest if not specified. |
+| **limit** | **int?** | query | optional | Optional. When paginating, limit the number of returned results to this many. If not specified, a default  of 100 is used. Default: `100` |
+| **page** | **string?** | query | optional | Optional. The pagination token to use to continue listing items from a previous call. Page values are  returned from list calls, and must be supplied exactly as returned. |
+| **queryApplicableHoldingEntitlementsRequest** | [QueryApplicableHoldingEntitlementsRequest?](../Model/QueryApplicableHoldingEntitlementsRequest?.md) | body | optional | The window of ex dates, and the optional timeline, to report on. |
+
+### Return type
+
+[ResourceListOfApplicableHoldingEntitlement](../Model/ResourceListOfApplicableHoldingEntitlement.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Applicable holding entitlements |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the QueryApplicableHoldingEntitlementsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ResourceListOfApplicableHoldingEntitlement> response = apiInstance.QueryApplicableHoldingEntitlementsWithHttpInfo(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

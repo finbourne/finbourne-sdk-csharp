@@ -89,4 +89,12 @@ public class ConfigurationOptions
             _retryBackoffMs = value;
         }
     }
+
+    /// <summary>
+    /// Whether a method that returns a <see cref="System.IO.Stream"/> (e.g. a file download) streams the response
+    /// body from the network instead of reading it all into a <see cref="System.IO.MemoryStream"/> first.
+    /// Set to a non null value to override the client's setting, which is off by default.
+    /// A streamed body can only be read once, isn't seekable, and holds a connection open until it is disposed.
+    /// </summary>
+    public bool? StreamDownloads { get; set; }
 }

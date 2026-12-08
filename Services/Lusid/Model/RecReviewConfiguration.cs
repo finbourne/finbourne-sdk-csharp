@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Lusid.Model
 {
     /// <summary>
-    /// How the results of a rec definition&#39;s runs are reviewed and approved: what needs reviewing, when the  reviewer may submit, and who has to approve the submission.
+    /// How the results of a rec definition&#39;s runs are reviewed and approved: what needs reviewing, and who has  to approve the submission.
     /// </summary>
     [DataContract(Name = "RecReviewConfiguration")]
     public partial class RecReviewConfiguration : IEquatable<RecReviewConfiguration>, IValidatableObject
@@ -33,14 +33,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="openExceptions">openExceptions.</param>
         /// <param name="closedExceptions">closedExceptions.</param>
         /// <param name="matches">matches.</param>
-        /// <param name="reviewSubmission">reviewSubmission.</param>
         /// <param name="requiredApprovals">The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission..</param>
-        public RecReviewConfiguration(RecReviewRequirementRule openExceptions = default(RecReviewRequirementRule), RecReviewRequirementRule closedExceptions = default(RecReviewRequirementRule), RecReviewRequirementRule matches = default(RecReviewRequirementRule), RecReviewSubmission reviewSubmission = default(RecReviewSubmission), List<RecReviewRequiredApproval> requiredApprovals = default(List<RecReviewRequiredApproval>))
+        public RecReviewConfiguration(RecReviewRequirementRule openExceptions = default(RecReviewRequirementRule), RecReviewRequirementRule closedExceptions = default(RecReviewRequirementRule), RecReviewRequirementRule matches = default(RecReviewRequirementRule), List<RecReviewRequiredApproval> requiredApprovals = default(List<RecReviewRequiredApproval>))
         {
             this.OpenExceptions = openExceptions;
             this.ClosedExceptions = closedExceptions;
             this.Matches = matches;
-            this.ReviewSubmission = reviewSubmission;
             this.RequiredApprovals = requiredApprovals;
         }
 
@@ -63,12 +61,6 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public RecReviewRequirementRule Matches { get; set; }
 
         /// <summary>
-        /// Gets or Sets ReviewSubmission
-        /// </summary>
-        [DataMember(Name = "reviewSubmission", EmitDefaultValue = false)]
-        public RecReviewSubmission ReviewSubmission { get; set; }
-
-        /// <summary>
         /// The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission.
         /// </summary>
         /// <value>The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission.</value>
@@ -86,7 +78,6 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  OpenExceptions: ").Append(OpenExceptions).Append("\n");
             sb.Append("  ClosedExceptions: ").Append(ClosedExceptions).Append("\n");
             sb.Append("  Matches: ").Append(Matches).Append("\n");
-            sb.Append("  ReviewSubmission: ").Append(ReviewSubmission).Append("\n");
             sb.Append("  RequiredApprovals: ").Append(RequiredApprovals).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -139,11 +130,6 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Matches.Equals(input.Matches))
                 ) && 
                 (
-                    this.ReviewSubmission == input.ReviewSubmission ||
-                    (this.ReviewSubmission != null &&
-                    this.ReviewSubmission.Equals(input.ReviewSubmission))
-                ) && 
-                (
                     this.RequiredApprovals == input.RequiredApprovals ||
                     this.RequiredApprovals != null &&
                     input.RequiredApprovals != null &&
@@ -171,10 +157,6 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Matches != null)
                 {
                     hashCode = (hashCode * 59) + this.Matches.GetHashCode();
-                }
-                if (this.ReviewSubmission != null)
-                {
-                    hashCode = (hashCode * 59) + this.ReviewSubmission.GetHashCode();
                 }
                 if (this.RequiredApprovals != null)
                 {

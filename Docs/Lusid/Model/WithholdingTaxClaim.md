@@ -26,6 +26,9 @@
 | **Held** | **decimal** | Optional | The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none. |
 | **OverreceivedBy** | **decimal?** | Optional | The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. |
 | **Windfall** | **decimal** | Optional | The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed. |
+| **TaxMarket** | **string** | Optional | The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none. |
+| **Deadline** | **DateTimeOffset?** | Optional | The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim. |
+| **NoDeadlineReason** | **string** | Optional | Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket. |
 
 
 ## Usage
@@ -57,7 +60,10 @@ var instance = new WithholdingTaxClaim(
     correctedUpBy: 0.0d,  // optional — The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
     held: 0.0d,  // optional — The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.
     overreceivedBy: 0.0d,  // optional — The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
-    windfall: 0.0d  // optional — The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
+    windfall: 0.0d,  // optional — The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
+    taxMarket: "...",  // optional — The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none.
+    deadline: DateTimeOffset.Now,  // optional — The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim.
+    noDeadlineReason: "..."  // optional — Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket.
 );
 ```
 ### Serializing to JSON

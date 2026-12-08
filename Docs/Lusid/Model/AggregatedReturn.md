@@ -13,7 +13,7 @@ A list of Aggregated Returns.
 | **Frequency** | **string** | Optional | Show the aggregated output returns on a Daily or Monthly period. |
 | **CompositeMembers** | **int?** | Optional | The number of members in the Composite on the given day. |
 | **CompositeMembersWithoutReturn** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | List containing Composite members which post no return on the given day. |
-| **Warnings** | **List&lt;string&gt;** | Optional | List of the warnings about the calculation of the aggregated return. |
+| **Warnings** | **List&lt;string&gt;** | Optional | List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day&#39;s date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them. |
 
 
 ## Usage
@@ -32,7 +32,7 @@ var instance = new AggregatedReturn(
     frequency: "...",  // optional — Show the aggregated output returns on a Daily or Monthly period.
     compositeMembers: 0,  // optional — The number of members in the Composite on the given day.
     compositeMembersWithoutReturn: new List<ResourceId>(),  // optional — List containing Composite members which post no return on the given day.
-    warnings:   // optional — List of the warnings about the calculation of the aggregated return.
+    warnings:   // optional — List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day&#39;s date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them.
 );
 ```
 ### Serializing to JSON

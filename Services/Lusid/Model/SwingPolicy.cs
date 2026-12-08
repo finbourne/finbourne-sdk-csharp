@@ -36,12 +36,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="SwingPolicy" /> class.
         /// </summary>
         /// <param name="baseline">baseline (required).</param>
-        /// <param name="defaultSpreadSource">Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer, including notional dealing costs, that the valuation recipe of each active NAV type publishes, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market..</param>
+        /// <param name="defaultSpreadSource">Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer that the valuation recipe of each active NAV type publishes, including notional dealing costs unless marketSwingIncludeNdc is false, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market..</param>
         /// <param name="spreads">spreads.</param>
         /// <param name="inflowTrigger">inflowTrigger.</param>
         /// <param name="outflowTrigger">outflowTrigger.</param>
         /// <param name="approvalMode">Who settles the swing decision a valuation point deals at. Automatic, the default, finalises the valuation point on the engine&#39;s proposal. Manual holds the proposal: the valuation point cannot be finalised until a manager has submitted a pricingMethodologyOverride on it, equal to the proposal to approve it or different to overrule it. A valuation point keeps the approval mode in force when it was struck, with the rest of its pricing methodology, so a change reaches an open valuation point only once it is struck again. Must be Automatic when defaultSpreadSource is omitted, because a price that never swings has no decision to approve. Available values: Automatic, Manual..</param>
-        public SwingPolicy(SwingBaseline baseline = default(SwingBaseline), string defaultSpreadSource = default(string), SwingSpreads spreads = default(SwingSpreads), SwingTrigger inflowTrigger = default(SwingTrigger), SwingTrigger outflowTrigger = default(SwingTrigger), string approvalMode = default(string))
+        /// <param name="decisionBasis">How the swing is decided. Rules, the default, has the engine propose a swing from the net cashflow by the fund&#39;s triggers or tiers. Instructed has the engine propose nothing: the valuation point deals at its baseline until a manager&#39;s instruction is recorded as a pricingMethodologyOverride on it. An Instructed policy needs a defaultSpreadSource and takes no triggers; under Stored, each direction in spreads lists the factors an instruction to that side may swing by, each with basis Amount, lowerBoundExclusive 0 and no upperBoundInclusive; basis must be sent as Amount, and lowerBoundExclusive is 0 when left out. Its dealingEstimates are optional and never withhold the price. Under approvalMode Manual the valuation point cannot be finalised until an instruction is recorded; under Automatic it finalises at the baseline without one. Available values: Rules, Instructed..</param>
+        /// <param name="marketSwingIncludeNdc">Whether a Market swing to the bid or offer reads that side including notional dealing costs. Defaults to true when omitted. A fund with Market spreads always returns it, as true when it was omitted; other funds leave it out. Every Market swing reads it: one a trigger fires, and an override to Bid or Offer. False reads the side alone and needs no notional dealing cost table; true needs one on every active NAV type. It does not change a Bid or Offer baseline, stored spreads or how a DilutionOfNav trigger is measured, which is always to the side including notional dealing costs. Must be omitted unless defaultSpreadSource is Market..</param>
+        public SwingPolicy(SwingBaseline baseline = default(SwingBaseline), string defaultSpreadSource = default(string), SwingSpreads spreads = default(SwingSpreads), SwingTrigger inflowTrigger = default(SwingTrigger), SwingTrigger outflowTrigger = default(SwingTrigger), string approvalMode = default(string), string decisionBasis = default(string), bool? marketSwingIncludeNdc = default(bool?))
         {
             // to ensure "baseline" is required (not null)
             if (baseline == null)
@@ -54,6 +56,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.InflowTrigger = inflowTrigger;
             this.OutflowTrigger = outflowTrigger;
             this.ApprovalMode = approvalMode;
+            this.DecisionBasis = decisionBasis;
+            this.MarketSwingIncludeNdc = marketSwingIncludeNdc;
         }
 
         /// <summary>
@@ -63,9 +67,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public SwingBaseline Baseline { get; set; }
 
         /// <summary>
-        /// Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer, including notional dealing costs, that the valuation recipe of each active NAV type publishes, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market.
+        /// Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer that the valuation recipe of each active NAV type publishes, including notional dealing costs unless marketSwingIncludeNdc is false, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market.
         /// </summary>
-        /// <value>Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer, including notional dealing costs, that the valuation recipe of each active NAV type publishes, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market.</value>
+        /// <value>Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer that the valuation recipe of each active NAV type publishes, including notional dealing costs unless marketSwingIncludeNdc is false, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market.</value>
         [DataMember(Name = "defaultSpreadSource", EmitDefaultValue = true)]
         public string DefaultSpreadSource { get; set; }
 
@@ -95,6 +99,20 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string ApprovalMode { get; set; }
 
         /// <summary>
+        /// How the swing is decided. Rules, the default, has the engine propose a swing from the net cashflow by the fund&#39;s triggers or tiers. Instructed has the engine propose nothing: the valuation point deals at its baseline until a manager&#39;s instruction is recorded as a pricingMethodologyOverride on it. An Instructed policy needs a defaultSpreadSource and takes no triggers; under Stored, each direction in spreads lists the factors an instruction to that side may swing by, each with basis Amount, lowerBoundExclusive 0 and no upperBoundInclusive; basis must be sent as Amount, and lowerBoundExclusive is 0 when left out. Its dealingEstimates are optional and never withhold the price. Under approvalMode Manual the valuation point cannot be finalised until an instruction is recorded; under Automatic it finalises at the baseline without one. Available values: Rules, Instructed.
+        /// </summary>
+        /// <value>How the swing is decided. Rules, the default, has the engine propose a swing from the net cashflow by the fund&#39;s triggers or tiers. Instructed has the engine propose nothing: the valuation point deals at its baseline until a manager&#39;s instruction is recorded as a pricingMethodologyOverride on it. An Instructed policy needs a defaultSpreadSource and takes no triggers; under Stored, each direction in spreads lists the factors an instruction to that side may swing by, each with basis Amount, lowerBoundExclusive 0 and no upperBoundInclusive; basis must be sent as Amount, and lowerBoundExclusive is 0 when left out. Its dealingEstimates are optional and never withhold the price. Under approvalMode Manual the valuation point cannot be finalised until an instruction is recorded; under Automatic it finalises at the baseline without one. Available values: Rules, Instructed.</value>
+        [DataMember(Name = "decisionBasis", EmitDefaultValue = true)]
+        public string DecisionBasis { get; set; }
+
+        /// <summary>
+        /// Whether a Market swing to the bid or offer reads that side including notional dealing costs. Defaults to true when omitted. A fund with Market spreads always returns it, as true when it was omitted; other funds leave it out. Every Market swing reads it: one a trigger fires, and an override to Bid or Offer. False reads the side alone and needs no notional dealing cost table; true needs one on every active NAV type. It does not change a Bid or Offer baseline, stored spreads or how a DilutionOfNav trigger is measured, which is always to the side including notional dealing costs. Must be omitted unless defaultSpreadSource is Market.
+        /// </summary>
+        /// <value>Whether a Market swing to the bid or offer reads that side including notional dealing costs. Defaults to true when omitted. A fund with Market spreads always returns it, as true when it was omitted; other funds leave it out. Every Market swing reads it: one a trigger fires, and an override to Bid or Offer. False reads the side alone and needs no notional dealing cost table; true needs one on every active NAV type. It does not change a Bid or Offer baseline, stored spreads or how a DilutionOfNav trigger is measured, which is always to the side including notional dealing costs. Must be omitted unless defaultSpreadSource is Market.</value>
+        [DataMember(Name = "marketSwingIncludeNdc", EmitDefaultValue = true)]
+        public bool? MarketSwingIncludeNdc { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -108,6 +126,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  InflowTrigger: ").Append(InflowTrigger).Append("\n");
             sb.Append("  OutflowTrigger: ").Append(OutflowTrigger).Append("\n");
             sb.Append("  ApprovalMode: ").Append(ApprovalMode).Append("\n");
+            sb.Append("  DecisionBasis: ").Append(DecisionBasis).Append("\n");
+            sb.Append("  MarketSwingIncludeNdc: ").Append(MarketSwingIncludeNdc).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -172,6 +192,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.ApprovalMode == input.ApprovalMode ||
                     (this.ApprovalMode != null &&
                     this.ApprovalMode.Equals(input.ApprovalMode))
+                ) && 
+                (
+                    this.DecisionBasis == input.DecisionBasis ||
+                    (this.DecisionBasis != null &&
+                    this.DecisionBasis.Equals(input.DecisionBasis))
+                ) && 
+                (
+                    this.MarketSwingIncludeNdc == input.MarketSwingIncludeNdc ||
+                    (this.MarketSwingIncludeNdc != null &&
+                    this.MarketSwingIncludeNdc.Equals(input.MarketSwingIncludeNdc))
                 );
         }
 
@@ -207,6 +237,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.ApprovalMode != null)
                 {
                     hashCode = (hashCode * 59) + this.ApprovalMode.GetHashCode();
+                }
+                if (this.DecisionBasis != null)
+                {
+                    hashCode = (hashCode * 59) + this.DecisionBasis.GetHashCode();
+                }
+                if (this.MarketSwingIncludeNdc != null)
+                {
+                    hashCode = (hashCode * 59) + this.MarketSwingIncludeNdc.GetHashCode();
                 }
                 return hashCode;
             }

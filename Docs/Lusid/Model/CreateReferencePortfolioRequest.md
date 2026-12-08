@@ -11,6 +11,7 @@
 | **Properties** | [Dictionary&lt;string, Property&gt;](Property.md) | Optional | Portfolio properties to add to the portfolio. |
 | **InstrumentScopes** | **List&lt;string&gt;** | Optional | Instrument Scopes. |
 | **BaseCurrency** | **string** | Optional | The base currency of the transaction portfolio in ISO 4217 currency code format. |
+| **TimeZoneConventions** | [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -27,7 +28,8 @@ var instance = new CreateReferencePortfolioRequest(
     created: DateTimeOffset.Now,  // optional — The original creation date, defaults to today if not specified when creating a portfolio.
     properties: new Property(...),  // optional — Portfolio properties to add to the portfolio.
     instrumentScopes: ,  // optional — Instrument Scopes.
-    baseCurrency: "..."  // optional — The base currency of the transaction portfolio in ISO 4217 currency code format.
+    baseCurrency: "...",  // optional — The base currency of the transaction portfolio in ISO 4217 currency code format.
+    timeZoneConventions: new PortfolioTimeZoneConventions(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -43,6 +45,7 @@ var instance = JsonConvert.DeserializeObject<CreateReferencePortfolioRequest>(js
 ```
 
 - [Property](Property.md) — used in `Properties`
+- [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

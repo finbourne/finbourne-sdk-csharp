@@ -65,12 +65,12 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
         /// </summary>
         /// <remarks>
-        /// Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
         /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
-        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.</param>
         /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -81,12 +81,12 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
         /// </summary>
         /// <remarks>
-        /// Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
         /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
-        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.</param>
         /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -160,7 +160,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
         /// </summary>
         /// <remarks>
-        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row&#39;s base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
@@ -176,7 +176,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
         /// </summary>
         /// <remarks>
-        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row&#39;s base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
@@ -274,7 +274,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
         /// </summary>
         /// <remarks>
-        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim&#39;s outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
@@ -287,7 +287,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
         /// </summary>
         /// <remarks>
-        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim&#39;s outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
@@ -506,7 +506,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
         /// </summary>
         /// <remarks>
-        /// Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+        /// Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queryWithholdingTaxClaimsRequest">The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list.</param>
@@ -522,7 +522,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
         /// </summary>
         /// <remarks>
-        /// Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+        /// Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queryWithholdingTaxClaimsRequest">The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list.</param>
@@ -568,7 +568,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
         /// </summary>
         /// <remarks>
-        /// Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+        /// Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Withholding Tax Configuration.</param>
@@ -583,7 +583,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
         /// </summary>
         /// <remarks>
-        /// Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+        /// Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Withholding Tax Configuration.</param>
@@ -639,12 +639,12 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
         /// </summary>
         /// <remarks>
-        /// Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
         /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
-        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.</param>
         /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -656,12 +656,12 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
         /// </summary>
         /// <remarks>
-        /// Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
         /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
-        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.</param>
         /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -740,7 +740,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
         /// </summary>
         /// <remarks>
-        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row&#39;s base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
@@ -757,7 +757,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
         /// </summary>
         /// <remarks>
-        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row&#39;s base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
@@ -862,7 +862,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
         /// </summary>
         /// <remarks>
-        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim&#39;s outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
@@ -876,7 +876,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
         /// </summary>
         /// <remarks>
-        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim&#39;s outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
@@ -1110,7 +1110,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
         /// </summary>
         /// <remarks>
-        /// Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+        /// Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queryWithholdingTaxClaimsRequest">The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list.</param>
@@ -1127,7 +1127,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
         /// </summary>
         /// <remarks>
-        /// Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+        /// Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queryWithholdingTaxClaimsRequest">The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list.</param>
@@ -1176,7 +1176,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
         /// </summary>
         /// <remarks>
-        /// Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+        /// Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Withholding Tax Configuration.</param>
@@ -1192,7 +1192,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
         /// </summary>
         /// <remarks>
-        /// Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+        /// Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Withholding Tax Configuration.</param>
@@ -1368,6 +1368,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -1510,6 +1515,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -1580,12 +1590,12 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
         /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
-        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.</param>
         /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -1597,13 +1607,13 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
         /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
-        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.</param>
         /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
@@ -1648,6 +1658,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1719,12 +1734,12 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
         /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
-        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.</param>
         /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1737,13 +1752,13 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+        /// [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset. Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
         /// <param name="code">The Code of the cut-off dataset&#39;s relational dataset definition.</param>
-        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.</param>
+        /// <param name="requestBody">The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.</param>
         /// <param name="successMode">Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional, default to &quot;Atomic&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1790,6 +1805,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1932,6 +1952,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2082,6 +2107,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -2226,6 +2256,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -2368,6 +2403,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -2438,7 +2478,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row&#39;s base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
@@ -2455,7 +2495,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row&#39;s base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -2506,6 +2546,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2577,7 +2622,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row&#39;s base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The Scope of the cut-off dataset&#39;s relational dataset definition.</param>
@@ -2595,7 +2640,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+        /// [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs. Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row&#39;s base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -2648,6 +2693,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2790,6 +2840,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2940,6 +2995,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -3066,6 +3126,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -3184,6 +3249,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -3298,6 +3368,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3418,6 +3493,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -3482,7 +3562,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim&#39;s outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
@@ -3496,7 +3576,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim&#39;s outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3532,6 +3612,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3597,7 +3682,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim&#39;s outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWithholdingTaxDeMinimisCutOffDatasetRequest">The scope and code of the de minimis cut-off dataset to create.</param>
@@ -3612,7 +3697,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+        /// [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition. Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim&#39;s outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -3650,6 +3735,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3776,6 +3866,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -3899,6 +3994,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -4018,6 +4118,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4143,6 +4248,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -4264,6 +4374,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4395,6 +4510,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -4520,6 +4640,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4651,6 +4776,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -4768,6 +4898,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4905,6 +5040,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -5036,6 +5176,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -5171,6 +5316,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -5320,6 +5470,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -5456,6 +5611,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -5522,7 +5682,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+        /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queryWithholdingTaxClaimsRequest">The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list.</param>
@@ -5539,7 +5699,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+        /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -5578,6 +5738,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -5655,7 +5820,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+        /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queryWithholdingTaxClaimsRequest">The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list.</param>
@@ -5673,7 +5838,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+        /// [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -5714,6 +5879,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -5848,6 +6018,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -5986,6 +6161,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -6062,7 +6242,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+        /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Withholding Tax Configuration.</param>
@@ -6078,7 +6258,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+        /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -6128,6 +6308,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -6195,7 +6380,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+        /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Withholding Tax Configuration.</param>
@@ -6212,7 +6397,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+        /// [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -6264,6 +6449,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {

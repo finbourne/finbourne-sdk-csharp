@@ -180,6 +180,33 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>ApiResponse of ProcessingGroupNextScheduledDetails</returns>
         Finbourne.Sdk.Client.ApiResponse<ProcessingGroupNextScheduledDetails> GetProcessingGroupNextScheduledDetailsWithHttpInfo(string scope, string code, DateTimeOrCutLabel effectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow.
+        /// </summary>
+        /// <remarks>
+        /// Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ProcessingGroupWorkflowLinkStatus</returns>
+        ProcessingGroupWorkflowLinkStatus GetProcessingGroupWorkflowLink(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow.
+        /// </summary>
+        /// <remarks>
+        /// Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ProcessingGroupWorkflowLinkStatus</returns>
+        Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus> GetProcessingGroupWorkflowLinkWithHttpInfo(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
         /// </summary>
         /// <remarks>
@@ -276,6 +303,33 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of ProcessingGroup</returns>
         Finbourne.Sdk.Client.ApiResponse<ProcessingGroup> PatchProcessingGroupWithHttpInfo(string scope, string code, List<Operation> operation, int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group.
+        /// </summary>
+        /// <remarks>
+        /// Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ProcessingGroupWorkflowLinkStatus</returns>
+        ProcessingGroupWorkflowLinkStatus RepairProcessingGroupWorkflowLink(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group.
+        /// </summary>
+        /// <remarks>
+        /// Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ProcessingGroupWorkflowLinkStatus</returns>
+        Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus> RepairProcessingGroupWorkflowLinkWithHttpInfo(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
         #endregion Synchronous Operations
     }
 
@@ -445,6 +499,35 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <returns>Task of ApiResponse (ProcessingGroupNextScheduledDetails)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ProcessingGroupNextScheduledDetails>> GetProcessingGroupNextScheduledDetailsWithHttpInfoAsync(string scope, string code, DateTimeOrCutLabel effectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow.
+        /// </summary>
+        /// <remarks>
+        /// Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ProcessingGroupWorkflowLinkStatus</returns>
+        System.Threading.Tasks.Task<ProcessingGroupWorkflowLinkStatus> GetProcessingGroupWorkflowLinkAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow.
+        /// </summary>
+        /// <remarks>
+        /// Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ProcessingGroupWorkflowLinkStatus)</returns>
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus>> GetProcessingGroupWorkflowLinkWithHttpInfoAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
         /// </summary>
         /// <remarks>
@@ -547,6 +630,35 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (ProcessingGroup)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ProcessingGroup>> PatchProcessingGroupWithHttpInfoAsync(string scope, string code, List<Operation> operation, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group.
+        /// </summary>
+        /// <remarks>
+        /// Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ProcessingGroupWorkflowLinkStatus</returns>
+        System.Threading.Tasks.Task<ProcessingGroupWorkflowLinkStatus> RepairProcessingGroupWorkflowLinkAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group.
+        /// </summary>
+        /// <remarks>
+        /// Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ProcessingGroupWorkflowLinkStatus)</returns>
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus>> RepairProcessingGroupWorkflowLinkWithHttpInfoAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         #endregion Asynchronous Operations
     }
 
@@ -702,6 +814,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -829,6 +946,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -954,6 +1076,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1075,6 +1202,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1200,6 +1332,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1335,6 +1472,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1484,6 +1626,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1631,6 +1778,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1766,6 +1918,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1906,6 +2063,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1962,6 +2124,260 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetProcessingGroupNextScheduledDetails", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow. Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ProcessingGroupWorkflowLinkStatus</returns>
+        public ProcessingGroupWorkflowLinkStatus GetProcessingGroupWorkflowLink(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus> localVarResponse = GetProcessingGroupWorkflowLinkWithHttpInfo(scope, code, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow. Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ProcessingGroupWorkflowLinkStatus</returns>
+        public Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus> GetProcessingGroupWorkflowLinkWithHttpInfo(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling ProcessingGroupApi->GetProcessingGroupWorkflowLink");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling ProcessingGroupApi->GetProcessingGroupWorkflowLink");
+            }
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+
+            localVarRequestOptions.Operation = "ProcessingGroupApi.GetProcessingGroupWorkflowLink";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ProcessingGroupWorkflowLinkStatus, AbstractOpenAPISchema>("/api/api/processinggroups/{scope}/{code}/$workflowlink", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetProcessingGroupWorkflowLink", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow. Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ProcessingGroupWorkflowLinkStatus</returns>
+        public async System.Threading.Tasks.Task<ProcessingGroupWorkflowLinkStatus> GetProcessingGroupWorkflowLinkAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus> localVarResponse = await GetProcessingGroupWorkflowLinkWithHttpInfoAsync(scope, code, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow. Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ProcessingGroupWorkflowLinkStatus)</returns>
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus>> GetProcessingGroupWorkflowLinkWithHttpInfoAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling ProcessingGroupApi->GetProcessingGroupWorkflowLink");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling ProcessingGroupApi->GetProcessingGroupWorkflowLink");
+            }
+
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+
+            localVarRequestOptions.Operation = "ProcessingGroupApi.GetProcessingGroupWorkflowLink";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ProcessingGroupWorkflowLinkStatus, AbstractOpenAPISchema>("/api/api/processinggroups/{scope}/{code}/$workflowlink", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetProcessingGroupWorkflowLink", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
@@ -2048,6 +2464,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2197,6 +2618,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2318,6 +2744,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2459,6 +2890,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2612,6 +3048,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -2748,6 +3189,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -2804,6 +3250,260 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("PatchProcessingGroup", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group. Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ProcessingGroupWorkflowLinkStatus</returns>
+        public ProcessingGroupWorkflowLinkStatus RepairProcessingGroupWorkflowLink(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus> localVarResponse = RepairProcessingGroupWorkflowLinkWithHttpInfo(scope, code, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group. Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ProcessingGroupWorkflowLinkStatus</returns>
+        public Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus> RepairProcessingGroupWorkflowLinkWithHttpInfo(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling ProcessingGroupApi->RepairProcessingGroupWorkflowLink");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling ProcessingGroupApi->RepairProcessingGroupWorkflowLink");
+            }
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+
+            localVarRequestOptions.Operation = "ProcessingGroupApi.RepairProcessingGroupWorkflowLink";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ProcessingGroupWorkflowLinkStatus, AbstractOpenAPISchema>("/api/api/processinggroups/{scope}/{code}/$workflowlink/$repair", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RepairProcessingGroupWorkflowLink", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group. Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ProcessingGroupWorkflowLinkStatus</returns>
+        public async System.Threading.Tasks.Task<ProcessingGroupWorkflowLinkStatus> RepairProcessingGroupWorkflowLinkAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus> localVarResponse = await RepairProcessingGroupWorkflowLinkWithHttpInfoAsync(scope, code, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group. Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ProcessingGroupWorkflowLinkStatus)</returns>
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ProcessingGroupWorkflowLinkStatus>> RepairProcessingGroupWorkflowLinkWithHttpInfoAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling ProcessingGroupApi->RepairProcessingGroupWorkflowLink");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling ProcessingGroupApi->RepairProcessingGroupWorkflowLink");
+            }
+
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+
+            localVarRequestOptions.Operation = "ProcessingGroupApi.RepairProcessingGroupWorkflowLink";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ProcessingGroupWorkflowLinkStatus, AbstractOpenAPISchema>("/api/api/processinggroups/{scope}/{code}/$workflowlink/$repair", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RepairProcessingGroupWorkflowLink", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

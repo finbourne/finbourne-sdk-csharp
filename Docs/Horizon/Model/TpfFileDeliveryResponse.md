@@ -17,7 +17,7 @@ Response model for TPF file delivery search results
 | **DestinationError** | **string** | Optional | *No description available.* |
 | **DestinationName** | **string** | Optional | *No description available.* |
 | **FileUuid** | **Guid** | Required | *No description available.* |
-| **CanResend** | **bool** | Required | Whether the data the file is rebuilt from is still retained, so a resend can be requested. |
+| **CanResend** | **bool** | Required | Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled. |
 | **DeliveredAt** | **DateTimeOffset?** | Optional | When the file reached the destination; null for a Failed or Pending row. |
 | **Attempt** | **int?** | Optional | The highest attempt number (1-based) made for this delivery&#39;s run, including automatic retries and resends. |
 | **ReferenceId** | **string** | Optional | The root run id of this row&#39;s run chain, the same value run history reports as referenceId. |
@@ -43,7 +43,7 @@ var instance = new TpfFileDeliveryResponse(
     destinationError: "...",  // optional
     destinationName: "...",  // optional
     fileUuid: "...",  // required
-    canResend: true,  // required — Whether the data the file is rebuilt from is still retained, so a resend can be requested.
+    canResend: true,  // required — Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.
     deliveredAt: DateTimeOffset.Now,  // optional — When the file reached the destination; null for a Failed or Pending row.
     attempt: 0,  // optional — The highest attempt number (1-based) made for this delivery&#39;s run, including automatic retries and resends.
     referenceId: "..."  // optional — The root run id of this row&#39;s run chain, the same value run history reports as referenceId.

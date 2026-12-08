@@ -29,6 +29,7 @@ All URIs are relative to *http://localhost*
 | [**GetA2BMovementsTradingVsHolding**](#geta2bmovementstradingvsholding) | **GET** `/api/api/transactionportfolios/{scope}/{code}/a2bmovements/tradingvsholding` | [EXPERIMENTAL] GetA2BMovementsTradingVsHolding: Get an A2B report at the movement level for the given portfolio, with P&amp;L split between holding and trading returns. |
 | [**GetBucketedCashFlows**](#getbucketedcashflows) | **POST** `/api/api/transactionportfolios/{scope}/{code}/bucketedCashFlows` | GetBucketedCashFlows: Get bucketed cash flows from a list of portfolios |
 | [**GetCustodianAccount**](#getcustodianaccount) | **GET** `/api/api/transactionportfolios/{scope}/{code}/custodianaccounts/{custodianAccountScope}/{custodianAccountCode}` | GetCustodianAccount: Get Custodian Account |
+| [**GetCustodianAccountsByPortfolioIds**](#getcustodianaccountsbyportfolioids) | **POST** `/api/api/transactionportfolios/$getCustodianAccountsByPortfolioIds` | [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids |
 | [**GetDetails**](#getdetails) | **GET** `/api/api/transactionportfolios/{scope}/{code}/details` | GetDetails: Get details |
 | [**GetHoldingContributors**](#getholdingcontributors) | **GET** `/api/api/transactionportfolios/{scope}/{code}/holdings/{holdingId}/contributors` | GetHoldingContributors: Get Holdings Contributors |
 | [**GetHoldings**](#getholdings) | **GET** `/api/api/transactionportfolios/{scope}/{code}/holdings` | GetHoldings: Get holdings |
@@ -1700,6 +1701,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<CustodianAccount> response = apiInstance.GetCustodianAccountWithHttpInfo(scope, code, custodianAccountScope, custodianAccountCode, effectiveAt, asAt, propertyKeys);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="getcustodianaccountsbyportfolioids"></a>
+## GetCustodianAccountsByPortfolioIds
+
+> GetCustodianAccountsByPortfolioIdsResponse GetCustodianAccountsByPortfolioIds(List<ResourceId> resourceId, List<string>? propertyKeys = null, DateTimeOrCutLabel? effectiveAt = null, DateTimeOffset? asAt = null)
+
+[EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+
+Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio's {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of 'Inactive' are returned with that status;  deleted custodian accounts are not returned.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<TransactionPortfoliosApi>();
+var resourceId = new List<ResourceId>(); // List<ResourceId>
+var propertyKeys = new List<string>?(); // List<string>? (optional)
+var effectiveAt = "effectiveAt_example";  // DateTimeOrCutLabel? (optional)
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+GetCustodianAccountsByPortfolioIdsResponse result = apiInstance.GetCustodianAccountsByPortfolioIds(resourceId, propertyKeys, effectiveAt, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **resourceId** | [List&lt;ResourceId&gt;](../Model/ResourceId.md) | body | **required** | The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. |
+| **propertyKeys** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. |
+| **effectiveAt** | **DateTimeOrCutLabel?** | query | optional | The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. |
+
+### Return type
+
+[GetCustodianAccountsByPortfolioIdsResponse](../Model/GetCustodianAccountsByPortfolioIdsResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The custodian accounts of the requested Transaction Portfolios, along with any failures. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetCustodianAccountsByPortfolioIdsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> response = apiInstance.GetCustodianAccountsByPortfolioIdsWithHttpInfo(resourceId, propertyKeys, effectiveAt, asAt);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

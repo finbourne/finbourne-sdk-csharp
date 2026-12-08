@@ -118,6 +118,11 @@ namespace Finbourne.Sdk.Extensions
                 {
                     apiConfig.RetryBackoffMs = opts.RetryBackoffMs;
                 }
+
+                if (opts.StreamDownloads != null)
+                {
+                    apiConfig.StreamDownloads = opts.StreamDownloads;
+                }
             }
             
             if (apiConfig.TimeoutMs is < 1)
@@ -180,6 +185,11 @@ namespace Finbourne.Sdk.Extensions
             if (opts?.RetryBackoffMs != null)
             {
                 apiConfig.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts?.StreamDownloads != null)
+            {
+                apiConfig.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             if (apiConfig.HasMissingConfig())

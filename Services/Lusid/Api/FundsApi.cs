@@ -1862,7 +1862,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.
         /// </summary>
         /// <remarks>
-        /// Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
+        /// Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
@@ -1870,22 +1870,23 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the Journal Entry Lines.</param>
         /// <param name="generalLedgerProfileCode">The optional code of a General Ledger Profile used to decorate Journal Entry Lines with levels. (optional)</param>
         /// <param name="asAt">The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \&quot;local.amount gt 100\&quot; or \&quot;economicBucket eq &#39;NA_Cost&#39;\&quot;. A level is filtered by its zero-based position, for example               \&quot;levels[0] eq &#39;Assets&#39;\&quot; or \&quot;sourceLevels[1] eq &#39;Account.Code&#39;\&quot;, and a property by its key, for example               \&quot;properties[Transaction/MyScope/MyProperty] eq &#39;Value&#39;\&quot;. For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the Journal Entry Lines. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="bucketSetCode">When provided, each line&#39;s bucketMemberships report only this bucket set&#39;s classification of it.               Otherwise, every bucket set covering the NAV Type is reported. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;local.amount DESC\&quot;. Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ValuationPointResourceListOfFundJournalEntryLine</returns>
-        ValuationPointResourceListOfFundJournalEntryLine GetValuationPointJournalEntryLines(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        ValuationPointResourceListOfFundJournalEntryLine GetValuationPointJournalEntryLines(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
         /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.
         /// </summary>
         /// <remarks>
-        /// Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
+        /// Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
@@ -1893,16 +1894,17 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the Journal Entry Lines.</param>
         /// <param name="generalLedgerProfileCode">The optional code of a General Ledger Profile used to decorate Journal Entry Lines with levels. (optional)</param>
         /// <param name="asAt">The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \&quot;local.amount gt 100\&quot; or \&quot;economicBucket eq &#39;NA_Cost&#39;\&quot;. A level is filtered by its zero-based position, for example               \&quot;levels[0] eq &#39;Assets&#39;\&quot; or \&quot;sourceLevels[1] eq &#39;Account.Code&#39;\&quot;, and a property by its key, for example               \&quot;properties[Transaction/MyScope/MyProperty] eq &#39;Value&#39;\&quot;. For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the Journal Entry Lines. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="bucketSetCode">When provided, each line&#39;s bucketMemberships report only this bucket set&#39;s classification of it.               Otherwise, every bucket set covering the NAV Type is reported. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;local.amount DESC\&quot;. Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of ValuationPointResourceListOfFundJournalEntryLine</returns>
-        Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine> GetValuationPointJournalEntryLinesWithHttpInfo(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine> GetValuationPointJournalEntryLinesWithHttpInfo(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] GetValuationPointPnlSummary: Get a PnL summary for the given Valuation Point in the Fund.
         /// </summary>
@@ -1987,16 +1989,16 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.
         /// </summary>
         /// <remarks>
-        /// Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
+        /// Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
         /// <param name="code">The code of the Fund. Together with the scope this uniquely identifies the Fund.</param>
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the transactions.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \&quot;transaction.type eq &#39;Buy&#39;\&quot; or \&quot;journalEntryAction eq &#39;Reversal&#39;\&quot;. The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the transactions. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="dataModelScope">The optional scope of a Custom Data Model to use (optional)</param>
@@ -2004,25 +2006,26 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="showCancelledTransactions">Option to specify whether or not to include cancelled transactions,               including previous versions of transactions which have since been amended.               Defaults to False if not specified. (optional)</param>
         /// <param name="membershipType">The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)</param>
         /// <param name="returnExcludedTransactions">Option to specify whether or not to include transactions excluded by the               NavType&#39;s TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;transaction.transactionDate DESC\&quot;. Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ValuationPointResourceListOfAccountedTransaction</returns>
-        ValuationPointResourceListOfAccountedTransaction GetValuationPointTransactions(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        ValuationPointResourceListOfAccountedTransaction GetValuationPointTransactions(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
         /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.
         /// </summary>
         /// <remarks>
-        /// Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
+        /// Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
         /// <param name="code">The code of the Fund. Together with the scope this uniquely identifies the Fund.</param>
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the transactions.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \&quot;transaction.type eq &#39;Buy&#39;\&quot; or \&quot;journalEntryAction eq &#39;Reversal&#39;\&quot;. The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the transactions. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="dataModelScope">The optional scope of a Custom Data Model to use (optional)</param>
@@ -2030,10 +2033,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="showCancelledTransactions">Option to specify whether or not to include cancelled transactions,               including previous versions of transactions which have since been amended.               Defaults to False if not specified. (optional)</param>
         /// <param name="membershipType">The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)</param>
         /// <param name="returnExcludedTransactions">Option to specify whether or not to include transactions excluded by the               NavType&#39;s TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;transaction.transactionDate DESC\&quot;. Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of ValuationPointResourceListOfAccountedTransaction</returns>
-        Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction> GetValuationPointTransactionsWithHttpInfo(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction> GetValuationPointTransactionsWithHttpInfo(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] GetValuationPointTrialBalance: Get Trial Balance for the given Fund.
         /// </summary>
@@ -5466,7 +5470,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.
         /// </summary>
         /// <remarks>
-        /// Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
+        /// Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
@@ -5474,23 +5478,24 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the Journal Entry Lines.</param>
         /// <param name="generalLedgerProfileCode">The optional code of a General Ledger Profile used to decorate Journal Entry Lines with levels. (optional)</param>
         /// <param name="asAt">The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \&quot;local.amount gt 100\&quot; or \&quot;economicBucket eq &#39;NA_Cost&#39;\&quot;. A level is filtered by its zero-based position, for example               \&quot;levels[0] eq &#39;Assets&#39;\&quot; or \&quot;sourceLevels[1] eq &#39;Account.Code&#39;\&quot;, and a property by its key, for example               \&quot;properties[Transaction/MyScope/MyProperty] eq &#39;Value&#39;\&quot;. For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the Journal Entry Lines. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="bucketSetCode">When provided, each line&#39;s bucketMemberships report only this bucket set&#39;s classification of it.               Otherwise, every bucket set covering the NAV Type is reported. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;local.amount DESC\&quot;. Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ValuationPointResourceListOfFundJournalEntryLine</returns>
-        System.Threading.Tasks.Task<ValuationPointResourceListOfFundJournalEntryLine> GetValuationPointJournalEntryLinesAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        System.Threading.Tasks.Task<ValuationPointResourceListOfFundJournalEntryLine> GetValuationPointJournalEntryLinesAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
         /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.
         /// </summary>
         /// <remarks>
-        /// Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
+        /// Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
@@ -5498,17 +5503,18 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the Journal Entry Lines.</param>
         /// <param name="generalLedgerProfileCode">The optional code of a General Ledger Profile used to decorate Journal Entry Lines with levels. (optional)</param>
         /// <param name="asAt">The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \&quot;local.amount gt 100\&quot; or \&quot;economicBucket eq &#39;NA_Cost&#39;\&quot;. A level is filtered by its zero-based position, for example               \&quot;levels[0] eq &#39;Assets&#39;\&quot; or \&quot;sourceLevels[1] eq &#39;Account.Code&#39;\&quot;, and a property by its key, for example               \&quot;properties[Transaction/MyScope/MyProperty] eq &#39;Value&#39;\&quot;. For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the Journal Entry Lines. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="bucketSetCode">When provided, each line&#39;s bucketMemberships report only this bucket set&#39;s classification of it.               Otherwise, every bucket set covering the NAV Type is reported. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;local.amount DESC\&quot;. Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (ValuationPointResourceListOfFundJournalEntryLine)</returns>
-        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine>> GetValuationPointJournalEntryLinesWithHttpInfoAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine>> GetValuationPointJournalEntryLinesWithHttpInfoAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] GetValuationPointPnlSummary: Get a PnL summary for the given Valuation Point in the Fund.
         /// </summary>
@@ -5597,16 +5603,16 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.
         /// </summary>
         /// <remarks>
-        /// Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
+        /// Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
         /// <param name="code">The code of the Fund. Together with the scope this uniquely identifies the Fund.</param>
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the transactions.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \&quot;transaction.type eq &#39;Buy&#39;\&quot; or \&quot;journalEntryAction eq &#39;Reversal&#39;\&quot;. The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the transactions. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="dataModelScope">The optional scope of a Custom Data Model to use (optional)</param>
@@ -5614,26 +5620,27 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="showCancelledTransactions">Option to specify whether or not to include cancelled transactions,               including previous versions of transactions which have since been amended.               Defaults to False if not specified. (optional)</param>
         /// <param name="membershipType">The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)</param>
         /// <param name="returnExcludedTransactions">Option to specify whether or not to include transactions excluded by the               NavType&#39;s TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;transaction.transactionDate DESC\&quot;. Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ValuationPointResourceListOfAccountedTransaction</returns>
-        System.Threading.Tasks.Task<ValuationPointResourceListOfAccountedTransaction> GetValuationPointTransactionsAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        System.Threading.Tasks.Task<ValuationPointResourceListOfAccountedTransaction> GetValuationPointTransactionsAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
         /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.
         /// </summary>
         /// <remarks>
-        /// Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
+        /// Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
         /// <param name="code">The code of the Fund. Together with the scope this uniquely identifies the Fund.</param>
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the transactions.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \&quot;transaction.type eq &#39;Buy&#39;\&quot; or \&quot;journalEntryAction eq &#39;Reversal&#39;\&quot;. The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the transactions. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="dataModelScope">The optional scope of a Custom Data Model to use (optional)</param>
@@ -5641,11 +5648,12 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="showCancelledTransactions">Option to specify whether or not to include cancelled transactions,               including previous versions of transactions which have since been amended.               Defaults to False if not specified. (optional)</param>
         /// <param name="membershipType">The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)</param>
         /// <param name="returnExcludedTransactions">Option to specify whether or not to include transactions excluded by the               NavType&#39;s TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;transaction.transactionDate DESC\&quot;. Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (ValuationPointResourceListOfAccountedTransaction)</returns>
-        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction>> GetValuationPointTransactionsWithHttpInfoAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction>> GetValuationPointTransactionsWithHttpInfoAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] GetValuationPointTrialBalance: Get Trial Balance for the given Fund.
         /// </summary>
@@ -7376,6 +7384,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -7518,6 +7531,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -7656,6 +7674,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -7800,6 +7823,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -7938,6 +7966,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -8074,6 +8107,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -8206,6 +8244,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -8344,6 +8387,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -8476,6 +8524,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -8614,6 +8667,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -8750,6 +8808,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -8900,6 +8963,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -9044,6 +9112,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -9182,6 +9255,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -9316,6 +9394,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -9460,6 +9543,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -9600,6 +9688,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -9738,6 +9831,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -9864,6 +9962,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -9993,6 +10096,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -10126,6 +10234,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -10264,6 +10377,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -10398,6 +10516,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -10542,6 +10665,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -10672,6 +10800,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -10799,6 +10932,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -10922,6 +11060,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -11049,6 +11192,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -11184,6 +11332,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -11328,6 +11481,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -11466,6 +11624,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -11610,6 +11773,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -11750,6 +11918,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -11888,6 +12061,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -12022,6 +12200,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -12154,6 +12337,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -12282,6 +12470,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -12416,6 +12609,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -12536,6 +12734,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -12659,6 +12862,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -12800,6 +13008,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -12959,6 +13172,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -13110,6 +13328,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -13251,6 +13474,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -13380,6 +13608,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -13514,6 +13747,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -13646,6 +13884,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -13790,6 +14033,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -13946,6 +14194,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -14096,6 +14349,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -14228,6 +14486,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -14370,6 +14633,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -14516,6 +14784,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -14678,6 +14951,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -14834,6 +15112,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -14996,6 +15279,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -15150,6 +15438,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -15294,6 +15587,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -15436,6 +15734,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -15588,6 +15891,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -15734,6 +16042,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -15878,6 +16191,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -16012,6 +16330,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -16155,6 +16478,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -16292,6 +16620,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -16427,6 +16760,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -16558,6 +16896,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -16695,6 +17038,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -16826,6 +17174,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -16961,6 +17314,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -17114,6 +17472,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -17297,6 +17660,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -17472,6 +17840,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -17644,6 +18017,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -17808,6 +18186,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -17960,6 +18343,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -18122,6 +18510,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -18289,6 +18682,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -18448,6 +18846,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -18601,6 +19004,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -18750,6 +19158,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -18905,6 +19318,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -19044,6 +19462,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -19199,6 +19622,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -19342,6 +19770,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -19469,6 +19902,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -19612,6 +20050,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -19791,6 +20234,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -19954,6 +20402,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -20093,6 +20546,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -20248,6 +20706,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -20401,6 +20864,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -20536,6 +21004,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -20679,6 +21152,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -20816,6 +21294,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -20957,6 +21440,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -21104,6 +21592,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -21256,6 +21749,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -21394,6 +21892,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -21535,6 +22038,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -21682,6 +22190,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -21834,6 +22347,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -21980,6 +22498,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -22124,6 +22647,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -22258,6 +22786,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -22401,6 +22934,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -22536,6 +23074,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -22663,6 +23206,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -22794,6 +23342,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -22936,6 +23489,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -23082,6 +23640,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -23232,6 +23795,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -23306,7 +23874,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund. Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
+        /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund. Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
@@ -23314,23 +23882,24 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the Journal Entry Lines.</param>
         /// <param name="generalLedgerProfileCode">The optional code of a General Ledger Profile used to decorate Journal Entry Lines with levels. (optional)</param>
         /// <param name="asAt">The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \&quot;local.amount gt 100\&quot; or \&quot;economicBucket eq &#39;NA_Cost&#39;\&quot;. A level is filtered by its zero-based position, for example               \&quot;levels[0] eq &#39;Assets&#39;\&quot; or \&quot;sourceLevels[1] eq &#39;Account.Code&#39;\&quot;, and a property by its key, for example               \&quot;properties[Transaction/MyScope/MyProperty] eq &#39;Value&#39;\&quot;. For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the Journal Entry Lines. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="bucketSetCode">When provided, each line&#39;s bucketMemberships report only this bucket set&#39;s classification of it.               Otherwise, every bucket set covering the NAV Type is reported. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;local.amount DESC\&quot;. Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ValuationPointResourceListOfFundJournalEntryLine</returns>
-        public ValuationPointResourceListOfFundJournalEntryLine GetValuationPointJournalEntryLines(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        public ValuationPointResourceListOfFundJournalEntryLine GetValuationPointJournalEntryLines(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
         {
-            Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine> localVarResponse = GetValuationPointJournalEntryLinesWithHttpInfo(scope, code, valuationPointDataQueryParameters, generalLedgerProfileCode, asAt, filter, limit, page, propertyKeys, navTypeCode, bucketSetCode, opts: opts);
+            Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine> localVarResponse = GetValuationPointJournalEntryLinesWithHttpInfo(scope, code, valuationPointDataQueryParameters, generalLedgerProfileCode, asAt, filter, limit, page, propertyKeys, navTypeCode, bucketSetCode, sortBy, opts: opts);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund. Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
+        /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund. Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -23339,16 +23908,17 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the Journal Entry Lines.</param>
         /// <param name="generalLedgerProfileCode">The optional code of a General Ledger Profile used to decorate Journal Entry Lines with levels. (optional)</param>
         /// <param name="asAt">The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \&quot;local.amount gt 100\&quot; or \&quot;economicBucket eq &#39;NA_Cost&#39;\&quot;. A level is filtered by its zero-based position, for example               \&quot;levels[0] eq &#39;Assets&#39;\&quot; or \&quot;sourceLevels[1] eq &#39;Account.Code&#39;\&quot;, and a property by its key, for example               \&quot;properties[Transaction/MyScope/MyProperty] eq &#39;Value&#39;\&quot;. For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the Journal Entry Lines. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="bucketSetCode">When provided, each line&#39;s bucketMemberships report only this bucket set&#39;s classification of it.               Otherwise, every bucket set covering the NAV Type is reported. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;local.amount DESC\&quot;. Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of ValuationPointResourceListOfFundJournalEntryLine</returns>
-        public Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine> GetValuationPointJournalEntryLinesWithHttpInfo(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        public Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine> GetValuationPointJournalEntryLinesWithHttpInfo(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
         {
             // verify the required parameter 'scope' is set
             if (scope == null)
@@ -23388,6 +23958,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -23450,6 +24025,10 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             {
                 localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "bucketSetCode", bucketSetCode));
             }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "sortBy", sortBy));
+            }
             localVarRequestOptions.Data = valuationPointDataQueryParameters;
 
             localVarRequestOptions.Operation = "FundsApi.GetValuationPointJournalEntryLines";
@@ -23487,7 +24066,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund. Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
+        /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund. Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
@@ -23495,24 +24074,25 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the Journal Entry Lines.</param>
         /// <param name="generalLedgerProfileCode">The optional code of a General Ledger Profile used to decorate Journal Entry Lines with levels. (optional)</param>
         /// <param name="asAt">The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \&quot;local.amount gt 100\&quot; or \&quot;economicBucket eq &#39;NA_Cost&#39;\&quot;. A level is filtered by its zero-based position, for example               \&quot;levels[0] eq &#39;Assets&#39;\&quot; or \&quot;sourceLevels[1] eq &#39;Account.Code&#39;\&quot;, and a property by its key, for example               \&quot;properties[Transaction/MyScope/MyProperty] eq &#39;Value&#39;\&quot;. For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the Journal Entry Lines. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="bucketSetCode">When provided, each line&#39;s bucketMemberships report only this bucket set&#39;s classification of it.               Otherwise, every bucket set covering the NAV Type is reported. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;local.amount DESC\&quot;. Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ValuationPointResourceListOfFundJournalEntryLine</returns>
-        public async System.Threading.Tasks.Task<ValuationPointResourceListOfFundJournalEntryLine> GetValuationPointJournalEntryLinesAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        public async System.Threading.Tasks.Task<ValuationPointResourceListOfFundJournalEntryLine> GetValuationPointJournalEntryLinesAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
         {
-            Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine> localVarResponse = await GetValuationPointJournalEntryLinesWithHttpInfoAsync(scope, code, valuationPointDataQueryParameters, generalLedgerProfileCode, asAt, filter, limit, page, propertyKeys, navTypeCode, bucketSetCode, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine> localVarResponse = await GetValuationPointJournalEntryLinesWithHttpInfoAsync(scope, code, valuationPointDataQueryParameters, generalLedgerProfileCode, asAt, filter, limit, page, propertyKeys, navTypeCode, bucketSetCode, sortBy, operationIndex, cancellationToken, opts).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund. Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
+        /// [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund. Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s lines in the order the accounting engine produced them, so the order is stable across pages.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -23521,17 +24101,18 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the Journal Entry Lines.</param>
         /// <param name="generalLedgerProfileCode">The optional code of a General Ledger Profile used to decorate Journal Entry Lines with levels. (optional)</param>
         /// <param name="asAt">The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \&quot;local.amount gt 100\&quot; or \&quot;economicBucket eq &#39;NA_Cost&#39;\&quot;. A level is filtered by its zero-based position, for example               \&quot;levels[0] eq &#39;Assets&#39;\&quot; or \&quot;sourceLevels[1] eq &#39;Account.Code&#39;\&quot;, and a property by its key, for example               \&quot;properties[Transaction/MyScope/MyProperty] eq &#39;Value&#39;\&quot;. For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the Journal Entry Lines. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="bucketSetCode">When provided, each line&#39;s bucketMemberships report only this bucket set&#39;s classification of it.               Otherwise, every bucket set covering the NAV Type is reported. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;local.amount DESC\&quot;. Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (ValuationPointResourceListOfFundJournalEntryLine)</returns>
-        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine>> GetValuationPointJournalEntryLinesWithHttpInfoAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfFundJournalEntryLine>> GetValuationPointJournalEntryLinesWithHttpInfoAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, string? generalLedgerProfileCode = default(string?), DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? bucketSetCode = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
         {
             // verify the required parameter 'scope' is set
             if (scope == null)
@@ -23572,6 +24153,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -23633,6 +24219,10 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (bucketSetCode != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "bucketSetCode", bucketSetCode));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "sortBy", sortBy));
             }
             localVarRequestOptions.Data = valuationPointDataQueryParameters;
 
@@ -23750,6 +24340,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -23924,6 +24519,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -24092,6 +24692,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -24258,6 +24863,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -24344,16 +24954,16 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund. Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
+        /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund. Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
         /// <param name="code">The code of the Fund. Together with the scope this uniquely identifies the Fund.</param>
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the transactions.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \&quot;transaction.type eq &#39;Buy&#39;\&quot; or \&quot;journalEntryAction eq &#39;Reversal&#39;\&quot;. The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the transactions. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="dataModelScope">The optional scope of a Custom Data Model to use (optional)</param>
@@ -24361,17 +24971,18 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="showCancelledTransactions">Option to specify whether or not to include cancelled transactions,               including previous versions of transactions which have since been amended.               Defaults to False if not specified. (optional)</param>
         /// <param name="membershipType">The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)</param>
         /// <param name="returnExcludedTransactions">Option to specify whether or not to include transactions excluded by the               NavType&#39;s TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;transaction.transactionDate DESC\&quot;. Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ValuationPointResourceListOfAccountedTransaction</returns>
-        public ValuationPointResourceListOfAccountedTransaction GetValuationPointTransactions(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        public ValuationPointResourceListOfAccountedTransaction GetValuationPointTransactions(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
         {
-            Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction> localVarResponse = GetValuationPointTransactionsWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, filter, limit, page, propertyKeys, navTypeCode, dataModelScope, dataModelCode, showCancelledTransactions, membershipType, returnExcludedTransactions, opts: opts);
+            Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction> localVarResponse = GetValuationPointTransactionsWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, filter, limit, page, propertyKeys, navTypeCode, dataModelScope, dataModelCode, showCancelledTransactions, membershipType, returnExcludedTransactions, sortBy, opts: opts);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund. Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
+        /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund. Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -24379,9 +24990,9 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="code">The code of the Fund. Together with the scope this uniquely identifies the Fund.</param>
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the transactions.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \&quot;transaction.type eq &#39;Buy&#39;\&quot; or \&quot;journalEntryAction eq &#39;Reversal&#39;\&quot;. The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the transactions. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="dataModelScope">The optional scope of a Custom Data Model to use (optional)</param>
@@ -24389,10 +25000,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="showCancelledTransactions">Option to specify whether or not to include cancelled transactions,               including previous versions of transactions which have since been amended.               Defaults to False if not specified. (optional)</param>
         /// <param name="membershipType">The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)</param>
         /// <param name="returnExcludedTransactions">Option to specify whether or not to include transactions excluded by the               NavType&#39;s TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;transaction.transactionDate DESC\&quot;. Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of ValuationPointResourceListOfAccountedTransaction</returns>
-        public Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction> GetValuationPointTransactionsWithHttpInfo(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        public Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction> GetValuationPointTransactionsWithHttpInfo(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
         {
             // verify the required parameter 'scope' is set
             if (scope == null)
@@ -24432,6 +25044,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -24506,6 +25123,10 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             {
                 localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "returnExcludedTransactions", returnExcludedTransactions));
             }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "sortBy", sortBy));
+            }
             localVarRequestOptions.Data = valuationPointDataQueryParameters;
 
             localVarRequestOptions.Operation = "FundsApi.GetValuationPointTransactions";
@@ -24543,16 +25164,16 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund. Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
+        /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund. Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Fund.</param>
         /// <param name="code">The code of the Fund. Together with the scope this uniquely identifies the Fund.</param>
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the transactions.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \&quot;transaction.type eq &#39;Buy&#39;\&quot; or \&quot;journalEntryAction eq &#39;Reversal&#39;\&quot;. The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the transactions. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="dataModelScope">The optional scope of a Custom Data Model to use (optional)</param>
@@ -24560,18 +25181,19 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="showCancelledTransactions">Option to specify whether or not to include cancelled transactions,               including previous versions of transactions which have since been amended.               Defaults to False if not specified. (optional)</param>
         /// <param name="membershipType">The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)</param>
         /// <param name="returnExcludedTransactions">Option to specify whether or not to include transactions excluded by the               NavType&#39;s TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;transaction.transactionDate DESC\&quot;. Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ValuationPointResourceListOfAccountedTransaction</returns>
-        public async System.Threading.Tasks.Task<ValuationPointResourceListOfAccountedTransaction> GetValuationPointTransactionsAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        public async System.Threading.Tasks.Task<ValuationPointResourceListOfAccountedTransaction> GetValuationPointTransactionsAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
         {
-            Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction> localVarResponse = await GetValuationPointTransactionsWithHttpInfoAsync(scope, code, valuationPointDataQueryParameters, asAt, filter, limit, page, propertyKeys, navTypeCode, dataModelScope, dataModelCode, showCancelledTransactions, membershipType, returnExcludedTransactions, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction> localVarResponse = await GetValuationPointTransactionsWithHttpInfoAsync(scope, code, valuationPointDataQueryParameters, asAt, filter, limit, page, propertyKeys, navTypeCode, dataModelScope, dataModelCode, showCancelledTransactions, membershipType, returnExcludedTransactions, sortBy, operationIndex, cancellationToken, opts).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund. Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
+        /// [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund. Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio&#39;s transactions in the order the accounting engine produced them, so the order is stable across pages.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -24579,9 +25201,9 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="code">The code of the Fund. Together with the scope this uniquely identifies the Fund.</param>
         /// <param name="valuationPointDataQueryParameters">The arguments to use for querying the transactions.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified. (optional)</param>
-        /// <param name="filter">Expression to filter the result set. (optional)</param>
+        /// <param name="filter">Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \&quot;transaction.type eq &#39;Buy&#39;\&quot; or \&quot;journalEntryAction eq &#39;Reversal&#39;\&quot;. The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)</param>
         /// <param name="limit">When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)</param>
-        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request. (optional)</param>
         /// <param name="propertyKeys">A list of property keys from the &#39;Instrument&#39;, &#39;Transaction&#39;, &#39;Portfolio&#39;, &#39;Account&#39;, &#39;LegalEntity&#39; or &#39;CustodianAccount&#39;               domain to decorate onto the transactions. (optional)</param>
         /// <param name="navTypeCode">When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)</param>
         /// <param name="dataModelScope">The optional scope of a Custom Data Model to use (optional)</param>
@@ -24589,11 +25211,12 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="showCancelledTransactions">Option to specify whether or not to include cancelled transactions,               including previous versions of transactions which have since been amended.               Defaults to False if not specified. (optional)</param>
         /// <param name="membershipType">The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)</param>
         /// <param name="returnExcludedTransactions">Option to specify whether or not to include transactions excluded by the               NavType&#39;s TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified. (optional)</param>
+        /// <param name="sortBy">A list of at most 2 fields to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given)               and named as in the filter, for example \&quot;transaction.transactionDate DESC\&quot;. Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (ValuationPointResourceListOfAccountedTransaction)</returns>
-        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction>> GetValuationPointTransactionsWithHttpInfoAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ValuationPointResourceListOfAccountedTransaction>> GetValuationPointTransactionsWithHttpInfoAsync(string scope, string code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, DateTimeOffset? asAt = default(DateTimeOffset?), string? filter = default(string?), int? limit = default(int?), string? page = default(string?), List<string>? propertyKeys = default(List<string>?), string? navTypeCode = default(string?), string? dataModelScope = default(string?), string? dataModelCode = default(string?), bool? showCancelledTransactions = default(bool?), string? membershipType = default(string?), bool? returnExcludedTransactions = default(bool?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
         {
             // verify the required parameter 'scope' is set
             if (scope == null)
@@ -24634,6 +25257,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -24707,6 +25335,10 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (returnExcludedTransactions != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "returnExcludedTransactions", returnExcludedTransactions));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "sortBy", sortBy));
             }
             localVarRequestOptions.Data = valuationPointDataQueryParameters;
 
@@ -24828,6 +25460,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -25014,6 +25651,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -25192,6 +25834,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -25364,6 +26011,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -25526,6 +26178,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -25685,6 +26342,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -25842,6 +26504,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -26009,6 +26676,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -26170,6 +26842,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -26329,6 +27006,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -26484,6 +27166,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -26645,6 +27332,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -26786,6 +27478,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -26933,6 +27630,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -27100,6 +27802,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -27270,6 +27977,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -27426,6 +28138,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -27587,6 +28304,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -27740,6 +28462,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -27870,6 +28597,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -28004,6 +28736,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -28165,6 +28902,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -28314,6 +29056,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -28449,6 +29196,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -28566,6 +29318,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -28689,6 +29446,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -28828,6 +29590,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -28975,6 +29742,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -29130,6 +29902,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -29296,6 +30073,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -29466,6 +30248,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -29648,6 +30435,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -29816,6 +30608,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -29979,6 +30776,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -30146,6 +30948,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -30291,6 +31098,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -30426,6 +31238,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -30568,6 +31385,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -30716,6 +31538,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -30861,6 +31688,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -31004,6 +31836,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -31157,6 +31994,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -31306,6 +32148,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -31480,6 +32327,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -31648,6 +32500,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -31822,6 +32679,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -31980,6 +32842,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -32116,6 +32983,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -32250,6 +33122,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -32390,6 +33267,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -32524,6 +33406,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -32668,6 +33555,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -32806,6 +33698,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -32950,6 +33847,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -33088,6 +33990,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -33232,6 +34139,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -33372,6 +34284,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -33522,6 +34439,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -33664,6 +34586,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -33798,6 +34725,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -33948,6 +34880,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -34119,6 +35056,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -34278,6 +35220,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -34423,6 +35370,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -34556,6 +35508,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -34692,6 +35649,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -34834,6 +35796,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -34981,6 +35948,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -35116,6 +36088,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -35260,6 +36237,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -35398,6 +36380,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -35542,6 +36529,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -35680,6 +36672,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -35824,6 +36821,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -35962,6 +36964,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -36098,6 +37105,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -36232,6 +37244,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -36373,6 +37390,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -36500,6 +37522,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -36630,6 +37657,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -36776,6 +37808,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -36935,6 +37972,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -37080,6 +38122,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -37219,6 +38266,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -37352,6 +38404,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -37488,6 +38545,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {

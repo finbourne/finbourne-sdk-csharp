@@ -41,7 +41,7 @@ namespace Finbourne.Sdk.Client
         /// Version of the package.
         /// </summary>
         /// <value>Version of the package.</value>
-        public const string Version = "0.1.191";
+        public const string Version = "0.1.200";
 
         /// <summary>
         /// Identifier for ISO 8601 DateTime Format
@@ -169,7 +169,7 @@ namespace Finbourne.Sdk.Client
         public Configuration()
         {
             Proxy = null;
-            UserAgent = WebUtility.UrlEncode("OpenAPI-Generator/0.1.191/csharp");
+            UserAgent = WebUtility.UrlEncode("OpenAPI-Generator/0.1.200/csharp");
             BasePath = "http://localhost";
             DefaultHeaders = new ConcurrentDictionary<string, string>();
             ApiKey = new ConcurrentDictionary<string, string>();
@@ -618,6 +618,12 @@ namespace Finbourne.Sdk.Client
         /// <summary>Fixed backoff in milliseconds between retries; null uses exponential backoff.</summary>
         public virtual int? RetryBackoffMs { get; set; }
 
+        /// <summary>
+        /// Whether methods that return a Stream (e.g. file downloads) stream the response body from the network
+        /// instead of reading it all into a MemoryStream first; null (the default) reads it into memory.
+        /// </summary>
+        public virtual bool? StreamDownloads { get; set; }
+
         /// <summary>Custom retry policies applied to requests; null uses the SDK default retry policy.</summary>
         public virtual RetryConfiguration? RetryConfiguration { get; set; }
 
@@ -634,7 +640,7 @@ namespace Finbourne.Sdk.Client
             report += "    OS: " + System.Environment.OSVersion + "\n";
             report += "    .NET Framework Version: " + System.Environment.Version  + "\n";
             report += "    Version of the API: 1.0.0\n";
-            report += "    SDK Package Version: 0.1.191\n";
+            report += "    SDK Package Version: 0.1.200\n";
 
             return report;
         }
@@ -707,6 +713,7 @@ namespace Finbourne.Sdk.Client
                 RateLimitRetries = second.RateLimitRetries != defaults.RateLimitRetries ? second.RateLimitRetries : first.RateLimitRetries,
                 NumberOfRetries = second.NumberOfRetries ?? first.NumberOfRetries,
                 RetryBackoffMs = second.RetryBackoffMs ?? first.RetryBackoffMs,
+                StreamDownloads = second.StreamDownloads ?? first.StreamDownloads,
                 RetryConfiguration = second.RetryConfiguration ?? first.RetryConfiguration
             };
             return config;

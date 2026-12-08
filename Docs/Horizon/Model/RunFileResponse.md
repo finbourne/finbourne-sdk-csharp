@@ -14,7 +14,7 @@ One delivery of a file to one destination within a run, keyed by FileUuid. A fil
 | **TransactionIds** | **List&lt;string&gt;** | Required | *No description available.* |
 | **FileUuid** | **Guid** | Required | *No description available.* |
 | **FailedTransactionIds** | **List&lt;string&gt;** | Required | *No description available.* |
-| **CanResend** | **bool** | Required | Whether the data the file is rebuilt from is still retained, so a resend can be requested. |
+| **CanResend** | **bool** | Required | Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled. |
 
 
 ## Usage
@@ -34,7 +34,7 @@ var instance = new RunFileResponse(
     transactionIds: ,  // required
     fileUuid: "...",  // required
     failedTransactionIds: ,  // required
-    canResend: true  // required — Whether the data the file is rebuilt from is still retained, so a resend can be requested.
+    canResend: true  // required — Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.
 );
 ```
 ### Serializing to JSON

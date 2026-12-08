@@ -9,7 +9,7 @@ A request to edit a transfer: the same fields as a create request, replacing bot
 | **PortfolioIdOut** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **PortfolioIdIn** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **InstrumentIdentifierOut** | **string** | Required | The LUSID instrument id of the instrument moving out. A position in this instrument must exist in the outgoing portfolio on the outgoing trade date. |
-| **InstrumentIdentifierIn** | **string** | Required | The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios. |
+| **InstrumentIdentifierIn** | **string** | Required | The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios, custodian accounts or counterparties. |
 | **PricingMethod** | **string** | Required | How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required. Available values: AtCost, AtPrice. |
 | **TaxLotStructure** | **string** | Optional | What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, or across share classes in different currencies. Available values: Consolidate, Preserve. |
 | **UnitsOut** | **decimal** | Required | The number of units to move out. Must be greater than zero. |
@@ -23,9 +23,9 @@ A request to edit a transfer: the same fields as a create request, replacing bot
 | **ExchangeRateOut** | **decimal?** | Optional | The FX rate to apply to the outgoing leg. |
 | **ExchangeRateIn** | **decimal?** | Optional | The FX rate to apply to the incoming leg. |
 | **TransactionPriceOut** | **decimal?** | Optional | The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;. |
-| **TransactionPriceIn** | **decimal?** | Optional | The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise. |
+| **TransactionPriceIn** | **decimal?** | Optional | The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, custodian accounts or counterparties, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise. |
 | **CounterpartyIdOut** | **string** | Optional | The counterparty identifier of the outgoing leg. |
-| **CounterpartyIdIn** | **string** | Optional | The counterparty identifier of the incoming leg. Defaults to CounterpartyIdOut. |
+| **CounterpartyIdIn** | **string** | Optional | The counterparty identifier of the incoming leg. The incoming leg has no counterparty when this is not supplied. |
 | **CustodianAccountIdOut** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **CustodianAccountIdIn** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **SourceOut** | **string** | Optional | The transaction source the outgoing leg is booked against, and the incoming leg too when SourceIn is not supplied. Defaults to &#39;default&#39;. |
@@ -52,7 +52,7 @@ var instance = new EditTransferRequest(
     portfolioIdOut: new ResourceId(...),  // required
     portfolioIdIn: new ResourceId(...),  // required
     instrumentIdentifierOut: "...",  // required — The LUSID instrument id of the instrument moving out. A position in this instrument must exist in the outgoing portfolio on the outgoing trade date.
-    instrumentIdentifierIn: "...",  // required — The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios.
+    instrumentIdentifierIn: "...",  // required — The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios, custodian accounts or counterparties.
     pricingMethod: "...",  // required — How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required. Available values: AtCost, AtPrice.
     taxLotStructure: "...",  // optional — What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, or across share classes in different currencies. Available values: Consolidate, Preserve.
     unitsOut: 0.0d,  // required — The number of units to move out. Must be greater than zero.
@@ -66,9 +66,9 @@ var instance = new EditTransferRequest(
     exchangeRateOut: 0.0d,  // optional — The FX rate to apply to the outgoing leg.
     exchangeRateIn: 0.0d,  // optional — The FX rate to apply to the incoming leg.
     transactionPriceOut: 0.0d,  // optional — The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;.
-    transactionPriceIn: 0.0d,  // optional — The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise.
+    transactionPriceIn: 0.0d,  // optional — The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, custodian accounts or counterparties, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise.
     counterpartyIdOut: "...",  // optional — The counterparty identifier of the outgoing leg.
-    counterpartyIdIn: "...",  // optional — The counterparty identifier of the incoming leg. Defaults to CounterpartyIdOut.
+    counterpartyIdIn: "...",  // optional — The counterparty identifier of the incoming leg. The incoming leg has no counterparty when this is not supplied.
     custodianAccountIdOut: new ResourceId(...),  // optional
     custodianAccountIdIn: new ResourceId(...),  // optional
     sourceOut: "...",  // optional — The transaction source the outgoing leg is booked against, and the incoming leg too when SourceIn is not supplied. Defaults to &#39;default&#39;.

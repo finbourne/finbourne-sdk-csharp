@@ -22,27 +22,37 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Lusid.Model
 {
     /// <summary>
-    /// The outcome of a V3 compliance run: the result of each rule that was run.
+    /// The response from getting Custodian Accounts by portfolio id.
     /// </summary>
-    [DataContract(Name = "ComplianceRunV3Response")]
-    public partial class ComplianceRunV3Response : IEquatable<ComplianceRunV3Response>, IValidatableObject
+    [DataContract(Name = "GetCustodianAccountsByPortfolioIdsResponse")]
+    public partial class GetCustodianAccountsByPortfolioIdsResponse : IEquatable<GetCustodianAccountsByPortfolioIdsResponse>, IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplianceRunV3Response" /> class.
+        /// Initializes a new instance of the <see cref="GetCustodianAccountsByPortfolioIdsResponse" /> class.
         /// </summary>
-        /// <param name="ruleResults">ruleResults.</param>
+        /// <param name="values">The Custodian Accounts of each requested portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}..</param>
+        /// <param name="failed">The requested portfolios for which no Custodian Accounts are returned, keyed by the portfolio&#39;s {scope}/{code}, along with the nature of the failure..</param>
         /// <param name="links">links.</param>
-        public ComplianceRunV3Response(List<ComplianceRuleV3RuleResult> ruleResults = default(List<ComplianceRuleV3RuleResult>), List<Link> links = default(List<Link>))
+        public GetCustodianAccountsByPortfolioIdsResponse(Dictionary<string, List<CustodianAccount>> values = default(Dictionary<string, List<CustodianAccount>>), Dictionary<string, ErrorDetail> failed = default(Dictionary<string, ErrorDetail>), List<Link> links = default(List<Link>))
         {
-            this.RuleResults = ruleResults;
+            this.Values = values;
+            this.Failed = failed;
             this.Links = links;
         }
 
         /// <summary>
-        /// Gets or Sets RuleResults
+        /// The Custodian Accounts of each requested portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}.
         /// </summary>
-        [DataMember(Name = "ruleResults", EmitDefaultValue = true)]
-        public List<ComplianceRuleV3RuleResult> RuleResults { get; set; }
+        /// <value>The Custodian Accounts of each requested portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}.</value>
+        [DataMember(Name = "values", EmitDefaultValue = true)]
+        public Dictionary<string, List<CustodianAccount>> Values { get; set; }
+
+        /// <summary>
+        /// The requested portfolios for which no Custodian Accounts are returned, keyed by the portfolio&#39;s {scope}/{code}, along with the nature of the failure.
+        /// </summary>
+        /// <value>The requested portfolios for which no Custodian Accounts are returned, keyed by the portfolio&#39;s {scope}/{code}, along with the nature of the failure.</value>
+        [DataMember(Name = "failed", EmitDefaultValue = true)]
+        public Dictionary<string, ErrorDetail> Failed { get; set; }
 
         /// <summary>
         /// Gets or Sets Links
@@ -57,8 +67,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ComplianceRunV3Response {\n");
-            sb.Append("  RuleResults: ").Append(RuleResults).Append("\n");
+            sb.Append("class GetCustodianAccountsByPortfolioIdsResponse {\n");
+            sb.Append("  Values: ").Append(Values).Append("\n");
+            sb.Append("  Failed: ").Append(Failed).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -80,15 +91,15 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <returns>Boolean</returns>
         public override bool Equals(object input)
         {
-            return this.Equals(input as ComplianceRunV3Response);
+            return this.Equals(input as GetCustodianAccountsByPortfolioIdsResponse);
         }
 
         /// <summary>
-        /// Returns true if ComplianceRunV3Response instances are equal
+        /// Returns true if GetCustodianAccountsByPortfolioIdsResponse instances are equal
         /// </summary>
-        /// <param name="input">Instance of ComplianceRunV3Response to be compared</param>
+        /// <param name="input">Instance of GetCustodianAccountsByPortfolioIdsResponse to be compared</param>
         /// <returns>Boolean</returns>
-        public bool Equals(ComplianceRunV3Response input)
+        public bool Equals(GetCustodianAccountsByPortfolioIdsResponse input)
         {
             if (input == null)
             {
@@ -96,10 +107,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             }
             return 
                 (
-                    this.RuleResults == input.RuleResults ||
-                    this.RuleResults != null &&
-                    input.RuleResults != null &&
-                    this.RuleResults.SequenceEqual(input.RuleResults)
+                    this.Values == input.Values ||
+                    this.Values != null &&
+                    input.Values != null &&
+                    this.Values.SequenceEqual(input.Values)
+                ) && 
+                (
+                    this.Failed == input.Failed ||
+                    this.Failed != null &&
+                    input.Failed != null &&
+                    this.Failed.SequenceEqual(input.Failed)
                 ) && 
                 (
                     this.Links == input.Links ||
@@ -118,9 +135,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                if (this.RuleResults != null)
+                if (this.Values != null)
                 {
-                    hashCode = (hashCode * 59) + this.RuleResults.GetHashCode();
+                    hashCode = (hashCode * 59) + this.Values.GetHashCode();
+                }
+                if (this.Failed != null)
+                {
+                    hashCode = (hashCode * 59) + this.Failed.GetHashCode();
                 }
                 if (this.Links != null)
                 {

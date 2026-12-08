@@ -9,10 +9,9 @@ The UK life-company tax classification of one instrument at one effective and as
 | **Luid** | **string** | Required | The LUSID instrument identifier of the classified instrument. |
 | **InstrumentName** | **string** | Optional | The name of the classified instrument. |
 | **InstrumentType** | **string** | Optional | The LUSID instrument type of the classified instrument, where known. |
-| **WithinBlagab** | **bool?** | Optional | Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set. |
 | **Inputs** | [TaxClassificationInputs](TaxClassificationInputs.md) | Required | *No description available.* |
-| **TreatmentOverride** | **string** | Optional | The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. |
-| **Leaf** | **string** | Optional | The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. |
+| **TreatmentOverride** | **string** | Optional | The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. |
+| **Leaf** | **string** | Optional | The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. |
 | **Treatment** | **string** | Required | The tax treatment class implied by the leaf: ChargeableGains, LoanRelationship, Excluded or Unclassified. Available values: ChargeableGains, LoanRelationship, Excluded, Unclassified. |
 | **Status** | **string** | Required | Classified, Overridden, Rejected or Unclassified. Available values: Classified, Overridden, Rejected, Unclassified. |
 | **Source** | **string** | Required | Whether the leaf came from the System decision tree or a User override. Available values: System, User. |
@@ -36,10 +35,9 @@ var instance = new TaxClassification(
     luid: "...",  // required — The LUSID instrument identifier of the classified instrument.
     instrumentName: "...",  // optional — The name of the classified instrument.
     instrumentType: "...",  // optional — The LUSID instrument type of the classified instrument, where known.
-    withinBlagab: true,  // optional — Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set.
     inputs: new TaxClassificationInputs(...),  // required
-    treatmentOverride: "...",  // optional — The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
-    leaf: "...",  // optional — The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
+    treatmentOverride: "...",  // optional — The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
+    leaf: "...",  // optional — The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
     treatment: "...",  // required — The tax treatment class implied by the leaf: ChargeableGains, LoanRelationship, Excluded or Unclassified. Available values: ChargeableGains, LoanRelationship, Excluded, Unclassified.
     status: "...",  // required — Classified, Overridden, Rejected or Unclassified. Available values: Classified, Overridden, Rejected, Unclassified.
     source: "...",  // required — Whether the leaf came from the System decision tree or a User override. Available values: System, User.

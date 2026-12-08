@@ -157,6 +157,12 @@ namespace Finbourne.Sdk.Client
         int? RetryBackoffMs { get; }
 
         /// <summary>
+        /// Gets whether methods that return a Stream stream the response body from the network, or null to read it
+        /// into memory first (the default)
+        /// </summary>
+        bool? StreamDownloads { get; }
+
+        /// <summary>
         /// Gets the custom retry policies applied to requests, or null to use the SDK default retry policy
         /// </summary>
         RetryConfiguration? RetryConfiguration { get; }

@@ -58,6 +58,11 @@ public class Request
     /// Client side timeout for the request
     /// </summary>
     public TimeSpan? Timeout { get; set; }
+
+    /// <summary>
+    /// Whether a Stream result is streamed from the network rather than read into memory first
+    /// </summary>
+    public bool StreamResponse { get; set; }
     
     /// <summary>
     /// The resource URL to make the request against.

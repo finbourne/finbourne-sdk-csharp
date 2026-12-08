@@ -96,6 +96,7 @@
 * [EntitiesApi](Lusid/Api/EntitiesApi.md)
 * [EntityResolversApi](Lusid/Api/EntityResolversApi.md)
 * [ExecutionsApi](Lusid/Api/ExecutionsApi.md)
+* [ExpressionsApi](Lusid/Api/ExpressionsApi.md)
 * [FeeTypesApi](Lusid/Api/FeeTypesApi.md)
 * [FundConfigurationApi](Lusid/Api/FundConfigurationApi.md)
 * [FundStructuresApi](Lusid/Api/FundStructuresApi.md)

@@ -49,7 +49,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="marketDataOverrides">marketDataOverrides.</param>
         /// <param name="corporateActionSourceId">corporateActionSourceId.</param>
         /// <param name="scenario">scenario.</param>
-        public InlineValuationRequest(ResourceId recipeId = default(ResourceId), DateTimeOffset? asAt = default(DateTimeOffset?), List<AggregateSpec> metrics = default(List<AggregateSpec>), List<string> groupBy = default(List<string>), List<PropertyFilter> filters = default(List<PropertyFilter>), List<OrderBySpec> sort = default(List<OrderBySpec>), string reportCurrency = default(string), bool equipWithSubtotals = default(bool), bool returnResultAsExpandedTypes = default(bool), ValuationSchedule valuationSchedule = default(ValuationSchedule), List<WeightedInstrument> instruments = default(List<WeightedInstrument>), MarketDataOverrides marketDataOverrides = default(MarketDataOverrides), ResourceId corporateActionSourceId = default(ResourceId), ScenarioReference scenario = default(ScenarioReference))
+        /// <param name="additionalRecipes">Not supported on inline valuations: a request that holds any additional recipe is rejected..</param>
+        public InlineValuationRequest(ResourceId recipeId = default(ResourceId), DateTimeOffset? asAt = default(DateTimeOffset?), List<AggregateSpec> metrics = default(List<AggregateSpec>), List<string> groupBy = default(List<string>), List<PropertyFilter> filters = default(List<PropertyFilter>), List<OrderBySpec> sort = default(List<OrderBySpec>), string reportCurrency = default(string), bool equipWithSubtotals = default(bool), bool returnResultAsExpandedTypes = default(bool), ValuationSchedule valuationSchedule = default(ValuationSchedule), List<WeightedInstrument> instruments = default(List<WeightedInstrument>), MarketDataOverrides marketDataOverrides = default(MarketDataOverrides), ResourceId corporateActionSourceId = default(ResourceId), ScenarioReference scenario = default(ScenarioReference), List<AdditionalRecipeReference> additionalRecipes = default(List<AdditionalRecipeReference>))
         {
             // to ensure "metrics" is required (not null)
             if (metrics == null)
@@ -75,6 +76,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.MarketDataOverrides = marketDataOverrides;
             this.CorporateActionSourceId = corporateActionSourceId;
             this.Scenario = scenario;
+            this.AdditionalRecipes = additionalRecipes;
         }
 
         /// <summary>
@@ -171,6 +173,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public ScenarioReference Scenario { get; set; }
 
         /// <summary>
+        /// Not supported on inline valuations: a request that holds any additional recipe is rejected.
+        /// </summary>
+        /// <value>Not supported on inline valuations: a request that holds any additional recipe is rejected.</value>
+        [DataMember(Name = "additionalRecipes", EmitDefaultValue = true)]
+        public List<AdditionalRecipeReference> AdditionalRecipes { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -192,6 +201,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  MarketDataOverrides: ").Append(MarketDataOverrides).Append("\n");
             sb.Append("  CorporateActionSourceId: ").Append(CorporateActionSourceId).Append("\n");
             sb.Append("  Scenario: ").Append(Scenario).Append("\n");
+            sb.Append("  AdditionalRecipes: ").Append(AdditionalRecipes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -299,6 +309,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Scenario == input.Scenario ||
                     (this.Scenario != null &&
                     this.Scenario.Equals(input.Scenario))
+                ) && 
+                (
+                    this.AdditionalRecipes == input.AdditionalRecipes ||
+                    this.AdditionalRecipes != null &&
+                    input.AdditionalRecipes != null &&
+                    this.AdditionalRecipes.SequenceEqual(input.AdditionalRecipes)
                 );
         }
 
@@ -360,6 +376,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Scenario != null)
                 {
                     hashCode = (hashCode * 59) + this.Scenario.GetHashCode();
+                }
+                if (this.AdditionalRecipes != null)
+                {
+                    hashCode = (hashCode * 59) + this.AdditionalRecipes.GetHashCode();
                 }
                 return hashCode;
             }

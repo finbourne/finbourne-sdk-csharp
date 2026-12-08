@@ -694,6 +694,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -817,6 +822,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -934,6 +944,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1066,6 +1081,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1204,6 +1224,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1339,6 +1364,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1464,6 +1494,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1598,6 +1633,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1722,6 +1762,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1859,6 +1904,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1990,6 +2040,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2117,6 +2172,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2252,6 +2312,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2381,6 +2446,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2502,6 +2572,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2626,6 +2701,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {

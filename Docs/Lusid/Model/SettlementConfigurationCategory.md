@@ -9,6 +9,8 @@
 | **CalculateInLieuSettlementAmount** | **bool** | Optional | An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified. |
 | **MethodOverride** | [SettlementConfigurationMethodOverride](SettlementConfigurationMethodOverride.md) | Optional | *No description available.* |
 | **CalculateTradeDateToSettlementFxPnL** | **bool** | Optional | An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified. |
+| **Tolerance** | [SettlementConfigurationTolerance](SettlementConfigurationTolerance.md) | Optional | *No description available.* |
+| **DifferencesHandledBy** | **string** | Optional | What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle. |
 
 
 ## Usage
@@ -23,7 +25,9 @@ var instance = new SettlementConfigurationCategory(
     calculateInstructionToPortfolioRate: true,  // optional — An optional flag that allows for the calculation of the instruction to portfolio rate for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified.
     calculateInLieuSettlementAmount: true,  // optional — An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified.
     methodOverride: new SettlementConfigurationMethodOverride(...),  // optional
-    calculateTradeDateToSettlementFxPnL: true  // optional — An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified.
+    calculateTradeDateToSettlementFxPnL: true,  // optional — An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified.
+    tolerance: new SettlementConfigurationTolerance(...),  // optional
+    differencesHandledBy: "..."  // optional — What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle.
 );
 ```
 ### Serializing to JSON
@@ -39,6 +43,7 @@ var instance = JsonConvert.DeserializeObject<SettlementConfigurationCategory>(js
 ```
 
 - [SettlementConfigurationMethodOverride](SettlementConfigurationMethodOverride.md)
+- [SettlementConfigurationTolerance](SettlementConfigurationTolerance.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

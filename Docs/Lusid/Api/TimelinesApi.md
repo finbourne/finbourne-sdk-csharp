@@ -13,9 +13,11 @@ All URIs are relative to *http://localhost*
 | [**CreateTimeline**](#createtimeline) | **POST** `/api/api/timelines` | [EXPERIMENTAL] CreateTimeline: Create a Timeline |
 | [**DeleteTimeline**](#deletetimeline) | **DELETE** `/api/api/timelines/{scope}/{code}` | [EXPERIMENTAL] DeleteTimeline: Deletes a particular Timeline |
 | [**GetClosedPeriod**](#getclosedperiod) | **GET** `/api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}` | [EXPERIMENTAL] GetClosedPeriod: Gets a Closed Period entity. |
+| [**GetClosedPeriodHistory**](#getclosedperiodhistory) | **GET** `/api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$history` | [EXPERIMENTAL] GetClosedPeriodHistory: [EXPERIMENTAL] List the versions of a Closed Period |
 | [**GetTimeline**](#gettimeline) | **GET** `/api/api/timelines/{scope}/{code}` | [EXPERIMENTAL] GetTimeline: Get a single Timeline by scope and code. |
 | [**ListClosedPeriods**](#listclosedperiods) | **GET** `/api/api/timelines/{scope}/{code}/closedperiods` | [EXPERIMENTAL] ListClosedPeriods: List ClosedPeriods for a specified Timeline. |
 | [**ListTimelines**](#listtimelines) | **GET** `/api/api/timelines` | [EXPERIMENTAL] ListTimelines: List Timelines |
+| [**RecloseClosedPeriod**](#recloseclosedperiod) | **POST** `/api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$reclose` | [EXPERIMENTAL] RecloseClosedPeriod: [EXPERIMENTAL] Re-close a Closed Period at later cut-offs |
 | [**SetPostCloseActivity**](#setpostcloseactivity) | **POST** `/api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/postcloseactivity` | [EXPERIMENTAL] SetPostCloseActivity: Sets post-close activities to a Closed Period. |
 | [**UnconfirmClosedPeriod**](#unconfirmclosedperiod) | **POST** `/api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$unconfirm` | [EXPERIMENTAL] UnconfirmClosedPeriod: Unconfirm a confirmed Closed Period against a Timeline Entity |
 | [**UpdateTimeline**](#updatetimeline) | **PUT** `/api/api/timelines/{scope}/{code}` | [EXPERIMENTAL] UpdateTimeline: Update Timeline defined by scope and code |
@@ -558,6 +560,70 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="getclosedperiodhistory"></a>
+## GetClosedPeriodHistory
+
+> ResourceListOfClosedPeriodVersion GetClosedPeriodHistory(string scope, string code, string closedPeriodId, DateTimeOffset? asAt = null)
+
+[EXPERIMENTAL] GetClosedPeriodHistory: [EXPERIMENTAL] List the versions of a Closed Period
+
+Lists every version of a Closed Period, oldest first, with why it was written and the cut-offs it was left with.  To read a Closed Period, or holdings or transactions on its Timeline, as an earlier version left them, query with  asAt set to that version's versionAsAt. The closes are the versions whose causes include Created, Reclosed,  CloseAsAtsRaised, PredecessorReclosed or PostCloseActivitiesChanged. The Closed Period's version.asAtVersionNumber  counts every change, including renames, so it is not a count of closes. A deleted Closed Period has no history.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<TimelinesApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var closedPeriodId = "closedPeriodId_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ResourceListOfClosedPeriodVersion result = apiInstance.GetClosedPeriodHistory(scope, code, closedPeriodId, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the specified Timeline. |
+| **code** | **string** | path | **required** | The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline. |
+| **closedPeriodId** | **string** | path | **required** | The id of the Closed Period. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime up to which to list versions. Defaults to the latest. |
+
+### Return type
+
+[ResourceListOfClosedPeriodVersion](../Model/ResourceListOfClosedPeriodVersion.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The versions of the Closed Period |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetClosedPeriodHistoryWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ResourceListOfClosedPeriodVersion> response = apiInstance.GetClosedPeriodHistoryWithHttpInfo(scope, code, closedPeriodId, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="gettimeline"></a>
 ## GetTimeline
 
@@ -756,6 +822,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<PagedResourceListOfTimeline> response = apiInstance.ListTimelinesWithHttpInfo(asAt, effectiveAt, page, limit, filter, sortBy, propertyKeys);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="recloseclosedperiod"></a>
+## RecloseClosedPeriod
+
+> RecloseClosedPeriodResponse RecloseClosedPeriod(string scope, string code, string closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest)
+
+[EXPERIMENTAL] RecloseClosedPeriod: [EXPERIMENTAL] Re-close a Closed Period at later cut-offs
+
+Moves a Closed Period's cut-offs later so that activity booked since it was closed is included in it. Every later  Closed Period whose cut-offs would otherwise be earlier is raised to the same cut-off, and the first Closed Period  after those is given a new version too, because the activity it carried as true-ups moves back. All of this is  written in one step, so every version shares one asAt; the earlier versions stay readable with that asAt.  Cut-offs only move later and never past the latest asAt in LUSID. Re-closing does not check that the restated  periods' data still values; a recipe or market data that resolved at the old cut-off may not at the new one.  Closed Periods of Funds cannot be re-closed through this endpoint.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<TimelinesApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var closedPeriodId = "closedPeriodId_example";  // string
+var recloseClosedPeriodRequest = new RecloseClosedPeriodRequest(); // RecloseClosedPeriodRequest
+RecloseClosedPeriodResponse result = apiInstance.RecloseClosedPeriod(scope, code, closedPeriodId, recloseClosedPeriodRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the specified Timeline. |
+| **code** | **string** | path | **required** | The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline. |
+| **closedPeriodId** | **string** | path | **required** | The id of the Closed Period to re-close. |
+| **recloseClosedPeriodRequest** | [RecloseClosedPeriodRequest](../Model/RecloseClosedPeriodRequest.md) | body | **required** | The new cut-offs, an optional reason, and whether to only preview the changes. |
+
+### Return type
+
+[RecloseClosedPeriodResponse](../Model/RecloseClosedPeriodResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Closed Periods the re-close versioned |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the RecloseClosedPeriodWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<RecloseClosedPeriodResponse> response = apiInstance.RecloseClosedPeriodWithHttpInfo(scope, code, closedPeriodId, recloseClosedPeriodRequest);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

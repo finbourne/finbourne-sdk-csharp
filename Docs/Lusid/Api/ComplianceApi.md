@@ -31,10 +31,10 @@ All URIs are relative to *http://localhost*
 | [**ListComplianceRunsV3**](#listcompliancerunsv3) | **GET** `/api/api/compliance/v3/runs` | [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs. |
 | [**ListComplianceTemplates**](#listcompliancetemplates) | **GET** `/api/api/compliance/templates` | [EARLY ACCESS] ListComplianceTemplates: List compliance templates. |
 | [**ListOrderBreachHistory**](#listorderbreachhistory) | **GET** `/api/api/compliance/runs/breaches` | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches. |
+| [**MarkComplianceRunV3Incomplete**](#markcompliancerunv3incomplete) | **POST** `/api/api/compliance/v3/runs/{scope}/{code}/$markincomplete` | [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete. |
 | [**RunCompliance**](#runcompliance) | **POST** `/api/api/compliance/runs` | [EARLY ACCESS] RunCompliance: Run a compliance check. |
 | [**RunCompliancePreview**](#runcompliancepreview) | **POST** `/api/api/compliance/preview/runs` | [EARLY ACCESS] RunCompliancePreview: Run a compliance check. |
-| [**RunComplianceV3**](#runcompliancev3) | **POST** `/api/api/compliance/v3/runs` | [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios. |
-| [**RunComplianceV3PreTrade**](#runcompliancev3pretrade) | **POST** `/api/api/compliance/v3/runs/$pretrade` | [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios. |
+| [**RunComplianceV3Test**](#runcompliancev3test) | **POST** `/api/api/compliance/v3/runs/$test` | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios. |
 | [**UpdateComplianceTemplate**](#updatecompliancetemplate) | **PUT** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate |
 | [**UpsertComplianceRule**](#upsertcompliancerule) | **POST** `/api/api/compliance/rules` | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule. |
 | [**UpsertComplianceRuleGroupV3**](#upsertcompliancerulegroupv3) | **POST** `/api/api/compliance/v3/rulegroups` | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group. |
@@ -1732,6 +1732,68 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="markcompliancerunv3incomplete"></a>
+## MarkComplianceRunV3Incomplete
+
+> ComplianceRunV3Info MarkComplianceRunV3Incomplete(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest)
+
+[EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+
+Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var markComplianceRunV3IncompleteRequest = new MarkComplianceRunV3IncompleteRequest(); // MarkComplianceRunV3IncompleteRequest
+ComplianceRunV3Info result = apiInstance.MarkComplianceRunV3Incomplete(scope, code, markComplianceRunV3IncompleteRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The run&#39;s scope. |
+| **code** | **string** | path | **required** | The run&#39;s code. |
+| **markComplianceRunV3IncompleteRequest** | [MarkComplianceRunV3IncompleteRequest](../Model/MarkComplianceRunV3IncompleteRequest.md) | body | **required** | Why the run is marked Incomplete. |
+
+### Return type
+
+[ComplianceRunV3Info](../Model/ComplianceRunV3Info.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The run, marked Incomplete. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the MarkComplianceRunV3IncompleteWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceRunV3Info> response = apiInstance.MarkComplianceRunV3IncompleteWithHttpInfo(scope, code, markComplianceRunV3IncompleteRequest);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="runcompliance"></a>
 ## RunCompliance
 
@@ -1864,21 +1926,21 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
-<a id="runcompliancev3"></a>
-## RunComplianceV3
+<a id="runcompliancev3test"></a>
+## RunComplianceV3Test
 
-> ComplianceRunV3Response RunComplianceV3(RunComplianceV3Request? runComplianceV3Request = null)
+> ComplianceRunV3Info RunComplianceV3Test(RunComplianceV3Request runComplianceV3Request)
 
-[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
+[EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
 
-Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.
+Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio's live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio's result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios' attached rules, raises no breach and affects no order.
 
 ### Example
 
 ```csharp
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
-var runComplianceV3Request = new RunComplianceV3Request?(); // RunComplianceV3Request? (optional)
-ComplianceRunV3Response result = apiInstance.RunComplianceV3(runComplianceV3Request);
+var runComplianceV3Request = new RunComplianceV3Request(); // RunComplianceV3Request
+ComplianceRunV3Info result = apiInstance.RunComplianceV3Test(runComplianceV3Request);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -1886,11 +1948,11 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 
 | Name | Type | In | Required | Description |
 |------|------|----|----------|-------------|
-| **runComplianceV3Request** | [RunComplianceV3Request?](../Model/RunComplianceV3Request?.md) | body | optional |  |
+| **runComplianceV3Request** | [RunComplianceV3Request](../Model/RunComplianceV3Request.md) | body | **required** | The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at. |
 
 ### Return type
 
-[ComplianceRunV3Response](../Model/ComplianceRunV3Response.md)
+[ComplianceRunV3Info](../Model/ComplianceRunV3Info.md)
 
 ### HTTP request headers
 
@@ -1901,75 +1963,17 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The result of each V3 compliance rule that was run. |  -  |
+| **202** | The run as created, Pending. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 
 <details>
-<summary>Using the RunComplianceV3WithHttpInfo variant</summary>
+<summary>Using the RunComplianceV3TestWithHttpInfo variant</summary>
 
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<ComplianceRunV3Response> response = apiInstance.RunComplianceV3WithHttpInfo(runComplianceV3Request);
-Console.WriteLine("Status Code: " + response.StatusCode);
-Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
-Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
-```
-</details>
-
-[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
-
----
-
-<a id="runcompliancev3pretrade"></a>
-## RunComplianceV3PreTrade
-
-> ComplianceRunV3Response RunComplianceV3PreTrade(RunComplianceV3Request? runComplianceV3Request = null)
-
-[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
-
-Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.
-
-### Example
-
-```csharp
-var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
-var runComplianceV3Request = new RunComplianceV3Request?(); // RunComplianceV3Request? (optional)
-ComplianceRunV3Response result = apiInstance.RunComplianceV3PreTrade(runComplianceV3Request);
-Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
-```
-
-### Parameters
-
-| Name | Type | In | Required | Description |
-|------|------|----|----------|-------------|
-| **runComplianceV3Request** | [RunComplianceV3Request?](../Model/RunComplianceV3Request?.md) | body | optional |  |
-
-### Return type
-
-[ComplianceRunV3Response](../Model/ComplianceRunV3Response.md)
-
-### HTTP request headers
-
- - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
- - **Accept**: `text/plain`, `application/json`, `text/json`
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | The result of each V3 compliance rule that was run pre-trade. |  -  |
-| **400** | The details of the input related failure |  -  |
-| **0** | Error response |  -  |
-
-<details>
-<summary>Using the RunComplianceV3PreTradeWithHttpInfo variant</summary>
-
-This returns an `ApiResponse` object which contains the response data, status code and headers.
-
-```csharp
-ApiResponse<ComplianceRunV3Response> response = apiInstance.RunComplianceV3PreTradeWithHttpInfo(runComplianceV3Request);
+ApiResponse<ComplianceRunV3Info> response = apiInstance.RunComplianceV3TestWithHttpInfo(runComplianceV3Request);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

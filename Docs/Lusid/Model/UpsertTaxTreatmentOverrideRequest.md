@@ -5,7 +5,7 @@ Pins an instrument to a treatment leaf in place of the system-derived one.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Treatment** | **string** | Required | The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. |
+| **Treatment** | **string** | Required | The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. |
 | **EffectiveAt** | **DateTimeOffset?** | Optional | The effective date the override applies from. Defaults to the start of time if not specified. |
 
 
@@ -17,7 +17,7 @@ Pins an instrument to a treatment leaf in place of the system-derived one.
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new UpsertTaxTreatmentOverrideRequest(
-    treatment: "...",  // required — The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
+    treatment: "...",  // required — The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
     effectiveAt: DateTimeOffset.Now  // optional — The effective date the override applies from. Defaults to the start of time if not specified.
 );
 ```

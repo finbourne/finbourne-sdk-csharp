@@ -522,6 +522,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/octet-stream"
             };
@@ -658,6 +663,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/octet-stream"
             };
@@ -773,6 +783,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -884,6 +899,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -998,6 +1018,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1049,6 +1074,8 @@ namespace Finbourne.Sdk.Services.Drive.Api
                 Exception _exception = this.ExceptionFactory("DownloadFile", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -1112,6 +1139,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1164,6 +1196,8 @@ namespace Finbourne.Sdk.Services.Drive.Api
                 Exception _exception = this.ExceptionFactory("DownloadFile", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -1222,6 +1256,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1336,6 +1375,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1458,6 +1502,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1587,6 +1636,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/octet-stream"
             };
@@ -1708,6 +1762,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1832,6 +1891,11 @@ namespace Finbourne.Sdk.Services.Drive.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {

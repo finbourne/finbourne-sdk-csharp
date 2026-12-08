@@ -237,15 +237,24 @@ namespace Finbourne.Sdk.Client
             // Run the async path on a ThreadPool thread to avoid the deadlock-prone
             // AsyncHelpers.RunSync / CustomSynchronizationContext / WaitHandle.WaitOne
             // pattern that RestSharp uses for its sync extension methods.
-            var restResponse = Task.Run(() => this.ExecuteAsync<T>(restSharpRequest)).GetAwaiter().GetResult();
+            var restResponse = Task.Run(() => ExecuteRestSharpAsync<T>(restSharpRequest, request.StreamResponse, CancellationToken.None)).GetAwaiter().GetResult();
             return restResponse.ToSdkResponse();
         }
 
         public async Task<Response<T>> ExecuteAsync<T>(Request request, CancellationToken cancellationToken = default)
         {
             var restSharpRequest = request.ToRestSharpRequest();
-            var restResponse = await this.ExecuteAsync<T>(restSharpRequest, cancellationToken);
+            var restResponse = await ExecuteRestSharpAsync<T>(restSharpRequest, request.StreamResponse, cancellationToken);
             return restResponse.ToSdkResponse();
+        }
+
+        private async Task<RestResponse<T>> ExecuteRestSharpAsync<T>(RestRequest restSharpRequest, bool streamResponse, CancellationToken cancellationToken)
+        {
+            if (streamResponse && typeof(T) == typeof(Stream))
+            {
+                return (RestResponse<T>)(object)await ExecuteStreamAsync(restSharpRequest, cancellationToken);
+            }
+            return await this.ExecuteAsync<T>(restSharpRequest, cancellationToken);
         }
     }
 
@@ -422,6 +431,8 @@ namespace Finbourne.Sdk.Client
             }
 
             request.Timeout = TimeSpan.FromMilliseconds(options.TimeoutMs ?? configuration.TimeoutMs);
+            // A per-call setting (ConfigurationOptions) overrides the client's; off unless set
+            request.StreamResponse = options.StreamDownloads ?? configuration.StreamDownloads ?? false;
             return request;
         }
 
@@ -489,7 +500,10 @@ namespace Finbourne.Sdk.Client
             }
             else if (typeof(T) == typeof(Stream)) // for binary response
             {
-                response.Data = (T)(object)new MemoryStream(response.RawBytes ?? Array.Empty<byte>());
+                if (response.Data == null)
+                {
+                    response.Data = (T)(object)new MemoryStream(response.RawBytes ?? Array.Empty<byte>());
+                }
             }
             else if (typeof(T) == typeof(byte[])) // for byte response
             {
@@ -615,6 +629,9 @@ namespace Finbourne.Sdk.Client
 
             if (requestOptions.RetryConfiguration == null)
                 requestOptions.RetryConfiguration = configuration.RetryConfiguration;
+
+            if (requestOptions.StreamDownloads == null)
+                requestOptions.StreamDownloads = configuration.StreamDownloads;
 
             return requestOptions;
         }

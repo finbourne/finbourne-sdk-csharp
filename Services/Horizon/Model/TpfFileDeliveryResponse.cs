@@ -47,7 +47,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="destinationError">destinationError.</param>
         /// <param name="destinationName">destinationName.</param>
         /// <param name="fileUuid">fileUuid (required).</param>
-        /// <param name="canResend">Whether the data the file is rebuilt from is still retained, so a resend can be requested. (required).</param>
+        /// <param name="canResend">Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled. (required).</param>
         /// <param name="deliveredAt">When the file reached the destination; null for a Failed or Pending row..</param>
         /// <param name="attempt">The highest attempt number (1-based) made for this delivery&#39;s run, including automatic retries and resends..</param>
         /// <param name="referenceId">The root run id of this row&#39;s run chain, the same value run history reports as referenceId..</param>
@@ -162,9 +162,9 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public Guid FileUuid { get; set; }
 
         /// <summary>
-        /// Whether the data the file is rebuilt from is still retained, so a resend can be requested.
+        /// Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.
         /// </summary>
-        /// <value>Whether the data the file is rebuilt from is still retained, so a resend can be requested.</value>
+        /// <value>Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.</value>
         [DataMember(Name = "canResend", IsRequired = true, EmitDefaultValue = true)]
         public bool CanResend { get; set; }
 

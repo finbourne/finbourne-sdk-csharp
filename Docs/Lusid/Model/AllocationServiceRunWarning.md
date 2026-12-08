@@ -5,7 +5,7 @@
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **PlacementId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
-| **Code** | **string** | Optional | The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run). |
+| **Code** | **string** | Optional | The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run),  ExecutionUnderAllocated (the allocations given to SaveAllocations take less than was executed). |
 | **Message** | **string** | Optional | A description of the warning and, where known, why it arose. |
 | **AllocationId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **PortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
@@ -21,7 +21,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new AllocationServiceRunWarning(
     placementId: new ResourceId(...),  // optional
-    code: "...",  // optional — The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run).
+    code: "...",  // optional — The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run),  ExecutionUnderAllocated (the allocations given to SaveAllocations take less than was executed).
     message: "...",  // optional — A description of the warning and, where known, why it arose.
     allocationId: new ResourceId(...),  // optional
     portfolioId: new ResourceId(...),  // optional

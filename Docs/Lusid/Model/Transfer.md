@@ -6,7 +6,7 @@ A transfer and both of the transactions it booked.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **TransferId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
-| **TransferType** | **string** | Optional | The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time. |
+| **TransferType** | **string** | Optional | The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, custodian accounts or counterparties, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time. |
 | **PortfolioIdOut** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **PortfolioIdIn** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **PricingMethod** | **string** | Optional | How the legs were priced: &#39;AtCost&#39; or &#39;AtPrice&#39;. |
@@ -30,7 +30,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new Transfer(
     transferId: new ResourceId(...),  // optional
-    transferType: "...",  // optional — The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time.
+    transferType: "...",  // optional — The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, custodian accounts or counterparties, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time.
     portfolioIdOut: new ResourceId(...),  // optional
     portfolioIdIn: new ResourceId(...),  // optional
     pricingMethod: "...",  // optional — How the legs were priced: &#39;AtCost&#39; or &#39;AtPrice&#39;.

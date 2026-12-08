@@ -1176,6 +1176,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1332,6 +1337,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1480,6 +1490,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1547,6 +1562,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("GetByQueryExcel", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -1618,6 +1635,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1686,6 +1708,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("GetByQueryExcel", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -1754,6 +1778,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1900,6 +1929,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2038,6 +2072,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2101,6 +2140,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("GetByQueryParquet", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -2170,6 +2211,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2234,6 +2280,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("GetByQueryParquet", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -2302,6 +2350,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2448,6 +2501,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2586,6 +2644,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2649,6 +2712,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("GetByQuerySqlite", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -2718,6 +2783,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2782,6 +2852,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("GetByQuerySqlite", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -2848,6 +2920,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2986,6 +3063,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3128,6 +3210,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3287,6 +3374,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -3436,6 +3528,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -3504,6 +3601,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("PutByQueryExcel", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -3575,6 +3674,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -3644,6 +3748,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("PutByQueryExcel", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -3712,6 +3818,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3859,6 +3970,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -3998,6 +4114,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4062,6 +4183,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("PutByQueryParquet", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -4131,6 +4254,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4196,6 +4324,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("PutByQueryParquet", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -4264,6 +4394,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4411,6 +4546,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4550,6 +4690,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4614,6 +4759,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("PutByQuerySqlite", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -4683,6 +4830,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4748,6 +4900,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("PutByQuerySqlite", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -4814,6 +4968,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4953,6 +5112,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {

@@ -42,7 +42,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="properties">Portfolio properties to add to the portfolio..</param>
         /// <param name="instrumentScopes">Instrument Scopes..</param>
         /// <param name="baseCurrency">The base currency of the transaction portfolio in ISO 4217 currency code format..</param>
-        public CreateReferencePortfolioRequest(string displayName = default(string), string description = default(string), string code = default(string), DateTimeOffset? created = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), List<string> instrumentScopes = default(List<string>), string baseCurrency = default(string))
+        /// <param name="timeZoneConventions">timeZoneConventions.</param>
+        public CreateReferencePortfolioRequest(string displayName = default(string), string description = default(string), string code = default(string), DateTimeOffset? created = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), List<string> instrumentScopes = default(List<string>), string baseCurrency = default(string), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions))
         {
             // to ensure "displayName" is required (not null)
             if (displayName == null)
@@ -61,6 +62,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Properties = properties;
             this.InstrumentScopes = instrumentScopes;
             this.BaseCurrency = baseCurrency;
+            this.TimeZoneConventions = timeZoneConventions;
         }
 
         /// <summary>
@@ -113,6 +115,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string BaseCurrency { get; set; }
 
         /// <summary>
+        /// Gets or Sets TimeZoneConventions
+        /// </summary>
+        [DataMember(Name = "timeZoneConventions", EmitDefaultValue = false)]
+        public PortfolioTimeZoneConventions TimeZoneConventions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -127,6 +135,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Properties: ").Append(Properties).Append("\n");
             sb.Append("  InstrumentScopes: ").Append(InstrumentScopes).Append("\n");
             sb.Append("  BaseCurrency: ").Append(BaseCurrency).Append("\n");
+            sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -198,6 +207,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.BaseCurrency == input.BaseCurrency ||
                     (this.BaseCurrency != null &&
                     this.BaseCurrency.Equals(input.BaseCurrency))
+                ) && 
+                (
+                    this.TimeZoneConventions == input.TimeZoneConventions ||
+                    (this.TimeZoneConventions != null &&
+                    this.TimeZoneConventions.Equals(input.TimeZoneConventions))
                 );
         }
 
@@ -237,6 +251,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.BaseCurrency != null)
                 {
                     hashCode = (hashCode * 59) + this.BaseCurrency.GetHashCode();
+                }
+                if (this.TimeZoneConventions != null)
+                {
+                    hashCode = (hashCode * 59) + this.TimeZoneConventions.GetHashCode();
                 }
                 return hashCode;
             }

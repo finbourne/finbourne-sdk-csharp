@@ -19,6 +19,7 @@ Specification object for the parameters of an inline valuation
 | **MarketDataOverrides** | [MarketDataOverrides](MarketDataOverrides.md) | Optional | *No description available.* |
 | **CorporateActionSourceId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **Scenario** | [ScenarioReference](ScenarioReference.md) | Optional | *No description available.* |
+| **AdditionalRecipes** | [List&lt;AdditionalRecipeReference&gt;](AdditionalRecipeReference.md) | Optional | Not supported on inline valuations: a request that holds any additional recipe is rejected. |
 
 
 ## Usage
@@ -42,7 +43,8 @@ var instance = new InlineValuationRequest(
     instruments: new List<WeightedInstrument>(),  // required — The set of instruments, weighted by the quantities held that are required.  It is identified by an identifier tag that can be used to identify it externally.  For a single, unique trade or transaction this can be thought of as equivalent to the transaction identifier, or  a composite of the sub-holding keys for a regular sub-holding. When there are multiple transactions sharing the same underlying instrument  such as purchase of shares on multiple dates where tax implications are different this would not be the case.
     marketDataOverrides: new MarketDataOverrides(...),  // optional
     corporateActionSourceId: new ResourceId(...),  // optional
-    scenario: new ScenarioReference(...)  // optional
+    scenario: new ScenarioReference(...),  // optional
+    additionalRecipes: new List<AdditionalRecipeReference>()  // optional — Not supported on inline valuations: a request that holds any additional recipe is rejected.
 );
 ```
 ### Serializing to JSON
@@ -69,6 +71,7 @@ var instance = JsonConvert.DeserializeObject<InlineValuationRequest>(json);
 - [MarketDataOverrides](MarketDataOverrides.md)
 - [ResourceId](ResourceId.md)
 - [ScenarioReference](ScenarioReference.md)
+- [AdditionalRecipeReference](AdditionalRecipeReference.md) — used in `AdditionalRecipes`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

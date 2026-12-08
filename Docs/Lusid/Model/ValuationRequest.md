@@ -21,6 +21,7 @@ Specification object for the parameters of a valuation
 | **CorporateActionSourceId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **Scenario** | [ScenarioReference](ScenarioReference.md) | Optional | *No description available.* |
 | **NotionalDealingCostTableId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **AdditionalRecipes** | [List&lt;AdditionalRecipeReference&gt;](AdditionalRecipeReference.md) | Optional | Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client. |
 
 
 ## Usage
@@ -46,7 +47,8 @@ var instance = new ValuationRequest(
     marketDataOverrides: new MarketDataOverrides(...),  // optional
     corporateActionSourceId: new ResourceId(...),  // optional
     scenario: new ScenarioReference(...),  // optional
-    notionalDealingCostTableId: new ResourceId(...)  // optional
+    notionalDealingCostTableId: new ResourceId(...),  // optional
+    additionalRecipes: new List<AdditionalRecipeReference>()  // optional — Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.
 );
 ```
 ### Serializing to JSON
@@ -75,6 +77,7 @@ var instance = JsonConvert.DeserializeObject<ValuationRequest>(json);
 - [ResourceId](ResourceId.md)
 - [ScenarioReference](ScenarioReference.md)
 - [ResourceId](ResourceId.md)
+- [AdditionalRecipeReference](AdditionalRecipeReference.md) — used in `AdditionalRecipes`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

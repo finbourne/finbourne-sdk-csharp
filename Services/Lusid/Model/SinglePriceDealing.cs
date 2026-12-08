@@ -41,7 +41,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="swingFrom">The baseline the price swung away from. Absent when it did not swing..</param>
         /// <param name="perValuationSource">Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it..</param>
         /// <param name="spreadBps">The stored spread applied, in basis points. Absent when the price did not swing or swung to a market price..</param>
-        public SinglePriceDealing(decimal? dealingPrice = default(decimal?), bool swung = default(bool), string swingDirection = default(string), string swingFrom = default(string), string perValuationSource = default(string), decimal? spreadBps = default(decimal?))
+        /// <param name="perValuationIncludesNdc">Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is..</param>
+        public SinglePriceDealing(decimal? dealingPrice = default(decimal?), bool swung = default(bool), string swingDirection = default(string), string swingFrom = default(string), string perValuationSource = default(string), decimal? spreadBps = default(decimal?), bool? perValuationIncludesNdc = default(bool?))
         {
             this.Swung = swung;
             this.DealingPrice = dealingPrice;
@@ -49,6 +50,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.SwingFrom = swingFrom;
             this.PerValuationSource = perValuationSource;
             this.SpreadBps = spreadBps;
+            this.PerValuationIncludesNdc = perValuationIncludesNdc;
         }
 
         /// <summary>
@@ -94,6 +96,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal? SpreadBps { get; set; }
 
         /// <summary>
+        /// Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.
+        /// </summary>
+        /// <value>Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.</value>
+        [DataMember(Name = "perValuationIncludesNdc", EmitDefaultValue = true)]
+        public bool? PerValuationIncludesNdc { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -107,6 +116,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  SwingFrom: ").Append(SwingFrom).Append("\n");
             sb.Append("  PerValuationSource: ").Append(PerValuationSource).Append("\n");
             sb.Append("  SpreadBps: ").Append(SpreadBps).Append("\n");
+            sb.Append("  PerValuationIncludesNdc: ").Append(PerValuationIncludesNdc).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -170,6 +180,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.SpreadBps == input.SpreadBps ||
                     (this.SpreadBps != null &&
                     this.SpreadBps.Equals(input.SpreadBps))
+                ) && 
+                (
+                    this.PerValuationIncludesNdc == input.PerValuationIncludesNdc ||
+                    (this.PerValuationIncludesNdc != null &&
+                    this.PerValuationIncludesNdc.Equals(input.PerValuationIncludesNdc))
                 );
         }
 
@@ -202,6 +217,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.SpreadBps != null)
                 {
                     hashCode = (hashCode * 59) + this.SpreadBps.GetHashCode();
+                }
+                if (this.PerValuationIncludesNdc != null)
+                {
+                    hashCode = (hashCode * 59) + this.PerValuationIncludesNdc.GetHashCode();
                 }
                 return hashCode;
             }

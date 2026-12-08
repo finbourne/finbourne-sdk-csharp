@@ -13,10 +13,12 @@ All URIs are relative to *http://localhost*
 | [**GetOrderHistory**](#getorderhistory) | **GET** `/api/api/ordermanagement/order/{scope}/{code}/$history` | GetOrderHistory: Get the history of an order and related entity changes |
 | [**MoveOrders**](#moveorders) | **POST** `/api/api/ordermanagement/moveorders` | MoveOrders: Move orders to new or existing block |
 | [**PlaceBlocks**](#placeblocks) | **POST** `/api/api/ordermanagement/placeblocks` | PlaceBlocks: Places blocks for a given list of placement requests. |
+| [**PreviewAllocations**](#previewallocations) | **POST** `/api/api/ordermanagement/allocate/$preview` | [EARLY ACCESS] PreviewAllocations: Previews how a quantity that has not been placed yet would be allocated |
 | [**PreviewBlocks**](#previewblocks) | **POST** `/api/api/ordermanagement/$previewblocks` | PreviewBlocks: Preview the blocks a set of orders would form |
 | [**RunAllocationService**](#runallocationservice) | **POST** `/api/api/ordermanagement/allocate` | RunAllocationService: Runs the Allocation Service |
 | [**RunAllocationServiceWithWeights**](#runallocationservicewithweights) | **POST** `/api/api/ordermanagement/allocate/weighted` | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights |
-| [**SweepBlocks**](#sweepblocks) | **POST** `/api/api/ordermanagement/sweepblocks` | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful. |
+| [**SaveAllocations**](#saveallocations) | **POST** `/api/api/ordermanagement/allocate/$save` | SaveAllocations: Saves allocations as given, without running the allocation algorithm |
+| [**SweepBlocks**](#sweepblocks) | **POST** `/api/api/ordermanagement/sweepblocks` | [EXPERIMENTAL] SweepBlocks: Sweeps the specified blocks, or all unswept blocks when sweepAll is true. The request may be partially successful. |
 | [**UpdateOrders**](#updateorders) | **POST** `/api/api/ordermanagement/updateorders` | UpdateOrders: Update existing orders |
 | [**UpdatePlacements**](#updateplacements) | **POST** `/api/api/ordermanagement/$updateplacements` | UpdatePlacements: Update existing placements |
 
@@ -535,6 +537,66 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="previewallocations"></a>
+## PreviewAllocations
+
+> AllocationServiceRunResponse PreviewAllocations(PreviewAllocationsRequest previewAllocationsRequest, string? allocationAlgorithm = null)
+
+[EARLY ACCESS] PreviewAllocations: Previews how a quantity that has not been placed yet would be allocated
+
+Returns the allocations that RunAllocationService or RunAllocationServiceWithWeights would create for a  placement of the given quantity on the block, were that placement executed in full by one execution.  Nothing is written. A block that has orders is allocated to those orders, allowing for what their other  placements have already been allocated; a block that has no orders is allocated to the portfolio weights  given. The placement, its execution and the allocations carry placeholder identifiers prefixed \"preview-\",  and the allocations carry no price, currency or counterparty because none is known before the trade.  Where the block's orders cross, the crossed quantity is returned as allocations alongside the placed quantity.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<OrderManagementApi>();
+var previewAllocationsRequest = new PreviewAllocationsRequest(); // PreviewAllocationsRequest
+var allocationAlgorithm = "allocationAlgorithm_example";  // string? (optional)
+AllocationServiceRunResponse result = apiInstance.PreviewAllocations(previewAllocationsRequest, allocationAlgorithm);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **previewAllocationsRequest** | [PreviewAllocationsRequest](../Model/PreviewAllocationsRequest.md) | body | **required** | The block, the quantity to preview and, for a block without orders, the portfolio weights. |
+| **allocationAlgorithm** | **string?** | query | optional | A string representation of the allocation algorithm to preview with, as RunAllocationService takes it for a  block that has orders (defaults to \&quot;PR-FIFO\&quot;) and as RunAllocationServiceWithWeights takes it when  portfolio weights are given (defaults to \&quot;PR-LF\&quot;). |
+
+### Return type
+
+[AllocationServiceRunResponse](../Model/AllocationServiceRunResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | A list of Allocations |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the PreviewAllocationsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<AllocationServiceRunResponse> response = apiInstance.PreviewAllocationsWithHttpInfo(previewAllocationsRequest, allocationAlgorithm);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="previewblocks"></a>
 ## PreviewBlocks
 
@@ -721,14 +783,72 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="saveallocations"></a>
+## SaveAllocations
+
+> AllocationServiceRunResponse SaveAllocations(SaveAllocationsRequest saveAllocationsRequest)
+
+SaveAllocations: Saves allocations as given, without running the allocation algorithm
+
+Stores the allocations given for each placement as they are given, such as those returned by a dry run of  RunAllocationService or RunAllocationServiceWithWeights with any changes made to them. Nothing is allocated  or recalculated. An allocation a dry run previewed is created under a new identifier in place of its  \"preview-\" one, an allocation given without a state has its state set from its quantity, and allocations  with booked transactions are skipped or corrected as cancelAndCorrect says. A warning is returned when the  placement's allocations take less than was executed. A later call to RunAllocationService or  RunAllocationServiceWithWeights recomputes these allocations.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<OrderManagementApi>();
+var saveAllocationsRequest = new SaveAllocationsRequest(); // SaveAllocationsRequest
+AllocationServiceRunResponse result = apiInstance.SaveAllocations(saveAllocationsRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **saveAllocationsRequest** | [SaveAllocationsRequest](../Model/SaveAllocationsRequest.md) | body | **required** | The placements to save allocations for, each with the allocations it is to hold. |
+
+### Return type
+
+[AllocationServiceRunResponse](../Model/AllocationServiceRunResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | A list of Allocations |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the SaveAllocationsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<AllocationServiceRunResponse> response = apiInstance.SaveAllocationsWithHttpInfo(saveAllocationsRequest);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="sweepblocks"></a>
 ## SweepBlocks
 
 > SweepBlocksResponse SweepBlocks(SweepBlocksRequest sweepBlocksRequest)
 
-[EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful.
+[EXPERIMENTAL] SweepBlocks: Sweeps the specified blocks, or all unswept blocks when sweepAll is true. The request may be partially successful.
 
-The requirements are:  <list type=\"bullet\"><term>The block exists.</term><term>All orders have state \"Closed\", \"Cancelled\", \"Canceled\" or \"Booked\".</term><term>All placements have state \"Allocated\" or \"Over-allocated\".</term><term>All allocations have state \"Closed\", \"Cancelled\", \"Canceled\" or \"Booked\".</term><term>No execution or allocation has been modified since the passed LatestAllowableModificationTime.</term></list>
+Each block in blockIds is swept if it meets the requirements below, and is otherwise returned in failed.  A block that is already swept is returned in values, and is not swept again.                When sweepAll is true, up to 1000 blocks that meet the requirements are swept, most recently created first  by their createdDate. Blocks that are already swept, or do not meet the requirements, are passed over and  are not returned in values or failed.                The requirements are:  <list type=\"bullet\"><term>The block exists.</term><term>The block's createdDate is at or before LatestAllowableModificationTime.</term><term>All orders have state \"Closed\", \"Cancelled\", \"Canceled\" or \"Booked\".</term><term>All placements have state \"Allocated\", \"Over-allocated\", \"Cancelled\" or \"Canceled\".</term><term>All allocations have state \"Closed\", \"Cancelled\", \"Canceled\" or \"Booked\".</term><term>No execution or allocation has been modified after LatestAllowableModificationTime.</term></list>
 
 ### Example
 

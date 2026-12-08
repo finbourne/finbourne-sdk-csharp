@@ -8,9 +8,9 @@ The per-result review axis: the workflow state and the recorded review decision.
 | **Status** | **string** | Required | The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed. |
 | **Decision** | **string** | Optional | The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate. |
 | **DecisionGroup** | [RecResultDecisionGroup](RecResultDecisionGroup.md) | Optional | *No description available.* |
-| **AsAtDecided** | **DateTimeOffset?** | Optional | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. |
-| **PropagateUntil** | **DateTimeOffset?** | Optional | The propagation date given with the decision, or null if none was given. |
-| **Propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. |
+| **AsAtDecided** | **DateTimeOffset?** | Optional | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction. |
+| **PropagateUntil** | **DateTimeOffset?** | Optional | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. |
+| **Propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. |
 
 
 ## Usage
@@ -24,9 +24,9 @@ var instance = new RecResultReview(
     status: "...",  // required — The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed.
     decision: "...",  // optional — The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate.
     decisionGroup: new RecResultDecisionGroup(...),  // optional
-    asAtDecided: DateTimeOffset.Now,  // optional — When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.
-    propagateUntil: DateTimeOffset.Now,  // optional — The propagation date given with the decision, or null if none was given.
-    propagated: true  // required — Whether the decision was propagated from the previous instance rather than recorded by a person.
+    asAtDecided: DateTimeOffset.Now,  // optional — When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.
+    propagateUntil: DateTimeOffset.Now,  // optional — The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
+    propagated: true  // required — Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
 );
 ```
 ### Serializing to JSON

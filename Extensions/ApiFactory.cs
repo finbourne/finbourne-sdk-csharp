@@ -87,6 +87,7 @@ namespace Finbourne.Sdk.Extensions
 
             configuration.NumberOfRetries = apiConfiguration.NumberOfRetries;
             configuration.RetryBackoffMs = apiConfiguration.RetryBackoffMs;
+            configuration.StreamDownloads = apiConfiguration.StreamDownloads;
 
             // if not set here, MergeWithConfiguration below falls through to the effective defaults' RetryConfiguration
             configuration.RetryConfiguration = retryConfiguration;

@@ -1,6 +1,6 @@
 # Finbourne.Sdk.Lusid.Model.RunComplianceV3Request
 
-A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio's live order flow.
+A request for a Test run: the given V3 compliance rules evaluated against each of the given portfolios on its own,  valuing holdings with the supplied recipe, and each portfolio's result saved. A PreTrade run also includes each  portfolio's live order flow.
 ## Properties
 
 | Name | Type | Required | Description |
@@ -10,6 +10,8 @@ A request to run one or more V3 compliance rules against one or more individual 
 | **RecipeId** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **EvaluationEffectiveAt** | **DateTimeOffset?** | Optional | *No description available.* |
 | **EvaluationAsAt** | **DateTimeOffset?** | Optional | *No description available.* |
+| **Schedule** | **string** | Required | Available values: PreTrade, PostTrade. |
+| **RunScope** | **string** | Optional | *No description available.* |
 
 
 ## Usage
@@ -24,7 +26,9 @@ var instance = new RunComplianceV3Request(
     portfolioIds: new List<ResourceId>(),  // required
     recipeId: new ResourceId(...),  // required
     evaluationEffectiveAt: DateTimeOffset.Now,  // optional
-    evaluationAsAt: DateTimeOffset.Now  // optional
+    evaluationAsAt: DateTimeOffset.Now,  // optional
+    schedule: "...",  // required — Available values: PreTrade, PostTrade.
+    runScope: "..."  // optional
 );
 ```
 ### Serializing to JSON

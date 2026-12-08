@@ -111,7 +111,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
         /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query
         /// </summary>
         /// <remarks>
-        ///  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+        ///  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;. With &#x60;ignoreLastSavedValues&#x60;, the saved values are not used, so each &#x60;value&#x60; is the default in the SQL (or the request&#39;s own), as a run with &#x60;ignoreLastSavedValues&#x60; is given.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customMultiQueryRequest">The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60;</param>
@@ -125,7 +125,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
         /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query
         /// </summary>
         /// <remarks>
-        ///  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+        ///  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;. With &#x60;ignoreLastSavedValues&#x60;, the saved values are not used, so each &#x60;value&#x60; is the default in the SQL (or the request&#39;s own), as a run with &#x60;ignoreLastSavedValues&#x60; is given.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customMultiQueryRequest">The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60;</param>
@@ -695,7 +695,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
         /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query
         /// </summary>
         /// <remarks>
-        ///  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+        ///  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;. With &#x60;ignoreLastSavedValues&#x60;, the saved values are not used, so each &#x60;value&#x60; is the default in the SQL (or the request&#39;s own), as a run with &#x60;ignoreLastSavedValues&#x60; is given.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customMultiQueryRequest">The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60;</param>
@@ -710,7 +710,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
         /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query
         /// </summary>
         /// <remarks>
-        ///  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+        ///  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;. With &#x60;ignoreLastSavedValues&#x60;, the saved values are not used, so each &#x60;value&#x60; is the default in the SQL (or the request&#39;s own), as a run with &#x60;ignoreLastSavedValues&#x60; is given.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customMultiQueryRequest">The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60;</param>
@@ -1374,6 +1374,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1426,6 +1431,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("GetProviderTemplateForExport", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -1497,6 +1504,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1550,6 +1562,8 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 Exception _exception = this.ExceptionFactory("GetProviderTemplateForExport", localVarResponse);
                 if (_exception != null)
                 {
+                    // The caller gets the exception instead of the stream, so release the connection here
+                    localVarResponse.Data?.Dispose();
                     throw _exception;
                 }
             }
@@ -1602,6 +1616,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1711,6 +1730,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1824,6 +1848,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1944,6 +1973,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -2008,7 +2042,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
         }
 
         /// <summary>
-        /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+        /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;. With &#x60;ignoreLastSavedValues&#x60;, the saved values are not used, so each &#x60;value&#x60; is the default in the SQL (or the request&#39;s own), as a run with &#x60;ignoreLastSavedValues&#x60; is given.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customMultiQueryRequest">The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60;</param>
@@ -2023,7 +2057,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
         }
 
         /// <summary>
-        /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+        /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;. With &#x60;ignoreLastSavedValues&#x60;, the saved values are not used, so each &#x60;value&#x60; is the default in the SQL (or the request&#39;s own), as a run with &#x60;ignoreLastSavedValues&#x60; is given.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -2060,6 +2094,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2126,7 +2165,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
         }
 
         /// <summary>
-        /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+        /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;. With &#x60;ignoreLastSavedValues&#x60;, the saved values are not used, so each &#x60;value&#x60; is the default in the SQL (or the request&#39;s own), as a run with &#x60;ignoreLastSavedValues&#x60; is given.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customMultiQueryRequest">The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60;</param>
@@ -2142,7 +2181,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
         }
 
         /// <summary>
-        /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+        /// PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;. With &#x60;ignoreLastSavedValues&#x60;, the saved values are not used, so each &#x60;value&#x60; is the default in the SQL (or the request&#39;s own), as a run with &#x60;ignoreLastSavedValues&#x60; is given.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -2181,6 +2220,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2300,6 +2344,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json"
             };
@@ -2415,6 +2464,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json"
             };
@@ -2528,6 +2582,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2654,6 +2713,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -2768,6 +2832,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -2875,6 +2944,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2988,6 +3062,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3108,6 +3187,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -3222,6 +3306,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3342,6 +3431,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -3456,6 +3550,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3576,6 +3675,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -3690,6 +3794,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -3810,6 +3919,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -3924,6 +4038,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4042,6 +4161,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4184,6 +4308,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -4379,6 +4508,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4548,6 +4682,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4675,6 +4814,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4792,6 +4936,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -4905,6 +5054,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -5026,6 +5180,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -5155,6 +5314,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -5276,6 +5440,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -5391,6 +5560,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -5504,6 +5678,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -5627,6 +5806,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -5744,6 +5928,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -5859,6 +6048,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "text/plain"
             };
@@ -5970,6 +6164,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -6090,6 +6289,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -6204,6 +6408,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -6322,6 +6531,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {

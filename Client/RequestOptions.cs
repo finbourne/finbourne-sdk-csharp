@@ -85,6 +85,12 @@ namespace Finbourne.Sdk.Client
         public int? RetryBackoffMs { get; set; }
 
         /// <summary>
+        /// Whether a Stream result streams the response body from the network. If left unset the configuration's
+        /// StreamDownloads will be used
+        /// </summary>
+        public bool? StreamDownloads { get; set; }
+
+        /// <summary>
         /// Custom retry policies for this request. If left unset the configuration's RetryConfiguration will be used
         /// </summary>
         public RetryConfiguration? RetryConfiguration { get; set; }

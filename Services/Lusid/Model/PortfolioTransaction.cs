@@ -234,13 +234,6 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PortfolioCode, must match a pattern of " + regexPortfolioCode, new [] { "PortfolioCode" });
             }
 
-            // TransactionId (string) pattern
-            Regex regexTransactionId = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
-            if (this.TransactionId != null && false == regexTransactionId.Match(this.TransactionId).Success)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TransactionId, must match a pattern of " + regexTransactionId, new [] { "TransactionId" });
-            }
-
             yield break;
         }
     }

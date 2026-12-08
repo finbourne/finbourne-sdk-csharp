@@ -34,6 +34,7 @@ An individual reconciliation result — the aggregate result for a set of core r
 | **Properties** | [Dictionary&lt;string, PerpetualProperty&gt;](PerpetualProperty.md) | Optional | Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet. |
 | **AssignedUser** | **string** | Optional | The LUSID user id assigned to the result. |
 | **AssignedRole** | **string** | Optional | The LUSID IAM role id assigned to the result. |
+| **CurrentUserCapabilities** | [Dictionary&lt;string, RecCapability&gt;](RecCapability.md) | Required | The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again. |
 | **Href** | **string** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
@@ -76,6 +77,7 @@ var instance = new RecResult(
     properties: new PerpetualProperty(...),  // optional — Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet.
     assignedUser: "...",  // optional — The LUSID user id assigned to the result.
     assignedRole: "...",  // optional — The LUSID IAM role id assigned to the result.
+    currentUserCapabilities: new RecCapability(...),  // required — The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again.
     href: "...",  // optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     varVersion: new ModelVersion(...),  // optional
     links: new List<Link>()  // optional
@@ -106,6 +108,7 @@ var instance = JsonConvert.DeserializeObject<RecResult>(json);
 - [RecUserComment](RecUserComment.md) — used in `Comments`
 - [RecResultStreak](RecResultStreak.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `Properties`
+- [RecCapability](RecCapability.md) — used in `CurrentUserCapabilities`
 - [ModelVersion](ModelVersion.md)
 - [Link](Link.md)
 

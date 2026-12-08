@@ -100,7 +100,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity.
         /// </summary>
         /// <remarks>
-        /// Report daily returns for the entity specified in the request body over the effective window.              Supports a Portfolio, or a PortfolioGroup whose members&#39; returns are rolled up, on a daily return grid.              A group is reported in the base currency its members share, or in the requested currency, into which              each member&#39;s daily records are converted before they are summed; a currency is required when the              members&#39; base currencies differ. Returns upserted to the Returns store under the supplied returns id              take precedence: if any exist in the window for a portfolio they are reported as-is and nothing is              calculated for it. A group member&#39;s upserted returns are weighted by their stored (net) opening market              value and contribute only on the days they cover; a day with no upserted return for that member is              reported from the other members alone. Otherwise time-weighted returns are calculated using the              recipe, fee handling and flow-discrepancy handling of the persisted Returns entity identified by the              returns id, and the request fails if no such entity exists. A calculated day&#39;s return is the day&#39;s              profit and loss over the portfolio&#39;s net opening value, cash included and signed, so a portfolio              financed by overdraft reports a return on its negative capital; a portfolio whose net opening value is              zero and that takes in no capital during the day reports a zero return, with the day&#39;s gain or loss              visible in its market values. When a reporting currency is requested the Returns entity is also              required, as its recipe supplies the FX rates.
+        /// Report daily returns over the effective window for a Portfolio, or for a PortfolioGroup whose              members&#39; returns are rolled up. A group is reported in the base currency its members share, or in the              requested currency, which is required when their base currencies differ. Returns upserted under the              returns id are the entity&#39;s history up to the latest of them: those days are reported as upserted, a              day among them with no return is left out, and only the days after the latest are calculated. A group              member with no return on a day is left out of that day. The calculation uses the recipe, fee handling              and flow-discrepancy handling of the Returns entity with the returns id, which must exist unless there              are upserted returns to report, and always when a reporting currency is requested. A calculated day&#39;s              return is the day&#39;s profit and loss over the net opening value, cash included and signed. A day              calculated on a zero or negative base is named in the warnings of its row.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="aggregatedReturnsEntityRequest">The entity to report returns for, the returns id under which upserted returns              are stored and the Returns entity that configures a calculation, the effective window and the metrics              to report.</param>
@@ -113,7 +113,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity.
         /// </summary>
         /// <remarks>
-        /// Report daily returns for the entity specified in the request body over the effective window.              Supports a Portfolio, or a PortfolioGroup whose members&#39; returns are rolled up, on a daily return grid.              A group is reported in the base currency its members share, or in the requested currency, into which              each member&#39;s daily records are converted before they are summed; a currency is required when the              members&#39; base currencies differ. Returns upserted to the Returns store under the supplied returns id              take precedence: if any exist in the window for a portfolio they are reported as-is and nothing is              calculated for it. A group member&#39;s upserted returns are weighted by their stored (net) opening market              value and contribute only on the days they cover; a day with no upserted return for that member is              reported from the other members alone. Otherwise time-weighted returns are calculated using the              recipe, fee handling and flow-discrepancy handling of the persisted Returns entity identified by the              returns id, and the request fails if no such entity exists. A calculated day&#39;s return is the day&#39;s              profit and loss over the portfolio&#39;s net opening value, cash included and signed, so a portfolio              financed by overdraft reports a return on its negative capital; a portfolio whose net opening value is              zero and that takes in no capital during the day reports a zero return, with the day&#39;s gain or loss              visible in its market values. When a reporting currency is requested the Returns entity is also              required, as its recipe supplies the FX rates.
+        /// Report daily returns over the effective window for a Portfolio, or for a PortfolioGroup whose              members&#39; returns are rolled up. A group is reported in the base currency its members share, or in the              requested currency, which is required when their base currencies differ. Returns upserted under the              returns id are the entity&#39;s history up to the latest of them: those days are reported as upserted, a              day among them with no return is left out, and only the days after the latest are calculated. A group              member with no return on a day is left out of that day. The calculation uses the recipe, fee handling              and flow-discrepancy handling of the Returns entity with the returns id, which must exist unless there              are upserted returns to report, and always when a reporting currency is requested. A calculated day&#39;s              return is the day&#39;s profit and loss over the net opening value, cash included and signed. A day              calculated on a zero or negative base is named in the warnings of its row.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="aggregatedReturnsEntityRequest">The entity to report returns for, the returns id under which upserted returns              are stored and the Returns entity that configures a calculation, the effective window and the metrics              to report.</param>
@@ -359,7 +359,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity.
         /// </summary>
         /// <remarks>
-        /// Report daily returns for the entity specified in the request body over the effective window.              Supports a Portfolio, or a PortfolioGroup whose members&#39; returns are rolled up, on a daily return grid.              A group is reported in the base currency its members share, or in the requested currency, into which              each member&#39;s daily records are converted before they are summed; a currency is required when the              members&#39; base currencies differ. Returns upserted to the Returns store under the supplied returns id              take precedence: if any exist in the window for a portfolio they are reported as-is and nothing is              calculated for it. A group member&#39;s upserted returns are weighted by their stored (net) opening market              value and contribute only on the days they cover; a day with no upserted return for that member is              reported from the other members alone. Otherwise time-weighted returns are calculated using the              recipe, fee handling and flow-discrepancy handling of the persisted Returns entity identified by the              returns id, and the request fails if no such entity exists. A calculated day&#39;s return is the day&#39;s              profit and loss over the portfolio&#39;s net opening value, cash included and signed, so a portfolio              financed by overdraft reports a return on its negative capital; a portfolio whose net opening value is              zero and that takes in no capital during the day reports a zero return, with the day&#39;s gain or loss              visible in its market values. When a reporting currency is requested the Returns entity is also              required, as its recipe supplies the FX rates.
+        /// Report daily returns over the effective window for a Portfolio, or for a PortfolioGroup whose              members&#39; returns are rolled up. A group is reported in the base currency its members share, or in the              requested currency, which is required when their base currencies differ. Returns upserted under the              returns id are the entity&#39;s history up to the latest of them: those days are reported as upserted, a              day among them with no return is left out, and only the days after the latest are calculated. A group              member with no return on a day is left out of that day. The calculation uses the recipe, fee handling              and flow-discrepancy handling of the Returns entity with the returns id, which must exist unless there              are upserted returns to report, and always when a reporting currency is requested. A calculated day&#39;s              return is the day&#39;s profit and loss over the net opening value, cash included and signed. A day              calculated on a zero or negative base is named in the warnings of its row.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="aggregatedReturnsEntityRequest">The entity to report returns for, the returns id under which upserted returns              are stored and the Returns entity that configures a calculation, the effective window and the metrics              to report.</param>
@@ -373,7 +373,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity.
         /// </summary>
         /// <remarks>
-        /// Report daily returns for the entity specified in the request body over the effective window.              Supports a Portfolio, or a PortfolioGroup whose members&#39; returns are rolled up, on a daily return grid.              A group is reported in the base currency its members share, or in the requested currency, into which              each member&#39;s daily records are converted before they are summed; a currency is required when the              members&#39; base currencies differ. Returns upserted to the Returns store under the supplied returns id              take precedence: if any exist in the window for a portfolio they are reported as-is and nothing is              calculated for it. A group member&#39;s upserted returns are weighted by their stored (net) opening market              value and contribute only on the days they cover; a day with no upserted return for that member is              reported from the other members alone. Otherwise time-weighted returns are calculated using the              recipe, fee handling and flow-discrepancy handling of the persisted Returns entity identified by the              returns id, and the request fails if no such entity exists. A calculated day&#39;s return is the day&#39;s              profit and loss over the portfolio&#39;s net opening value, cash included and signed, so a portfolio              financed by overdraft reports a return on its negative capital; a portfolio whose net opening value is              zero and that takes in no capital during the day reports a zero return, with the day&#39;s gain or loss              visible in its market values. When a reporting currency is requested the Returns entity is also              required, as its recipe supplies the FX rates.
+        /// Report daily returns over the effective window for a Portfolio, or for a PortfolioGroup whose              members&#39; returns are rolled up. A group is reported in the base currency its members share, or in the              requested currency, which is required when their base currencies differ. Returns upserted under the              returns id are the entity&#39;s history up to the latest of them: those days are reported as upserted, a              day among them with no return is left out, and only the days after the latest are calculated. A group              member with no return on a day is left out of that day. The calculation uses the recipe, fee handling              and flow-discrepancy handling of the Returns entity with the returns id, which must exist unless there              are upserted returns to report, and always when a reporting currency is requested. A calculated day&#39;s              return is the day&#39;s profit and loss over the net opening value, cash included and signed. A day              calculated on a zero or negative base is named in the warnings of its row.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="aggregatedReturnsEntityRequest">The entity to report returns for, the returns id under which upserted returns              are stored and the Returns entity that configures a calculation, the effective window and the metrics              to report.</param>
@@ -744,6 +744,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -918,6 +923,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1048,6 +1058,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1171,6 +1186,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1232,7 +1252,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity. Report daily returns for the entity specified in the request body over the effective window.              Supports a Portfolio, or a PortfolioGroup whose members&#39; returns are rolled up, on a daily return grid.              A group is reported in the base currency its members share, or in the requested currency, into which              each member&#39;s daily records are converted before they are summed; a currency is required when the              members&#39; base currencies differ. Returns upserted to the Returns store under the supplied returns id              take precedence: if any exist in the window for a portfolio they are reported as-is and nothing is              calculated for it. A group member&#39;s upserted returns are weighted by their stored (net) opening market              value and contribute only on the days they cover; a day with no upserted return for that member is              reported from the other members alone. Otherwise time-weighted returns are calculated using the              recipe, fee handling and flow-discrepancy handling of the persisted Returns entity identified by the              returns id, and the request fails if no such entity exists. A calculated day&#39;s return is the day&#39;s              profit and loss over the portfolio&#39;s net opening value, cash included and signed, so a portfolio              financed by overdraft reports a return on its negative capital; a portfolio whose net opening value is              zero and that takes in no capital during the day reports a zero return, with the day&#39;s gain or loss              visible in its market values. When a reporting currency is requested the Returns entity is also              required, as its recipe supplies the FX rates.
+        /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity. Report daily returns over the effective window for a Portfolio, or for a PortfolioGroup whose              members&#39; returns are rolled up. A group is reported in the base currency its members share, or in the              requested currency, which is required when their base currencies differ. Returns upserted under the              returns id are the entity&#39;s history up to the latest of them: those days are reported as upserted, a              day among them with no return is left out, and only the days after the latest are calculated. A group              member with no return on a day is left out of that day. The calculation uses the recipe, fee handling              and flow-discrepancy handling of the Returns entity with the returns id, which must exist unless there              are upserted returns to report, and always when a reporting currency is requested. A calculated day&#39;s              return is the day&#39;s profit and loss over the net opening value, cash included and signed. A day              calculated on a zero or negative base is named in the warnings of its row.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="aggregatedReturnsEntityRequest">The entity to report returns for, the returns id under which upserted returns              are stored and the Returns entity that configures a calculation, the effective window and the metrics              to report.</param>
@@ -1246,7 +1266,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity. Report daily returns for the entity specified in the request body over the effective window.              Supports a Portfolio, or a PortfolioGroup whose members&#39; returns are rolled up, on a daily return grid.              A group is reported in the base currency its members share, or in the requested currency, into which              each member&#39;s daily records are converted before they are summed; a currency is required when the              members&#39; base currencies differ. Returns upserted to the Returns store under the supplied returns id              take precedence: if any exist in the window for a portfolio they are reported as-is and nothing is              calculated for it. A group member&#39;s upserted returns are weighted by their stored (net) opening market              value and contribute only on the days they cover; a day with no upserted return for that member is              reported from the other members alone. Otherwise time-weighted returns are calculated using the              recipe, fee handling and flow-discrepancy handling of the persisted Returns entity identified by the              returns id, and the request fails if no such entity exists. A calculated day&#39;s return is the day&#39;s              profit and loss over the portfolio&#39;s net opening value, cash included and signed, so a portfolio              financed by overdraft reports a return on its negative capital; a portfolio whose net opening value is              zero and that takes in no capital during the day reports a zero return, with the day&#39;s gain or loss              visible in its market values. When a reporting currency is requested the Returns entity is also              required, as its recipe supplies the FX rates.
+        /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity. Report daily returns over the effective window for a Portfolio, or for a PortfolioGroup whose              members&#39; returns are rolled up. A group is reported in the base currency its members share, or in the              requested currency, which is required when their base currencies differ. Returns upserted under the              returns id are the entity&#39;s history up to the latest of them: those days are reported as upserted, a              day among them with no return is left out, and only the days after the latest are calculated. A group              member with no return on a day is left out of that day. The calculation uses the recipe, fee handling              and flow-discrepancy handling of the Returns entity with the returns id, which must exist unless there              are upserted returns to report, and always when a reporting currency is requested. A calculated day&#39;s              return is the day&#39;s profit and loss over the net opening value, cash included and signed. A day              calculated on a zero or negative base is named in the warnings of its row.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1282,6 +1302,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1347,7 +1372,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity. Report daily returns for the entity specified in the request body over the effective window.              Supports a Portfolio, or a PortfolioGroup whose members&#39; returns are rolled up, on a daily return grid.              A group is reported in the base currency its members share, or in the requested currency, into which              each member&#39;s daily records are converted before they are summed; a currency is required when the              members&#39; base currencies differ. Returns upserted to the Returns store under the supplied returns id              take precedence: if any exist in the window for a portfolio they are reported as-is and nothing is              calculated for it. A group member&#39;s upserted returns are weighted by their stored (net) opening market              value and contribute only on the days they cover; a day with no upserted return for that member is              reported from the other members alone. Otherwise time-weighted returns are calculated using the              recipe, fee handling and flow-discrepancy handling of the persisted Returns entity identified by the              returns id, and the request fails if no such entity exists. A calculated day&#39;s return is the day&#39;s              profit and loss over the portfolio&#39;s net opening value, cash included and signed, so a portfolio              financed by overdraft reports a return on its negative capital; a portfolio whose net opening value is              zero and that takes in no capital during the day reports a zero return, with the day&#39;s gain or loss              visible in its market values. When a reporting currency is requested the Returns entity is also              required, as its recipe supplies the FX rates.
+        /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity. Report daily returns over the effective window for a Portfolio, or for a PortfolioGroup whose              members&#39; returns are rolled up. A group is reported in the base currency its members share, or in the              requested currency, which is required when their base currencies differ. Returns upserted under the              returns id are the entity&#39;s history up to the latest of them: those days are reported as upserted, a              day among them with no return is left out, and only the days after the latest are calculated. A group              member with no return on a day is left out of that day. The calculation uses the recipe, fee handling              and flow-discrepancy handling of the Returns entity with the returns id, which must exist unless there              are upserted returns to report, and always when a reporting currency is requested. A calculated day&#39;s              return is the day&#39;s profit and loss over the net opening value, cash included and signed. A day              calculated on a zero or negative base is named in the warnings of its row.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="aggregatedReturnsEntityRequest">The entity to report returns for, the returns id under which upserted returns              are stored and the Returns entity that configures a calculation, the effective window and the metrics              to report.</param>
@@ -1362,7 +1387,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity. Report daily returns for the entity specified in the request body over the effective window.              Supports a Portfolio, or a PortfolioGroup whose members&#39; returns are rolled up, on a daily return grid.              A group is reported in the base currency its members share, or in the requested currency, into which              each member&#39;s daily records are converted before they are summed; a currency is required when the              members&#39; base currencies differ. Returns upserted to the Returns store under the supplied returns id              take precedence: if any exist in the window for a portfolio they are reported as-is and nothing is              calculated for it. A group member&#39;s upserted returns are weighted by their stored (net) opening market              value and contribute only on the days they cover; a day with no upserted return for that member is              reported from the other members alone. Otherwise time-weighted returns are calculated using the              recipe, fee handling and flow-discrepancy handling of the persisted Returns entity identified by the              returns id, and the request fails if no such entity exists. A calculated day&#39;s return is the day&#39;s              profit and loss over the portfolio&#39;s net opening value, cash included and signed, so a portfolio              financed by overdraft reports a return on its negative capital; a portfolio whose net opening value is              zero and that takes in no capital during the day reports a zero return, with the day&#39;s gain or loss              visible in its market values. When a reporting currency is requested the Returns entity is also              required, as its recipe supplies the FX rates.
+        /// [EXPERIMENTAL] GetAggregatedReturns: Calculate aggregated returns for an entity. Report daily returns over the effective window for a Portfolio, or for a PortfolioGroup whose              members&#39; returns are rolled up. A group is reported in the base currency its members share, or in the              requested currency, which is required when their base currencies differ. Returns upserted under the              returns id are the entity&#39;s history up to the latest of them: those days are reported as upserted, a              day among them with no return is left out, and only the days after the latest are calculated. A group              member with no return on a day is left out of that day. The calculation uses the recipe, fee handling              and flow-discrepancy handling of the Returns entity with the returns id, which must exist unless there              are upserted returns to report, and always when a reporting currency is requested. A calculated day&#39;s              return is the day&#39;s profit and loss over the net opening value, cash included and signed. A day              calculated on a zero or negative base is named in the warnings of its row.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1400,6 +1425,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1556,6 +1586,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -1732,6 +1767,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -1874,6 +1914,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2003,6 +2048,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2114,6 +2164,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
             };
 
@@ -2223,6 +2278,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2378,6 +2438,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {
@@ -2543,6 +2608,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json", 
                 "application/json", 
@@ -2664,6 +2734,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
             }
 
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
             string[] _contentTypes = new string[] {
                 "application/json-patch+json",
                 "application/json",
@@ -2780,6 +2855,11 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (opts is { RetryBackoffMs: not null })
             {
                 localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
             }
 
             string[] _contentTypes = new string[] {

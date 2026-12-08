@@ -42,16 +42,17 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         /// Initializes a new instance of the <see cref="CustomMultiQueryRequest" /> class.
         /// </summary>
         /// <param name="executionId">An explicit ExecutionId to use.  This must be blank OR assigned to a valid GUID-as-a-string..</param>
-        /// <param name="scalarParameters">Scalar parameter values, handed to every query that runs (e.g. filling in &#x60;:someParameter:defaultValue&#x60; style references). At most 100, each named as an identifier of at most 256 characters, with a value of at most 4096..</param>
+        /// <param name="scalarParameters">Scalar parameter values, handed to every query that runs (e.g. filling in &#x60;:someParameter:defaultValue&#x60; style references). At most 100, each named as it is in the SQL (without any &#x60;[ ]&#x60; around it, so &#x60;Portfolio scope&#x60; for &#x60;:[Portfolio scope]:&#x60;) in at most 256 characters, with a value of at most 4096..</param>
         /// <param name="queries">The queries to run.  Those ready are started in the order given here (one still waiting on those it refers to does not hold up a later one), and each may only refer to queries earlier in the list. (required).</param>
-        /// <param name="queriesFromWorkspace">A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in &#x60;Queries&#x60; (exactly one of which must be given), e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. What this request leaves unspecified of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; is taken from it too, and its saved scalar parameter values are used for any this request does not give. It may instead be a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, run as the one query, named &#x60;Result&#x60;..</param>
+        /// <param name="queriesFromWorkspace">A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in &#x60;Queries&#x60; (exactly one of which must be given), e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. What this request leaves unspecified of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; is taken from it too, and its saved scalar parameter values are used for any this request does not give (unless &#x60;ignoreLastSavedValues&#x60;). It may instead be a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, run as the one query, named &#x60;Result&#x60;..</param>
+        /// <param name="ignoreLastSavedValues">With &#x60;queriesFromWorkspace&#x60;, whether the values saved with it (those it was last run with) are ignored: its scalar parameter values, so only this request&#39;s own &#x60;scalarParameters&#x60; are used, any it does not give taking the default in the SQL; and its export settings, so an &#x60;export&#x60; is only as this request gives it, whatever it leaves unspecified taking its default. Defaults to false.  Without &#x60;queriesFromWorkspace&#x60; there are no saved values, so this changes nothing..</param>
         /// <param name="maxInParallel">Maximum number of the queries that may run concurrently.  Defaults to 1, meaning they run one after another. Explicitly null means as many as their dependencies allow..</param>
         /// <param name="timeoutSeconds">Maximum time each query may run for, in seconds, timed from when it starts: &lt;0 → ∞, 0 or null → 1200s (20m). There is no limit on the set as a whole.  Null (or absent) with &#x60;queriesFromWorkspace&#x60; is that saved with it..</param>
         /// <param name="keepForSeconds">Maximum time the results may be kept for, in seconds: &lt;0 → 1200 (20m), 0 or null → 28800 (8h), max &#x3D; 2,678,400 (31d). Null (or absent) with &#x60;queriesFromWorkspace&#x60; is that saved with it..</param>
         /// <param name="executionFlags">executionFlags.</param>
         /// <param name="queryName">A name for this set of queries.  This goes into logs and is returned when listing the sets of queries..</param>
         /// <param name="export">export.</param>
-        public CustomMultiQueryRequest(string executionId = default(string), Dictionary<string, string> scalarParameters = default(Dictionary<string, string>), List<CustomMultiQueryItem> queries = default(List<CustomMultiQueryItem>), string queriesFromWorkspace = default(string), int? maxInParallel = default(int?), int? timeoutSeconds = default(int?), int? keepForSeconds = default(int?), SqlExecutionFlags ?executionFlags = default(SqlExecutionFlags?), string queryName = default(string), CustomMultiQueryExport export = default(CustomMultiQueryExport))
+        public CustomMultiQueryRequest(string executionId = default(string), Dictionary<string, string> scalarParameters = default(Dictionary<string, string>), List<CustomMultiQueryItem> queries = default(List<CustomMultiQueryItem>), string queriesFromWorkspace = default(string), bool? ignoreLastSavedValues = default(bool?), int? maxInParallel = default(int?), int? timeoutSeconds = default(int?), int? keepForSeconds = default(int?), SqlExecutionFlags ?executionFlags = default(SqlExecutionFlags?), string queryName = default(string), CustomMultiQueryExport export = default(CustomMultiQueryExport))
         {
             // to ensure "queries" is required (not null)
             if (queries == null)
@@ -62,6 +63,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             this.ExecutionId = executionId;
             this.ScalarParameters = scalarParameters;
             this.QueriesFromWorkspace = queriesFromWorkspace;
+            this.IgnoreLastSavedValues = ignoreLastSavedValues;
             this.MaxInParallel = maxInParallel;
             this.TimeoutSeconds = timeoutSeconds;
             this.KeepForSeconds = keepForSeconds;
@@ -78,9 +80,9 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public string ExecutionId { get; set; }
 
         /// <summary>
-        /// Scalar parameter values, handed to every query that runs (e.g. filling in &#x60;:someParameter:defaultValue&#x60; style references). At most 100, each named as an identifier of at most 256 characters, with a value of at most 4096.
+        /// Scalar parameter values, handed to every query that runs (e.g. filling in &#x60;:someParameter:defaultValue&#x60; style references). At most 100, each named as it is in the SQL (without any &#x60;[ ]&#x60; around it, so &#x60;Portfolio scope&#x60; for &#x60;:[Portfolio scope]:&#x60;) in at most 256 characters, with a value of at most 4096.
         /// </summary>
-        /// <value>Scalar parameter values, handed to every query that runs (e.g. filling in &#x60;:someParameter:defaultValue&#x60; style references). At most 100, each named as an identifier of at most 256 characters, with a value of at most 4096.</value>
+        /// <value>Scalar parameter values, handed to every query that runs (e.g. filling in &#x60;:someParameter:defaultValue&#x60; style references). At most 100, each named as it is in the SQL (without any &#x60;[ ]&#x60; around it, so &#x60;Portfolio scope&#x60; for &#x60;:[Portfolio scope]:&#x60;) in at most 256 characters, with a value of at most 4096.</value>
         [DataMember(Name = "scalarParameters", EmitDefaultValue = true)]
         public Dictionary<string, string> ScalarParameters { get; set; }
 
@@ -92,11 +94,18 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
         public List<CustomMultiQueryItem> Queries { get; set; }
 
         /// <summary>
-        /// A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in &#x60;Queries&#x60; (exactly one of which must be given), e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. What this request leaves unspecified of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; is taken from it too, and its saved scalar parameter values are used for any this request does not give. It may instead be a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, run as the one query, named &#x60;Result&#x60;.
+        /// A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in &#x60;Queries&#x60; (exactly one of which must be given), e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. What this request leaves unspecified of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; is taken from it too, and its saved scalar parameter values are used for any this request does not give (unless &#x60;ignoreLastSavedValues&#x60;). It may instead be a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, run as the one query, named &#x60;Result&#x60;.
         /// </summary>
-        /// <value>A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in &#x60;Queries&#x60; (exactly one of which must be given), e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. What this request leaves unspecified of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; is taken from it too, and its saved scalar parameter values are used for any this request does not give. It may instead be a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, run as the one query, named &#x60;Result&#x60;.</value>
+        /// <value>A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in &#x60;Queries&#x60; (exactly one of which must be given), e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. What this request leaves unspecified of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; is taken from it too, and its saved scalar parameter values are used for any this request does not give (unless &#x60;ignoreLastSavedValues&#x60;). It may instead be a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, run as the one query, named &#x60;Result&#x60;.</value>
         [DataMember(Name = "queriesFromWorkspace", EmitDefaultValue = true)]
         public string QueriesFromWorkspace { get; set; }
+
+        /// <summary>
+        /// With &#x60;queriesFromWorkspace&#x60;, whether the values saved with it (those it was last run with) are ignored: its scalar parameter values, so only this request&#39;s own &#x60;scalarParameters&#x60; are used, any it does not give taking the default in the SQL; and its export settings, so an &#x60;export&#x60; is only as this request gives it, whatever it leaves unspecified taking its default. Defaults to false.  Without &#x60;queriesFromWorkspace&#x60; there are no saved values, so this changes nothing.
+        /// </summary>
+        /// <value>With &#x60;queriesFromWorkspace&#x60;, whether the values saved with it (those it was last run with) are ignored: its scalar parameter values, so only this request&#39;s own &#x60;scalarParameters&#x60; are used, any it does not give taking the default in the SQL; and its export settings, so an &#x60;export&#x60; is only as this request gives it, whatever it leaves unspecified taking its default. Defaults to false.  Without &#x60;queriesFromWorkspace&#x60; there are no saved values, so this changes nothing.</value>
+        [DataMember(Name = "ignoreLastSavedValues", EmitDefaultValue = true)]
+        public bool? IgnoreLastSavedValues { get; set; }
 
         /// <summary>
         /// Maximum number of the queries that may run concurrently.  Defaults to 1, meaning they run one after another. Explicitly null means as many as their dependencies allow.
@@ -144,6 +153,7 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
             sb.Append("  ScalarParameters: ").Append(ScalarParameters).Append("\n");
             sb.Append("  Queries: ").Append(Queries).Append("\n");
             sb.Append("  QueriesFromWorkspace: ").Append(QueriesFromWorkspace).Append("\n");
+            sb.Append("  IgnoreLastSavedValues: ").Append(IgnoreLastSavedValues).Append("\n");
             sb.Append("  MaxInParallel: ").Append(MaxInParallel).Append("\n");
             sb.Append("  TimeoutSeconds: ").Append(TimeoutSeconds).Append("\n");
             sb.Append("  KeepForSeconds: ").Append(KeepForSeconds).Append("\n");
@@ -208,6 +218,11 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                     this.QueriesFromWorkspace.Equals(input.QueriesFromWorkspace))
                 ) && 
                 (
+                    this.IgnoreLastSavedValues == input.IgnoreLastSavedValues ||
+                    (this.IgnoreLastSavedValues != null &&
+                    this.IgnoreLastSavedValues.Equals(input.IgnoreLastSavedValues))
+                ) && 
+                (
                     this.MaxInParallel == input.MaxInParallel ||
                     (this.MaxInParallel != null &&
                     this.MaxInParallel.Equals(input.MaxInParallel))
@@ -262,6 +277,10 @@ namespace Finbourne.Sdk.Services.Luminesce.Model
                 if (this.QueriesFromWorkspace != null)
                 {
                     hashCode = (hashCode * 59) + this.QueriesFromWorkspace.GetHashCode();
+                }
+                if (this.IgnoreLastSavedValues != null)
+                {
+                    hashCode = (hashCode * 59) + this.IgnoreLastSavedValues.GetHashCode();
                 }
                 if (this.MaxInParallel != null)
                 {

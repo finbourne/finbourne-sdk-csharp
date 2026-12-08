@@ -16,6 +16,7 @@
 | **RecipeProvenance** | [RecipeProvenance](RecipeProvenance.md) | Optional | *No description available.* |
 | **Warnings** | [List&lt;Warning&gt;](Warning.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
+| **AdditionalResults** | [List&lt;AdditionalRecipeResultOfListAggregationBlock&gt;](AdditionalRecipeResultOfListAggregationBlock.md) | Optional | One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position. |
 
 
 ## Usage
@@ -37,7 +38,8 @@ var instance = new ListAggregationResponse(
     scenarioDiagnostics: new ScenarioDiagnostics(...),  // optional
     recipeProvenance: new RecipeProvenance(...),  // optional
     warnings: new List<Warning>(),  // optional
-    links: new List<Link>()  // optional
+    links: new List<Link>(),  // optional
+    additionalResults: new List<AdditionalRecipeResultOfListAggregationBlock>()  // optional — One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position.
 );
 ```
 ### Serializing to JSON
@@ -59,6 +61,7 @@ var instance = JsonConvert.DeserializeObject<ListAggregationResponse>(json);
 - [RecipeProvenance](RecipeProvenance.md)
 - [Warning](Warning.md)
 - [Link](Link.md)
+- [AdditionalRecipeResultOfListAggregationBlock](AdditionalRecipeResultOfListAggregationBlock.md) — used in `AdditionalResults`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
