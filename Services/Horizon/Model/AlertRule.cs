@@ -35,16 +35,28 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AlertRule" /> class.
         /// </summary>
-        /// <param name="type">The rule type (Allowed: MustStartBy, MaxDuration, FailedAfterRetries) (required).</param>
-        /// <param name="severity">The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted: MustStartBy and FailedAfterRetries Medium, MaxDuration Low..</param>
-        /// <param name="timeOfDay">MustStartBy only. The local time of day, as HH:mm, by which a run must have started..</param>
-        /// <param name="varTimeZone">MustStartBy only. The IANA or Windows time zone id that TimeOfDay is expressed in..</param>
-        /// <param name="daysOfWeek">MustStartBy only. The days the rule applies on, by name (e.g. Monday). Every day when omitted..</param>
-        /// <param name="graceMinutes">MustStartBy only. Minutes after TimeOfDay before a missing run counts as a breach. 0 when omitted..</param>
-        /// <param name="maxMinutes">MaxDuration only. Alert once a run has been running for longer than this many minutes. Minimum 10..</param>
-        /// <param name="includePaused">MaxDuration only. Also measure paused runs. False when omitted..</param>
+        /// <param name="type">The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled) (required).</param>
+        /// <param name="severity">The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped..</param>
+        /// <param name="timeOfDay">MustStartBy and CompleteBy. The local time of day, as HH:mm, that is the deadline. Either this or AfterScheduleMinutes..</param>
+        /// <param name="varTimeZone">MustStartBy and CompleteBy. The IANA or Windows time zone id that TimeOfDay is expressed in. The schedule&#39;s zone when omitted..</param>
+        /// <param name="daysOfWeek">MustStartBy and CompleteBy. The days the rule applies on, by name (e.g. Monday). Every day when omitted..</param>
+        /// <param name="graceMinutes">MustStartBy, CompleteBy and DisabledOrUnscheduled. Minutes past the deadline, or since the instance was disabled, before the condition counts as a breach. 0 when omitted..</param>
+        /// <param name="afterScheduleMinutes">MustStartBy and CompleteBy. The deadline is this many minutes after each cron occurrence of the instance&#39;s time trigger. Either this or TimeOfDay..</param>
+        /// <param name="approachingAt">MustStartBy and CompleteBy. Raise an Informational early warning when this fraction (0 to 1 exclusive) of the time from the schedule occurrence to the deadline has passed with no run. No early warning when omitted..</param>
+        /// <param name="maxMinutes">MaxDuration. Alert once a run has been running for longer than this many minutes. Minimum 10. Either this or BaselineMultiplier..</param>
+        /// <param name="includePaused">MaxDuration. Also measure paused runs. False when omitted..</param>
+        /// <param name="baselineMultiplier">MaxDuration. Alert once a run exceeds this multiple of the median duration of recent successful runs, never less than 5 minutes. Either this or MaxMinutes..</param>
+        /// <param name="baselineRuns">MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted..</param>
         /// <param name="alertOnFirstFailure">FailedAfterRetries only. Also alert on the first failure of a retry chain, not only when the retries are exhausted. False when omitted..</param>
-        public AlertRule(string type = default(string), string severity = default(string), string timeOfDay = default(string), string varTimeZone = default(string), List<string> daysOfWeek = default(List<string>), int? graceMinutes = default(int?), int? maxMinutes = default(int?), bool? includePaused = default(bool?), bool? alertOnFirstFailure = default(bool?))
+        /// <param name="count">ConsecutiveFailures only. How many consecutive failed runs, with no success between, raise the alert. 3 when omitted..</param>
+        /// <param name="baselineFloor">MinimumRecords. Alert when a completed run processed fewer records than this fraction (0 to 1) of the baseline median..</param>
+        /// <param name="maxFailedCount">FailedOrSkipped. Alert when more than this many records of an ended run failed..</param>
+        /// <param name="maxFailedPercent">FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records failed..</param>
+        /// <param name="maxSkippedCount">FailedOrSkipped. Alert when more than this many records of an ended run were skipped..</param>
+        /// <param name="maxSkippedPercent">FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records were skipped..</param>
+        /// <param name="countUnfinishedAsFailed">FailedOrSkipped. Count records that reached neither Loaded nor Failed as failed. False when omitted..</param>
+        /// <param name="staleAfterMinutes">Stale only. Alert when no run has started for this many minutes. Measured from the instance&#39;s creation until its first run..</param>
+        public AlertRule(string type = default(string), string severity = default(string), string timeOfDay = default(string), string varTimeZone = default(string), List<string> daysOfWeek = default(List<string>), int? graceMinutes = default(int?), int? afterScheduleMinutes = default(int?), decimal? approachingAt = default(decimal?), int? maxMinutes = default(int?), bool? includePaused = default(bool?), decimal? baselineMultiplier = default(decimal?), int? baselineRuns = default(int?), bool? alertOnFirstFailure = default(bool?), int? count = default(int?), decimal? baselineFloor = default(decimal?), int? maxFailedCount = default(int?), decimal? maxFailedPercent = default(decimal?), int? maxSkippedCount = default(int?), decimal? maxSkippedPercent = default(decimal?), bool? countUnfinishedAsFailed = default(bool?), int? staleAfterMinutes = default(int?))
         {
             // to ensure "type" is required (not null)
             if (type == null)
@@ -57,66 +69,106 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             this.VarTimeZone = varTimeZone;
             this.DaysOfWeek = daysOfWeek;
             this.GraceMinutes = graceMinutes;
+            this.AfterScheduleMinutes = afterScheduleMinutes;
+            this.ApproachingAt = approachingAt;
             this.MaxMinutes = maxMinutes;
             this.IncludePaused = includePaused;
+            this.BaselineMultiplier = baselineMultiplier;
+            this.BaselineRuns = baselineRuns;
             this.AlertOnFirstFailure = alertOnFirstFailure;
+            this.Count = count;
+            this.BaselineFloor = baselineFloor;
+            this.MaxFailedCount = maxFailedCount;
+            this.MaxFailedPercent = maxFailedPercent;
+            this.MaxSkippedCount = maxSkippedCount;
+            this.MaxSkippedPercent = maxSkippedPercent;
+            this.CountUnfinishedAsFailed = countUnfinishedAsFailed;
+            this.StaleAfterMinutes = staleAfterMinutes;
         }
 
         /// <summary>
-        /// The rule type (Allowed: MustStartBy, MaxDuration, FailedAfterRetries)
+        /// The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled)
         /// </summary>
-        /// <value>The rule type (Allowed: MustStartBy, MaxDuration, FailedAfterRetries)</value>
+        /// <value>The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled)</value>
         [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
         public string Type { get; set; }
 
         /// <summary>
-        /// The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted: MustStartBy and FailedAfterRetries Medium, MaxDuration Low.
+        /// The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.
         /// </summary>
-        /// <value>The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted: MustStartBy and FailedAfterRetries Medium, MaxDuration Low.</value>
+        /// <value>The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.</value>
         [DataMember(Name = "severity", EmitDefaultValue = true)]
         public string Severity { get; set; }
 
         /// <summary>
-        /// MustStartBy only. The local time of day, as HH:mm, by which a run must have started.
+        /// MustStartBy and CompleteBy. The local time of day, as HH:mm, that is the deadline. Either this or AfterScheduleMinutes.
         /// </summary>
-        /// <value>MustStartBy only. The local time of day, as HH:mm, by which a run must have started.</value>
+        /// <value>MustStartBy and CompleteBy. The local time of day, as HH:mm, that is the deadline. Either this or AfterScheduleMinutes.</value>
         [DataMember(Name = "timeOfDay", EmitDefaultValue = true)]
         public string TimeOfDay { get; set; }
 
         /// <summary>
-        /// MustStartBy only. The IANA or Windows time zone id that TimeOfDay is expressed in.
+        /// MustStartBy and CompleteBy. The IANA or Windows time zone id that TimeOfDay is expressed in. The schedule&#39;s zone when omitted.
         /// </summary>
-        /// <value>MustStartBy only. The IANA or Windows time zone id that TimeOfDay is expressed in.</value>
+        /// <value>MustStartBy and CompleteBy. The IANA or Windows time zone id that TimeOfDay is expressed in. The schedule&#39;s zone when omitted.</value>
         [DataMember(Name = "timeZone", EmitDefaultValue = true)]
         public string VarTimeZone { get; set; }
 
         /// <summary>
-        /// MustStartBy only. The days the rule applies on, by name (e.g. Monday). Every day when omitted.
+        /// MustStartBy and CompleteBy. The days the rule applies on, by name (e.g. Monday). Every day when omitted.
         /// </summary>
-        /// <value>MustStartBy only. The days the rule applies on, by name (e.g. Monday). Every day when omitted.</value>
+        /// <value>MustStartBy and CompleteBy. The days the rule applies on, by name (e.g. Monday). Every day when omitted.</value>
         [DataMember(Name = "daysOfWeek", EmitDefaultValue = true)]
         public List<string> DaysOfWeek { get; set; }
 
         /// <summary>
-        /// MustStartBy only. Minutes after TimeOfDay before a missing run counts as a breach. 0 when omitted.
+        /// MustStartBy, CompleteBy and DisabledOrUnscheduled. Minutes past the deadline, or since the instance was disabled, before the condition counts as a breach. 0 when omitted.
         /// </summary>
-        /// <value>MustStartBy only. Minutes after TimeOfDay before a missing run counts as a breach. 0 when omitted.</value>
+        /// <value>MustStartBy, CompleteBy and DisabledOrUnscheduled. Minutes past the deadline, or since the instance was disabled, before the condition counts as a breach. 0 when omitted.</value>
         [DataMember(Name = "graceMinutes", EmitDefaultValue = true)]
         public int? GraceMinutes { get; set; }
 
         /// <summary>
-        /// MaxDuration only. Alert once a run has been running for longer than this many minutes. Minimum 10.
+        /// MustStartBy and CompleteBy. The deadline is this many minutes after each cron occurrence of the instance&#39;s time trigger. Either this or TimeOfDay.
         /// </summary>
-        /// <value>MaxDuration only. Alert once a run has been running for longer than this many minutes. Minimum 10.</value>
+        /// <value>MustStartBy and CompleteBy. The deadline is this many minutes after each cron occurrence of the instance&#39;s time trigger. Either this or TimeOfDay.</value>
+        [DataMember(Name = "afterScheduleMinutes", EmitDefaultValue = true)]
+        public int? AfterScheduleMinutes { get; set; }
+
+        /// <summary>
+        /// MustStartBy and CompleteBy. Raise an Informational early warning when this fraction (0 to 1 exclusive) of the time from the schedule occurrence to the deadline has passed with no run. No early warning when omitted.
+        /// </summary>
+        /// <value>MustStartBy and CompleteBy. Raise an Informational early warning when this fraction (0 to 1 exclusive) of the time from the schedule occurrence to the deadline has passed with no run. No early warning when omitted.</value>
+        [DataMember(Name = "approachingAt", EmitDefaultValue = true)]
+        public decimal? ApproachingAt { get; set; }
+
+        /// <summary>
+        /// MaxDuration. Alert once a run has been running for longer than this many minutes. Minimum 10. Either this or BaselineMultiplier.
+        /// </summary>
+        /// <value>MaxDuration. Alert once a run has been running for longer than this many minutes. Minimum 10. Either this or BaselineMultiplier.</value>
         [DataMember(Name = "maxMinutes", EmitDefaultValue = true)]
         public int? MaxMinutes { get; set; }
 
         /// <summary>
-        /// MaxDuration only. Also measure paused runs. False when omitted.
+        /// MaxDuration. Also measure paused runs. False when omitted.
         /// </summary>
-        /// <value>MaxDuration only. Also measure paused runs. False when omitted.</value>
+        /// <value>MaxDuration. Also measure paused runs. False when omitted.</value>
         [DataMember(Name = "includePaused", EmitDefaultValue = true)]
         public bool? IncludePaused { get; set; }
+
+        /// <summary>
+        /// MaxDuration. Alert once a run exceeds this multiple of the median duration of recent successful runs, never less than 5 minutes. Either this or MaxMinutes.
+        /// </summary>
+        /// <value>MaxDuration. Alert once a run exceeds this multiple of the median duration of recent successful runs, never less than 5 minutes. Either this or MaxMinutes.</value>
+        [DataMember(Name = "baselineMultiplier", EmitDefaultValue = true)]
+        public decimal? BaselineMultiplier { get; set; }
+
+        /// <summary>
+        /// MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted.
+        /// </summary>
+        /// <value>MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted.</value>
+        [DataMember(Name = "baselineRuns", EmitDefaultValue = true)]
+        public int? BaselineRuns { get; set; }
 
         /// <summary>
         /// FailedAfterRetries only. Also alert on the first failure of a retry chain, not only when the retries are exhausted. False when omitted.
@@ -124,6 +176,62 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <value>FailedAfterRetries only. Also alert on the first failure of a retry chain, not only when the retries are exhausted. False when omitted.</value>
         [DataMember(Name = "alertOnFirstFailure", EmitDefaultValue = true)]
         public bool? AlertOnFirstFailure { get; set; }
+
+        /// <summary>
+        /// ConsecutiveFailures only. How many consecutive failed runs, with no success between, raise the alert. 3 when omitted.
+        /// </summary>
+        /// <value>ConsecutiveFailures only. How many consecutive failed runs, with no success between, raise the alert. 3 when omitted.</value>
+        [DataMember(Name = "count", EmitDefaultValue = true)]
+        public int? Count { get; set; }
+
+        /// <summary>
+        /// MinimumRecords. Alert when a completed run processed fewer records than this fraction (0 to 1) of the baseline median.
+        /// </summary>
+        /// <value>MinimumRecords. Alert when a completed run processed fewer records than this fraction (0 to 1) of the baseline median.</value>
+        [DataMember(Name = "baselineFloor", EmitDefaultValue = true)]
+        public decimal? BaselineFloor { get; set; }
+
+        /// <summary>
+        /// FailedOrSkipped. Alert when more than this many records of an ended run failed.
+        /// </summary>
+        /// <value>FailedOrSkipped. Alert when more than this many records of an ended run failed.</value>
+        [DataMember(Name = "maxFailedCount", EmitDefaultValue = true)]
+        public int? MaxFailedCount { get; set; }
+
+        /// <summary>
+        /// FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records failed.
+        /// </summary>
+        /// <value>FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records failed.</value>
+        [DataMember(Name = "maxFailedPercent", EmitDefaultValue = true)]
+        public decimal? MaxFailedPercent { get; set; }
+
+        /// <summary>
+        /// FailedOrSkipped. Alert when more than this many records of an ended run were skipped.
+        /// </summary>
+        /// <value>FailedOrSkipped. Alert when more than this many records of an ended run were skipped.</value>
+        [DataMember(Name = "maxSkippedCount", EmitDefaultValue = true)]
+        public int? MaxSkippedCount { get; set; }
+
+        /// <summary>
+        /// FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records were skipped.
+        /// </summary>
+        /// <value>FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records were skipped.</value>
+        [DataMember(Name = "maxSkippedPercent", EmitDefaultValue = true)]
+        public decimal? MaxSkippedPercent { get; set; }
+
+        /// <summary>
+        /// FailedOrSkipped. Count records that reached neither Loaded nor Failed as failed. False when omitted.
+        /// </summary>
+        /// <value>FailedOrSkipped. Count records that reached neither Loaded nor Failed as failed. False when omitted.</value>
+        [DataMember(Name = "countUnfinishedAsFailed", EmitDefaultValue = true)]
+        public bool? CountUnfinishedAsFailed { get; set; }
+
+        /// <summary>
+        /// Stale only. Alert when no run has started for this many minutes. Measured from the instance&#39;s creation until its first run.
+        /// </summary>
+        /// <value>Stale only. Alert when no run has started for this many minutes. Measured from the instance&#39;s creation until its first run.</value>
+        [DataMember(Name = "staleAfterMinutes", EmitDefaultValue = true)]
+        public int? StaleAfterMinutes { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -139,9 +247,21 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             sb.Append("  VarTimeZone: ").Append(VarTimeZone).Append("\n");
             sb.Append("  DaysOfWeek: ").Append(DaysOfWeek).Append("\n");
             sb.Append("  GraceMinutes: ").Append(GraceMinutes).Append("\n");
+            sb.Append("  AfterScheduleMinutes: ").Append(AfterScheduleMinutes).Append("\n");
+            sb.Append("  ApproachingAt: ").Append(ApproachingAt).Append("\n");
             sb.Append("  MaxMinutes: ").Append(MaxMinutes).Append("\n");
             sb.Append("  IncludePaused: ").Append(IncludePaused).Append("\n");
+            sb.Append("  BaselineMultiplier: ").Append(BaselineMultiplier).Append("\n");
+            sb.Append("  BaselineRuns: ").Append(BaselineRuns).Append("\n");
             sb.Append("  AlertOnFirstFailure: ").Append(AlertOnFirstFailure).Append("\n");
+            sb.Append("  Count: ").Append(Count).Append("\n");
+            sb.Append("  BaselineFloor: ").Append(BaselineFloor).Append("\n");
+            sb.Append("  MaxFailedCount: ").Append(MaxFailedCount).Append("\n");
+            sb.Append("  MaxFailedPercent: ").Append(MaxFailedPercent).Append("\n");
+            sb.Append("  MaxSkippedCount: ").Append(MaxSkippedCount).Append("\n");
+            sb.Append("  MaxSkippedPercent: ").Append(MaxSkippedPercent).Append("\n");
+            sb.Append("  CountUnfinishedAsFailed: ").Append(CountUnfinishedAsFailed).Append("\n");
+            sb.Append("  StaleAfterMinutes: ").Append(StaleAfterMinutes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -209,6 +329,16 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                     this.GraceMinutes.Equals(input.GraceMinutes))
                 ) && 
                 (
+                    this.AfterScheduleMinutes == input.AfterScheduleMinutes ||
+                    (this.AfterScheduleMinutes != null &&
+                    this.AfterScheduleMinutes.Equals(input.AfterScheduleMinutes))
+                ) && 
+                (
+                    this.ApproachingAt == input.ApproachingAt ||
+                    (this.ApproachingAt != null &&
+                    this.ApproachingAt.Equals(input.ApproachingAt))
+                ) && 
+                (
                     this.MaxMinutes == input.MaxMinutes ||
                     (this.MaxMinutes != null &&
                     this.MaxMinutes.Equals(input.MaxMinutes))
@@ -219,9 +349,59 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                     this.IncludePaused.Equals(input.IncludePaused))
                 ) && 
                 (
+                    this.BaselineMultiplier == input.BaselineMultiplier ||
+                    (this.BaselineMultiplier != null &&
+                    this.BaselineMultiplier.Equals(input.BaselineMultiplier))
+                ) && 
+                (
+                    this.BaselineRuns == input.BaselineRuns ||
+                    (this.BaselineRuns != null &&
+                    this.BaselineRuns.Equals(input.BaselineRuns))
+                ) && 
+                (
                     this.AlertOnFirstFailure == input.AlertOnFirstFailure ||
                     (this.AlertOnFirstFailure != null &&
                     this.AlertOnFirstFailure.Equals(input.AlertOnFirstFailure))
+                ) && 
+                (
+                    this.Count == input.Count ||
+                    (this.Count != null &&
+                    this.Count.Equals(input.Count))
+                ) && 
+                (
+                    this.BaselineFloor == input.BaselineFloor ||
+                    (this.BaselineFloor != null &&
+                    this.BaselineFloor.Equals(input.BaselineFloor))
+                ) && 
+                (
+                    this.MaxFailedCount == input.MaxFailedCount ||
+                    (this.MaxFailedCount != null &&
+                    this.MaxFailedCount.Equals(input.MaxFailedCount))
+                ) && 
+                (
+                    this.MaxFailedPercent == input.MaxFailedPercent ||
+                    (this.MaxFailedPercent != null &&
+                    this.MaxFailedPercent.Equals(input.MaxFailedPercent))
+                ) && 
+                (
+                    this.MaxSkippedCount == input.MaxSkippedCount ||
+                    (this.MaxSkippedCount != null &&
+                    this.MaxSkippedCount.Equals(input.MaxSkippedCount))
+                ) && 
+                (
+                    this.MaxSkippedPercent == input.MaxSkippedPercent ||
+                    (this.MaxSkippedPercent != null &&
+                    this.MaxSkippedPercent.Equals(input.MaxSkippedPercent))
+                ) && 
+                (
+                    this.CountUnfinishedAsFailed == input.CountUnfinishedAsFailed ||
+                    (this.CountUnfinishedAsFailed != null &&
+                    this.CountUnfinishedAsFailed.Equals(input.CountUnfinishedAsFailed))
+                ) && 
+                (
+                    this.StaleAfterMinutes == input.StaleAfterMinutes ||
+                    (this.StaleAfterMinutes != null &&
+                    this.StaleAfterMinutes.Equals(input.StaleAfterMinutes))
                 );
         }
 
@@ -258,6 +438,14 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 {
                     hashCode = (hashCode * 59) + this.GraceMinutes.GetHashCode();
                 }
+                if (this.AfterScheduleMinutes != null)
+                {
+                    hashCode = (hashCode * 59) + this.AfterScheduleMinutes.GetHashCode();
+                }
+                if (this.ApproachingAt != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApproachingAt.GetHashCode();
+                }
                 if (this.MaxMinutes != null)
                 {
                     hashCode = (hashCode * 59) + this.MaxMinutes.GetHashCode();
@@ -266,9 +454,49 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 {
                     hashCode = (hashCode * 59) + this.IncludePaused.GetHashCode();
                 }
+                if (this.BaselineMultiplier != null)
+                {
+                    hashCode = (hashCode * 59) + this.BaselineMultiplier.GetHashCode();
+                }
+                if (this.BaselineRuns != null)
+                {
+                    hashCode = (hashCode * 59) + this.BaselineRuns.GetHashCode();
+                }
                 if (this.AlertOnFirstFailure != null)
                 {
                     hashCode = (hashCode * 59) + this.AlertOnFirstFailure.GetHashCode();
+                }
+                if (this.Count != null)
+                {
+                    hashCode = (hashCode * 59) + this.Count.GetHashCode();
+                }
+                if (this.BaselineFloor != null)
+                {
+                    hashCode = (hashCode * 59) + this.BaselineFloor.GetHashCode();
+                }
+                if (this.MaxFailedCount != null)
+                {
+                    hashCode = (hashCode * 59) + this.MaxFailedCount.GetHashCode();
+                }
+                if (this.MaxFailedPercent != null)
+                {
+                    hashCode = (hashCode * 59) + this.MaxFailedPercent.GetHashCode();
+                }
+                if (this.MaxSkippedCount != null)
+                {
+                    hashCode = (hashCode * 59) + this.MaxSkippedCount.GetHashCode();
+                }
+                if (this.MaxSkippedPercent != null)
+                {
+                    hashCode = (hashCode * 59) + this.MaxSkippedPercent.GetHashCode();
+                }
+                if (this.CountUnfinishedAsFailed != null)
+                {
+                    hashCode = (hashCode * 59) + this.CountUnfinishedAsFailed.GetHashCode();
+                }
+                if (this.StaleAfterMinutes != null)
+                {
+                    hashCode = (hashCode * 59) + this.StaleAfterMinutes.GetHashCode();
                 }
                 return hashCode;
             }

@@ -14,6 +14,7 @@ Response representing an integration instance.
 | **Details** | **Object** | Required | Base DTO type of an integration configuration specific to the integration type.              N.B. ASP.NET Core model validation is normally applied automatically when [ApiController] is added to a controller, however it doesn&#39;t work here with the polymorphic integration subtypes of this class (see https://github.com/dotnet/aspnetcore/issues/27882). The workaround here is to implement the IValidatableObject interface and each subtype must call Validate() or ValidateContents() on its properties (the validation is not recursive).  Located in Horizon.Integrations.Web so both specific integration projects and Horizon.WebApi can reference it. |
 | **PostProcessTasks** | [List&lt;PostProcessTask&gt;](PostProcessTask.md) | Required | The post process tasks associated with the integration instance. |
 | **AlertRules** | [List&lt;AlertRule&gt;](AlertRule.md) | Required | The alert rules configured on the integration instance. |
+| **Calendars** | [List&lt;DataflowCalendarId&gt;](DataflowCalendarId.md) | Required | The LUSID business calendars declared on the integration instance. |
 
 
 ## Usage
@@ -32,7 +33,8 @@ var instance = new IntegrationInstanceResponse(
     triggers: new List<Trigger>(),  // required — The triggers associated with the integration instance.
     details: ,  // required — Base DTO type of an integration configuration specific to the integration type.              N.B. ASP.NET Core model validation is normally applied automatically when [ApiController] is added to a controller, however it doesn&#39;t work here with the polymorphic integration subtypes of this class (see https://github.com/dotnet/aspnetcore/issues/27882). The workaround here is to implement the IValidatableObject interface and each subtype must call Validate() or ValidateContents() on its properties (the validation is not recursive).  Located in Horizon.Integrations.Web so both specific integration projects and Horizon.WebApi can reference it.
     postProcessTasks: new List<PostProcessTask>(),  // required — The post process tasks associated with the integration instance.
-    alertRules: new List<AlertRule>()  // required — The alert rules configured on the integration instance.
+    alertRules: new List<AlertRule>(),  // required — The alert rules configured on the integration instance.
+    calendars: new List<DataflowCalendarId>()  // required — The LUSID business calendars declared on the integration instance.
 );
 ```
 ### Serializing to JSON
@@ -50,6 +52,7 @@ var instance = JsonConvert.DeserializeObject<IntegrationInstanceResponse>(json);
 - [Trigger](Trigger.md) — used in `Triggers`
 - [PostProcessTask](PostProcessTask.md) — used in `PostProcessTasks`
 - [AlertRule](AlertRule.md) — used in `AlertRules`
+- [DataflowCalendarId](DataflowCalendarId.md) — used in `Calendars`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

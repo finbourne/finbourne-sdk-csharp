@@ -44,7 +44,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="details">Base DTO type of an integration configuration specific to the integration type.              N.B. ASP.NET Core model validation is normally applied automatically when [ApiController] is added to a controller, however it doesn&#39;t work here with the polymorphic integration subtypes of this class (see https://github.com/dotnet/aspnetcore/issues/27882). The workaround here is to implement the IValidatableObject interface and each subtype must call Validate() or ValidateContents() on its properties (the validation is not recursive).  Located in Horizon.Integrations.Web so both specific integration projects and Horizon.WebApi can reference it. (required).</param>
         /// <param name="postProcessTasks">The post process tasks associated with the integration instance. (required).</param>
         /// <param name="alertRules">The alert rules configured on the integration instance. (required).</param>
-        public IntegrationInstanceResponse(string id = default(string), string integrationType = default(string), string name = default(string), string description = default(string), bool enabled = default(bool), List<Trigger> triggers = default(List<Trigger>), Object details = default(Object), List<PostProcessTask> postProcessTasks = default(List<PostProcessTask>), List<AlertRule> alertRules = default(List<AlertRule>))
+        /// <param name="calendars">The LUSID business calendars declared on the integration instance. (required).</param>
+        public IntegrationInstanceResponse(string id = default(string), string integrationType = default(string), string name = default(string), string description = default(string), bool enabled = default(bool), List<Trigger> triggers = default(List<Trigger>), Object details = default(Object), List<PostProcessTask> postProcessTasks = default(List<PostProcessTask>), List<AlertRule> alertRules = default(List<AlertRule>), List<DataflowCalendarId> calendars = default(List<DataflowCalendarId>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -95,6 +96,12 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 throw new ArgumentNullException("alertRules is a required property for IntegrationInstanceResponse and cannot be null");
             }
             this.AlertRules = alertRules;
+            // to ensure "calendars" is required (not null)
+            if (calendars == null)
+            {
+                throw new ArgumentNullException("calendars is a required property for IntegrationInstanceResponse and cannot be null");
+            }
+            this.Calendars = calendars;
         }
 
         /// <summary>
@@ -161,6 +168,13 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public List<AlertRule> AlertRules { get; set; }
 
         /// <summary>
+        /// The LUSID business calendars declared on the integration instance.
+        /// </summary>
+        /// <value>The LUSID business calendars declared on the integration instance.</value>
+        [DataMember(Name = "calendars", IsRequired = true, EmitDefaultValue = true)]
+        public List<DataflowCalendarId> Calendars { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -177,6 +191,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             sb.Append("  Details: ").Append(Details).Append("\n");
             sb.Append("  PostProcessTasks: ").Append(PostProcessTasks).Append("\n");
             sb.Append("  AlertRules: ").Append(AlertRules).Append("\n");
+            sb.Append("  Calendars: ").Append(Calendars).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -258,6 +273,12 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                     this.AlertRules != null &&
                     input.AlertRules != null &&
                     this.AlertRules.SequenceEqual(input.AlertRules)
+                ) && 
+                (
+                    this.Calendars == input.Calendars ||
+                    this.Calendars != null &&
+                    input.Calendars != null &&
+                    this.Calendars.SequenceEqual(input.Calendars)
                 );
         }
 
@@ -302,6 +323,10 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 if (this.AlertRules != null)
                 {
                     hashCode = (hashCode * 59) + this.AlertRules.GetHashCode();
+                }
+                if (this.Calendars != null)
+                {
+                    hashCode = (hashCode * 59) + this.Calendars.GetHashCode();
                 }
                 return hashCode;
             }
