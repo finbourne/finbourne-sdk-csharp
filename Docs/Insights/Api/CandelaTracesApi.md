@@ -167,11 +167,11 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 <a id="listtraceeventlogs"></a>
 ## ListTraceEventLogs
 
-> ResourceListOfTraceEventLog ListTraceEventLogs(string traceId, string? page = null)
+> ResourceListOfTraceEventLog ListTraceEventLogs(string traceId, string? page = null, string? lookback = null)
 
 [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
 
-A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.
+A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for `lookback`: the lookback is not a duration from `PT0S` up to 3 years, or was supplied with `page`. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.
 
 ### Example
 
@@ -179,7 +179,8 @@ A page can hold fewer than 10,000 events while more follow; keep following `next
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<CandelaTracesApi>();
 var traceId = "traceId_example";  // string
 var page = "page_example";  // string? (optional)
-ResourceListOfTraceEventLog result = apiInstance.ListTraceEventLogs(traceId, page);
+var lookback = "lookback_example";  // string? (optional)
+ResourceListOfTraceEventLog result = apiInstance.ListTraceEventLogs(traceId, page, lookback);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -189,6 +190,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 |------|------|----|----------|-------------|
 | **traceId** | **string** | path | **required** | The identifier of the request to obtain the log for. |
 | **page** | **string?** | query | optional | The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. |
+| **lookback** | **string?** | query | optional | Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. |
 
 ### Return type
 
@@ -213,7 +215,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<ResourceListOfTraceEventLog> response = apiInstance.ListTraceEventLogsWithHttpInfo(traceId, page);
+ApiResponse<ResourceListOfTraceEventLog> response = apiInstance.ListTraceEventLogsWithHttpInfo(traceId, page, lookback);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
