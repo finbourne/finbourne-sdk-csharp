@@ -7,6 +7,7 @@
 | **SettlementInstructionId** | **string** | Required | *No description available.* |
 | **Operation** | **string** | Optional | Available values: Activate, Deactivate. |
 | **Properties** | [List&lt;PerpetualProperty&gt;](PerpetualProperty.md) | Optional | *No description available.* |
+| **ApplyTolerance** | **bool?** | Optional | *No description available.* |
 
 
 ## Usage
@@ -19,7 +20,8 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new SettlementInstructionAmendRequest(
     settlementInstructionId: "...",  // required
     operation: "...",  // optional — Available values: Activate, Deactivate.
-    properties: new List<PerpetualProperty>()  // optional
+    properties: new List<PerpetualProperty>(),  // optional
+    applyTolerance: true  // optional
 );
 ```
 ### Serializing to JSON

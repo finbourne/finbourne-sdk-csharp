@@ -1,12 +1,12 @@
 # Finbourne.Sdk.Lusid.Model.ComplianceBreachV3RunResponse
 
-One compliance run that saw a breach: the run, when it completed, and the result it had for the breach's rule and  portfolio.
+One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule and portfolio.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **RunId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
-| **CompletedAt** | **DateTimeOffset** | Optional | *No description available.* |
+| **EvaluatedAt** | **DateTimeOffset** | Optional | *No description available.* |
 | **Result** | **string** | Optional | Available values: Success, Warning, Failure. |
 
 
@@ -19,7 +19,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ComplianceBreachV3RunResponse(
     runId: new ResourceId(...),  // optional
-    completedAt: DateTimeOffset.Now,  // optional
+    evaluatedAt: DateTimeOffset.Now,  // optional
     result: "..."  // optional — Available values: Success, Warning, Failure.
 );
 ```

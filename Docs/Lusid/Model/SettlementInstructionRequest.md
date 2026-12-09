@@ -17,6 +17,7 @@
 | **InstructionToPortfolioRate** | **decimal?** | Optional | *No description available.* |
 | **SettlementInLieu** | [SettlementInLieu](SettlementInLieu.md) | Optional | *No description available.* |
 | **Properties** | [List&lt;PerpetualProperty&gt;](PerpetualProperty.md) | Optional | *No description available.* |
+| **ApplyTolerance** | **bool?** | Optional | *No description available.* |
 
 
 ## Usage
@@ -39,7 +40,8 @@ var instance = new SettlementInstructionRequest(
     custodianAccountOverride: new ResourceId(...),  // optional
     instructionToPortfolioRate: 0.0d,  // optional
     settlementInLieu: new SettlementInLieu(...),  // optional
-    properties: new List<PerpetualProperty>()  // optional
+    properties: new List<PerpetualProperty>(),  // optional
+    applyTolerance: true  // optional
 );
 ```
 ### Serializing to JSON

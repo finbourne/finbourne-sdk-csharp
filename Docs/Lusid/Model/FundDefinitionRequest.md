@@ -31,6 +31,7 @@ The request used to create a Fund.
 | **WhtParameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **ValuationTemplateId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **PartnershipAccountingPortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **TimeZoneConventions** | [TimeZoneConventions](TimeZoneConventions.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -66,7 +67,8 @@ var instance = new FundDefinitionRequest(
     dealingEstimates: new DealingEstimates(...),  // optional
     whtParameters: new WhtParameters(...),  // optional
     valuationTemplateId: new ResourceId(...),  // optional
-    partnershipAccountingPortfolioId: new ResourceId(...)  // optional
+    partnershipAccountingPortfolioId: new ResourceId(...),  // optional
+    timeZoneConventions: new TimeZoneConventions(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -94,6 +96,7 @@ var instance = JsonConvert.DeserializeObject<FundDefinitionRequest>(json);
 - [WhtParameters](WhtParameters.md)
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [TimeZoneConventions](TimeZoneConventions.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

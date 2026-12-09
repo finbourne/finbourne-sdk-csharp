@@ -21,7 +21,7 @@ Specification object for the parameters of a valuation
 | **CorporateActionSourceId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **Scenario** | [ScenarioReference](ScenarioReference.md) | Optional | *No description available.* |
 | **NotionalDealingCostTableId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
-| **AdditionalRecipes** | [List&lt;AdditionalRecipeReference&gt;](AdditionalRecipeReference.md) | Optional | Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client. |
+| **AdditionalRecipes** | [List&lt;AdditionalRecipeReference&gt;](AdditionalRecipeReference.md) | Optional | Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe. |
 
 
 ## Usage
@@ -48,7 +48,7 @@ var instance = new ValuationRequest(
     corporateActionSourceId: new ResourceId(...),  // optional
     scenario: new ScenarioReference(...),  // optional
     notionalDealingCostTableId: new ResourceId(...),  // optional
-    additionalRecipes: new List<AdditionalRecipeReference>()  // optional — Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.
+    additionalRecipes: new List<AdditionalRecipeReference>()  // optional — Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe.
 );
 ```
 ### Serializing to JSON

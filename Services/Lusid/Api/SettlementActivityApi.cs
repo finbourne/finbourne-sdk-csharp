@@ -31,7 +31,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+        /// QuerySettlementActivity: Query Settlement Activity
         /// </summary>
         /// <remarks>
         /// Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
@@ -44,7 +44,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery QuerySettlementActivity(SettlementActivityQuery settlementActivityQuery, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+        /// QuerySettlementActivity: Query Settlement Activity
         /// </summary>
         /// <remarks>
         /// Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
@@ -65,7 +65,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+        /// QuerySettlementActivity: Query Settlement Activity
         /// </summary>
         /// <remarks>
         /// Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
@@ -79,7 +79,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         System.Threading.Tasks.Task<ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery> QuerySettlementActivityAsync(SettlementActivityQuery settlementActivityQuery, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+        /// QuerySettlementActivity: Query Settlement Activity
         /// </summary>
         /// <remarks>
         /// Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
@@ -186,7 +186,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
+        /// QuerySettlementActivity: Query Settlement Activity Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settlementActivityQuery">The query parameters controlling which settlement activity is returned.</param>
@@ -200,7 +200,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
+        /// QuerySettlementActivity: Query Settlement Activity Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -306,7 +306,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
+        /// QuerySettlementActivity: Query Settlement Activity Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settlementActivityQuery">The query parameters controlling which settlement activity is returned.</param>
@@ -321,7 +321,7 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
+        /// QuerySettlementActivity: Query Settlement Activity Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

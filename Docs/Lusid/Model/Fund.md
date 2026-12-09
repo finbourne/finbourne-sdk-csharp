@@ -36,6 +36,7 @@ A Fund entity.
 | **WhtParameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **ValuationTemplateId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **PartnershipAccountingPortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **TimeZoneConventions** | [TimeZoneConventions](TimeZoneConventions.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -78,6 +79,7 @@ var instance = new Fund(
     whtParameters: new WhtParameters(...),  // optional
     valuationTemplateId: new ResourceId(...),  // optional
     partnershipAccountingPortfolioId: new ResourceId(...),  // optional
+    timeZoneConventions: new TimeZoneConventions(...),  // optional
     links: new List<Link>()  // optional
 );
 ```
@@ -112,6 +114,7 @@ var instance = JsonConvert.DeserializeObject<Fund>(json);
 - [WhtParameters](WhtParameters.md)
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [TimeZoneConventions](TimeZoneConventions.md)
 - [Link](Link.md)
 
 

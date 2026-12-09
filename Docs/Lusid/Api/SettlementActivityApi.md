@@ -5,7 +5,7 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**QuerySettlementActivity**](#querysettlementactivity) | **POST** `/api/api/settlementactivities/$query` | [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity |
+| [**QuerySettlementActivity**](#querysettlementactivity) | **POST** `/api/api/settlementactivities/$query` | QuerySettlementActivity: Query Settlement Activity |
 
 ### Example
 
@@ -54,7 +54,7 @@ var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<SettlementActivit
 
 > ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery QuerySettlementActivity(SettlementActivityQuery settlementActivityQuery)
 
-[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+QuerySettlementActivity: Query Settlement Activity
 
 Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
 

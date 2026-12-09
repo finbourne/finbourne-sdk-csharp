@@ -61,7 +61,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="whtParameters">whtParameters.</param>
         /// <param name="valuationTemplateId">valuationTemplateId.</param>
         /// <param name="partnershipAccountingPortfolioId">partnershipAccountingPortfolioId.</param>
-        public FundDefinitionRequest(string code = default(string), string shortCode = default(string), string displayName = default(string), string description = default(string), string baseCurrency = default(string), string investorStructure = default(string), List<PortfolioEntityId> portfolioIds = default(List<PortfolioEntityId>), ResourceId fundConfigurationId = default(ResourceId), List<string> shareClassInstrumentScopes = default(List<string>), List<InstrumentResolutionDetail> shareClassInstruments = default(List<InstrumentResolutionDetail>), string type = default(string), string taxTransparency = default(string), DateTimeOffset inceptionDate = default(DateTimeOffset), int? decimalPlaces = default(int?), NavTypeDefinition primaryNavType = default(NavTypeDefinition), List<NavTypeDefinition> additionalNavTypes = default(List<NavTypeDefinition>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool createInstrument = default(bool), string instrumentScope = default(string), List<ShareClassDefinition> shareClasses = default(List<ShareClassDefinition>), PricingMethodology pricingMethodology = default(PricingMethodology), List<ReportingPrice> reportingPrices = default(List<ReportingPrice>), DealingEstimates dealingEstimates = default(DealingEstimates), WhtParameters whtParameters = default(WhtParameters), ResourceId valuationTemplateId = default(ResourceId), ResourceId partnershipAccountingPortfolioId = default(ResourceId))
+        /// <param name="timeZoneConventions">timeZoneConventions.</param>
+        public FundDefinitionRequest(string code = default(string), string shortCode = default(string), string displayName = default(string), string description = default(string), string baseCurrency = default(string), string investorStructure = default(string), List<PortfolioEntityId> portfolioIds = default(List<PortfolioEntityId>), ResourceId fundConfigurationId = default(ResourceId), List<string> shareClassInstrumentScopes = default(List<string>), List<InstrumentResolutionDetail> shareClassInstruments = default(List<InstrumentResolutionDetail>), string type = default(string), string taxTransparency = default(string), DateTimeOffset inceptionDate = default(DateTimeOffset), int? decimalPlaces = default(int?), NavTypeDefinition primaryNavType = default(NavTypeDefinition), List<NavTypeDefinition> additionalNavTypes = default(List<NavTypeDefinition>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool createInstrument = default(bool), string instrumentScope = default(string), List<ShareClassDefinition> shareClasses = default(List<ShareClassDefinition>), PricingMethodology pricingMethodology = default(PricingMethodology), List<ReportingPrice> reportingPrices = default(List<ReportingPrice>), DealingEstimates dealingEstimates = default(DealingEstimates), WhtParameters whtParameters = default(WhtParameters), ResourceId valuationTemplateId = default(ResourceId), ResourceId partnershipAccountingPortfolioId = default(ResourceId), TimeZoneConventions timeZoneConventions = default(TimeZoneConventions))
         {
             // to ensure "code" is required (not null)
             if (code == null)
@@ -119,6 +120,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.WhtParameters = whtParameters;
             this.ValuationTemplateId = valuationTemplateId;
             this.PartnershipAccountingPortfolioId = partnershipAccountingPortfolioId;
+            this.TimeZoneConventions = timeZoneConventions;
         }
 
         /// <summary>
@@ -297,6 +299,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public ResourceId PartnershipAccountingPortfolioId { get; set; }
 
         /// <summary>
+        /// Gets or Sets TimeZoneConventions
+        /// </summary>
+        [DataMember(Name = "timeZoneConventions", EmitDefaultValue = false)]
+        public TimeZoneConventions TimeZoneConventions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -330,6 +338,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  WhtParameters: ").Append(WhtParameters).Append("\n");
             sb.Append("  ValuationTemplateId: ").Append(ValuationTemplateId).Append("\n");
             sb.Append("  PartnershipAccountingPortfolioId: ").Append(PartnershipAccountingPortfolioId).Append("\n");
+            sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -500,6 +509,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.PartnershipAccountingPortfolioId == input.PartnershipAccountingPortfolioId ||
                     (this.PartnershipAccountingPortfolioId != null &&
                     this.PartnershipAccountingPortfolioId.Equals(input.PartnershipAccountingPortfolioId))
+                ) && 
+                (
+                    this.TimeZoneConventions == input.TimeZoneConventions ||
+                    (this.TimeZoneConventions != null &&
+                    this.TimeZoneConventions.Equals(input.TimeZoneConventions))
                 );
         }
 
@@ -612,6 +626,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.PartnershipAccountingPortfolioId != null)
                 {
                     hashCode = (hashCode * 59) + this.PartnershipAccountingPortfolioId.GetHashCode();
+                }
+                if (this.TimeZoneConventions != null)
+                {
+                    hashCode = (hashCode * 59) + this.TimeZoneConventions.GetHashCode();
                 }
                 return hashCode;
             }

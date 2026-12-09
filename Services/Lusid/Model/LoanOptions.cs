@@ -31,9 +31,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="LoanOptions" /> class.
         /// </summary>
         /// <param name="enhancedRounding">If true, loan facility figures are kept at full precision. A principal repayment that pays a contract down to  within its currency&#39;s smallest unit (for example, under a cent) repays it in full: the leftover below that  precision, the contract&#39;s remaining limit and the undrawn commitment are written off, so the position closes  rather than staying open with a fraction of a cent, and a term facility repaid to that precision has its  remaining units and limit booked out. A facility trade&#39;s share of each contract is also computed without  rounding dust. If false, these figures are calculated as before. Defaults to false..</param>
-        public LoanOptions(bool enhancedRounding = default(bool))
+        /// <param name="preciseInterestCalculation">If true, loan interest payments follow the principal that earned the interest. A principal repayment made  without interest holds back the interest that principal has earned in the current interest period, and that  interest is paid on the next scheduled interest date. A later repayment with interest, or a partial rollover  with interest, in the same period then pays interest only on the principal it repays. If false, interest is  calculated as before. Defaults to false..</param>
+        public LoanOptions(bool enhancedRounding = default(bool), bool preciseInterestCalculation = default(bool))
         {
             this.EnhancedRounding = enhancedRounding;
+            this.PreciseInterestCalculation = preciseInterestCalculation;
         }
 
         /// <summary>
@@ -44,6 +46,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public bool EnhancedRounding { get; set; }
 
         /// <summary>
+        /// If true, loan interest payments follow the principal that earned the interest. A principal repayment made  without interest holds back the interest that principal has earned in the current interest period, and that  interest is paid on the next scheduled interest date. A later repayment with interest, or a partial rollover  with interest, in the same period then pays interest only on the principal it repays. If false, interest is  calculated as before. Defaults to false.
+        /// </summary>
+        /// <value>If true, loan interest payments follow the principal that earned the interest. A principal repayment made  without interest holds back the interest that principal has earned in the current interest period, and that  interest is paid on the next scheduled interest date. A later repayment with interest, or a partial rollover  with interest, in the same period then pays interest only on the principal it repays. If false, interest is  calculated as before. Defaults to false.</value>
+        [DataMember(Name = "preciseInterestCalculation", EmitDefaultValue = true)]
+        public bool PreciseInterestCalculation { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -52,6 +61,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class LoanOptions {\n");
             sb.Append("  EnhancedRounding: ").Append(EnhancedRounding).Append("\n");
+            sb.Append("  PreciseInterestCalculation: ").Append(PreciseInterestCalculation).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -90,6 +100,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 (
                     this.EnhancedRounding == input.EnhancedRounding ||
                     this.EnhancedRounding.Equals(input.EnhancedRounding)
+                ) && 
+                (
+                    this.PreciseInterestCalculation == input.PreciseInterestCalculation ||
+                    this.PreciseInterestCalculation.Equals(input.PreciseInterestCalculation)
                 );
         }
 
@@ -103,6 +117,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             {
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + this.EnhancedRounding.GetHashCode();
+                hashCode = (hashCode * 59) + this.PreciseInterestCalculation.GetHashCode();
                 return hashCode;
             }
         }

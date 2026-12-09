@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Lusid.Model
 {
     /// <summary>
-    /// One compliance run that saw a breach: the run, when it completed, and the result it had for the breach&#39;s rule and  portfolio.
+    /// One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach&#39;s  rule and portfolio.
     /// </summary>
     [DataContract(Name = "ComplianceBreachV3RunResponse")]
     public partial class ComplianceBreachV3RunResponse : IEquatable<ComplianceBreachV3RunResponse>, IValidatableObject
@@ -31,12 +31,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="ComplianceBreachV3RunResponse" /> class.
         /// </summary>
         /// <param name="runId">runId.</param>
-        /// <param name="completedAt">completedAt.</param>
+        /// <param name="evaluatedAt">evaluatedAt.</param>
         /// <param name="result">Available values: Success, Warning, Failure..</param>
-        public ComplianceBreachV3RunResponse(ResourceId runId = default(ResourceId), DateTimeOffset completedAt = default(DateTimeOffset), string result = default(string))
+        public ComplianceBreachV3RunResponse(ResourceId runId = default(ResourceId), DateTimeOffset evaluatedAt = default(DateTimeOffset), string result = default(string))
         {
             this.RunId = runId;
-            this.CompletedAt = completedAt;
+            this.EvaluatedAt = evaluatedAt;
             this.Result = result;
         }
 
@@ -47,10 +47,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public ResourceId RunId { get; set; }
 
         /// <summary>
-        /// Gets or Sets CompletedAt
+        /// Gets or Sets EvaluatedAt
         /// </summary>
-        [DataMember(Name = "completedAt", EmitDefaultValue = false)]
-        public DateTimeOffset CompletedAt { get; set; }
+        [DataMember(Name = "evaluatedAt", EmitDefaultValue = false)]
+        public DateTimeOffset EvaluatedAt { get; set; }
 
         /// <summary>
         /// Available values: Success, Warning, Failure.
@@ -68,7 +68,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ComplianceBreachV3RunResponse {\n");
             sb.Append("  RunId: ").Append(RunId).Append("\n");
-            sb.Append("  CompletedAt: ").Append(CompletedAt).Append("\n");
+            sb.Append("  EvaluatedAt: ").Append(EvaluatedAt).Append("\n");
             sb.Append("  Result: ").Append(Result).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -111,9 +111,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.RunId.Equals(input.RunId))
                 ) && 
                 (
-                    this.CompletedAt == input.CompletedAt ||
-                    (this.CompletedAt != null &&
-                    this.CompletedAt.Equals(input.CompletedAt))
+                    this.EvaluatedAt == input.EvaluatedAt ||
+                    (this.EvaluatedAt != null &&
+                    this.EvaluatedAt.Equals(input.EvaluatedAt))
                 ) && 
                 (
                     this.Result == input.Result ||
@@ -135,9 +135,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 {
                     hashCode = (hashCode * 59) + this.RunId.GetHashCode();
                 }
-                if (this.CompletedAt != null)
+                if (this.EvaluatedAt != null)
                 {
-                    hashCode = (hashCode * 59) + this.CompletedAt.GetHashCode();
+                    hashCode = (hashCode * 59) + this.EvaluatedAt.GetHashCode();
                 }
                 if (this.Result != null)
                 {

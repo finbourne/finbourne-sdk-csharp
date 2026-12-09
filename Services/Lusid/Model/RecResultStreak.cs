@@ -41,7 +41,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="startResult">startResult (required).</param>
         /// <param name="differenceStreak">differenceStreak (required).</param>
         /// <param name="openStreak">openStreak (required).</param>
-        public RecResultStreak(RecResultStreakPredecessor predecessor = default(RecResultStreakPredecessor), string age = default(string), int countInstances = default(int), RecAgedResult startResult = default(RecAgedResult), RecResultSubStreak differenceStreak = default(RecResultSubStreak), RecResultSubStreak openStreak = default(RecResultSubStreak))
+        /// <param name="countComments">The number of comments on all earlier members of the streak, open or closed, as they stood at this result&#39;s latest run. Comments on a member whose result has since been cleared are not counted. Read from the members&#39; current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run. (required).</param>
+        /// <param name="latestComment">latestComment.</param>
+        public RecResultStreak(RecResultStreakPredecessor predecessor = default(RecResultStreakPredecessor), string age = default(string), int countInstances = default(int), RecAgedResult startResult = default(RecAgedResult), RecResultSubStreak differenceStreak = default(RecResultSubStreak), RecResultSubStreak openStreak = default(RecResultSubStreak), int countComments = default(int), RecResultStreakComment latestComment = default(RecResultStreakComment))
         {
             // to ensure "predecessor" is required (not null)
             if (predecessor == null)
@@ -74,6 +76,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("openStreak is a required property for RecResultStreak and cannot be null");
             }
             this.OpenStreak = openStreak;
+            this.CountComments = countComments;
+            this.LatestComment = latestComment;
         }
 
         /// <summary>
@@ -115,6 +119,19 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public RecResultSubStreak OpenStreak { get; set; }
 
         /// <summary>
+        /// The number of comments on all earlier members of the streak, open or closed, as they stood at this result&#39;s latest run. Comments on a member whose result has since been cleared are not counted. Read from the members&#39; current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run.
+        /// </summary>
+        /// <value>The number of comments on all earlier members of the streak, open or closed, as they stood at this result&#39;s latest run. Comments on a member whose result has since been cleared are not counted. Read from the members&#39; current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run.</value>
+        [DataMember(Name = "countComments", IsRequired = true, EmitDefaultValue = true)]
+        public int CountComments { get; set; }
+
+        /// <summary>
+        /// Gets or Sets LatestComment
+        /// </summary>
+        [DataMember(Name = "latestComment", EmitDefaultValue = false)]
+        public RecResultStreakComment LatestComment { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -128,6 +145,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  StartResult: ").Append(StartResult).Append("\n");
             sb.Append("  DifferenceStreak: ").Append(DifferenceStreak).Append("\n");
             sb.Append("  OpenStreak: ").Append(OpenStreak).Append("\n");
+            sb.Append("  CountComments: ").Append(CountComments).Append("\n");
+            sb.Append("  LatestComment: ").Append(LatestComment).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -191,6 +210,15 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.OpenStreak == input.OpenStreak ||
                     (this.OpenStreak != null &&
                     this.OpenStreak.Equals(input.OpenStreak))
+                ) && 
+                (
+                    this.CountComments == input.CountComments ||
+                    this.CountComments.Equals(input.CountComments)
+                ) && 
+                (
+                    this.LatestComment == input.LatestComment ||
+                    (this.LatestComment != null &&
+                    this.LatestComment.Equals(input.LatestComment))
                 );
         }
 
@@ -223,6 +251,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.OpenStreak != null)
                 {
                     hashCode = (hashCode * 59) + this.OpenStreak.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.CountComments.GetHashCode();
+                if (this.LatestComment != null)
+                {
+                    hashCode = (hashCode * 59) + this.LatestComment.GetHashCode();
                 }
                 return hashCode;
             }

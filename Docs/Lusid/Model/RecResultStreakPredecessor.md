@@ -6,7 +6,7 @@ The same result in the previous instance, and which streaks it extends.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **Result** | [RecAgedResult](RecAgedResult.md) | Required | *No description available.* |
-| **StreakTypes** | **List&lt;string&gt;** | Required | Which streaks the predecessor extends: always Core, and Difference if the aggregate rule differences are unchanged. Open is not set yet. Available values: Core, Difference, Open. |
+| **StreakTypes** | **List&lt;string&gt;** | Required | Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open. |
 
 
 ## Usage
@@ -18,7 +18,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new RecResultStreakPredecessor(
     result: new RecAgedResult(...),  // required
-    streakTypes:   // required — Which streaks the predecessor extends: always Core, and Difference if the aggregate rule differences are unchanged. Open is not set yet. Available values: Core, Difference, Open.
+    streakTypes:   // required — Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.
 );
 ```
 ### Serializing to JSON
