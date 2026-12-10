@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Lusid.Model
 {
     /// <summary>
-    /// A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.
+    /// A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule&#39;s grouping, from the instant it was first raised, with every run that has seen it, oldest first.
     /// </summary>
     [DataContract(Name = "ComplianceBreachV3Response")]
     public partial class ComplianceBreachV3Response : IEquatable<ComplianceBreachV3Response>, IValidatableObject
@@ -33,6 +33,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="id">id.</param>
         /// <param name="ruleId">ruleId.</param>
         /// <param name="portfolioId">portfolioId.</param>
+        /// <param name="group">group.</param>
         /// <param name="type">Available values: Warning, Failure..</param>
         /// <param name="status">Available values: Open, Resolved, Closed..</param>
         /// <param name="effectiveAt">effectiveAt.</param>
@@ -46,11 +47,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="properties">properties.</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="links">links.</param>
-        public ComplianceBreachV3Response(ResourceId id = default(ResourceId), ResourceId ruleId = default(ResourceId), ResourceId portfolioId = default(ResourceId), string type = default(string), string status = default(string), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), List<ComplianceBreachV3RunResponse> runs = default(List<ComplianceBreachV3RunResponse>), DateTimeOffset? closedAt = default(DateTimeOffset?), string closeReason = default(string), string description = default(string), ResourceId workflowTaskDefinitionId = default(ResourceId), string workflowTaskId = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
+        public ComplianceBreachV3Response(ResourceId id = default(ResourceId), ResourceId ruleId = default(ResourceId), ResourceId portfolioId = default(ResourceId), string group = default(string), string type = default(string), string status = default(string), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), List<ComplianceBreachV3RunResponse> runs = default(List<ComplianceBreachV3RunResponse>), DateTimeOffset? closedAt = default(DateTimeOffset?), string closeReason = default(string), string description = default(string), ResourceId workflowTaskDefinitionId = default(ResourceId), string workflowTaskId = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
         {
             this.Id = id;
             this.RuleId = ruleId;
             this.PortfolioId = portfolioId;
+            this.Group = group;
             this.Type = type;
             this.Status = status;
             this.EffectiveAt = effectiveAt;
@@ -83,6 +85,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// </summary>
         [DataMember(Name = "portfolioId", EmitDefaultValue = false)]
         public ResourceId PortfolioId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Group
+        /// </summary>
+        [DataMember(Name = "group", EmitDefaultValue = true)]
+        public string Group { get; set; }
 
         /// <summary>
         /// Available values: Warning, Failure.
@@ -175,6 +183,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  RuleId: ").Append(RuleId).Append("\n");
             sb.Append("  PortfolioId: ").Append(PortfolioId).Append("\n");
+            sb.Append("  Group: ").Append(Group).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  EffectiveAt: ").Append(EffectiveAt).Append("\n");
@@ -237,6 +246,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.PortfolioId == input.PortfolioId ||
                     (this.PortfolioId != null &&
                     this.PortfolioId.Equals(input.PortfolioId))
+                ) && 
+                (
+                    this.Group == input.Group ||
+                    (this.Group != null &&
+                    this.Group.Equals(input.Group))
                 ) && 
                 (
                     this.Type == input.Type ||
@@ -328,6 +342,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.PortfolioId != null)
                 {
                     hashCode = (hashCode * 59) + this.PortfolioId.GetHashCode();
+                }
+                if (this.Group != null)
+                {
+                    hashCode = (hashCode * 59) + this.Group.GetHashCode();
                 }
                 if (this.Type != null)
                 {

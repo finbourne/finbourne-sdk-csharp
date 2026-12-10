@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Lusid.Model
 {
     /// <summary>
-    /// One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach&#39;s  rule and portfolio.
+    /// One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach&#39;s  rule, portfolio and group.
     /// </summary>
     [DataContract(Name = "ComplianceBreachV3RunResponse")]
     public partial class ComplianceBreachV3RunResponse : IEquatable<ComplianceBreachV3RunResponse>, IValidatableObject

@@ -39,12 +39,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="portfolioDisplayName">The display name of the item&#39;s portfolio, as it stood at the asAt the run read its data. Null where the run did not read it..</param>
         /// <param name="holdingId">The holding identifier, at holding level: the same id whichever granularity the holding was read at, so that items of different rec types over one holding name it alike..</param>
         /// <param name="taxLotId">The tax lot the item is, where the source row was a single lot: a lot of a position read by tax lot, or a cash commitment. Null for an aggregated position and for a cash balance. Opaque: compare it whole, do not parse it..</param>
+        /// <param name="holdingType">The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one..</param>
         /// <param name="holdingInstrumentScope">The scope of the holding&#39;s instrument. Null where the source does not state one..</param>
         /// <param name="holdingLusidInstrumentId">The LUID of the holding&#39;s instrument. Null where the source does not state it..</param>
         /// <param name="holdingInstrumentName">The name of the holding&#39;s instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it..</param>
         /// <param name="itemType">The polymorphic item-type discriminator: Holding, ValuedHolding, Transaction, SettlementActivity, RelationalDataPoint or the entity type of a LusidEntity rec. Names the item rather than the rec type: Holding and CashHolding recs produce Holding items, a Valuation rec produces ValuedHolding items, both transaction rec types produce Transaction items, and a relational dataset side produces RelationalDataPoint items whatever the rec type. A LusidEntity rec produces items of its entity type, for example Instrument items. Available values: SettlementActivity, Holding, Transaction, ValuedHolding, RelationalDataPoint, Instrument, LegalEntity, Portfolio, CustomEntity, Person. (required).</param>
         /// <param name="ruleAndAttributeValues">The core rule, aggregate rule and supplemental attribute values for the item, keyed by name..</param>
-        public RecResultHoldingItem(ResourceId portfolioId = default(ResourceId), string portfolioDisplayName = default(string), string holdingId = default(string), string taxLotId = default(string), string holdingInstrumentScope = default(string), string holdingLusidInstrumentId = default(string), string holdingInstrumentName = default(string), string itemType = default(string), Dictionary<string, string> ruleAndAttributeValues = default(Dictionary<string, string>))
+        public RecResultHoldingItem(ResourceId portfolioId = default(ResourceId), string portfolioDisplayName = default(string), string holdingId = default(string), string taxLotId = default(string), string holdingType = default(string), string holdingInstrumentScope = default(string), string holdingLusidInstrumentId = default(string), string holdingInstrumentName = default(string), string itemType = default(string), Dictionary<string, string> ruleAndAttributeValues = default(Dictionary<string, string>))
         {
             // to ensure "portfolioId" is required (not null)
             if (portfolioId == null)
@@ -61,6 +62,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.PortfolioDisplayName = portfolioDisplayName;
             this.HoldingId = holdingId;
             this.TaxLotId = taxLotId;
+            this.HoldingType = holdingType;
             this.HoldingInstrumentScope = holdingInstrumentScope;
             this.HoldingLusidInstrumentId = holdingLusidInstrumentId;
             this.HoldingInstrumentName = holdingInstrumentName;
@@ -93,6 +95,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <value>The tax lot the item is, where the source row was a single lot: a lot of a position read by tax lot, or a cash commitment. Null for an aggregated position and for a cash balance. Opaque: compare it whole, do not parse it.</value>
         [DataMember(Name = "taxLotId", EmitDefaultValue = true)]
         public string TaxLotId { get; set; }
+
+        /// <summary>
+        /// The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one.
+        /// </summary>
+        /// <value>The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one.</value>
+        [DataMember(Name = "holdingType", EmitDefaultValue = true)]
+        public string HoldingType { get; set; }
 
         /// <summary>
         /// The scope of the holding&#39;s instrument. Null where the source does not state one.
@@ -156,6 +165,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  PortfolioDisplayName: ").Append(PortfolioDisplayName).Append("\n");
             sb.Append("  HoldingId: ").Append(HoldingId).Append("\n");
             sb.Append("  TaxLotId: ").Append(TaxLotId).Append("\n");
+            sb.Append("  HoldingType: ").Append(HoldingType).Append("\n");
             sb.Append("  HoldingInstrumentScope: ").Append(HoldingInstrumentScope).Append("\n");
             sb.Append("  HoldingLusidInstrumentId: ").Append(HoldingLusidInstrumentId).Append("\n");
             sb.Append("  HoldingInstrumentName: ").Append(HoldingInstrumentName).Append("\n");
@@ -218,6 +228,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.TaxLotId.Equals(input.TaxLotId))
                 ) && 
                 (
+                    this.HoldingType == input.HoldingType ||
+                    (this.HoldingType != null &&
+                    this.HoldingType.Equals(input.HoldingType))
+                ) && 
+                (
                     this.HoldingInstrumentScope == input.HoldingInstrumentScope ||
                     (this.HoldingInstrumentScope != null &&
                     this.HoldingInstrumentScope.Equals(input.HoldingInstrumentScope))
@@ -275,6 +290,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.TaxLotId != null)
                 {
                     hashCode = (hashCode * 59) + this.TaxLotId.GetHashCode();
+                }
+                if (this.HoldingType != null)
+                {
+                    hashCode = (hashCode * 59) + this.HoldingType.GetHashCode();
                 }
                 if (this.HoldingInstrumentScope != null)
                 {

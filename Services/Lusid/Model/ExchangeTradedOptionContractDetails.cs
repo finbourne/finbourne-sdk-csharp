@@ -51,7 +51,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="deliveryDays">Number of business days between exercise date and settlement of the option payoff or underlying.  Defaults to 0 if not set..</param>
         /// <param name="businessDayConvention">The adjustment type to apply to dates that fall upon a non-business day, e.g. modified following or following.  Default value: F. Available values: NoAdjustment, None, Previous, P, Following, F, ModifiedPrevious, MP, ModifiedFollowing, MF, HalfMonthModifiedFollowing, Nearest, Invalid..</param>
         /// <param name="settlementCalendars">An array of strings denoting calendars used in calculating the option settlement date..</param>
-        public ExchangeTradedOptionContractDetails(string domCcy = default(string), decimal strike = default(decimal), decimal contractSize = default(decimal), string country = default(string), string deliveryType = default(string), string description = default(string), string exchangeCode = default(string), DateTimeOffset exerciseDate = default(DateTimeOffset), string exerciseType = default(string), string optionCode = default(string), string optionType = default(string), LusidInstrument underlying = default(LusidInstrument), string underlyingCode = default(string), int deliveryDays = default(int), string businessDayConvention = default(string), List<string> settlementCalendars = default(List<string>))
+        /// <param name="underlyingFuturePointValue">The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future..</param>
+        public ExchangeTradedOptionContractDetails(string domCcy = default(string), decimal strike = default(decimal), decimal contractSize = default(decimal), string country = default(string), string deliveryType = default(string), string description = default(string), string exchangeCode = default(string), DateTimeOffset exerciseDate = default(DateTimeOffset), string exerciseType = default(string), string optionCode = default(string), string optionType = default(string), LusidInstrument underlying = default(LusidInstrument), string underlyingCode = default(string), int deliveryDays = default(int), string businessDayConvention = default(string), List<string> settlementCalendars = default(List<string>), decimal? underlyingFuturePointValue = default(decimal?))
         {
             // to ensure "domCcy" is required (not null)
             if (domCcy == null)
@@ -119,6 +120,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.DeliveryDays = deliveryDays;
             this.BusinessDayConvention = businessDayConvention;
             this.SettlementCalendars = settlementCalendars;
+            this.UnderlyingFuturePointValue = underlyingFuturePointValue;
         }
 
         /// <summary>
@@ -233,6 +235,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<string> SettlementCalendars { get; set; }
 
         /// <summary>
+        /// The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future.
+        /// </summary>
+        /// <value>The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future.</value>
+        [DataMember(Name = "underlyingFuturePointValue", EmitDefaultValue = true)]
+        public decimal? UnderlyingFuturePointValue { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -256,6 +265,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  DeliveryDays: ").Append(DeliveryDays).Append("\n");
             sb.Append("  BusinessDayConvention: ").Append(BusinessDayConvention).Append("\n");
             sb.Append("  SettlementCalendars: ").Append(SettlementCalendars).Append("\n");
+            sb.Append("  UnderlyingFuturePointValue: ").Append(UnderlyingFuturePointValue).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -368,6 +378,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.SettlementCalendars != null &&
                     input.SettlementCalendars != null &&
                     this.SettlementCalendars.SequenceEqual(input.SettlementCalendars)
+                ) && 
+                (
+                    this.UnderlyingFuturePointValue == input.UnderlyingFuturePointValue ||
+                    (this.UnderlyingFuturePointValue != null &&
+                    this.UnderlyingFuturePointValue.Equals(input.UnderlyingFuturePointValue))
                 );
         }
 
@@ -434,6 +449,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.SettlementCalendars != null)
                 {
                     hashCode = (hashCode * 59) + this.SettlementCalendars.GetHashCode();
+                }
+                if (this.UnderlyingFuturePointValue != null)
+                {
+                    hashCode = (hashCode * 59) + this.UnderlyingFuturePointValue.GetHashCode();
                 }
                 return hashCode;
             }

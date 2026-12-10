@@ -7,6 +7,7 @@ A liquidation payment event (LIQU).
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
+| **AccruedInterestPerUnit** | **decimal?** | Optional | Optional per-unit interest paid within the distribution, on the same basis as the cash offer price, which  then carries the principal part only. Taken from the distribution notice and never calculated. If supplied  and above zero, one additional cash transaction per holding of eligible units multiplied by this value is  booked as income, for both partial and final distributions. Bond and complex bond instrument types only.  Must be 0 or more. If left empty or 0, no interest is booked. |
 | **AnnouncementDate** | **DateTimeOffset?** | Optional | The announcement date. Optional; informational only. |
 | **CashOfferElections** | [List&lt;CashOfferElection&gt;](CashOfferElection.md) | Required | The cash offer elections for this event. |
 | **ExDate** | **DateTimeOffset?** | Optional | The ex-date. Optional; informational only — entitlement uses RecordDate. |
@@ -24,6 +25,7 @@ A liquidation payment event (LIQU).
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new LiquidationPaymentEvent(
+    accruedInterestPerUnit: 0.0d,  // optional — Optional per-unit interest paid within the distribution, on the same basis as the cash offer price, which  then carries the principal part only. Taken from the distribution notice and never calculated. If supplied  and above zero, one additional cash transaction per holding of eligible units multiplied by this value is  booked as income, for both partial and final distributions. Bond and complex bond instrument types only.  Must be 0 or more. If left empty or 0, no interest is booked.
     announcementDate: DateTimeOffset.Now,  // optional — The announcement date. Optional; informational only.
     cashOfferElections: new List<CashOfferElection>(),  // required — The cash offer elections for this event.
     exDate: DateTimeOffset.Now,  // optional — The ex-date. Optional; informational only — entitlement uses RecordDate.

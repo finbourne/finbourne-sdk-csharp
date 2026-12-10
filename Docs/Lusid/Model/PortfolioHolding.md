@@ -29,6 +29,8 @@ A list of holdings.
 | **UnsettledUnits** | **decimal** | Optional | The number of unsettled units for the holding. |
 | **OverdueUnits** | **decimal** | Optional | The number of unsettled units for the holding that are beyond their contractual settlement date. |
 | **CustodianAccount** | [CustodianAccount](CustodianAccount.md) | Optional | *No description available.* |
+| **VariationMarginAccrued** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **VariationMarginAccruedPortfolioCcy** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -62,7 +64,9 @@ var instance = new PortfolioHolding(
     custodianAccountId: new ResourceId(...),  // optional
     unsettledUnits: 0.0d,  // optional — The number of unsettled units for the holding.
     overdueUnits: 0.0d,  // optional — The number of unsettled units for the holding that are beyond their contractual settlement date.
-    custodianAccount: new CustodianAccount(...)  // optional
+    custodianAccount: new CustodianAccount(...),  // optional
+    variationMarginAccrued: new CurrencyAndAmount(...),  // optional
+    variationMarginAccruedPortfolioCcy: new CurrencyAndAmount(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -90,6 +94,8 @@ var instance = JsonConvert.DeserializeObject<PortfolioHolding>(json);
 - [SettlementSchedule](SettlementSchedule.md) — used in `SettlementSchedule`
 - [ResourceId](ResourceId.md)
 - [CustodianAccount](CustodianAccount.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

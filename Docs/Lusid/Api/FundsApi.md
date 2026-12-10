@@ -3725,7 +3725,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | **scope** | **string** | path | **required** | The scope of the Fund. |
 | **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
 | **navTypeCode** | **string?** | query | optional | When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. |
-| **auditMode** | **bool?** | query | optional | When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. Default: `false` |
+| **auditMode** | **bool?** | query | optional | When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. Default: `false` |
 | **fundValuationRequest** | [FundValuationRequest?](../Model/FundValuationRequest?.md) | body | optional | The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. |
 
 ### Return type

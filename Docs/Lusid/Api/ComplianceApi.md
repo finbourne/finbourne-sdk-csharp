@@ -20,6 +20,7 @@ All URIs are relative to *http://localhost*
 | [**GetComplianceRuleV3**](#getcompliancerulev3) | **GET** `/api/api/compliance/v3/rules/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule. |
 | [**GetComplianceRunV3**](#getcompliancerunv3) | **GET** `/api/api/compliance/v3/runs/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run. |
 | [**GetComplianceTemplate**](#getcompliancetemplate) | **GET** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template. |
+| [**GetComplianceV3PortfolioAssignment**](#getcompliancev3portfolioassignment) | **GET** `/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}` | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio. |
 | [**GetDecoratedComplianceRunSummary**](#getdecoratedcompliancerunsummary) | **GET** `/api/api/compliance/runs/summary/{scope}/{code}/$decorate` | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run. |
 | [**GetFilteredDecoratedComplianceRunSummary**](#getfiltereddecoratedcompliancerunsummary) | **POST** `/api/api/compliance/runs/summary/$decorate` | [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups. |
 | [**GetLatestComplianceRunV3PortfolioResult**](#getlatestcompliancerunv3portfolioresult) | **GET** `/api/api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest` | [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio. |
@@ -32,9 +33,11 @@ All URIs are relative to *http://localhost*
 | [**ListComplianceTemplates**](#listcompliancetemplates) | **GET** `/api/api/compliance/templates` | [EARLY ACCESS] ListComplianceTemplates: List compliance templates. |
 | [**ListOrderBreachHistory**](#listorderbreachhistory) | **GET** `/api/api/compliance/runs/breaches` | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches. |
 | [**MarkComplianceRunV3Incomplete**](#markcompliancerunv3incomplete) | **POST** `/api/api/compliance/v3/runs/{scope}/{code}/$markincomplete` | [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete. |
+| [**ResolveComplianceV3PortfolioRules**](#resolvecompliancev3portfoliorules) | **GET** `/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve` | [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio. |
 | [**RunCompliance**](#runcompliance) | **POST** `/api/api/compliance/runs` | [EARLY ACCESS] RunCompliance: Run a compliance check. |
 | [**RunCompliancePreview**](#runcompliancepreview) | **POST** `/api/api/compliance/preview/runs` | [EARLY ACCESS] RunCompliancePreview: Run a compliance check. |
 | [**RunComplianceV3Test**](#runcompliancev3test) | **POST** `/api/api/compliance/v3/runs/$test` | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios. |
+| [**SetComplianceV3PortfolioAssignment**](#setcompliancev3portfolioassignment) | **PUT** `/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}` | [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio. |
 | [**UpdateComplianceTemplate**](#updatecompliancetemplate) | **PUT** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate |
 | [**UpsertComplianceRule**](#upsertcompliancerule) | **POST** `/api/api/compliance/rules` | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule. |
 | [**UpsertComplianceRuleGroupV3**](#upsertcompliancerulegroupv3) | **POST** `/api/api/compliance/v3/rulegroups` | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group. |
@@ -1008,6 +1011,68 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="getcompliancev3portfolioassignment"></a>
+## GetComplianceV3PortfolioAssignment
+
+> ComplianceV3PortfolioAssignmentResponse GetComplianceV3PortfolioAssignment(string portfolioScope, string portfolioCode, DateTimeOffset? asAt = null)
+
+[EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
+
+Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var portfolioScope = "portfolioScope_example";  // string
+var portfolioCode = "portfolioCode_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ComplianceV3PortfolioAssignmentResponse result = apiInstance.GetComplianceV3PortfolioAssignment(portfolioScope, portfolioCode, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **portfolioScope** | **string** | path | **required** | The portfolio&#39;s scope. |
+| **portfolioCode** | **string** | path | **required** | The portfolio&#39;s code. |
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. |
+
+### Return type
+
+[ComplianceV3PortfolioAssignmentResponse](../Model/ComplianceV3PortfolioAssignmentResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The V3 compliance rules attached to the portfolio. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetComplianceV3PortfolioAssignmentWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceV3PortfolioAssignmentResponse> response = apiInstance.GetComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="getdecoratedcompliancerunsummary"></a>
 ## GetDecoratedComplianceRunSummary
 
@@ -1794,6 +1859,68 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="resolvecompliancev3portfoliorules"></a>
+## ResolveComplianceV3PortfolioRules
+
+> ComplianceV3ResolvedPortfolioRulesResponse ResolveComplianceV3PortfolioRules(string portfolioScope, string portfolioCode, DateTimeOffset? asAt = null)
+
+[EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
+
+Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var portfolioScope = "portfolioScope_example";  // string
+var portfolioCode = "portfolioCode_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ComplianceV3ResolvedPortfolioRulesResponse result = apiInstance.ResolveComplianceV3PortfolioRules(portfolioScope, portfolioCode, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **portfolioScope** | **string** | path | **required** | The portfolio&#39;s scope. |
+| **portfolioCode** | **string** | path | **required** | The portfolio&#39;s code. |
+| **asAt** | **DateTimeOffset?** | query | optional | Optional. The asAt datetime at which to resolve the rules. Default: latest. |
+
+### Return type
+
+[ComplianceV3ResolvedPortfolioRulesResponse](../Model/ComplianceV3ResolvedPortfolioRulesResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The V3 compliance rules that apply to the portfolio. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ResolveComplianceV3PortfolioRulesWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> response = apiInstance.ResolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="runcompliance"></a>
 ## RunCompliance
 
@@ -1974,6 +2101,68 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<ComplianceRunV3Info> response = apiInstance.RunComplianceV3TestWithHttpInfo(runComplianceV3Request);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="setcompliancev3portfolioassignment"></a>
+## SetComplianceV3PortfolioAssignment
+
+> ComplianceV3PortfolioAssignmentResponse SetComplianceV3PortfolioAssignment(string portfolioScope, string portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest)
+
+[EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
+
+Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var portfolioScope = "portfolioScope_example";  // string
+var portfolioCode = "portfolioCode_example";  // string
+var setComplianceV3PortfolioAssignmentRequest = new SetComplianceV3PortfolioAssignmentRequest(); // SetComplianceV3PortfolioAssignmentRequest
+ComplianceV3PortfolioAssignmentResponse result = apiInstance.SetComplianceV3PortfolioAssignment(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **portfolioScope** | **string** | path | **required** | The portfolio&#39;s scope. |
+| **portfolioCode** | **string** | path | **required** | The portfolio&#39;s code. |
+| **setComplianceV3PortfolioAssignmentRequest** | [SetComplianceV3PortfolioAssignmentRequest](../Model/SetComplianceV3PortfolioAssignmentRequest.md) | body | **required** | The rules to attach to the portfolio. |
+
+### Return type
+
+[ComplianceV3PortfolioAssignmentResponse](../Model/ComplianceV3PortfolioAssignmentResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The V3 compliance rules now attached to the portfolio. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the SetComplianceV3PortfolioAssignmentWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceV3PortfolioAssignmentResponse> response = apiInstance.SetComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

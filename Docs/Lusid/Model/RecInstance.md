@@ -14,6 +14,7 @@ The expanded view of a rec instance: its identity, lifecycle status, lock state,
 | **DatesLocked** | [RecDatesReconciled](RecDatesReconciled.md) | Optional | *No description available.* |
 | **ClosedPeriods** | [RecClosedPeriods](RecClosedPeriods.md) | Optional | *No description available.* |
 | **RunLogs** | [Dictionary&lt;string, RecRunLog&gt;](RecRunLog.md) | Required | The instance&#39;s run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance&#39;s first run is still in flight. |
+| **CurrentUserCapabilities** | [Dictionary&lt;string, RecCapability&gt;](RecCapability.md) | Required | The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again. |
 | **Href** | **string** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
@@ -36,6 +37,7 @@ var instance = new RecInstance(
     datesLocked: new RecDatesReconciled(...),  // optional
     closedPeriods: new RecClosedPeriods(...),  // optional
     runLogs: new RecRunLog(...),  // required — The instance&#39;s run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance&#39;s first run is still in flight.
+    currentUserCapabilities: new RecCapability(...),  // required — The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.
     href: "...",  // optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     varVersion: new ModelVersion(...),  // optional
     links: new List<Link>()  // optional
@@ -61,6 +63,7 @@ var instance = JsonConvert.DeserializeObject<RecInstance>(json);
 - [RecDatesReconciled](RecDatesReconciled.md)
 - [RecClosedPeriods](RecClosedPeriods.md)
 - [RecRunLog](RecRunLog.md) — used in `RunLogs`
+- [RecCapability](RecCapability.md) — used in `CurrentUserCapabilities`
 - [ModelVersion](ModelVersion.md)
 - [Link](Link.md)
 

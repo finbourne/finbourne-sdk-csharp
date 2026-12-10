@@ -21,6 +21,7 @@ Most, if not all, information about contracts is standardised. See, e.g. https:/
 | **DeliveryDays** | **int** | Optional | Number of business days between exercise date and settlement of the option payoff or underlying.  Defaults to 0 if not set. |
 | **BusinessDayConvention** | **string** | Optional | The adjustment type to apply to dates that fall upon a non-business day, e.g. modified following or following.  Default value: F. Available values: NoAdjustment, None, Previous, P, Following, F, ModifiedPrevious, MP, ModifiedFollowing, MF, HalfMonthModifiedFollowing, Nearest, Invalid. |
 | **SettlementCalendars** | **List&lt;string&gt;** | Optional | An array of strings denoting calendars used in calculating the option settlement date. |
+| **UnderlyingFuturePointValue** | **decimal?** | Optional | The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future. |
 
 
 ## Usage
@@ -46,7 +47,8 @@ var instance = new ExchangeTradedOptionContractDetails(
     underlyingCode: "...",  // required — Code of the underlying, for an option on futures this should be the futures code.
     deliveryDays: 0,  // optional — Number of business days between exercise date and settlement of the option payoff or underlying.  Defaults to 0 if not set.
     businessDayConvention: "...",  // optional — The adjustment type to apply to dates that fall upon a non-business day, e.g. modified following or following.  Default value: F. Available values: NoAdjustment, None, Previous, P, Following, F, ModifiedPrevious, MP, ModifiedFollowing, MF, HalfMonthModifiedFollowing, Nearest, Invalid.
-    settlementCalendars:   // optional — An array of strings denoting calendars used in calculating the option settlement date.
+    settlementCalendars: ,  // optional — An array of strings denoting calendars used in calculating the option settlement date.
+    underlyingFuturePointValue: 0.0d  // optional — The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future.
 );
 ```
 ### Serializing to JSON

@@ -41,10 +41,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="check">check.</param>
         /// <param name="computedFilter">computedFilter.</param>
         /// <param name="schedule">Available values: PreTrade, PostTrade, PreAndPostTrade..</param>
+        /// <param name="effectiveFrom">effectiveFrom.</param>
+        /// <param name="effectiveUntil">effectiveUntil.</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="plainEnglish">plainEnglish.</param>
         /// <param name="links">links.</param>
-        public ComplianceRuleV3Response(ResourceId id = default(ResourceId), string name = default(string), string description = default(string), bool active = default(bool), string subject = default(string), ComplianceRuleV3FilterNode filter = default(ComplianceRuleV3FilterNode), List<string> groupBy = default(List<string>), ComplianceRuleV3Measure measure = default(ComplianceRuleV3Measure), ComplianceRuleV3Check check = default(ComplianceRuleV3Check), ComplianceRuleV3ComputedFilter computedFilter = default(ComplianceRuleV3ComputedFilter), string schedule = default(string), ModelVersion varVersion = default(ModelVersion), string plainEnglish = default(string), List<Link> links = default(List<Link>))
+        public ComplianceRuleV3Response(ResourceId id = default(ResourceId), string name = default(string), string description = default(string), bool active = default(bool), string subject = default(string), ComplianceRuleV3FilterNode filter = default(ComplianceRuleV3FilterNode), List<string> groupBy = default(List<string>), ComplianceRuleV3Measure measure = default(ComplianceRuleV3Measure), ComplianceRuleV3Check check = default(ComplianceRuleV3Check), ComplianceRuleV3ComputedFilter computedFilter = default(ComplianceRuleV3ComputedFilter), string schedule = default(string), DateTimeOffset? effectiveFrom = default(DateTimeOffset?), DateTimeOffset? effectiveUntil = default(DateTimeOffset?), ModelVersion varVersion = default(ModelVersion), string plainEnglish = default(string), List<Link> links = default(List<Link>))
         {
             this.Id = id;
             this.Name = name;
@@ -57,6 +59,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Check = check;
             this.ComputedFilter = computedFilter;
             this.Schedule = schedule;
+            this.EffectiveFrom = effectiveFrom;
+            this.EffectiveUntil = effectiveUntil;
             this.VarVersion = varVersion;
             this.PlainEnglish = plainEnglish;
             this.Links = links;
@@ -131,6 +135,18 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string Schedule { get; set; }
 
         /// <summary>
+        /// Gets or Sets EffectiveFrom
+        /// </summary>
+        [DataMember(Name = "effectiveFrom", EmitDefaultValue = true)]
+        public DateTimeOffset? EffectiveFrom { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EffectiveUntil
+        /// </summary>
+        [DataMember(Name = "effectiveUntil", EmitDefaultValue = true)]
+        public DateTimeOffset? EffectiveUntil { get; set; }
+
+        /// <summary>
         /// Gets or Sets VarVersion
         /// </summary>
         [DataMember(Name = "version", EmitDefaultValue = false)]
@@ -167,6 +183,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Check: ").Append(Check).Append("\n");
             sb.Append("  ComputedFilter: ").Append(ComputedFilter).Append("\n");
             sb.Append("  Schedule: ").Append(Schedule).Append("\n");
+            sb.Append("  EffectiveFrom: ").Append(EffectiveFrom).Append("\n");
+            sb.Append("  EffectiveUntil: ").Append(EffectiveUntil).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  PlainEnglish: ").Append(PlainEnglish).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
@@ -261,6 +279,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Schedule.Equals(input.Schedule))
                 ) && 
                 (
+                    this.EffectiveFrom == input.EffectiveFrom ||
+                    (this.EffectiveFrom != null &&
+                    this.EffectiveFrom.Equals(input.EffectiveFrom))
+                ) && 
+                (
+                    this.EffectiveUntil == input.EffectiveUntil ||
+                    (this.EffectiveUntil != null &&
+                    this.EffectiveUntil.Equals(input.EffectiveUntil))
+                ) && 
+                (
                     this.VarVersion == input.VarVersion ||
                     (this.VarVersion != null &&
                     this.VarVersion.Equals(input.VarVersion))
@@ -327,6 +355,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Schedule != null)
                 {
                     hashCode = (hashCode * 59) + this.Schedule.GetHashCode();
+                }
+                if (this.EffectiveFrom != null)
+                {
+                    hashCode = (hashCode * 59) + this.EffectiveFrom.GetHashCode();
+                }
+                if (this.EffectiveUntil != null)
+                {
+                    hashCode = (hashCode * 59) + this.EffectiveUntil.GetHashCode();
                 }
                 if (this.VarVersion != null)
                 {

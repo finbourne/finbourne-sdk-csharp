@@ -9,6 +9,7 @@ A holding-shaped item within a rec result: the holding a Holding or CashHolding 
 | **PortfolioDisplayName** | **string** | Optional | The display name of the item&#39;s portfolio, as it stood at the asAt the run read its data. Null where the run did not read it. |
 | **HoldingId** | **string** | Optional | The holding identifier, at holding level: the same id whichever granularity the holding was read at, so that items of different rec types over one holding name it alike. |
 | **TaxLotId** | **string** | Optional | The tax lot the item is, where the source row was a single lot: a lot of a position read by tax lot, or a cash commitment. Null for an aggregated position and for a cash balance. Opaque: compare it whole, do not parse it. |
+| **HoldingType** | **string** | Optional | The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one. |
 | **HoldingInstrumentScope** | **string** | Optional | The scope of the holding&#39;s instrument. Null where the source does not state one. |
 | **HoldingLusidInstrumentId** | **string** | Optional | The LUID of the holding&#39;s instrument. Null where the source does not state it. |
 | **HoldingInstrumentName** | **string** | Optional | The name of the holding&#39;s instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it. |
@@ -29,6 +30,7 @@ var instance = new RecResultHoldingItem(
     portfolioDisplayName: "...",  // optional — The display name of the item&#39;s portfolio, as it stood at the asAt the run read its data. Null where the run did not read it.
     holdingId: "...",  // optional — The holding identifier, at holding level: the same id whichever granularity the holding was read at, so that items of different rec types over one holding name it alike.
     taxLotId: "...",  // optional — The tax lot the item is, where the source row was a single lot: a lot of a position read by tax lot, or a cash commitment. Null for an aggregated position and for a cash balance. Opaque: compare it whole, do not parse it.
+    holdingType: "...",  // optional — The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one.
     holdingInstrumentScope: "...",  // optional — The scope of the holding&#39;s instrument. Null where the source does not state one.
     holdingLusidInstrumentId: "...",  // optional — The LUID of the holding&#39;s instrument. Null where the source does not state it.
     holdingInstrumentName: "...",  // optional — The name of the holding&#39;s instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it.

@@ -9,6 +9,7 @@
 | **SettlementDate** | **DateTimeOffset** | Required | *No description available.* |
 | **MinPieceSize** | **decimal?** | Optional | *No description available.* |
 | **MinIncrement** | **decimal?** | Optional | *No description available.* |
+| **CostAllocationFactor** | **decimal?** | Optional | Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers. |
 
 
 ## Usage
@@ -23,7 +24,8 @@ var instance = new SecurityOfferConstituent(
     unitsRatio: new UnitsRatio(...),  // required
     settlementDate: DateTimeOffset.Now,  // required
     minPieceSize: 0.0d,  // optional
-    minIncrement: 0.0d  // optional
+    minIncrement: 0.0d,  // optional
+    costAllocationFactor: 0.0d  // optional — Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers.
 );
 ```
 ### Serializing to JSON

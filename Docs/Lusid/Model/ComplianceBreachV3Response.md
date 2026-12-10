@@ -1,6 +1,6 @@
 # Finbourne.Sdk.Lusid.Model.ComplianceBreachV3Response
 
-A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.
+A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule's grouping, from the instant it was first raised, with every run that has seen it, oldest first.
 ## Properties
 
 | Name | Type | Required | Description |
@@ -8,6 +8,7 @@ A post-trade compliance breach as returned by the API: one episode of a V3 compl
 | **Id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **RuleId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **PortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **Group** | **string** | Optional | *No description available.* |
 | **Type** | **string** | Optional | Available values: Warning, Failure. |
 | **Status** | **string** | Optional | Available values: Open, Resolved, Closed. |
 | **EffectiveAt** | **DateTimeOffset** | Optional | *No description available.* |
@@ -34,6 +35,7 @@ var instance = new ComplianceBreachV3Response(
     id: new ResourceId(...),  // optional
     ruleId: new ResourceId(...),  // optional
     portfolioId: new ResourceId(...),  // optional
+    group: "...",  // optional
     type: "...",  // optional — Available values: Warning, Failure.
     status: "...",  // optional — Available values: Open, Resolved, Closed.
     effectiveAt: DateTimeOffset.Now,  // optional

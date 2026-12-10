@@ -16,6 +16,8 @@
 | **AmortisedCost** | **decimal?** | Optional | The amortised cost of the tax-lot in the settlement currency, for example a supplied amortised cost at migration. If supplied, this value seeds the tax-lot&#39;s amortised cost at the adjustment date and amortisation continues forward from it; if not supplied, the amortised cost defaults to the cost of the tax-lot. |
 | **CurrentFace** | **decimal?** | Optional | The current face of the tax-lot, i.e. its outstanding notional after any reduction by the instrument&#39;s pool factor. If supplied, this value seeds the tax-lot&#39;s current face, so that later paydowns on an asset-backed instrument reduce the cost against it; if not supplied, a tax-lot that already has a current face keeps its pool factor as its units change. |
 | **ChargeableGainsTakeOn** | [ChargeableGainsTakeOn](ChargeableGainsTakeOn.md) | Optional | *No description available.* |
+| **VariationMarginAccrued** | **decimal?** | Optional | The accrued interest already settled through variation margin on the tax-lot, in the settlement currency. |
+| **VariationMarginAccruedPortfolioCcy** | **decimal?** | Optional | The accrued interest already settled through variation margin on the tax-lot, in the portfolio currency. |
 
 
 ## Usage
@@ -37,7 +39,9 @@ var instance = new TargetTaxLotRequest(
     variationMarginPortfolioCcy: 0.0d,  // optional — The variation margin in portfolio currency of the tax-lot&#39;s opening transaction.
     amortisedCost: 0.0d,  // optional — The amortised cost of the tax-lot in the settlement currency, for example a supplied amortised cost at migration. If supplied, this value seeds the tax-lot&#39;s amortised cost at the adjustment date and amortisation continues forward from it; if not supplied, the amortised cost defaults to the cost of the tax-lot.
     currentFace: 0.0d,  // optional — The current face of the tax-lot, i.e. its outstanding notional after any reduction by the instrument&#39;s pool factor. If supplied, this value seeds the tax-lot&#39;s current face, so that later paydowns on an asset-backed instrument reduce the cost against it; if not supplied, a tax-lot that already has a current face keeps its pool factor as its units change.
-    chargeableGainsTakeOn: new ChargeableGainsTakeOn(...)  // optional
+    chargeableGainsTakeOn: new ChargeableGainsTakeOn(...),  // optional
+    variationMarginAccrued: 0.0d,  // optional — The accrued interest already settled through variation margin on the tax-lot, in the settlement currency.
+    variationMarginAccruedPortfolioCcy: 0.0d  // optional — The accrued interest already settled through variation margin on the tax-lot, in the portfolio currency.
 );
 ```
 ### Serializing to JSON

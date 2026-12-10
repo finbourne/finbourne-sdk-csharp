@@ -163,7 +163,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Enum CashDeferred for value: CashDeferred
         /// </summary>
         [EnumMember(Value = "CashDeferred")]
-        CashDeferred = 23
+        CashDeferred = 23,
+
+        /// <summary>
+        /// Enum VariationMarginAccrued for value: VariationMarginAccrued
+        /// </summary>
+        [EnumMember(Value = "VariationMarginAccrued")]
+        VariationMarginAccrued = 24
     }
 
 }
