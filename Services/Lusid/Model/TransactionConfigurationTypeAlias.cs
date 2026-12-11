@@ -104,7 +104,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="source">Used to group a set of transaction types.</param>
         /// <param name="transactionRoles">Transactions role within a class. E.g. Increase a long position. Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles. (required).</param>
         /// <param name="isDefault">IsDefault is a flag that denotes the default alias for a source. There can only be, at most, one per source..</param>
-        public TransactionConfigurationTypeAlias(string type = default(string), string description = default(string), string transactionClass = default(string), string transactionGroup = default(string), string source = default(string), TransactionRolesEnum transactionRoles = default(TransactionRolesEnum), bool isDefault = default(bool))
+        /// <param name="name">An optional readable name for the transaction type..</param>
+        public TransactionConfigurationTypeAlias(string type = default(string), string description = default(string), string transactionClass = default(string), string transactionGroup = default(string), string source = default(string), TransactionRolesEnum transactionRoles = default(TransactionRolesEnum), bool isDefault = default(bool), string name = default(string))
         {
             // to ensure "type" is required (not null)
             if (type == null)
@@ -128,6 +129,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.TransactionGroup = transactionGroup;
             this.Source = source;
             this.IsDefault = isDefault;
+            this.Name = name;
         }
 
         /// <summary>
@@ -173,6 +175,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public bool IsDefault { get; set; }
 
         /// <summary>
+        /// An optional readable name for the transaction type.
+        /// </summary>
+        /// <value>An optional readable name for the transaction type.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -187,6 +196,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("  TransactionRoles: ").Append(TransactionRoles).Append("\n");
             sb.Append("  IsDefault: ").Append(IsDefault).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -254,6 +264,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 (
                     this.IsDefault == input.IsDefault ||
                     this.IsDefault.Equals(input.IsDefault)
+                ) && 
+                (
+                    this.Name == input.Name ||
+                    (this.Name != null &&
+                    this.Name.Equals(input.Name))
                 );
         }
 
@@ -288,6 +303,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 }
                 hashCode = (hashCode * 59) + this.TransactionRoles.GetHashCode();
                 hashCode = (hashCode * 59) + this.IsDefault.GetHashCode();
+                if (this.Name != null)
+                {
+                    hashCode = (hashCode * 59) + this.Name.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -304,6 +323,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             if (this.Source != null && false == regexSource.Match(this.Source).Success)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Source, must match a pattern of " + regexSource, new [] { "Source" });
+            }
+
+            // Name (string) pattern
+            Regex regexName = new Regex(@"^[\s\S]*$", RegexOptions.CultureInvariant);
+            if (this.Name != null && false == regexName.Match(this.Name).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Name, must match a pattern of " + regexName, new [] { "Name" });
             }
 
             yield break;

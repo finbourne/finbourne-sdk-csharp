@@ -1634,6 +1634,7 @@
 * [MbsCouponEvent](Lusid/Model/MbsCouponEvent.md)
 * [MbsInterestDeferralEvent](Lusid/Model/MbsInterestDeferralEvent.md)
 * [MbsInterestShortfallEvent](Lusid/Model/MbsInterestShortfallEvent.md)
+* [MbsMaturityEvent](Lusid/Model/MbsMaturityEvent.md)
 * [MbsPrincipalEvent](Lusid/Model/MbsPrincipalEvent.md)
 * [MbsPrincipalWriteOffEvent](Lusid/Model/MbsPrincipalWriteOffEvent.md)
 * [MdkrGroupShiftDefinition](Lusid/Model/MdkrGroupShiftDefinition.md)

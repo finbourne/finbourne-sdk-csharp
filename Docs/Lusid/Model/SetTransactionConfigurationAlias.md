@@ -9,6 +9,7 @@
 | **TransactionClass** | **string** | Required | *No description available.* |
 | **TransactionRole** | **string** | Required | Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles. |
 | **IsDefault** | **bool** | Optional | *No description available.* |
+| **Name** | **string** | Optional | *No description available.* |
 
 
 ## Usage
@@ -23,7 +24,8 @@ var instance = new SetTransactionConfigurationAlias(
     description: "...",  // required
     transactionClass: "...",  // required
     transactionRole: "...",  // required — Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles.
-    isDefault: true  // optional
+    isDefault: true,  // optional
+    name: "..."  // optional
 );
 ```
 ### Serializing to JSON
