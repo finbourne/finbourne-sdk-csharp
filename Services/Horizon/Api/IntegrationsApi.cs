@@ -84,7 +84,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance.
         /// </summary>
         /// <remarks>
-        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -97,7 +97,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance.
         /// </summary>
         /// <remarks>
-        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -109,7 +109,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters
         /// </summary>
         /// <remarks>
-        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -123,7 +123,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters
         /// </summary>
         /// <remarks>
-        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -598,7 +598,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance.
         /// </summary>
         /// <remarks>
-        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -612,7 +612,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance.
         /// </summary>
         /// <remarks>
-        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -625,7 +625,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters
         /// </summary>
         /// <remarks>
-        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -640,7 +640,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters
         /// </summary>
         /// <remarks>
-        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </remarks>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -1638,7 +1638,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance. Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance. Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -1652,7 +1652,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance. Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance. Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1752,7 +1752,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance. Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance. Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -1767,7 +1767,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance. Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// [EXPERIMENTAL] ExecuteInstance: Execute an integration instance. Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1870,7 +1870,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -1885,7 +1885,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1994,7 +1994,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">Instance identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;.</param>
@@ -2010,7 +2010,7 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+        /// [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

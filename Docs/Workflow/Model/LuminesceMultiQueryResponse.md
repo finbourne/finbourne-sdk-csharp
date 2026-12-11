@@ -14,6 +14,11 @@ Readonly configuration for the Luminesce custom multi-query Worker
 | **DateTimeFormat** | **string** | Optional | The format DateTime values are written in |
 | **WhenSomeFail** | **bool?** | Optional | Whether the results of the queries that succeeded are still saved when others did not |
 | **KeepForSeconds** | **int** | Optional | How long Luminesce keeps the results once done, in seconds |
+| **IgnoreLastSavedValues** | **bool?** | Optional | Whether the scalar parameter values and export settings saved with the multi-query when it was last used are ignored |
+| **IncludeFormatting** | **bool?** | Optional | Whether each result is saved formatted as the grid shows it |
+| **Features** | **string** | Optional | Which ways each formatted result is shaped, separated by commas |
+| **Timezone** | **string** | Optional | The IANA time zone the date and time columns of each formatted result are shown in |
+| **Locale** | **string** | Optional | The BCP-47 locale the numbers of each formatted result are shown in |
 
 
 ## Usage
@@ -32,7 +37,12 @@ var instance = new LuminesceMultiQueryResponse(
     driveTemplateLocation: "...",  // optional — The Drive path of the template the results are saved with
     dateTimeFormat: "...",  // optional — The format DateTime values are written in
     whenSomeFail: true,  // optional — Whether the results of the queries that succeeded are still saved when others did not
-    keepForSeconds: 0  // optional — How long Luminesce keeps the results once done, in seconds
+    keepForSeconds: 0,  // optional — How long Luminesce keeps the results once done, in seconds
+    ignoreLastSavedValues: true,  // optional — Whether the scalar parameter values and export settings saved with the multi-query when it was last used are ignored
+    includeFormatting: true,  // optional — Whether each result is saved formatted as the grid shows it
+    features: "...",  // optional — Which ways each formatted result is shaped, separated by commas
+    timezone: "...",  // optional — The IANA time zone the date and time columns of each formatted result are shown in
+    locale: "..."  // optional — The BCP-47 locale the numbers of each formatted result are shown in
 );
 ```
 ### Serializing to JSON

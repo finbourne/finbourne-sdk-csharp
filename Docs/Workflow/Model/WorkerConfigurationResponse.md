@@ -6,6 +6,7 @@ Readonly information about how the worker should be executed
 
 `WorkerConfigurationResponse` can be one of the following types:
 
+* [CreateEstimateValuationPointResponse](./CreateEstimateValuationPointResponse.md)
 * [FailResponse](./FailResponse.md)
 * [GroupReconciliationResponse](./GroupReconciliationResponse.md)
 * [HealthCheckResponse](./HealthCheckResponse.md)
@@ -17,6 +18,7 @@ Readonly information about how the worker should be executed
 * [LusidEntityDataQualityCheckResponse](./LusidEntityDataQualityCheckResponse.md)
 * [PortfolioHoldingDataQualityCheckResponse](./PortfolioHoldingDataQualityCheckResponse.md)
 * [PortfolioTransactionDataQualityCheckResponse](./PortfolioTransactionDataQualityCheckResponse.md)
+* [ProcessingGroupMembersDueResponse](./ProcessingGroupMembersDueResponse.md)
 * [SchedulerJobResponse](./SchedulerJobResponse.md)
 * [SleepResponse](./SleepResponse.md)
 * [StructuredResultDataQualityCheckResponse](./StructuredResultDataQualityCheckResponse.md)
@@ -28,7 +30,7 @@ Readonly information about how the worker should be executed
 ```csharp
 using Finbourne.Sdk.Services.Workflow.Model;
 
-var inner = new FailResponse(...);
+var inner = new CreateEstimateValuationPointResponse(...);
 var instance = new WorkerConfigurationResponse(inner);
 ```
 
@@ -46,6 +48,7 @@ var instance = JsonConvert.DeserializeObject<WorkerConfigurationResponse>(json);
 
 ## Related Models
 
+- [CreateEstimateValuationPointResponse](./CreateEstimateValuationPointResponse.md)
 - [FailResponse](./FailResponse.md)
 - [GroupReconciliationResponse](./GroupReconciliationResponse.md)
 - [HealthCheckResponse](./HealthCheckResponse.md)
@@ -57,6 +60,7 @@ var instance = JsonConvert.DeserializeObject<WorkerConfigurationResponse>(json);
 - [LusidEntityDataQualityCheckResponse](./LusidEntityDataQualityCheckResponse.md)
 - [PortfolioHoldingDataQualityCheckResponse](./PortfolioHoldingDataQualityCheckResponse.md)
 - [PortfolioTransactionDataQualityCheckResponse](./PortfolioTransactionDataQualityCheckResponse.md)
+- [ProcessingGroupMembersDueResponse](./ProcessingGroupMembersDueResponse.md)
 - [SchedulerJobResponse](./SchedulerJobResponse.md)
 - [SleepResponse](./SleepResponse.md)
 - [StructuredResultDataQualityCheckResponse](./StructuredResultDataQualityCheckResponse.md)

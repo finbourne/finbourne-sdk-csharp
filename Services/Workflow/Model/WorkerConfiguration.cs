@@ -31,6 +31,18 @@ namespace Finbourne.Sdk.Services.Workflow.Model
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="WorkerConfiguration" /> class
+        /// with the <see cref="CreateEstimateValuationPoint" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of CreateEstimateValuationPoint.</param>
+        public WorkerConfiguration(CreateEstimateValuationPoint actualInstance)
+        {
+            this.IsNullable = false;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WorkerConfiguration" /> class
         /// with the <see cref="Fail" /> class
         /// </summary>
         /// <param name="actualInstance">An instance of Fail.</param>
@@ -151,6 +163,18 @@ namespace Finbourne.Sdk.Services.Workflow.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="WorkerConfiguration" /> class
+        /// with the <see cref="ProcessingGroupMembersDue" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of ProcessingGroupMembersDue.</param>
+        public WorkerConfiguration(ProcessingGroupMembersDue actualInstance)
+        {
+            this.IsNullable = false;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WorkerConfiguration" /> class
         /// with the <see cref="SchedulerJob" /> class
         /// </summary>
         /// <param name="actualInstance">An instance of SchedulerJob.</param>
@@ -199,7 +223,11 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             }
             set
             {
-                if (value.GetType() == typeof(Fail) || value is Fail)
+                if (value.GetType() == typeof(CreateEstimateValuationPoint) || value is CreateEstimateValuationPoint)
+                {
+                    this._actualInstance = value;
+                }
+                else if (value.GetType() == typeof(Fail) || value is Fail)
                 {
                     this._actualInstance = value;
                 }
@@ -239,6 +267,10 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                 {
                     this._actualInstance = value;
                 }
+                else if (value.GetType() == typeof(ProcessingGroupMembersDue) || value is ProcessingGroupMembersDue)
+                {
+                    this._actualInstance = value;
+                }
                 else if (value.GetType() == typeof(SchedulerJob) || value is SchedulerJob)
                 {
                     this._actualInstance = value;
@@ -253,9 +285,19 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck");
                 }
             }
+        }
+
+        /// <summary>
+        /// Get the actual instance of `CreateEstimateValuationPoint`. If the actual instance is not `CreateEstimateValuationPoint`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of CreateEstimateValuationPoint</returns>
+        public CreateEstimateValuationPoint GetCreateEstimateValuationPoint()
+        {
+            return (CreateEstimateValuationPoint)this.ActualInstance;
         }
 
         /// <summary>
@@ -359,6 +401,16 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         }
 
         /// <summary>
+        /// Get the actual instance of `ProcessingGroupMembersDue`. If the actual instance is not `ProcessingGroupMembersDue`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of ProcessingGroupMembersDue</returns>
+        public ProcessingGroupMembersDue GetProcessingGroupMembersDue()
+        {
+            return (ProcessingGroupMembersDue)this.ActualInstance;
+        }
+
+        /// <summary>
         /// Get the actual instance of `SchedulerJob`. If the actual instance is not `SchedulerJob`,
         /// the InvalidClassException will be thrown
         /// </summary>
@@ -425,6 +477,26 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             }
             int match = 0;
             List<string> matchedTypes = new List<string>();
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(CreateEstimateValuationPoint).GetProperty("AdditionalProperties") == null)
+                {
+                    newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<CreateEstimateValuationPoint>(jsonString, WorkerConfiguration.SerializerSettings));
+                }
+                else
+                {
+                    newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<CreateEstimateValuationPoint>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("CreateEstimateValuationPoint");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CreateEstimateValuationPoint: {1}", jsonString, exception.ToString()));
+            }
 
             try
             {
@@ -624,6 +696,26 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             {
                 // deserialization failed, try the next one
                 System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into PortfolioTransactionDataQualityCheck: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(ProcessingGroupMembersDue).GetProperty("AdditionalProperties") == null)
+                {
+                    newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<ProcessingGroupMembersDue>(jsonString, WorkerConfiguration.SerializerSettings));
+                }
+                else
+                {
+                    newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<ProcessingGroupMembersDue>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("ProcessingGroupMembersDue");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ProcessingGroupMembersDue: {1}", jsonString, exception.ToString()));
             }
 
             try

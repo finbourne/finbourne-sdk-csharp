@@ -6,6 +6,7 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**CancelInstance**](#cancelinstance) | **PUT** `/horizon/api/runs/cancel` | [EXPERIMENTAL] CancelInstance: Cancels multiple instance executions. |
+| [**GetPartialInstrumentCounts**](#getpartialinstrumentcounts) | **GET** `/horizon/api/runs/{runId}/partial-instruments` | [EXPERIMENTAL] GetPartialInstrumentCounts: Get the partial-instrument counts of a BlackRock Aladdin run |
 | [**GetRunResults**](#getrunresults) | **GET** `/horizon/api/runs` | [EXPERIMENTAL] GetRunResults: Get run results |
 | [**GetWorkflowRunResults**](#getworkflowrunresults) | **GET** `/horizon/api/runs/{runId}/workflow/results` | [EXPERIMENTAL] GetWorkflowRunResults: Get the status and published result values of an integration run |
 | [**RerunInstance**](#reruninstance) | **PUT** `/horizon/api/runs/{runId}/rerun` | [EXPERIMENTAL] RerunInstance: Reruns a single instance execution. |
@@ -102,6 +103,65 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<IntegrationCancellationResponse> response = apiInstance.CancelInstanceWithHttpInfo(cancelRunRequest);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="getpartialinstrumentcounts"></a>
+## GetPartialInstrumentCounts
+
+> PartialInstrumentCountsResponse GetPartialInstrumentCounts(string runId)
+
+[EXPERIMENTAL] GetPartialInstrumentCounts: Get the partial-instrument counts of a BlackRock Aladdin run
+
+Reports how many partial instruments the run detected, and how many of them the end-of-run resolution pass resolved, failed to resolve, or has still to process. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<RunsApi>();
+var runId = "runId_example";  // string
+PartialInstrumentCountsResponse result = apiInstance.GetPartialInstrumentCounts(runId);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **runId** | **string** | path | **required** | Run identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;. |
+
+### Return type
+
+[PartialInstrumentCountsResponse](../Model/PartialInstrumentCountsResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `application/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The run&#39;s partial-instrument counts. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **404** | The run does not exist. |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetPartialInstrumentCountsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PartialInstrumentCountsResponse> response = apiInstance.GetPartialInstrumentCountsWithHttpInfo(runId);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

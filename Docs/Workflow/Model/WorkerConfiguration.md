@@ -6,6 +6,7 @@ Information about how the worker should be executed
 
 `WorkerConfiguration` can be one of the following types:
 
+* [CreateEstimateValuationPoint](./CreateEstimateValuationPoint.md)
 * [Fail](./Fail.md)
 * [GroupReconciliation](./GroupReconciliation.md)
 * [HealthCheck](./HealthCheck.md)
@@ -16,6 +17,7 @@ Information about how the worker should be executed
 * [LusidEntityDataQualityCheck](./LusidEntityDataQualityCheck.md)
 * [PortfolioHoldingDataQualityCheck](./PortfolioHoldingDataQualityCheck.md)
 * [PortfolioTransactionDataQualityCheck](./PortfolioTransactionDataQualityCheck.md)
+* [ProcessingGroupMembersDue](./ProcessingGroupMembersDue.md)
 * [SchedulerJob](./SchedulerJob.md)
 * [Sleep](./Sleep.md)
 * [StructuredResultDataQualityCheck](./StructuredResultDataQualityCheck.md)
@@ -27,7 +29,7 @@ Information about how the worker should be executed
 ```csharp
 using Finbourne.Sdk.Services.Workflow.Model;
 
-var inner = new Fail(...);
+var inner = new CreateEstimateValuationPoint(...);
 var instance = new WorkerConfiguration(inner);
 ```
 
@@ -45,6 +47,7 @@ var instance = JsonConvert.DeserializeObject<WorkerConfiguration>(json);
 
 ## Related Models
 
+- [CreateEstimateValuationPoint](./CreateEstimateValuationPoint.md)
 - [Fail](./Fail.md)
 - [GroupReconciliation](./GroupReconciliation.md)
 - [HealthCheck](./HealthCheck.md)
@@ -55,6 +58,7 @@ var instance = JsonConvert.DeserializeObject<WorkerConfiguration>(json);
 - [LusidEntityDataQualityCheck](./LusidEntityDataQualityCheck.md)
 - [PortfolioHoldingDataQualityCheck](./PortfolioHoldingDataQualityCheck.md)
 - [PortfolioTransactionDataQualityCheck](./PortfolioTransactionDataQualityCheck.md)
+- [ProcessingGroupMembersDue](./ProcessingGroupMembersDue.md)
 - [SchedulerJob](./SchedulerJob.md)
 - [Sleep](./Sleep.md)
 - [StructuredResultDataQualityCheck](./StructuredResultDataQualityCheck.md)

@@ -64,7 +64,12 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         /// <param name="dateTimeFormat">The format to write DateTime values in, Luminesce&#39;s default (&#x60;yyyy-MM-dd HH:mm:ss.fff&#x60;) when not given..</param>
         /// <param name="whenSomeFail">Whether the results of the queries that succeeded are still saved when others did not, the worker then completing with the status PartiallyCompleted. False by default, the worker then failing with nothing saved..</param>
         /// <param name="keepForSeconds">How long Luminesce keeps the results once done, e.g. to look into a run or save them again: 2 hours by default, at most 31 days..</param>
-        public LuminesceMultiQuery(TypeEnum type = default(TypeEnum), string workspaceKey = default(string), string driveLocationAndFileName = default(string), string format = default(string), bool? mayOverwrite = default(bool?), string driveTemplateLocation = default(string), string dateTimeFormat = default(string), bool? whenSomeFail = default(bool?), int? keepForSeconds = default(int?))
+        /// <param name="ignoreLastSavedValues">Whether the values saved with the multi-query when it was last used are ignored: its scalar parameter values, so that one a task does not give takes its default in the SQL, and its export settings, so that one not set here takes Luminesce&#39;s default. False by default, when what a task or this configuration does not give is taken from those saved values..</param>
+        /// <param name="includeFormatting">Whether each result is saved formatted as the grid shows it: as its query&#39;s &#x60;gridState&#x60; says, else as that of its Saved Query. False by default. An excel export may not both be formatted and start from a &#x60;driveTemplateLocation&#x60;..</param>
+        /// <param name="features">Which ways each formatted result is shaped, separated by commas: none, sort, filter, links, textAndNumeric, fullColumnAggregations, grouping, columnProperties or colors. Luminesce applies only those the format supports, and shapes it as it always has when not given. Only used with &#x60;includeFormatting&#x60;..</param>
+        /// <param name="timezone">The IANA time zone the date and time columns of each formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC when not given. Only used with &#x60;includeFormatting&#x60;..</param>
+        /// <param name="locale">The BCP-47 locale the numbers of each formatted result are shown in, e.g. &#x60;en-GB&#x60;: invariant when not given. Only used with &#x60;includeFormatting&#x60;..</param>
+        public LuminesceMultiQuery(TypeEnum type = default(TypeEnum), string workspaceKey = default(string), string driveLocationAndFileName = default(string), string format = default(string), bool? mayOverwrite = default(bool?), string driveTemplateLocation = default(string), string dateTimeFormat = default(string), bool? whenSomeFail = default(bool?), int? keepForSeconds = default(int?), bool? ignoreLastSavedValues = default(bool?), bool? includeFormatting = default(bool?), string features = default(string), string timezone = default(string), string locale = default(string))
         {
             this.Type = type;
             // to ensure "workspaceKey" is required (not null)
@@ -85,6 +90,11 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             this.DateTimeFormat = dateTimeFormat;
             this.WhenSomeFail = whenSomeFail;
             this.KeepForSeconds = keepForSeconds;
+            this.IgnoreLastSavedValues = ignoreLastSavedValues;
+            this.IncludeFormatting = includeFormatting;
+            this.Features = features;
+            this.Timezone = timezone;
+            this.Locale = locale;
         }
 
         /// <summary>
@@ -144,6 +154,41 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         public int? KeepForSeconds { get; set; }
 
         /// <summary>
+        /// Whether the values saved with the multi-query when it was last used are ignored: its scalar parameter values, so that one a task does not give takes its default in the SQL, and its export settings, so that one not set here takes Luminesce&#39;s default. False by default, when what a task or this configuration does not give is taken from those saved values.
+        /// </summary>
+        /// <value>Whether the values saved with the multi-query when it was last used are ignored: its scalar parameter values, so that one a task does not give takes its default in the SQL, and its export settings, so that one not set here takes Luminesce&#39;s default. False by default, when what a task or this configuration does not give is taken from those saved values.</value>
+        [DataMember(Name = "ignoreLastSavedValues", EmitDefaultValue = true)]
+        public bool? IgnoreLastSavedValues { get; set; }
+
+        /// <summary>
+        /// Whether each result is saved formatted as the grid shows it: as its query&#39;s &#x60;gridState&#x60; says, else as that of its Saved Query. False by default. An excel export may not both be formatted and start from a &#x60;driveTemplateLocation&#x60;.
+        /// </summary>
+        /// <value>Whether each result is saved formatted as the grid shows it: as its query&#39;s &#x60;gridState&#x60; says, else as that of its Saved Query. False by default. An excel export may not both be formatted and start from a &#x60;driveTemplateLocation&#x60;.</value>
+        [DataMember(Name = "includeFormatting", EmitDefaultValue = true)]
+        public bool? IncludeFormatting { get; set; }
+
+        /// <summary>
+        /// Which ways each formatted result is shaped, separated by commas: none, sort, filter, links, textAndNumeric, fullColumnAggregations, grouping, columnProperties or colors. Luminesce applies only those the format supports, and shapes it as it always has when not given. Only used with &#x60;includeFormatting&#x60;.
+        /// </summary>
+        /// <value>Which ways each formatted result is shaped, separated by commas: none, sort, filter, links, textAndNumeric, fullColumnAggregations, grouping, columnProperties or colors. Luminesce applies only those the format supports, and shapes it as it always has when not given. Only used with &#x60;includeFormatting&#x60;.</value>
+        [DataMember(Name = "features", EmitDefaultValue = true)]
+        public string Features { get; set; }
+
+        /// <summary>
+        /// The IANA time zone the date and time columns of each formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC when not given. Only used with &#x60;includeFormatting&#x60;.
+        /// </summary>
+        /// <value>The IANA time zone the date and time columns of each formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC when not given. Only used with &#x60;includeFormatting&#x60;.</value>
+        [DataMember(Name = "timezone", EmitDefaultValue = true)]
+        public string Timezone { get; set; }
+
+        /// <summary>
+        /// The BCP-47 locale the numbers of each formatted result are shown in, e.g. &#x60;en-GB&#x60;: invariant when not given. Only used with &#x60;includeFormatting&#x60;.
+        /// </summary>
+        /// <value>The BCP-47 locale the numbers of each formatted result are shown in, e.g. &#x60;en-GB&#x60;: invariant when not given. Only used with &#x60;includeFormatting&#x60;.</value>
+        [DataMember(Name = "locale", EmitDefaultValue = true)]
+        public string Locale { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -160,6 +205,11 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             sb.Append("  DateTimeFormat: ").Append(DateTimeFormat).Append("\n");
             sb.Append("  WhenSomeFail: ").Append(WhenSomeFail).Append("\n");
             sb.Append("  KeepForSeconds: ").Append(KeepForSeconds).Append("\n");
+            sb.Append("  IgnoreLastSavedValues: ").Append(IgnoreLastSavedValues).Append("\n");
+            sb.Append("  IncludeFormatting: ").Append(IncludeFormatting).Append("\n");
+            sb.Append("  Features: ").Append(Features).Append("\n");
+            sb.Append("  Timezone: ").Append(Timezone).Append("\n");
+            sb.Append("  Locale: ").Append(Locale).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -238,6 +288,31 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                     this.KeepForSeconds == input.KeepForSeconds ||
                     (this.KeepForSeconds != null &&
                     this.KeepForSeconds.Equals(input.KeepForSeconds))
+                ) && 
+                (
+                    this.IgnoreLastSavedValues == input.IgnoreLastSavedValues ||
+                    (this.IgnoreLastSavedValues != null &&
+                    this.IgnoreLastSavedValues.Equals(input.IgnoreLastSavedValues))
+                ) && 
+                (
+                    this.IncludeFormatting == input.IncludeFormatting ||
+                    (this.IncludeFormatting != null &&
+                    this.IncludeFormatting.Equals(input.IncludeFormatting))
+                ) && 
+                (
+                    this.Features == input.Features ||
+                    (this.Features != null &&
+                    this.Features.Equals(input.Features))
+                ) && 
+                (
+                    this.Timezone == input.Timezone ||
+                    (this.Timezone != null &&
+                    this.Timezone.Equals(input.Timezone))
+                ) && 
+                (
+                    this.Locale == input.Locale ||
+                    (this.Locale != null &&
+                    this.Locale.Equals(input.Locale))
                 );
         }
 
@@ -282,6 +357,26 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                 if (this.KeepForSeconds != null)
                 {
                     hashCode = (hashCode * 59) + this.KeepForSeconds.GetHashCode();
+                }
+                if (this.IgnoreLastSavedValues != null)
+                {
+                    hashCode = (hashCode * 59) + this.IgnoreLastSavedValues.GetHashCode();
+                }
+                if (this.IncludeFormatting != null)
+                {
+                    hashCode = (hashCode * 59) + this.IncludeFormatting.GetHashCode();
+                }
+                if (this.Features != null)
+                {
+                    hashCode = (hashCode * 59) + this.Features.GetHashCode();
+                }
+                if (this.Timezone != null)
+                {
+                    hashCode = (hashCode * 59) + this.Timezone.GetHashCode();
+                }
+                if (this.Locale != null)
+                {
+                    hashCode = (hashCode * 59) + this.Locale.GetHashCode();
                 }
                 return hashCode;
             }

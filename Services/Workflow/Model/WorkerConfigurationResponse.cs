@@ -31,6 +31,18 @@ namespace Finbourne.Sdk.Services.Workflow.Model
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="WorkerConfigurationResponse" /> class
+        /// with the <see cref="CreateEstimateValuationPointResponse" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of CreateEstimateValuationPointResponse.</param>
+        public WorkerConfigurationResponse(CreateEstimateValuationPointResponse actualInstance)
+        {
+            this.IsNullable = false;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WorkerConfigurationResponse" /> class
         /// with the <see cref="FailResponse" /> class
         /// </summary>
         /// <param name="actualInstance">An instance of FailResponse.</param>
@@ -163,6 +175,18 @@ namespace Finbourne.Sdk.Services.Workflow.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="WorkerConfigurationResponse" /> class
+        /// with the <see cref="ProcessingGroupMembersDueResponse" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of ProcessingGroupMembersDueResponse.</param>
+        public WorkerConfigurationResponse(ProcessingGroupMembersDueResponse actualInstance)
+        {
+            this.IsNullable = false;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WorkerConfigurationResponse" /> class
         /// with the <see cref="SchedulerJobResponse" /> class
         /// </summary>
         /// <param name="actualInstance">An instance of SchedulerJobResponse.</param>
@@ -211,7 +235,11 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             }
             set
             {
-                if (value.GetType() == typeof(FailResponse) || value is FailResponse)
+                if (value.GetType() == typeof(CreateEstimateValuationPointResponse) || value is CreateEstimateValuationPointResponse)
+                {
+                    this._actualInstance = value;
+                }
+                else if (value.GetType() == typeof(FailResponse) || value is FailResponse)
                 {
                     this._actualInstance = value;
                 }
@@ -255,6 +283,10 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                 {
                     this._actualInstance = value;
                 }
+                else if (value.GetType() == typeof(ProcessingGroupMembersDueResponse) || value is ProcessingGroupMembersDueResponse)
+                {
+                    this._actualInstance = value;
+                }
                 else if (value.GetType() == typeof(SchedulerJobResponse) || value is SchedulerJobResponse)
                 {
                     this._actualInstance = value;
@@ -269,9 +301,19 @@ namespace Finbourne.Sdk.Services.Workflow.Model
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: CreateEstimateValuationPointResponse, FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, ProcessingGroupMembersDueResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse");
                 }
             }
+        }
+
+        /// <summary>
+        /// Get the actual instance of `CreateEstimateValuationPointResponse`. If the actual instance is not `CreateEstimateValuationPointResponse`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of CreateEstimateValuationPointResponse</returns>
+        public CreateEstimateValuationPointResponse GetCreateEstimateValuationPointResponse()
+        {
+            return (CreateEstimateValuationPointResponse)this.ActualInstance;
         }
 
         /// <summary>
@@ -385,6 +427,16 @@ namespace Finbourne.Sdk.Services.Workflow.Model
         }
 
         /// <summary>
+        /// Get the actual instance of `ProcessingGroupMembersDueResponse`. If the actual instance is not `ProcessingGroupMembersDueResponse`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of ProcessingGroupMembersDueResponse</returns>
+        public ProcessingGroupMembersDueResponse GetProcessingGroupMembersDueResponse()
+        {
+            return (ProcessingGroupMembersDueResponse)this.ActualInstance;
+        }
+
+        /// <summary>
         /// Get the actual instance of `SchedulerJobResponse`. If the actual instance is not `SchedulerJobResponse`,
         /// the InvalidClassException will be thrown
         /// </summary>
@@ -451,6 +503,26 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             }
             int match = 0;
             List<string> matchedTypes = new List<string>();
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(CreateEstimateValuationPointResponse).GetProperty("AdditionalProperties") == null)
+                {
+                    newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<CreateEstimateValuationPointResponse>(jsonString, WorkerConfigurationResponse.SerializerSettings));
+                }
+                else
+                {
+                    newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<CreateEstimateValuationPointResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("CreateEstimateValuationPointResponse");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CreateEstimateValuationPointResponse: {1}", jsonString, exception.ToString()));
+            }
 
             try
             {
@@ -670,6 +742,26 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             {
                 // deserialization failed, try the next one
                 System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into PortfolioTransactionDataQualityCheckResponse: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(ProcessingGroupMembersDueResponse).GetProperty("AdditionalProperties") == null)
+                {
+                    newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<ProcessingGroupMembersDueResponse>(jsonString, WorkerConfigurationResponse.SerializerSettings));
+                }
+                else
+                {
+                    newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<ProcessingGroupMembersDueResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("ProcessingGroupMembersDueResponse");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ProcessingGroupMembersDueResponse: {1}", jsonString, exception.ToString()));
             }
 
             try
