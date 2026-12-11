@@ -11,6 +11,7 @@
 | **Start** | **long?** | Optional | The start value of the sequence |
 | **Cycle** | **bool** | Optional | Set to true to start the sequence over again when it reaches the end. Defaults to false if not provided. |
 | **Pattern** | **string** | Optional | The pattern to be used to generate next values in the sequence. Defaults to null if not provided. |
+| **Purpose** | **string** | Optional | What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId. |
 
 
 ## Usage
@@ -27,7 +28,8 @@ var instance = new CreateSequenceRequest(
     maxValue: 0L,  // optional — The maximum value of the sequence
     start: 0L,  // optional — The start value of the sequence
     cycle: true,  // optional — Set to true to start the sequence over again when it reaches the end. Defaults to false if not provided.
-    pattern: "..."  // optional — The pattern to be used to generate next values in the sequence. Defaults to null if not provided.
+    pattern: "...",  // optional — The pattern to be used to generate next values in the sequence. Defaults to null if not provided.
+    purpose: "..."  // optional — What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.
 );
 ```
 ### Serializing to JSON

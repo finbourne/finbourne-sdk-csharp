@@ -20,6 +20,7 @@ The collection of reconciliation results for a given rec type within a rec insta
 | **Submissions** | [List&lt;RecSubmission&gt;](RecSubmission.md) | Required | An append-only log of review submissions. May be empty. |
 | **Decisions** | [List&lt;RecApprovalDecision&gt;](RecApprovalDecision.md) | Required | An append-only log of approver decisions. May be empty. |
 | **PreviousRuns** | [List&lt;RecSupersededRun&gt;](RecSupersededRun.md) | Required | Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true. |
+| **CurrentUserCapabilities** | [Dictionary&lt;string, RecCapability&gt;](RecCapability.md) | Required | The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again. |
 | **Href** | **string** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
@@ -48,6 +49,7 @@ var instance = new RecResultSet(
     submissions: new List<RecSubmission>(),  // required — An append-only log of review submissions. May be empty.
     decisions: new List<RecApprovalDecision>(),  // required — An append-only log of approver decisions. May be empty.
     previousRuns: new List<RecSupersededRun>(),  // required — Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true.
+    currentUserCapabilities: new RecCapability(...),  // required — The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again.
     href: "...",  // optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     varVersion: new ModelVersion(...),  // optional
     links: new List<Link>()  // optional
@@ -74,6 +76,7 @@ var instance = JsonConvert.DeserializeObject<RecResultSet>(json);
 - [RecSubmission](RecSubmission.md) — used in `Submissions`
 - [RecApprovalDecision](RecApprovalDecision.md) — used in `Decisions`
 - [RecSupersededRun](RecSupersededRun.md) — used in `PreviousRuns`
+- [RecCapability](RecCapability.md) — used in `CurrentUserCapabilities`
 - [ModelVersion](ModelVersion.md)
 - [Link](Link.md)
 

@@ -1239,7 +1239,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 <a id="queryinstrumentcapabilities"></a>
 ## QueryInstrumentCapabilities
 
-> InstrumentCapabilities QueryInstrumentCapabilities(LusidInstrument lusidInstrument, string? model = null)
+> InstrumentCapabilities QueryInstrumentCapabilities(LusidInstrument lusidInstrument, string? model = null, string? instrumentScope = null)
 
 QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.
 
@@ -1251,7 +1251,8 @@ Returns instrument capabilities containing useful information about the instrume
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<InstrumentsApi>();
 var lusidInstrument = new LusidInstrument(); // LusidInstrument
 var model = "model_example";  // string? (optional)
-InstrumentCapabilities result = apiInstance.QueryInstrumentCapabilities(lusidInstrument, model);
+var instrumentScope = "\"default\"";  // string? (optional)
+InstrumentCapabilities result = apiInstance.QueryInstrumentCapabilities(lusidInstrument, model, instrumentScope);
 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 ```
 
@@ -1261,6 +1262,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 |------|------|----|----------|-------------|
 | **lusidInstrument** | [LusidInstrument](../Model/LusidInstrument.md) | body | **required** | The definition of the instrument. |
 | **model** | **string?** | query | optional | A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. |
+| **instrumentScope** | **string?** | query | optional | The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. Default: `&quot;default&quot;` |
 
 ### Return type
 
@@ -1285,7 +1287,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 This returns an `ApiResponse` object which contains the response data, status code and headers.
 
 ```csharp
-ApiResponse<InstrumentCapabilities> response = apiInstance.QueryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model);
+ApiResponse<InstrumentCapabilities> response = apiInstance.QueryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

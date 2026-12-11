@@ -38,11 +38,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="seriesIdentifier">The identifier of the series within its share class. (required).</param>
         /// <param name="units">The units in issue in the series at the valuation point. (required).</param>
         /// <param name="nav">The series&#39; share of the share class NAV, in the fund currency. (required).</param>
-        /// <param name="navPerUnit">The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit..</param>
+        /// <param name="navPerUnit">The series NAV per unit in the share class currency, rounded as the share class unit price is. (required).</param>
         /// <param name="capitalRatio">The series&#39; opening NAV as a proportion of the share class&#39;s opening NAV. Zero for a series with no units; sums to 1 across the series that hold units. (required).</param>
         /// <param name="pnl">The P&amp;L apportioned to the series in the period: its NAV less its opening NAV. (required).</param>
         /// <param name="previousNav">The series NAV at the previous valuation point, in the fund currency. (required).</param>
-        public SeriesBreakdown(string seriesIdentifier = default(string), decimal units = default(decimal), decimal nav = default(decimal), decimal? navPerUnit = default(decimal?), decimal capitalRatio = default(decimal), decimal pnl = default(decimal), decimal previousNav = default(decimal))
+        public SeriesBreakdown(string seriesIdentifier = default(string), decimal units = default(decimal), decimal nav = default(decimal), decimal navPerUnit = default(decimal), decimal capitalRatio = default(decimal), decimal pnl = default(decimal), decimal previousNav = default(decimal))
         {
             // to ensure "seriesIdentifier" is required (not null)
             if (seriesIdentifier == null)
@@ -52,10 +52,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.SeriesIdentifier = seriesIdentifier;
             this.Units = units;
             this.Nav = nav;
+            this.NavPerUnit = navPerUnit;
             this.CapitalRatio = capitalRatio;
             this.Pnl = pnl;
             this.PreviousNav = previousNav;
-            this.NavPerUnit = navPerUnit;
         }
 
         /// <summary>
@@ -80,11 +80,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal Nav { get; set; }
 
         /// <summary>
-        /// The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.
+        /// The series NAV per unit in the share class currency, rounded as the share class unit price is.
         /// </summary>
-        /// <value>The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.</value>
-        [DataMember(Name = "navPerUnit", EmitDefaultValue = true)]
-        public decimal? NavPerUnit { get; set; }
+        /// <value>The series NAV per unit in the share class currency, rounded as the share class unit price is.</value>
+        [DataMember(Name = "navPerUnit", IsRequired = true, EmitDefaultValue = true)]
+        public decimal NavPerUnit { get; set; }
 
         /// <summary>
         /// The series&#39; opening NAV as a proportion of the share class&#39;s opening NAV. Zero for a series with no units; sums to 1 across the series that hold units.
@@ -172,8 +172,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 ) && 
                 (
                     this.NavPerUnit == input.NavPerUnit ||
-                    (this.NavPerUnit != null &&
-                    this.NavPerUnit.Equals(input.NavPerUnit))
+                    this.NavPerUnit.Equals(input.NavPerUnit)
                 ) && 
                 (
                     this.CapitalRatio == input.CapitalRatio ||
@@ -204,10 +203,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 }
                 hashCode = (hashCode * 59) + this.Units.GetHashCode();
                 hashCode = (hashCode * 59) + this.Nav.GetHashCode();
-                if (this.NavPerUnit != null)
-                {
-                    hashCode = (hashCode * 59) + this.NavPerUnit.GetHashCode();
-                }
+                hashCode = (hashCode * 59) + this.NavPerUnit.GetHashCode();
                 hashCode = (hashCode * 59) + this.CapitalRatio.GetHashCode();
                 hashCode = (hashCode * 59) + this.Pnl.GetHashCode();
                 hashCode = (hashCode * 59) + this.PreviousNav.GetHashCode();

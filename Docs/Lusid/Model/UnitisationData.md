@@ -5,7 +5,7 @@
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **SharesInIssue** | **decimal** | Required | The number of shares in issue at a valuation point. |
-| **UnitPrice** | **decimal?** | Optional | The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price. |
+| **UnitPrice** | **decimal** | Required | The price of one unit of the share class at a valuation point. |
 | **NetDealingUnits** | **decimal** | Required | The net dealing in units for the share class at a valuation point. This could be the sum of negative redemptions (in units) and positive subscriptions (in units). |
 | **BidPrice** | **decimal?** | Optional | The price of one unit of the share class on the bid side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their bid prices. Equal to the unit price when the fund is struck on the bid. Absent when a holding&#39;s bid could not be priced. |
 | **OfferPrice** | **decimal?** | Optional | The price of one unit of the share class on the offer side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding&#39;s ask could not be priced. |
@@ -22,7 +22,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new UnitisationData(
     sharesInIssue: 0.0d,  // required — The number of shares in issue at a valuation point.
-    unitPrice: 0.0d,  // optional — The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price.
+    unitPrice: 0.0d,  // required — The price of one unit of the share class at a valuation point.
     netDealingUnits: 0.0d,  // required — The net dealing in units for the share class at a valuation point. This could be the sum of negative redemptions (in units) and positive subscriptions (in units).
     bidPrice: 0.0d,  // optional — The price of one unit of the share class on the bid side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their bid prices. Equal to the unit price when the fund is struck on the bid. Absent when a holding&#39;s bid could not be priced.
     offerPrice: 0.0d,  // optional — The price of one unit of the share class on the offer side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding&#39;s ask could not be priced.

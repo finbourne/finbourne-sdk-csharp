@@ -10,6 +10,7 @@ One rule's result within a saved portfolio result.
 | **SuccessfulGroupCount** | **int** | Optional | *No description available.* |
 | **Description** | **string** | Optional | *No description available.* |
 | **GroupResults** | [List&lt;ComplianceRunV3PortfolioGroupResult&gt;](ComplianceRunV3PortfolioGroupResult.md) | Optional | *No description available.* |
+| **AttachedDirectly** | **bool** | Optional | *No description available.* |
 
 
 ## Usage
@@ -24,7 +25,8 @@ var instance = new ComplianceRunV3PortfolioRuleResult(
     errorReason: "...",  // optional
     successfulGroupCount: 0,  // optional
     description: "...",  // optional
-    groupResults: new List<ComplianceRunV3PortfolioGroupResult>()  // optional
+    groupResults: new List<ComplianceRunV3PortfolioGroupResult>(),  // optional
+    attachedDirectly: true  // optional
 );
 ```
 ### Serializing to JSON

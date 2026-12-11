@@ -17,6 +17,8 @@ Specification object for the parameters of a valuation
 | **MarketDataOverrides** | [MarketDataOverrides](MarketDataOverrides.md) | Optional | *No description available.* |
 | **CorporateActionSourceId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **RecipeId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **AdditionalRecipes** | [List&lt;AdditionalRecipeReference&gt;](AdditionalRecipeReference.md) | Optional | Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode. |
+| **UseNavTypeAdditionalRecipes** | **bool** | Optional | Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today. |
 
 
 ## Usage
@@ -38,7 +40,9 @@ var instance = new FundValuationRequest(
     fundValuationSchedule: new FundValuationSchedule(...),  // required
     marketDataOverrides: new MarketDataOverrides(...),  // optional
     corporateActionSourceId: new ResourceId(...),  // optional
-    recipeId: new ResourceId(...)  // optional
+    recipeId: new ResourceId(...),  // optional
+    additionalRecipes: new List<AdditionalRecipeReference>(),  // optional — Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode.
+    useNavTypeAdditionalRecipes: true  // optional — Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today.
 );
 ```
 ### Serializing to JSON
@@ -61,6 +65,7 @@ var instance = JsonConvert.DeserializeObject<FundValuationRequest>(json);
 - [MarketDataOverrides](MarketDataOverrides.md)
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [AdditionalRecipeReference](AdditionalRecipeReference.md) — used in `AdditionalRecipes`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

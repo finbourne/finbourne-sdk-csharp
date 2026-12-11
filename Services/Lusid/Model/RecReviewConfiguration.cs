@@ -33,12 +33,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="openExceptions">openExceptions.</param>
         /// <param name="closedExceptions">closedExceptions.</param>
         /// <param name="matches">matches.</param>
+        /// <param name="previousInstances">previousInstances.</param>
         /// <param name="requiredApprovals">The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission..</param>
-        public RecReviewConfiguration(RecReviewRequirementRule openExceptions = default(RecReviewRequirementRule), RecReviewRequirementRule closedExceptions = default(RecReviewRequirementRule), RecReviewRequirementRule matches = default(RecReviewRequirementRule), List<RecReviewRequiredApproval> requiredApprovals = default(List<RecReviewRequiredApproval>))
+        public RecReviewConfiguration(RecReviewRequirementRule openExceptions = default(RecReviewRequirementRule), RecReviewRequirementRule closedExceptions = default(RecReviewRequirementRule), RecReviewRequirementRule matches = default(RecReviewRequirementRule), RecReviewPreviousInstances previousInstances = default(RecReviewPreviousInstances), List<RecReviewRequiredApproval> requiredApprovals = default(List<RecReviewRequiredApproval>))
         {
             this.OpenExceptions = openExceptions;
             this.ClosedExceptions = closedExceptions;
             this.Matches = matches;
+            this.PreviousInstances = previousInstances;
             this.RequiredApprovals = requiredApprovals;
         }
 
@@ -61,6 +63,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public RecReviewRequirementRule Matches { get; set; }
 
         /// <summary>
+        /// Gets or Sets PreviousInstances
+        /// </summary>
+        [DataMember(Name = "previousInstances", EmitDefaultValue = false)]
+        public RecReviewPreviousInstances PreviousInstances { get; set; }
+
+        /// <summary>
         /// The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission.
         /// </summary>
         /// <value>The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission.</value>
@@ -78,6 +86,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  OpenExceptions: ").Append(OpenExceptions).Append("\n");
             sb.Append("  ClosedExceptions: ").Append(ClosedExceptions).Append("\n");
             sb.Append("  Matches: ").Append(Matches).Append("\n");
+            sb.Append("  PreviousInstances: ").Append(PreviousInstances).Append("\n");
             sb.Append("  RequiredApprovals: ").Append(RequiredApprovals).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -130,6 +139,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Matches.Equals(input.Matches))
                 ) && 
                 (
+                    this.PreviousInstances == input.PreviousInstances ||
+                    (this.PreviousInstances != null &&
+                    this.PreviousInstances.Equals(input.PreviousInstances))
+                ) && 
+                (
                     this.RequiredApprovals == input.RequiredApprovals ||
                     this.RequiredApprovals != null &&
                     input.RequiredApprovals != null &&
@@ -157,6 +171,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Matches != null)
                 {
                     hashCode = (hashCode * 59) + this.Matches.GetHashCode();
+                }
+                if (this.PreviousInstances != null)
+                {
+                    hashCode = (hashCode * 59) + this.PreviousInstances.GetHashCode();
                 }
                 if (this.RequiredApprovals != null)
                 {

@@ -169,6 +169,35 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of NextValueInSequenceResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<NextValueInSequenceResponse> NextWithHttpInfo(string scope, string code, int? batch = default(int?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+        /// </summary>
+        /// <remarks>
+        /// Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">Scope of the sequence.</param>
+        /// <param name="code">Code of the sequence. This together with stated scope uniquely identifies the sequence.</param>
+        /// <param name="setSequencePurposeRequest">The purpose to give the sequence</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>SequenceDefinition</returns>
+        SequenceDefinition SetSequencePurpose(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+        /// </summary>
+        /// <remarks>
+        /// Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">Scope of the sequence.</param>
+        /// <param name="code">Code of the sequence. This together with stated scope uniquely identifies the sequence.</param>
+        /// <param name="setSequencePurposeRequest">The purpose to give the sequence</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of SequenceDefinition</returns>
+        Finbourne.Sdk.Client.ApiResponse<SequenceDefinition> SetSequencePurposeWithHttpInfo(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         #endregion Synchronous Operations
     }
 
@@ -327,6 +356,37 @@ namespace Finbourne.Sdk.Services.Lusid.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (NextValueInSequenceResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<NextValueInSequenceResponse>> NextWithHttpInfoAsync(string scope, string code, int? batch = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+        /// </summary>
+        /// <remarks>
+        /// Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">Scope of the sequence.</param>
+        /// <param name="code">Code of the sequence. This together with stated scope uniquely identifies the sequence.</param>
+        /// <param name="setSequencePurposeRequest">The purpose to give the sequence</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of SequenceDefinition</returns>
+        System.Threading.Tasks.Task<SequenceDefinition> SetSequencePurposeAsync(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+        /// </summary>
+        /// <remarks>
+        /// Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">Scope of the sequence.</param>
+        /// <param name="code">Code of the sequence. This together with stated scope uniquely identifies the sequence.</param>
+        /// <param name="setSequencePurposeRequest">The purpose to give the sequence</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (SequenceDefinition)</returns>
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<SequenceDefinition>> SetSequencePurposeWithHttpInfoAsync(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         #endregion Asynchronous Operations
     }
 
@@ -1702,6 +1762,286 @@ namespace Finbourne.Sdk.Services.Lusid.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Next", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">Scope of the sequence.</param>
+        /// <param name="code">Code of the sequence. This together with stated scope uniquely identifies the sequence.</param>
+        /// <param name="setSequencePurposeRequest">The purpose to give the sequence</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>SequenceDefinition</returns>
+        public SequenceDefinition SetSequencePurpose(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<SequenceDefinition> localVarResponse = SetSequencePurposeWithHttpInfo(scope, code, setSequencePurposeRequest, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">Scope of the sequence.</param>
+        /// <param name="code">Code of the sequence. This together with stated scope uniquely identifies the sequence.</param>
+        /// <param name="setSequencePurposeRequest">The purpose to give the sequence</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of SequenceDefinition</returns>
+        public Finbourne.Sdk.Client.ApiResponse<SequenceDefinition> SetSequencePurposeWithHttpInfo(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling SequencesApi->SetSequencePurpose");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling SequencesApi->SetSequencePurpose");
+            }
+
+            // verify the required parameter 'setSequencePurposeRequest' is set
+            if (setSequencePurposeRequest == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'setSequencePurposeRequest' when calling SequencesApi->SetSequencePurpose");
+            }
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json",
+                "application/json",
+                "text/json",
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            localVarRequestOptions.Data = setSequencePurposeRequest;
+
+            localVarRequestOptions.Operation = "SequencesApi.SetSequencePurpose";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<SequenceDefinition, AbstractOpenAPISchema>("/api/api/sequences/{scope}/{code}/purpose", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetSequencePurpose", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">Scope of the sequence.</param>
+        /// <param name="code">Code of the sequence. This together with stated scope uniquely identifies the sequence.</param>
+        /// <param name="setSequencePurposeRequest">The purpose to give the sequence</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of SequenceDefinition</returns>
+        public async System.Threading.Tasks.Task<SequenceDefinition> SetSequencePurposeAsync(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<SequenceDefinition> localVarResponse = await SetSequencePurposeWithHttpInfoAsync(scope, code, setSequencePurposeRequest, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="scope">Scope of the sequence.</param>
+        /// <param name="code">Code of the sequence. This together with stated scope uniquely identifies the sequence.</param>
+        /// <param name="setSequencePurposeRequest">The purpose to give the sequence</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (SequenceDefinition)</returns>
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<SequenceDefinition>> SetSequencePurposeWithHttpInfoAsync(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'scope' when calling SequencesApi->SetSequencePurpose");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'code' when calling SequencesApi->SetSequencePurpose");
+            }
+
+            // verify the required parameter 'setSequencePurposeRequest' is set
+            if (setSequencePurposeRequest == null)
+            {
+                throw new ArgumentNullException("Missing required parameter 'setSequencePurposeRequest' when calling SequencesApi->SetSequencePurpose");
+            }
+
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json", 
+                "application/json", 
+                "text/json", 
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Finbourne.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Finbourne.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            localVarRequestOptions.Data = setSequencePurposeRequest;
+
+            localVarRequestOptions.Operation = "SequencesApi.SetSequencePurpose";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PutAsync<SequenceDefinition, AbstractOpenAPISchema>("/api/api/sequences/{scope}/{code}/purpose", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetSequencePurpose", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

@@ -10,6 +10,7 @@ All URIs are relative to *http://localhost*
 | [**GetSequence**](#getsequence) | **GET** `/api/api/sequences/{scope}/{code}` | [EARLY ACCESS] GetSequence: Get a specified sequence |
 | [**ListSequences**](#listsequences) | **GET** `/api/api/sequences` | [EARLY ACCESS] ListSequences: List Sequences |
 | [**Next**](#next) | **GET** `/api/api/sequences/{scope}/{code}/next` | [EARLY ACCESS] Next: Get next values from sequence |
+| [**SetSequencePurpose**](#setsequencepurpose) | **PUT** `/api/api/sequences/{scope}/{code}/purpose` | [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence |
 
 ### Example
 
@@ -347,6 +348,68 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<NextValueInSequenceResponse> response = apiInstance.NextWithHttpInfo(scope, code, batch);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="setsequencepurpose"></a>
+## SetSequencePurpose
+
+> SequenceDefinition SetSequencePurpose(string scope, string code, SetSequencePurposeRequest setSequencePurposeRequest)
+
+[EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+
+Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<SequencesApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var setSequencePurposeRequest = new SetSequencePurposeRequest(); // SetSequencePurposeRequest
+SequenceDefinition result = apiInstance.SetSequencePurpose(scope, code, setSequencePurposeRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | Scope of the sequence. |
+| **code** | **string** | path | **required** | Code of the sequence. This together with stated scope uniquely identifies the sequence. |
+| **setSequencePurposeRequest** | [SetSequencePurposeRequest](../Model/SetSequencePurposeRequest.md) | body | **required** | The purpose to give the sequence |
+
+### Return type
+
+[SequenceDefinition](../Model/SequenceDefinition.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The sequence with its new purpose |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the SetSequencePurposeWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<SequenceDefinition> response = apiInstance.SetSequencePurposeWithHttpInfo(scope, code, setSequencePurposeRequest);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

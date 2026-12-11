@@ -9,7 +9,7 @@ Returns entity, used for configuring the calculation of aggregated returns.
 | **RecipeId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **RecipeEntity** | **string** | Optional | Entity a recipe is retrieved from for use in the aggregated returns calculation. Either RecipeId or RecipeEntity must be specified. Available values: Portfolio, PortfolioGroup, ABOR. |
 | **FeeHandling** | **string** | Optional | Configures how fees are handled in the aggregated returns calculation. Available values: Net, Gross. |
-| **FlowHandling** | **string** | Optional | Configures how flows are handled in the aggregated returns calculation. Available values: BeginningOfDay, EndOfDay. |
+| **FlowHandling** | **string** | Optional | How a day&#39;s flows count in the base its calculated return is measured against. EndOfDay, which is the default when unset: the base is the net opening market value, so a flow booked during the day is not in it. BeginningOfDay: the base is the net opening market value plus the day&#39;s net flow. Available values: BeginningOfDay, EndOfDay. |
 | **BusinessCalendar** | **string** | Optional | Calendar used in the aggregated returns calculation. |
 | **HandleFlowDiscrepancy** | **string** | Optional | Configures handling for the case where net flows do not match the sum of tagged flows. Available values: TreatAsFlow, TreatAsGainloss, Error. |
 
@@ -26,7 +26,7 @@ var instance = new ReturnsEntity(
     recipeId: new ResourceId(...),  // optional
     recipeEntity: "...",  // optional — Entity a recipe is retrieved from for use in the aggregated returns calculation. Either RecipeId or RecipeEntity must be specified. Available values: Portfolio, PortfolioGroup, ABOR.
     feeHandling: "...",  // optional — Configures how fees are handled in the aggregated returns calculation. Available values: Net, Gross.
-    flowHandling: "...",  // optional — Configures how flows are handled in the aggregated returns calculation. Available values: BeginningOfDay, EndOfDay.
+    flowHandling: "...",  // optional — How a day&#39;s flows count in the base its calculated return is measured against. EndOfDay, which is the default when unset: the base is the net opening market value, so a flow booked during the day is not in it. BeginningOfDay: the base is the net opening market value plus the day&#39;s net flow. Available values: BeginningOfDay, EndOfDay.
     businessCalendar: "...",  // optional — Calendar used in the aggregated returns calculation.
     handleFlowDiscrepancy: "..."  // optional — Configures handling for the case where net flows do not match the sum of tagged flows. Available values: TreatAsFlow, TreatAsGainloss, Error.
 );

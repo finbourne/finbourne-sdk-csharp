@@ -20,6 +20,7 @@ LUSID representation of an option on a single-name Credit Default Swap or a CDX/
 | **OptionType** | **string** | Required | The direction of the credit option: Payer or Receiver.                Supported string (enumeration) values are: [Payer, Receiver]. Available values: Payer, Receiver. |
 | **Premium** | [Premium](Premium.md) | Optional | *No description available.* |
 | **SettlementCalendars** | **List&lt;string&gt;** | Optional | Holiday calendars for the maturity-to-settlement date calculation. |
+| **TradingConventions** | [TradingConventions](TradingConventions.md) | Optional | *No description available.* |
 | **Underlying** | [MasteredInstrument](MasteredInstrument.md) | Optional | *No description available.* |
 | **UnderlyingVersion** | **DateTimeOffset** | Required | The AsAt timestamp of the underlying&#39;s definition at the time this option was written, pinning  lookups of the underlying&#39;s composition and terms independently of subsequent index rolls or re-upserts. |
 | **InstrumentType** | **string** | Required | Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond. Default: `InstrumentTypeEnum.CdsOption` |
@@ -46,6 +47,7 @@ var instance = new CdsOption(
     optionType: "...",  // required — The direction of the credit option: Payer or Receiver.                Supported string (enumeration) values are: [Payer, Receiver]. Available values: Payer, Receiver.
     premium: new Premium(...),  // optional
     settlementCalendars: ,  // optional — Holiday calendars for the maturity-to-settlement date calculation.
+    tradingConventions: new TradingConventions(...),  // optional
     underlying: new MasteredInstrument(...),  // optional
     underlyingVersion: DateTimeOffset.Now,  // required — The AsAt timestamp of the underlying&#39;s definition at the time this option was written, pinning  lookups of the underlying&#39;s composition and terms independently of subsequent index rolls or re-upserts.
     instrumentType: "..."  // required — Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond.
@@ -65,6 +67,7 @@ var instance = JsonConvert.DeserializeObject<CdsOption>(json);
 
 
 - [Premium](Premium.md)
+- [TradingConventions](TradingConventions.md)
 - [MasteredInstrument](MasteredInstrument.md)
 
 

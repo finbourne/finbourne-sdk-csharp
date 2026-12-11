@@ -39,7 +39,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="openExceptions">openExceptions (required).</param>
         /// <param name="closedExceptions">closedExceptions (required).</param>
         /// <param name="matches">matches (required).</param>
-        public RecResultCounts(int total = default(int), RecOpenExceptionCounts openExceptions = default(RecOpenExceptionCounts), RecClosedExceptionCounts closedExceptions = default(RecClosedExceptionCounts), RecMatchCounts matches = default(RecMatchCounts))
+        /// <param name="adopted">adopted (required).</param>
+        public RecResultCounts(int total = default(int), RecOpenExceptionCounts openExceptions = default(RecOpenExceptionCounts), RecClosedExceptionCounts closedExceptions = default(RecClosedExceptionCounts), RecMatchCounts matches = default(RecMatchCounts), RecAdoptedResultCounts adopted = default(RecAdoptedResultCounts))
         {
             this.Total = total;
             // to ensure "openExceptions" is required (not null)
@@ -60,6 +61,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("matches is a required property for RecResultCounts and cannot be null");
             }
             this.Matches = matches;
+            // to ensure "adopted" is required (not null)
+            if (adopted == null)
+            {
+                throw new ArgumentNullException("adopted is a required property for RecResultCounts and cannot be null");
+            }
+            this.Adopted = adopted;
         }
 
         /// <summary>
@@ -88,6 +95,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public RecMatchCounts Matches { get; set; }
 
         /// <summary>
+        /// Gets or Sets Adopted
+        /// </summary>
+        [DataMember(Name = "adopted", IsRequired = true, EmitDefaultValue = true)]
+        public RecAdoptedResultCounts Adopted { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -99,6 +112,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  OpenExceptions: ").Append(OpenExceptions).Append("\n");
             sb.Append("  ClosedExceptions: ").Append(ClosedExceptions).Append("\n");
             sb.Append("  Matches: ").Append(Matches).Append("\n");
+            sb.Append("  Adopted: ").Append(Adopted).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -152,6 +166,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Matches == input.Matches ||
                     (this.Matches != null &&
                     this.Matches.Equals(input.Matches))
+                ) && 
+                (
+                    this.Adopted == input.Adopted ||
+                    (this.Adopted != null &&
+                    this.Adopted.Equals(input.Adopted))
                 );
         }
 
@@ -176,6 +195,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Matches != null)
                 {
                     hashCode = (hashCode * 59) + this.Matches.GetHashCode();
+                }
+                if (this.Adopted != null)
+                {
+                    hashCode = (hashCode * 59) + this.Adopted.GetHashCode();
                 }
                 return hashCode;
             }

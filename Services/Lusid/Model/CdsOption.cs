@@ -50,10 +50,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="optionType">The direction of the credit option: Payer or Receiver.                Supported string (enumeration) values are: [Payer, Receiver]. Available values: Payer, Receiver. (required).</param>
         /// <param name="premium">premium.</param>
         /// <param name="settlementCalendars">Holiday calendars for the maturity-to-settlement date calculation..</param>
+        /// <param name="tradingConventions">tradingConventions.</param>
         /// <param name="underlying">underlying.</param>
         /// <param name="underlyingVersion">The AsAt timestamp of the underlying&#39;s definition at the time this option was written, pinning  lookups of the underlying&#39;s composition and terms independently of subsequent index rolls or re-upserts. (required).</param>
         /// <param name="instrumentType">Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond. (required) (default to InstrumentTypeEnum.QuotedSecurity).</param>
-        public CdsOption(DateTimeOffset startDate = default(DateTimeOffset), string domCcy = default(string), decimal strike = default(decimal), string businessDayConvention = @"F", int deliveryDays = 2, string deliveryType = default(string), string exerciseType = @"European", decimal notional = default(decimal), DateTimeOffset optionMaturityDate = default(DateTimeOffset), DateTimeOffset? optionSettlementDate = default(DateTimeOffset?), string optionType = default(string), Premium premium = default(Premium), List<string> settlementCalendars = default(List<string>), MasteredInstrument underlying = default(MasteredInstrument), DateTimeOffset underlyingVersion = default(DateTimeOffset), InstrumentTypeEnum instrumentType = default(InstrumentTypeEnum)) : base()
+        public CdsOption(DateTimeOffset startDate = default(DateTimeOffset), string domCcy = default(string), decimal strike = default(decimal), string businessDayConvention = @"F", int deliveryDays = 2, string deliveryType = default(string), string exerciseType = @"European", decimal notional = default(decimal), DateTimeOffset optionMaturityDate = default(DateTimeOffset), DateTimeOffset? optionSettlementDate = default(DateTimeOffset?), string optionType = default(string), Premium premium = default(Premium), List<string> settlementCalendars = default(List<string>), TradingConventions tradingConventions = default(TradingConventions), MasteredInstrument underlying = default(MasteredInstrument), DateTimeOffset underlyingVersion = default(DateTimeOffset), InstrumentTypeEnum instrumentType = default(InstrumentTypeEnum)) : base()
         {
             this.StartDate = startDate;
             // to ensure "domCcy" is required (not null)
@@ -87,6 +88,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.OptionSettlementDate = optionSettlementDate;
             this.Premium = premium;
             this.SettlementCalendars = settlementCalendars;
+            this.TradingConventions = tradingConventions;
             this.Underlying = underlying;
         }
 
@@ -181,6 +183,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<string> SettlementCalendars { get; set; }
 
         /// <summary>
+        /// Gets or Sets TradingConventions
+        /// </summary>
+        [DataMember(Name = "tradingConventions", EmitDefaultValue = false)]
+        public TradingConventions TradingConventions { get; set; }
+
+        /// <summary>
         /// Gets or Sets Underlying
         /// </summary>
         [DataMember(Name = "underlying", EmitDefaultValue = false)]
@@ -215,6 +223,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  OptionType: ").Append(OptionType).Append("\n");
             sb.Append("  Premium: ").Append(Premium).Append("\n");
             sb.Append("  SettlementCalendars: ").Append(SettlementCalendars).Append("\n");
+            sb.Append("  TradingConventions: ").Append(TradingConventions).Append("\n");
             sb.Append("  Underlying: ").Append(Underlying).Append("\n");
             sb.Append("  UnderlyingVersion: ").Append(UnderlyingVersion).Append("\n");
             sb.Append("  InstrumentType: ").Append(InstrumentType).Append("\n");
@@ -317,6 +326,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.SettlementCalendars.SequenceEqual(input.SettlementCalendars)
                 ) && base.Equals(input) && 
                 (
+                    this.TradingConventions == input.TradingConventions ||
+                    (this.TradingConventions != null &&
+                    this.TradingConventions.Equals(input.TradingConventions))
+                ) && base.Equals(input) && 
+                (
                     this.Underlying == input.Underlying ||
                     (this.Underlying != null &&
                     this.Underlying.Equals(input.Underlying))
@@ -383,6 +397,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.SettlementCalendars != null)
                 {
                     hashCode = (hashCode * 59) + this.SettlementCalendars.GetHashCode();
+                }
+                if (this.TradingConventions != null)
+                {
+                    hashCode = (hashCode * 59) + this.TradingConventions.GetHashCode();
                 }
                 if (this.Underlying != null)
                 {
