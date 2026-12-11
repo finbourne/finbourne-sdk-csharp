@@ -16,6 +16,7 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
+using JsonSubTypes;
 using System.ComponentModel.DataAnnotations;
 using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 using System.Reflection;
@@ -501,6 +502,71 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             {
                 return newWorkerConfigurationResponse;
             }
+
+            try
+            {
+                var discriminatorObj = JObject.Parse(jsonString)["type"];
+                string discriminatorValue =  discriminatorObj == null ?string.Empty :discriminatorObj.ToString();
+                switch (discriminatorValue)
+                {
+                    case "CreateEstimateValuationPoint":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<CreateEstimateValuationPointResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "Fail":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<FailResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "GroupReconciliation":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<GroupReconciliationResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "HealthCheck":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<HealthCheckResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "HorizonIntegration":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<HorizonIntegrationResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "InstantiateRec":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<InstantiateRecResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "Library":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<LibraryResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "LuminesceMultiQuery":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<LuminesceMultiQueryResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "LuminesceView":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<LuminesceViewResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "LusidEntityDataQualityCheck":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<LusidEntityDataQualityCheckResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "PortfolioHoldingDataQualityCheck":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<PortfolioHoldingDataQualityCheckResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "PortfolioTransactionDataQualityCheck":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<PortfolioTransactionDataQualityCheckResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "ProcessingGroupMembersDue":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<ProcessingGroupMembersDueResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "SchedulerJob":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<SchedulerJobResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "Sleep":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<SleepResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    case "StructuredResultDataQualityCheck":
+                        newWorkerConfigurationResponse = new WorkerConfigurationResponse(JsonConvert.DeserializeObject<StructuredResultDataQualityCheckResponse>(jsonString, WorkerConfigurationResponse.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfigurationResponse;
+                    default:
+                        System.Diagnostics.Debug.WriteLine(string.Format("Failed to lookup discriminator value `{0}` for WorkerConfigurationResponse. Possible values: CreateEstimateValuationPoint Fail GroupReconciliation HealthCheck HorizonIntegration InstantiateRec Library LuminesceMultiQuery LuminesceView LusidEntityDataQualityCheck PortfolioHoldingDataQualityCheck PortfolioTransactionDataQualityCheck ProcessingGroupMembersDue SchedulerJob Sleep StructuredResultDataQualityCheck", discriminatorValue));
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to parse the json data : `{0}` {1}", jsonString, ex.ToString()));
+            }
+
             int match = 0;
             List<string> matchedTypes = new List<string>();
 

@@ -16,6 +16,7 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
+using JsonSubTypes;
 using System.ComponentModel.DataAnnotations;
 using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 using System.Reflection;
@@ -475,6 +476,68 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             {
                 return newWorkerConfiguration;
             }
+
+            try
+            {
+                var discriminatorObj = JObject.Parse(jsonString)["type"];
+                string discriminatorValue =  discriminatorObj == null ?string.Empty :discriminatorObj.ToString();
+                switch (discriminatorValue)
+                {
+                    case "CreateEstimateValuationPoint":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<CreateEstimateValuationPoint>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "Fail":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<Fail>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "GroupReconciliation":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<GroupReconciliation>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "HealthCheck":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<HealthCheck>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "HorizonIntegration":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<HorizonIntegration>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "InstantiateRec":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<InstantiateRec>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "LuminesceMultiQuery":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<LuminesceMultiQuery>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "LuminesceView":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<LuminesceView>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "LusidEntityDataQualityCheck":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<LusidEntityDataQualityCheck>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "PortfolioHoldingDataQualityCheck":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<PortfolioHoldingDataQualityCheck>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "PortfolioTransactionDataQualityCheck":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<PortfolioTransactionDataQualityCheck>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "ProcessingGroupMembersDue":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<ProcessingGroupMembersDue>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "SchedulerJob":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<SchedulerJob>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "Sleep":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<Sleep>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    case "StructuredResultDataQualityCheck":
+                        newWorkerConfiguration = new WorkerConfiguration(JsonConvert.DeserializeObject<StructuredResultDataQualityCheck>(jsonString, WorkerConfiguration.AdditionalPropertiesSerializerSettings));
+                        return newWorkerConfiguration;
+                    default:
+                        System.Diagnostics.Debug.WriteLine(string.Format("Failed to lookup discriminator value `{0}` for WorkerConfiguration. Possible values: CreateEstimateValuationPoint Fail GroupReconciliation HealthCheck HorizonIntegration InstantiateRec LuminesceMultiQuery LuminesceView LusidEntityDataQualityCheck PortfolioHoldingDataQualityCheck PortfolioTransactionDataQualityCheck ProcessingGroupMembersDue SchedulerJob Sleep StructuredResultDataQualityCheck", discriminatorValue));
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to parse the json data : `{0}` {1}", jsonString, ex.ToString()));
+            }
+
             int match = 0;
             List<string> matchedTypes = new List<string>();
 

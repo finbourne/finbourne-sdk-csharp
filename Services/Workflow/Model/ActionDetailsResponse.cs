@@ -16,6 +16,7 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
+using JsonSubTypes;
 using System.ComponentModel.DataAnnotations;
 using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 using System.Reflection;
@@ -215,6 +216,38 @@ namespace Finbourne.Sdk.Services.Workflow.Model
             {
                 return newActionDetailsResponse;
             }
+
+            try
+            {
+                var discriminatorObj = JObject.Parse(jsonString)["type"];
+                string discriminatorValue =  discriminatorObj == null ?string.Empty :discriminatorObj.ToString();
+                switch (discriminatorValue)
+                {
+                    case "CreateChildTasks":
+                        newActionDetailsResponse = new ActionDetailsResponse(JsonConvert.DeserializeObject<CreateChildTasksActionResponse>(jsonString, ActionDetailsResponse.AdditionalPropertiesSerializerSettings));
+                        return newActionDetailsResponse;
+                    case "RunWorker":
+                        newActionDetailsResponse = new ActionDetailsResponse(JsonConvert.DeserializeObject<RunWorkerActionResponse>(jsonString, ActionDetailsResponse.AdditionalPropertiesSerializerSettings));
+                        return newActionDetailsResponse;
+                    case "TriggerChildTasks":
+                        newActionDetailsResponse = new ActionDetailsResponse(JsonConvert.DeserializeObject<TriggerChildTasksActionResponse>(jsonString, ActionDetailsResponse.AdditionalPropertiesSerializerSettings));
+                        return newActionDetailsResponse;
+                    case "TriggerNextTask":
+                        newActionDetailsResponse = new ActionDetailsResponse(JsonConvert.DeserializeObject<TriggerNextTaskActionResponse>(jsonString, ActionDetailsResponse.AdditionalPropertiesSerializerSettings));
+                        return newActionDetailsResponse;
+                    case "TriggerParentTask":
+                        newActionDetailsResponse = new ActionDetailsResponse(JsonConvert.DeserializeObject<TriggerParentTaskActionResponse>(jsonString, ActionDetailsResponse.AdditionalPropertiesSerializerSettings));
+                        return newActionDetailsResponse;
+                    default:
+                        System.Diagnostics.Debug.WriteLine(string.Format("Failed to lookup discriminator value `{0}` for ActionDetailsResponse. Possible values: CreateChildTasks RunWorker TriggerChildTasks TriggerNextTask TriggerParentTask", discriminatorValue));
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to parse the json data : `{0}` {1}", jsonString, ex.ToString()));
+            }
+
             int match = 0;
             List<string> matchedTypes = new List<string>();
 
