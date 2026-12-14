@@ -11,7 +11,7 @@
 | **HoldingsAsAtOverride** | **DateTimeOffset?** | Optional | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. |
 | **ValuationsAsAtOverride** | **DateTimeOffset?** | Optional | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. |
 | **DateOfLastPcaScan** | **DateTimeOffset?** | Optional | The last date a PCA scan was conducted for a Valuation Point |
-| **ApplyDeemedDisposals** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. |
+| **ApplyDeemedDisposals** | [List&lt;DeemedDisposalSelection&gt;](DeemedDisposalSelection.md) | Optional | The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. |
 | **Properties** | [Dictionary&lt;string, Property&gt;](Property.md) | Optional | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Required | *No description available.* |
 
@@ -31,7 +31,7 @@ var instance = new EstimateVariant(
     holdingsAsAtOverride: DateTimeOffset.Now,  // optional — The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt.
     valuationsAsAtOverride: DateTimeOffset.Now,  // optional — The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.
     dateOfLastPcaScan: DateTimeOffset.Now,  // optional — The last date a PCA scan was conducted for a Valuation Point
-    applyDeemedDisposals: new List<ResourceId>(),  // optional — The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+    applyDeemedDisposals: new List<DeemedDisposalSelection>(),  // optional — The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
     properties: new Property(...),  // optional — The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain.
     varVersion: new ModelVersion(...)  // required
 );
@@ -48,7 +48,7 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 var instance = JsonConvert.DeserializeObject<EstimateVariant>(json);
 ```
 
-- [ResourceId](ResourceId.md) — used in `ApplyDeemedDisposals`
+- [DeemedDisposalSelection](DeemedDisposalSelection.md) — used in `ApplyDeemedDisposals`
 - [Property](Property.md) — used in `Properties`
 - [ModelVersion](ModelVersion.md)
 

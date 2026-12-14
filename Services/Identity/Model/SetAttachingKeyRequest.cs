@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Identity.Model
 {
     /// <summary>
-    /// Request body for setting the Attaching Key on a child cell. The three values together identify the parent admin domain, the parent&#39;s cell database row, and the PAT used to authenticate the attachment handshake.
+    /// Request body for setting the Attaching Key on a child cell. Together the values identify the parent admin domain, this cell as the parent knows it, and the key used to authenticate the attachment.
     /// </summary>
     [DataContract(Name = "SetAttachingKeyRequest")]
     public partial class SetAttachingKeyRequest : IEquatable<SetAttachingKeyRequest>, IValidatableObject
@@ -35,9 +35,9 @@ namespace Finbourne.Sdk.Services.Identity.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SetAttachingKeyRequest" /> class.
         /// </summary>
-        /// <param name="pat">Attaching Key PAT issued by the parent admin portal&#39;s &#x60;BeginCellRegistration&#x60; endpoint. Length bounds match admin-ui&#39;s &#x60;RegisterDomainPatRequest&#x60;. We apply &#x60;StringSecurityCheck&#x60; (the Finbourne.Validation catch-all that the recorded baseline tolerates for opaque strings) AND a stricter regex restricting the value to the opaque-token character set so the request body cannot smuggle in HTML/SQL/ script content even if the catch-all is later relaxed. (required).</param>
-        /// <param name="parentDomainName">Parent admin domain name (as entered alongside the Attaching Key by the user). Used only as the initial proposal value; the admin domain stored in the DB is the source of truth for all later operations (anti-redirection). (required).</param>
-        /// <param name="parentAssignedCellId">Database identifier of this cell in the parent admin-ui&#39;s &#x60;cell&#x60; table. Returned alongside the Attaching Key by the parent&#39;s &#x60;BeginCellRegistration&#x60; response and required to call &#x60;POST /admin-ui/api/domains/{cellId}/register&#x60; during the Finbourne.Lydia.Postgres.Database.DTO.RegistrationStep.PatPushed step..</param>
+        /// <param name="pat">The Attaching Key issued by the parent admin portal when the cell was registered there. (required).</param>
+        /// <param name="parentDomainName">The parent admin domain that issued the Attaching Key. Once set, the parent admin domain cannot be changed by later calls. (required).</param>
+        /// <param name="parentAssignedCellId">The identifier the parent admin portal assigned to this cell, shown alongside the Attaching Key..</param>
         public SetAttachingKeyRequest(string pat = default(string), string parentDomainName = default(string), long parentAssignedCellId = default(long))
         {
             // to ensure "pat" is required (not null)
@@ -56,23 +56,23 @@ namespace Finbourne.Sdk.Services.Identity.Model
         }
 
         /// <summary>
-        /// Attaching Key PAT issued by the parent admin portal&#39;s &#x60;BeginCellRegistration&#x60; endpoint. Length bounds match admin-ui&#39;s &#x60;RegisterDomainPatRequest&#x60;. We apply &#x60;StringSecurityCheck&#x60; (the Finbourne.Validation catch-all that the recorded baseline tolerates for opaque strings) AND a stricter regex restricting the value to the opaque-token character set so the request body cannot smuggle in HTML/SQL/ script content even if the catch-all is later relaxed.
+        /// The Attaching Key issued by the parent admin portal when the cell was registered there.
         /// </summary>
-        /// <value>Attaching Key PAT issued by the parent admin portal&#39;s &#x60;BeginCellRegistration&#x60; endpoint. Length bounds match admin-ui&#39;s &#x60;RegisterDomainPatRequest&#x60;. We apply &#x60;StringSecurityCheck&#x60; (the Finbourne.Validation catch-all that the recorded baseline tolerates for opaque strings) AND a stricter regex restricting the value to the opaque-token character set so the request body cannot smuggle in HTML/SQL/ script content even if the catch-all is later relaxed.</value>
+        /// <value>The Attaching Key issued by the parent admin portal when the cell was registered there.</value>
         [DataMember(Name = "pat", IsRequired = true, EmitDefaultValue = true)]
         public string Pat { get; set; }
 
         /// <summary>
-        /// Parent admin domain name (as entered alongside the Attaching Key by the user). Used only as the initial proposal value; the admin domain stored in the DB is the source of truth for all later operations (anti-redirection).
+        /// The parent admin domain that issued the Attaching Key. Once set, the parent admin domain cannot be changed by later calls.
         /// </summary>
-        /// <value>Parent admin domain name (as entered alongside the Attaching Key by the user). Used only as the initial proposal value; the admin domain stored in the DB is the source of truth for all later operations (anti-redirection).</value>
+        /// <value>The parent admin domain that issued the Attaching Key. Once set, the parent admin domain cannot be changed by later calls.</value>
         [DataMember(Name = "parentDomainName", IsRequired = true, EmitDefaultValue = true)]
         public string ParentDomainName { get; set; }
 
         /// <summary>
-        /// Database identifier of this cell in the parent admin-ui&#39;s &#x60;cell&#x60; table. Returned alongside the Attaching Key by the parent&#39;s &#x60;BeginCellRegistration&#x60; response and required to call &#x60;POST /admin-ui/api/domains/{cellId}/register&#x60; during the Finbourne.Lydia.Postgres.Database.DTO.RegistrationStep.PatPushed step.
+        /// The identifier the parent admin portal assigned to this cell, shown alongside the Attaching Key.
         /// </summary>
-        /// <value>Database identifier of this cell in the parent admin-ui&#39;s &#x60;cell&#x60; table. Returned alongside the Attaching Key by the parent&#39;s &#x60;BeginCellRegistration&#x60; response and required to call &#x60;POST /admin-ui/api/domains/{cellId}/register&#x60; during the Finbourne.Lydia.Postgres.Database.DTO.RegistrationStep.PatPushed step.</value>
+        /// <value>The identifier the parent admin portal assigned to this cell, shown alongside the Attaching Key.</value>
         [DataMember(Name = "parentAssignedCellId", EmitDefaultValue = false)]
         public long ParentAssignedCellId { get; set; }
 

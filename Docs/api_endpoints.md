@@ -15,6 +15,7 @@
 * [SearchApi](Drive/Api/SearchApi.md)
 ## Horizon
 * [InstrumentApi](Horizon/Api/InstrumentApi.md)
+* [IntegrationAlertsApi](Horizon/Api/IntegrationAlertsApi.md)
 * [IntegrationsApi](Horizon/Api/IntegrationsApi.md)
 * [LogsApi](Horizon/Api/LogsApi.md)
 * [ProcessHistoryApi](Horizon/Api/ProcessHistoryApi.md)

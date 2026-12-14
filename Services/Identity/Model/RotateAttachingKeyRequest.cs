@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Identity.Model
 {
     /// <summary>
-    /// Request body for rotating the Attaching Key on a cell that is already Attached to a parent admin domain. Carries only the new PAT value — the parent identity is already pinned on the cell from the original &#x60;SetAttachingKey&#x60; handshake and the source of truth for all later operations.
+    /// Request body for replacing the Attaching Key on a cell that is already Attached to a parent admin domain. The parent admin domain is unchanged.
     /// </summary>
     [DataContract(Name = "RotateAttachingKeyRequest")]
     public partial class RotateAttachingKeyRequest : IEquatable<RotateAttachingKeyRequest>, IValidatableObject
@@ -35,7 +35,7 @@ namespace Finbourne.Sdk.Services.Identity.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RotateAttachingKeyRequest" /> class.
         /// </summary>
-        /// <param name="pat">New Attaching Key PAT to persist. Same length / content constraints as the original Finbourne.Lydia.WebApi.Dtos.CellManagement.SetAttachingKeyRequest.Pat: a &#x60;StringSecurityCheck&#x60; catch-all plus a strict opaque-token character set so the request body cannot smuggle in HTML / SQL / script content. (required).</param>
+        /// <param name="pat">The new Attaching Key issued by the parent admin portal. (required).</param>
         public RotateAttachingKeyRequest(string pat = default(string))
         {
             // to ensure "pat" is required (not null)
@@ -47,9 +47,9 @@ namespace Finbourne.Sdk.Services.Identity.Model
         }
 
         /// <summary>
-        /// New Attaching Key PAT to persist. Same length / content constraints as the original Finbourne.Lydia.WebApi.Dtos.CellManagement.SetAttachingKeyRequest.Pat: a &#x60;StringSecurityCheck&#x60; catch-all plus a strict opaque-token character set so the request body cannot smuggle in HTML / SQL / script content.
+        /// The new Attaching Key issued by the parent admin portal.
         /// </summary>
-        /// <value>New Attaching Key PAT to persist. Same length / content constraints as the original Finbourne.Lydia.WebApi.Dtos.CellManagement.SetAttachingKeyRequest.Pat: a &#x60;StringSecurityCheck&#x60; catch-all plus a strict opaque-token character set so the request body cannot smuggle in HTML / SQL / script content.</value>
+        /// <value>The new Attaching Key issued by the parent admin portal.</value>
         [DataMember(Name = "pat", IsRequired = true, EmitDefaultValue = true)]
         public string Pat { get; set; }
 

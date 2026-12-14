@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Identity.Model
 {
     /// <summary>
-    /// Request body for &#x60;DetachParentCell&#x60;. The endpoint uses a double-invoke pattern: the first call (Finbourne.Lydia.WebApi.Dtos.CellManagement.DetachParentCellRequest.Confirm&#x3D;false) transitions the cell into Finbourne.Lydia.Postgres.Database.DTO.AttachmentStatus.Detaching; the second call (Finbourne.Lydia.WebApi.Dtos.CellManagement.DetachParentCellRequest.Confirm&#x3D;true) performs the actual detach.
+    /// Request body for detaching the cell from its parent. The first call with &#x60;Confirm&#x3D;false&#x60; moves the cell to &#x60;Detaching&#x60;; the second call with &#x60;Confirm&#x3D;true&#x60; performs the detach.
     /// </summary>
     [DataContract(Name = "DetachParentCellRequest")]
     public partial class DetachParentCellRequest : IEquatable<DetachParentCellRequest>, IValidatableObject

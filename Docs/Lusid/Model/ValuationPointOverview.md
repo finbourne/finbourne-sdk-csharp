@@ -18,7 +18,7 @@
 | **ValuationsAsAtOverride** | **DateTimeOffset?** | Optional | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. |
 | **Properties** | [Dictionary&lt;string, Property&gt;](Property.md) | Optional | The Fee properties. These will be from the &#39;Fee&#39; domain. |
 | **BucketSetSeeds** | [List&lt;BucketSetSeed&gt;](BucketSetSeed.md) | Optional | The bucket set seeds set on this variant of the Valuation Point. Null when it has none. |
-| **ApplyDeemedDisposals** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. |
+| **ApplyDeemedDisposals** | [List&lt;DeemedDisposalSelection&gt;](DeemedDisposalSelection.md) | Optional | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -44,7 +44,7 @@ var instance = new ValuationPointOverview(
     valuationsAsAtOverride: DateTimeOffset.Now,  // optional — The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.
     properties: new Property(...),  // optional — The Fee properties. These will be from the &#39;Fee&#39; domain.
     bucketSetSeeds: new List<BucketSetSeed>(),  // optional — The bucket set seeds set on this variant of the Valuation Point. Null when it has none.
-    applyDeemedDisposals: new List<ResourceId>(),  // optional — The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+    applyDeemedDisposals: new List<DeemedDisposalSelection>(),  // optional — The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
     links: new List<Link>()  // optional
 );
 ```
@@ -62,7 +62,7 @@ var instance = JsonConvert.DeserializeObject<ValuationPointOverview>(json);
 
 - [Property](Property.md) — used in `Properties`
 - [BucketSetSeed](BucketSetSeed.md) — used in `BucketSetSeeds`
-- [ResourceId](ResourceId.md) — used in `ApplyDeemedDisposals`
+- [DeemedDisposalSelection](DeemedDisposalSelection.md) — used in `ApplyDeemedDisposals`
 - [Link](Link.md)
 
 

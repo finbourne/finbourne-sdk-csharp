@@ -35,8 +35,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AlertRule" /> class.
         /// </summary>
-        /// <param name="type">The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled) (required).</param>
-        /// <param name="severity">The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped..</param>
+        /// <param name="type">The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled, SchemaChanged) (required).</param>
+        /// <param name="severity">The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled and SchemaChanged, and Low for MaxDuration, MinimumRecords and FailedOrSkipped..</param>
         /// <param name="timeOfDay">MustStartBy and CompleteBy. The local time of day, as HH:mm, that is the deadline. Either this or AfterScheduleMinutes..</param>
         /// <param name="varTimeZone">MustStartBy and CompleteBy. The IANA or Windows time zone id that TimeOfDay is expressed in. The schedule&#39;s zone when omitted..</param>
         /// <param name="daysOfWeek">MustStartBy and CompleteBy. The days the rule applies on, by name (e.g. Monday). Every day when omitted..</param>
@@ -46,7 +46,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="maxMinutes">MaxDuration. Alert once a run has been running for longer than this many minutes. Minimum 10. Either this or BaselineMultiplier..</param>
         /// <param name="includePaused">MaxDuration. Also measure paused runs. False when omitted..</param>
         /// <param name="baselineMultiplier">MaxDuration. Alert once a run exceeds this multiple of the median duration of recent successful runs, never less than 5 minutes. Either this or MaxMinutes..</param>
-        /// <param name="baselineRuns">MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted..</param>
+        /// <param name="baselineRuns">MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when neither this nor BaselineDays is set. Either this or BaselineDays. A baseline never spans more than 60 runs..</param>
         /// <param name="alertOnFirstFailure">FailedAfterRetries only. Also alert on the first failure of a retry chain, not only when the retries are exhausted. False when omitted..</param>
         /// <param name="count">ConsecutiveFailures only. How many consecutive failed runs, with no success between, raise the alert. 3 when omitted..</param>
         /// <param name="baselineFloor">MinimumRecords. Alert when a completed run processed fewer records than this fraction (0 to 1) of the baseline median..</param>
@@ -56,7 +56,15 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="maxSkippedPercent">FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records were skipped..</param>
         /// <param name="countUnfinishedAsFailed">FailedOrSkipped. Count records that reached neither Loaded nor Failed as failed. False when omitted..</param>
         /// <param name="staleAfterMinutes">Stale only. Alert when no run has started for this many minutes. Measured from the instance&#39;s creation until its first run..</param>
-        public AlertRule(string type = default(string), string severity = default(string), string timeOfDay = default(string), string varTimeZone = default(string), List<string> daysOfWeek = default(List<string>), int? graceMinutes = default(int?), int? afterScheduleMinutes = default(int?), decimal? approachingAt = default(decimal?), int? maxMinutes = default(int?), bool? includePaused = default(bool?), decimal? baselineMultiplier = default(decimal?), int? baselineRuns = default(int?), bool? alertOnFirstFailure = default(bool?), int? count = default(int?), decimal? baselineFloor = default(decimal?), int? maxFailedCount = default(int?), decimal? maxFailedPercent = default(decimal?), int? maxSkippedCount = default(int?), decimal? maxSkippedPercent = default(decimal?), bool? countUnfinishedAsFailed = default(bool?), int? staleAfterMinutes = default(int?))
+        /// <param name="activeWindow">Stale only. The local window, as HH:mm-HH:mm in the trigger&#39;s time zone, inside which silence counts. A window ending before it starts spans midnight. Around the clock when omitted..</param>
+        /// <param name="baselineDays">MaxDuration and MinimumRecords. Take the baseline over the completed runs of the last this many days instead of a fixed number of runs, the most recent 60 of them at most. Either this or BaselineRuns..</param>
+        /// <param name="baselineMode">MinimumRecords only. Which earlier runs the baseline is taken over (Allowed: AllRuns, SameWeekday, MonthEndOnly). AllRuns when omitted. MonthEndOnly compares only runs completed on the last weekday of a month (trigger time zone, holidays not considered) with each other. Minimum applies to every run..</param>
+        /// <param name="minimumFloor">MaxDuration only. The baseline limit is never below this many minutes. 5 when omitted..</param>
+        /// <param name="scheduleScope">MustStartBy, CompleteBy and FailedAfterRetries. With ScheduleCode, applies the rule to a LUSID Scheduler schedule instead of this instance&#39;s runs. The schedule&#39;s own cron and time zone drive the deadline..</param>
+        /// <param name="scheduleCode">MustStartBy, CompleteBy and FailedAfterRetries. The code of the LUSID Scheduler schedule, with ScheduleScope..</param>
+        /// <param name="ignoreAdded">SchemaChanged only. Do not alert when columns were only added. False when omitted..</param>
+        /// <param name="watchedFields">SchemaChanged only. Alert only when one of these columns is added or removed. Every column when omitted..</param>
+        public AlertRule(string type = default(string), string severity = default(string), string timeOfDay = default(string), string varTimeZone = default(string), List<string> daysOfWeek = default(List<string>), int? graceMinutes = default(int?), int? afterScheduleMinutes = default(int?), decimal? approachingAt = default(decimal?), int? maxMinutes = default(int?), bool? includePaused = default(bool?), decimal? baselineMultiplier = default(decimal?), int? baselineRuns = default(int?), bool? alertOnFirstFailure = default(bool?), int? count = default(int?), decimal? baselineFloor = default(decimal?), int? maxFailedCount = default(int?), decimal? maxFailedPercent = default(decimal?), int? maxSkippedCount = default(int?), decimal? maxSkippedPercent = default(decimal?), bool? countUnfinishedAsFailed = default(bool?), int? staleAfterMinutes = default(int?), string activeWindow = default(string), int? baselineDays = default(int?), string baselineMode = default(string), int? minimumFloor = default(int?), string scheduleScope = default(string), string scheduleCode = default(string), bool? ignoreAdded = default(bool?), List<string> watchedFields = default(List<string>))
         {
             // to ensure "type" is required (not null)
             if (type == null)
@@ -84,19 +92,27 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             this.MaxSkippedPercent = maxSkippedPercent;
             this.CountUnfinishedAsFailed = countUnfinishedAsFailed;
             this.StaleAfterMinutes = staleAfterMinutes;
+            this.ActiveWindow = activeWindow;
+            this.BaselineDays = baselineDays;
+            this.BaselineMode = baselineMode;
+            this.MinimumFloor = minimumFloor;
+            this.ScheduleScope = scheduleScope;
+            this.ScheduleCode = scheduleCode;
+            this.IgnoreAdded = ignoreAdded;
+            this.WatchedFields = watchedFields;
         }
 
         /// <summary>
-        /// The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled)
+        /// The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled, SchemaChanged)
         /// </summary>
-        /// <value>The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled)</value>
+        /// <value>The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled, SchemaChanged)</value>
         [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
         public string Type { get; set; }
 
         /// <summary>
-        /// The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.
+        /// The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled and SchemaChanged, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.
         /// </summary>
-        /// <value>The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.</value>
+        /// <value>The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled and SchemaChanged, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.</value>
         [DataMember(Name = "severity", EmitDefaultValue = true)]
         public string Severity { get; set; }
 
@@ -164,9 +180,9 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public decimal? BaselineMultiplier { get; set; }
 
         /// <summary>
-        /// MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted.
+        /// MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when neither this nor BaselineDays is set. Either this or BaselineDays. A baseline never spans more than 60 runs.
         /// </summary>
-        /// <value>MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted.</value>
+        /// <value>MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when neither this nor BaselineDays is set. Either this or BaselineDays. A baseline never spans more than 60 runs.</value>
         [DataMember(Name = "baselineRuns", EmitDefaultValue = true)]
         public int? BaselineRuns { get; set; }
 
@@ -234,6 +250,92 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public int? StaleAfterMinutes { get; set; }
 
         /// <summary>
+        /// Stale only. The local window, as HH:mm-HH:mm in the trigger&#39;s time zone, inside which silence counts. A window ending before it starts spans midnight. Around the clock when omitted.
+        /// </summary>
+        /// <value>Stale only. The local window, as HH:mm-HH:mm in the trigger&#39;s time zone, inside which silence counts. A window ending before it starts spans midnight. Around the clock when omitted.</value>
+        [DataMember(Name = "activeWindow", EmitDefaultValue = true)]
+        public string ActiveWindow { get; set; }
+
+        /// <summary>
+        /// MaxDuration and MinimumRecords. Take the baseline over the completed runs of the last this many days instead of a fixed number of runs, the most recent 60 of them at most. Either this or BaselineRuns.
+        /// </summary>
+        /// <value>MaxDuration and MinimumRecords. Take the baseline over the completed runs of the last this many days instead of a fixed number of runs, the most recent 60 of them at most. Either this or BaselineRuns.</value>
+        [DataMember(Name = "baselineDays", EmitDefaultValue = true)]
+        public int? BaselineDays { get; set; }
+
+        /// <summary>
+        /// MinimumRecords only. Which earlier runs the baseline is taken over (Allowed: AllRuns, SameWeekday, MonthEndOnly). AllRuns when omitted. MonthEndOnly compares only runs completed on the last weekday of a month (trigger time zone, holidays not considered) with each other. Minimum applies to every run.
+        /// </summary>
+        /// <value>MinimumRecords only. Which earlier runs the baseline is taken over (Allowed: AllRuns, SameWeekday, MonthEndOnly). AllRuns when omitted. MonthEndOnly compares only runs completed on the last weekday of a month (trigger time zone, holidays not considered) with each other. Minimum applies to every run.</value>
+        [DataMember(Name = "baselineMode", EmitDefaultValue = true)]
+        public string BaselineMode { get; set; }
+
+        /// <summary>
+        /// MaxDuration only. The baseline limit is never below this many minutes. 5 when omitted.
+        /// </summary>
+        /// <value>MaxDuration only. The baseline limit is never below this many minutes. 5 when omitted.</value>
+        [DataMember(Name = "minimumFloor", EmitDefaultValue = true)]
+        public int? MinimumFloor { get; set; }
+
+        /// <summary>
+        /// MustStartBy, CompleteBy and FailedAfterRetries. With ScheduleCode, applies the rule to a LUSID Scheduler schedule instead of this instance&#39;s runs. The schedule&#39;s own cron and time zone drive the deadline.
+        /// </summary>
+        /// <value>MustStartBy, CompleteBy and FailedAfterRetries. With ScheduleCode, applies the rule to a LUSID Scheduler schedule instead of this instance&#39;s runs. The schedule&#39;s own cron and time zone drive the deadline.</value>
+        [DataMember(Name = "scheduleScope", EmitDefaultValue = true)]
+        public string ScheduleScope { get; set; }
+
+        /// <summary>
+        /// MustStartBy, CompleteBy and FailedAfterRetries. The code of the LUSID Scheduler schedule, with ScheduleScope.
+        /// </summary>
+        /// <value>MustStartBy, CompleteBy and FailedAfterRetries. The code of the LUSID Scheduler schedule, with ScheduleScope.</value>
+        [DataMember(Name = "scheduleCode", EmitDefaultValue = true)]
+        public string ScheduleCode { get; set; }
+
+        /// <summary>
+        /// SchemaChanged only. Do not alert when columns were only added. False when omitted.
+        /// </summary>
+        /// <value>SchemaChanged only. Do not alert when columns were only added. False when omitted.</value>
+        [DataMember(Name = "ignoreAdded", EmitDefaultValue = true)]
+        public bool? IgnoreAdded { get; set; }
+
+        /// <summary>
+        /// SchemaChanged only. Alert only when one of these columns is added or removed. Every column when omitted.
+        /// </summary>
+        /// <value>SchemaChanged only. Alert only when one of these columns is added or removed. Every column when omitted.</value>
+        [DataMember(Name = "watchedFields", EmitDefaultValue = true)]
+        public List<string> WatchedFields { get; set; }
+
+        /// <summary>
+        /// Read only. The rule&#39;s current state on this instance: OK, Approaching or Breached. Ignored on create and update.
+        /// </summary>
+        /// <value>Read only. The rule&#39;s current state on this instance: OK, Approaching or Breached. Ignored on create and update.</value>
+        [DataMember(Name = "state", EmitDefaultValue = true)]
+        public string State { get; private set; }
+
+        /// <summary>
+        /// Returns false as State should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeState()
+        {
+            return false;
+        }
+        /// <summary>
+        /// Read only. When the monitoring service last evaluated the rules. Ignored on create and update.
+        /// </summary>
+        /// <value>Read only. When the monitoring service last evaluated the rules. Ignored on create and update.</value>
+        [DataMember(Name = "lastEvaluatedAt", EmitDefaultValue = true)]
+        public DateTimeOffset? LastEvaluatedAt { get; private set; }
+
+        /// <summary>
+        /// Returns false as LastEvaluatedAt should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeLastEvaluatedAt()
+        {
+            return false;
+        }
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -262,6 +364,16 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             sb.Append("  MaxSkippedPercent: ").Append(MaxSkippedPercent).Append("\n");
             sb.Append("  CountUnfinishedAsFailed: ").Append(CountUnfinishedAsFailed).Append("\n");
             sb.Append("  StaleAfterMinutes: ").Append(StaleAfterMinutes).Append("\n");
+            sb.Append("  ActiveWindow: ").Append(ActiveWindow).Append("\n");
+            sb.Append("  BaselineDays: ").Append(BaselineDays).Append("\n");
+            sb.Append("  BaselineMode: ").Append(BaselineMode).Append("\n");
+            sb.Append("  MinimumFloor: ").Append(MinimumFloor).Append("\n");
+            sb.Append("  ScheduleScope: ").Append(ScheduleScope).Append("\n");
+            sb.Append("  ScheduleCode: ").Append(ScheduleCode).Append("\n");
+            sb.Append("  IgnoreAdded: ").Append(IgnoreAdded).Append("\n");
+            sb.Append("  WatchedFields: ").Append(WatchedFields).Append("\n");
+            sb.Append("  State: ").Append(State).Append("\n");
+            sb.Append("  LastEvaluatedAt: ").Append(LastEvaluatedAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -402,6 +514,57 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                     this.StaleAfterMinutes == input.StaleAfterMinutes ||
                     (this.StaleAfterMinutes != null &&
                     this.StaleAfterMinutes.Equals(input.StaleAfterMinutes))
+                ) && 
+                (
+                    this.ActiveWindow == input.ActiveWindow ||
+                    (this.ActiveWindow != null &&
+                    this.ActiveWindow.Equals(input.ActiveWindow))
+                ) && 
+                (
+                    this.BaselineDays == input.BaselineDays ||
+                    (this.BaselineDays != null &&
+                    this.BaselineDays.Equals(input.BaselineDays))
+                ) && 
+                (
+                    this.BaselineMode == input.BaselineMode ||
+                    (this.BaselineMode != null &&
+                    this.BaselineMode.Equals(input.BaselineMode))
+                ) && 
+                (
+                    this.MinimumFloor == input.MinimumFloor ||
+                    (this.MinimumFloor != null &&
+                    this.MinimumFloor.Equals(input.MinimumFloor))
+                ) && 
+                (
+                    this.ScheduleScope == input.ScheduleScope ||
+                    (this.ScheduleScope != null &&
+                    this.ScheduleScope.Equals(input.ScheduleScope))
+                ) && 
+                (
+                    this.ScheduleCode == input.ScheduleCode ||
+                    (this.ScheduleCode != null &&
+                    this.ScheduleCode.Equals(input.ScheduleCode))
+                ) && 
+                (
+                    this.IgnoreAdded == input.IgnoreAdded ||
+                    (this.IgnoreAdded != null &&
+                    this.IgnoreAdded.Equals(input.IgnoreAdded))
+                ) && 
+                (
+                    this.WatchedFields == input.WatchedFields ||
+                    this.WatchedFields != null &&
+                    input.WatchedFields != null &&
+                    this.WatchedFields.SequenceEqual(input.WatchedFields)
+                ) && 
+                (
+                    this.State == input.State ||
+                    (this.State != null &&
+                    this.State.Equals(input.State))
+                ) && 
+                (
+                    this.LastEvaluatedAt == input.LastEvaluatedAt ||
+                    (this.LastEvaluatedAt != null &&
+                    this.LastEvaluatedAt.Equals(input.LastEvaluatedAt))
                 );
         }
 
@@ -498,6 +661,46 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 {
                     hashCode = (hashCode * 59) + this.StaleAfterMinutes.GetHashCode();
                 }
+                if (this.ActiveWindow != null)
+                {
+                    hashCode = (hashCode * 59) + this.ActiveWindow.GetHashCode();
+                }
+                if (this.BaselineDays != null)
+                {
+                    hashCode = (hashCode * 59) + this.BaselineDays.GetHashCode();
+                }
+                if (this.BaselineMode != null)
+                {
+                    hashCode = (hashCode * 59) + this.BaselineMode.GetHashCode();
+                }
+                if (this.MinimumFloor != null)
+                {
+                    hashCode = (hashCode * 59) + this.MinimumFloor.GetHashCode();
+                }
+                if (this.ScheduleScope != null)
+                {
+                    hashCode = (hashCode * 59) + this.ScheduleScope.GetHashCode();
+                }
+                if (this.ScheduleCode != null)
+                {
+                    hashCode = (hashCode * 59) + this.ScheduleCode.GetHashCode();
+                }
+                if (this.IgnoreAdded != null)
+                {
+                    hashCode = (hashCode * 59) + this.IgnoreAdded.GetHashCode();
+                }
+                if (this.WatchedFields != null)
+                {
+                    hashCode = (hashCode * 59) + this.WatchedFields.GetHashCode();
+                }
+                if (this.State != null)
+                {
+                    hashCode = (hashCode * 59) + this.State.GetHashCode();
+                }
+                if (this.LastEvaluatedAt != null)
+                {
+                    hashCode = (hashCode * 59) + this.LastEvaluatedAt.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -509,6 +712,20 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // ScheduleScope (string) pattern
+            Regex regexScheduleScope = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
+            if (this.ScheduleScope != null && false == regexScheduleScope.Match(this.ScheduleScope).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ScheduleScope, must match a pattern of " + regexScheduleScope, new [] { "ScheduleScope" });
+            }
+
+            // ScheduleCode (string) pattern
+            Regex regexScheduleCode = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
+            if (this.ScheduleCode != null && false == regexScheduleCode.Match(this.ScheduleCode).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ScheduleCode, must match a pattern of " + regexScheduleCode, new [] { "ScheduleCode" });
+            }
+
             yield break;
         }
     }

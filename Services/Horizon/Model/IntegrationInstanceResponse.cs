@@ -45,7 +45,8 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="postProcessTasks">The post process tasks associated with the integration instance. (required).</param>
         /// <param name="alertRules">The alert rules configured on the integration instance. (required).</param>
         /// <param name="calendars">The LUSID business calendars declared on the integration instance. (required).</param>
-        public IntegrationInstanceResponse(string id = default(string), string integrationType = default(string), string name = default(string), string description = default(string), bool enabled = default(bool), List<Trigger> triggers = default(List<Trigger>), Object details = default(Object), List<PostProcessTask> postProcessTasks = default(List<PostProcessTask>), List<AlertRule> alertRules = default(List<AlertRule>), List<DataflowCalendarId> calendars = default(List<DataflowCalendarId>))
+        /// <param name="monitoringPausedSince">Set when the alert monitoring service has missed several passes, from when its silence should not be read as all clear. Null while monitoring is running normally..</param>
+        public IntegrationInstanceResponse(string id = default(string), string integrationType = default(string), string name = default(string), string description = default(string), bool enabled = default(bool), List<Trigger> triggers = default(List<Trigger>), Object details = default(Object), List<PostProcessTask> postProcessTasks = default(List<PostProcessTask>), List<AlertRule> alertRules = default(List<AlertRule>), List<DataflowCalendarId> calendars = default(List<DataflowCalendarId>), DateTimeOffset? monitoringPausedSince = default(DateTimeOffset?))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -102,6 +103,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 throw new ArgumentNullException("calendars is a required property for IntegrationInstanceResponse and cannot be null");
             }
             this.Calendars = calendars;
+            this.MonitoringPausedSince = monitoringPausedSince;
         }
 
         /// <summary>
@@ -175,6 +177,13 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public List<DataflowCalendarId> Calendars { get; set; }
 
         /// <summary>
+        /// Set when the alert monitoring service has missed several passes, from when its silence should not be read as all clear. Null while monitoring is running normally.
+        /// </summary>
+        /// <value>Set when the alert monitoring service has missed several passes, from when its silence should not be read as all clear. Null while monitoring is running normally.</value>
+        [DataMember(Name = "monitoringPausedSince", EmitDefaultValue = true)]
+        public DateTimeOffset? MonitoringPausedSince { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -192,6 +201,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
             sb.Append("  PostProcessTasks: ").Append(PostProcessTasks).Append("\n");
             sb.Append("  AlertRules: ").Append(AlertRules).Append("\n");
             sb.Append("  Calendars: ").Append(Calendars).Append("\n");
+            sb.Append("  MonitoringPausedSince: ").Append(MonitoringPausedSince).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -279,6 +289,11 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                     this.Calendars != null &&
                     input.Calendars != null &&
                     this.Calendars.SequenceEqual(input.Calendars)
+                ) && 
+                (
+                    this.MonitoringPausedSince == input.MonitoringPausedSince ||
+                    (this.MonitoringPausedSince != null &&
+                    this.MonitoringPausedSince.Equals(input.MonitoringPausedSince))
                 );
         }
 
@@ -327,6 +342,10 @@ namespace Finbourne.Sdk.Services.Horizon.Model
                 if (this.Calendars != null)
                 {
                     hashCode = (hashCode * 59) + this.Calendars.GetHashCode();
+                }
+                if (this.MonitoringPausedSince != null)
+                {
+                    hashCode = (hashCode * 59) + this.MonitoringPausedSince.GetHashCode();
                 }
                 return hashCode;
             }

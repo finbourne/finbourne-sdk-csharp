@@ -1,11 +1,11 @@
 # Finbourne.Sdk.Identity.Model.RotateAttachingKeyRequest
 
-Request body for rotating the Attaching Key on a cell that is already Attached to a parent admin domain. Carries only the new PAT value — the parent identity is already pinned on the cell from the original `SetAttachingKey` handshake and the source of truth for all later operations.
+Request body for replacing the Attaching Key on a cell that is already Attached to a parent admin domain. The parent admin domain is unchanged.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Pat** | **string** | Required | New Attaching Key PAT to persist. Same length / content constraints as the original Finbourne.Lydia.WebApi.Dtos.CellManagement.SetAttachingKeyRequest.Pat: a &#x60;StringSecurityCheck&#x60; catch-all plus a strict opaque-token character set so the request body cannot smuggle in HTML / SQL / script content. |
+| **Pat** | **string** | Required | The new Attaching Key issued by the parent admin portal. |
 
 
 ## Usage
@@ -16,7 +16,7 @@ Request body for rotating the Attaching Key on a cell that is already Attached t
 using Finbourne.Sdk.Services.Identity.Model;
 
 var instance = new RotateAttachingKeyRequest(
-    pat: "..."  // required — New Attaching Key PAT to persist. Same length / content constraints as the original Finbourne.Lydia.WebApi.Dtos.CellManagement.SetAttachingKeyRequest.Pat: a &#x60;StringSecurityCheck&#x60; catch-all plus a strict opaque-token character set so the request body cannot smuggle in HTML / SQL / script content.
+    pat: "..."  // required — The new Attaching Key issued by the parent admin portal.
 );
 ```
 ### Serializing to JSON

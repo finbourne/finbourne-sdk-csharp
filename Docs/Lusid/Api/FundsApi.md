@@ -68,6 +68,7 @@ All URIs are relative to *http://localhost*
 | [**GetValuationPointTrialBalance**](#getvaluationpointtrialbalance) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/trialbalance/$query` | [EARLY ACCESS] GetValuationPointTrialBalance: Get Trial Balance for the given Fund. |
 | [**GetValuationPointUnsettledTransactions**](#getvaluationpointunsettledtransactions) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/unsettledtransactions/$query` | [EARLY ACCESS] GetValuationPointUnsettledTransactions: Get Unsettled Transactions for the given Fund. |
 | [**ListFacilities**](#listfacilities) | **GET** `/api/api/funds/{scope}/{code}/facilities` | [EARLY ACCESS] ListFacilities: [EARLY ACCESS] ListFacilities: List Facilities for a specified Fund. |
+| [**ListFeeCalculationBaseKeys**](#listfeecalculationbasekeys) | **GET** `/api/api/funds/{scope}/{code}/fees/$calculationbasekeys` | [EARLY ACCESS] ListFeeCalculationBaseKeys: List the keys the calculation base of a Fee can use. |
 | [**ListFees**](#listfees) | **GET** `/api/api/funds/{scope}/{code}/fees` | [EARLY ACCESS] ListFees: List Fees for a specified Fund. |
 | [**ListFundCalendar**](#listfundcalendar) | **GET** `/api/api/funds/{scope}/{code}/calendar` | [EARLY ACCESS] ListFundCalendar: List Fund Calendar. |
 | [**ListFundCalendarEntries**](#listfundcalendarentries) | **GET** `/api/api/funds/{scope}/{code}/calendars` | [EARLY ACCESS] ListFundCalendarEntries: List Fund Calendar Entries. |
@@ -4354,6 +4355,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<PagedResourceListOfFacility> response = apiInstance.ListFacilitiesWithHttpInfo(scope, code, effectiveAt, asAt, page, limit, filter, sortBy);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="listfeecalculationbasekeys"></a>
+## ListFeeCalculationBaseKeys
+
+> ResourceListOfFeeCalculationBaseKey ListFeeCalculationBaseKeys(string scope, string code, string? navTypeCode = null, DateTimeOffset? asAt = null)
+
+[EARLY ACCESS] ListFeeCalculationBaseKeys: List the keys the calculation base of a Fee can use.
+
+List every key the CalculationBase of a Fee of the specified Fund can use, with the ids its FundConfiguration defines.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<FundsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var navTypeCode = "navTypeCode_example";  // string? (optional)
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ResourceListOfFeeCalculationBaseKey result = apiInstance.ListFeeCalculationBaseKeys(scope, code, navTypeCode, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Fund. |
+| **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
+| **navTypeCode** | **string?** | query | optional | When provided, lists the keys of a Fee against the specified NAV Type, with the bucket ids of the bucket sets that apply to it, otherwise the Primary NAV Type will be used. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to read the Fund and its FundConfiguration. Defaults to returning the latest version if not specified. |
+
+### Return type
+
+[ResourceListOfFeeCalculationBaseKey](../Model/ResourceListOfFeeCalculationBaseKey.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The keys the calculation base of a Fee of the requested Fund can use. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ListFeeCalculationBaseKeysWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ResourceListOfFeeCalculationBaseKey> response = apiInstance.ListFeeCalculationBaseKeysWithHttpInfo(scope, code, navTypeCode, asAt);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
