@@ -36,11 +36,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="RecResultException" /> class.
         /// </summary>
         /// <param name="status">Whether the exception is Open or Closed. Available values: Open, Closed. (required).</param>
-        /// <param name="closureType">How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched..</param>
+        /// <param name="closureType">How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor..</param>
         /// <param name="asAtClosed">The asAt of the transaction that closed the exception. Non-null only when status is Closed..</param>
         /// <param name="asAtClosureInvalidated">First-failure bookmark: the asAt at which a judgement closure&#39;s validity condition first failed against the latest run&#39;s data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails..</param>
         /// <param name="instanceNextAbsent">instanceNextAbsent.</param>
-        public RecResultException(string status = default(string), string closureType = default(string), DateTimeOffset? asAtClosed = default(DateTimeOffset?), DateTimeOffset? asAtClosureInvalidated = default(DateTimeOffset?), RecInstanceNextAbsent instanceNextAbsent = default(RecInstanceNextAbsent))
+        /// <param name="streakClosed">True while this result closes at least one earlier member of its streak as ClosedBySuccessor. (required).</param>
+        /// <param name="closedBy">closedBy.</param>
+        public RecResultException(string status = default(string), string closureType = default(string), DateTimeOffset? asAtClosed = default(DateTimeOffset?), DateTimeOffset? asAtClosureInvalidated = default(DateTimeOffset?), RecInstanceNextAbsent instanceNextAbsent = default(RecInstanceNextAbsent), bool streakClosed = default(bool), RecAgedResult closedBy = default(RecAgedResult))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -48,10 +50,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("status is a required property for RecResultException and cannot be null");
             }
             this.Status = status;
+            this.StreakClosed = streakClosed;
             this.ClosureType = closureType;
             this.AsAtClosed = asAtClosed;
             this.AsAtClosureInvalidated = asAtClosureInvalidated;
             this.InstanceNextAbsent = instanceNextAbsent;
+            this.ClosedBy = closedBy;
         }
 
         /// <summary>
@@ -62,9 +66,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string Status { get; set; }
 
         /// <summary>
-        /// How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched.
+        /// How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.
         /// </summary>
-        /// <value>How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched.</value>
+        /// <value>How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.</value>
         [DataMember(Name = "closureType", EmitDefaultValue = true)]
         public string ClosureType { get; set; }
 
@@ -89,6 +93,19 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public RecInstanceNextAbsent InstanceNextAbsent { get; set; }
 
         /// <summary>
+        /// True while this result closes at least one earlier member of its streak as ClosedBySuccessor.
+        /// </summary>
+        /// <value>True while this result closes at least one earlier member of its streak as ClosedBySuccessor.</value>
+        [DataMember(Name = "streakClosed", IsRequired = true, EmitDefaultValue = true)]
+        public bool StreakClosed { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ClosedBy
+        /// </summary>
+        [DataMember(Name = "closedBy", EmitDefaultValue = false)]
+        public RecAgedResult ClosedBy { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -101,6 +118,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  AsAtClosed: ").Append(AsAtClosed).Append("\n");
             sb.Append("  AsAtClosureInvalidated: ").Append(AsAtClosureInvalidated).Append("\n");
             sb.Append("  InstanceNextAbsent: ").Append(InstanceNextAbsent).Append("\n");
+            sb.Append("  StreakClosed: ").Append(StreakClosed).Append("\n");
+            sb.Append("  ClosedBy: ").Append(ClosedBy).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -160,6 +179,15 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.InstanceNextAbsent == input.InstanceNextAbsent ||
                     (this.InstanceNextAbsent != null &&
                     this.InstanceNextAbsent.Equals(input.InstanceNextAbsent))
+                ) && 
+                (
+                    this.StreakClosed == input.StreakClosed ||
+                    this.StreakClosed.Equals(input.StreakClosed)
+                ) && 
+                (
+                    this.ClosedBy == input.ClosedBy ||
+                    (this.ClosedBy != null &&
+                    this.ClosedBy.Equals(input.ClosedBy))
                 );
         }
 
@@ -191,6 +219,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.InstanceNextAbsent != null)
                 {
                     hashCode = (hashCode * 59) + this.InstanceNextAbsent.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.StreakClosed.GetHashCode();
+                if (this.ClosedBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.ClosedBy.GetHashCode();
                 }
                 return hashCode;
             }

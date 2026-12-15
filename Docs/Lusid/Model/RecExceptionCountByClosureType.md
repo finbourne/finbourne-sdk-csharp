@@ -8,6 +8,7 @@ Closed exception result counts broken down by closure type.
 | **Cleared** | **int** | Required | The number of Cleared results. |
 | **Accepted** | **int** | Required | The number of Accepted results. |
 | **ForceMatched** | **int** | Required | The number of Force Matched results. |
+| **ClosedBySuccessor** | **int** | Required | The number of results closed because a later member of their streak was closed with closeStreak. |
 
 
 ## Usage
@@ -20,7 +21,8 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new RecExceptionCountByClosureType(
     cleared: 0,  // required — The number of Cleared results.
     accepted: 0,  // required — The number of Accepted results.
-    forceMatched: 0  // required — The number of Force Matched results.
+    forceMatched: 0,  // required — The number of Force Matched results.
+    closedBySuccessor: 0  // required — The number of results closed because a later member of their streak was closed with closeStreak.
 );
 ```
 ### Serializing to JSON

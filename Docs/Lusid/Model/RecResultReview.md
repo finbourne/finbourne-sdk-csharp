@@ -12,6 +12,7 @@ The per-result review axis: the workflow state and the recorded review decision.
 | **PropagateUntil** | **DateTimeOffset?** | Optional | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. |
 | **Propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. |
 | **AdoptedBy** | [RecResultAdoptedBy](RecResultAdoptedBy.md) | Optional | *No description available.* |
+| **CloseStreak** | **bool** | Required | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. |
 
 
 ## Usage
@@ -28,7 +29,8 @@ var instance = new RecResultReview(
     asAtDecided: DateTimeOffset.Now,  // optional — When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.
     propagateUntil: DateTimeOffset.Now,  // optional — The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
     propagated: true,  // required — Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
-    adoptedBy: new RecResultAdoptedBy(...)  // optional
+    adoptedBy: new RecResultAdoptedBy(...),  // optional
+    closeStreak: true  // required — Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
 );
 ```
 ### Serializing to JSON

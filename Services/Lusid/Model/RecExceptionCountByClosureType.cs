@@ -38,11 +38,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="cleared">The number of Cleared results. (required).</param>
         /// <param name="accepted">The number of Accepted results. (required).</param>
         /// <param name="forceMatched">The number of Force Matched results. (required).</param>
-        public RecExceptionCountByClosureType(int cleared = default(int), int accepted = default(int), int forceMatched = default(int))
+        /// <param name="closedBySuccessor">The number of results closed because a later member of their streak was closed with closeStreak. (required).</param>
+        public RecExceptionCountByClosureType(int cleared = default(int), int accepted = default(int), int forceMatched = default(int), int closedBySuccessor = default(int))
         {
             this.Cleared = cleared;
             this.Accepted = accepted;
             this.ForceMatched = forceMatched;
+            this.ClosedBySuccessor = closedBySuccessor;
         }
 
         /// <summary>
@@ -67,6 +69,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public int ForceMatched { get; set; }
 
         /// <summary>
+        /// The number of results closed because a later member of their streak was closed with closeStreak.
+        /// </summary>
+        /// <value>The number of results closed because a later member of their streak was closed with closeStreak.</value>
+        [DataMember(Name = "closedBySuccessor", IsRequired = true, EmitDefaultValue = true)]
+        public int ClosedBySuccessor { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -77,6 +86,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Cleared: ").Append(Cleared).Append("\n");
             sb.Append("  Accepted: ").Append(Accepted).Append("\n");
             sb.Append("  ForceMatched: ").Append(ForceMatched).Append("\n");
+            sb.Append("  ClosedBySuccessor: ").Append(ClosedBySuccessor).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -123,6 +133,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 (
                     this.ForceMatched == input.ForceMatched ||
                     this.ForceMatched.Equals(input.ForceMatched)
+                ) && 
+                (
+                    this.ClosedBySuccessor == input.ClosedBySuccessor ||
+                    this.ClosedBySuccessor.Equals(input.ClosedBySuccessor)
                 );
         }
 
@@ -138,6 +152,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 hashCode = (hashCode * 59) + this.Cleared.GetHashCode();
                 hashCode = (hashCode * 59) + this.Accepted.GetHashCode();
                 hashCode = (hashCode * 59) + this.ForceMatched.GetHashCode();
+                hashCode = (hashCode * 59) + this.ClosedBySuccessor.GetHashCode();
                 return hashCode;
             }
         }

@@ -13,7 +13,7 @@ A summary of a rec result in another instance, as at the stamp.
 | **AsAtFirstSeen** | **DateTimeOffset** | Required | The runAsAt of the run in which the result first appeared in its instance, the run numbered firstRunSeen. Written once: re-runs leave it unchanged. |
 | **DatesReconciled** | [RecDatesReconciled](RecDatesReconciled.md) | Required | *No description available.* |
 | **ExceptionStatus** | **string** | Required | The result&#39;s exception status as at the stamp: Open or Closed. Available values: Open, Closed. |
-| **ClosureType** | **string** | Optional | The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched. |
+| **ClosureType** | **string** | Optional | The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor. |
 
 
 ## Usage
@@ -32,7 +32,7 @@ var instance = new RecAgedResult(
     asAtFirstSeen: DateTimeOffset.Now,  // required — The runAsAt of the run in which the result first appeared in its instance, the run numbered firstRunSeen. Written once: re-runs leave it unchanged.
     datesReconciled: new RecDatesReconciled(...),  // required
     exceptionStatus: "...",  // required — The result&#39;s exception status as at the stamp: Open or Closed. Available values: Open, Closed.
-    closureType: "..."  // optional — The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched.
+    closureType: "..."  // optional — The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.
 );
 ```
 ### Serializing to JSON

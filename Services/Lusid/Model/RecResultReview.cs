@@ -42,7 +42,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="propagateUntil">The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction..</param>
         /// <param name="propagated">Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. (required).</param>
         /// <param name="adoptedBy">adoptedBy.</param>
-        public RecResultReview(string status = default(string), string decision = default(string), RecResultDecisionGroup decisionGroup = default(RecResultDecisionGroup), DateTimeOffset? asAtDecided = default(DateTimeOffset?), DateTimeOffset? propagateUntil = default(DateTimeOffset?), bool propagated = default(bool), RecResultAdoptedBy adoptedBy = default(RecResultAdoptedBy))
+        /// <param name="closeStreak">Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. (required).</param>
+        public RecResultReview(string status = default(string), string decision = default(string), RecResultDecisionGroup decisionGroup = default(RecResultDecisionGroup), DateTimeOffset? asAtDecided = default(DateTimeOffset?), DateTimeOffset? propagateUntil = default(DateTimeOffset?), bool propagated = default(bool), RecResultAdoptedBy adoptedBy = default(RecResultAdoptedBy), bool closeStreak = default(bool))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -51,6 +52,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             }
             this.Status = status;
             this.Propagated = propagated;
+            this.CloseStreak = closeStreak;
             this.Decision = decision;
             this.DecisionGroup = decisionGroup;
             this.AsAtDecided = asAtDecided;
@@ -106,6 +108,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public RecResultAdoptedBy AdoptedBy { get; set; }
 
         /// <summary>
+        /// Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
+        /// </summary>
+        /// <value>Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.</value>
+        [DataMember(Name = "closeStreak", IsRequired = true, EmitDefaultValue = true)]
+        public bool CloseStreak { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -120,6 +129,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  PropagateUntil: ").Append(PropagateUntil).Append("\n");
             sb.Append("  Propagated: ").Append(Propagated).Append("\n");
             sb.Append("  AdoptedBy: ").Append(AdoptedBy).Append("\n");
+            sb.Append("  CloseStreak: ").Append(CloseStreak).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -188,6 +198,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.AdoptedBy == input.AdoptedBy ||
                     (this.AdoptedBy != null &&
                     this.AdoptedBy.Equals(input.AdoptedBy))
+                ) && 
+                (
+                    this.CloseStreak == input.CloseStreak ||
+                    this.CloseStreak.Equals(input.CloseStreak)
                 );
         }
 
@@ -225,6 +239,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 {
                     hashCode = (hashCode * 59) + this.AdoptedBy.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.CloseStreak.GetHashCode();
                 return hashCode;
             }
         }
