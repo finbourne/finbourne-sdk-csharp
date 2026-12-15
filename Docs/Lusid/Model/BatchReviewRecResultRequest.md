@@ -1,13 +1,14 @@
 # Finbourne.Sdk.Lusid.Model.BatchReviewRecResultRequest
 
-One item of a batch review request: applies review content to its targeted rec result(s). Exactly  one target, except FixAsGroup/ForceMatch which require two or more. A result id is unique within one  instance. Every item names the rec type of its targets, so a group decision covers results of one rec type  only.
+One item of a batch review request: applies review content to its targeted rec result(s), the instance's own and  those it has adopted. Exactly one target, except FixAsGroup/ForceMatch which require two or more. A result id is  unique within one instance. Every item names the rec type of its targets, so a group decision covers results of one  rec type only.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **InstanceId** | [RecInstanceId](RecInstanceId.md) | Required | *No description available.* |
 | **RecType** | **string** | Required | The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person. |
-| **RecResultIds** | **List&lt;string&gt;** | Required | The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more. |
+| **RecResultIds** | **List&lt;string&gt;** | Required | The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. |
+| **AdoptedResults** | [List&lt;BatchReviewAdoptedRecResult&gt;](BatchReviewAdoptedRecResult.md) | Optional | Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them. |
 | **Decision** | [RecResultDecisionUpdate](RecResultDecisionUpdate.md) | Optional | *No description available.* |
 | **AssignedUser** | [RecResultAssignmentUpdate](RecResultAssignmentUpdate.md) | Optional | *No description available.* |
 | **AssignedRole** | [RecResultAssignmentUpdate](RecResultAssignmentUpdate.md) | Optional | *No description available.* |
@@ -25,7 +26,8 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new BatchReviewRecResultRequest(
     instanceId: new RecInstanceId(...),  // required
     recType: "...",  // required — The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person.
-    recResultIds: ,  // required — The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more.
+    recResultIds: ,  // required — The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.
+    adoptedResults: new List<BatchReviewAdoptedRecResult>(),  // optional — Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them.
     decision: new RecResultDecisionUpdate(...),  // optional
     assignedUser: new RecResultAssignmentUpdate(...),  // optional
     assignedRole: new RecResultAssignmentUpdate(...),  // optional
@@ -49,6 +51,7 @@ var instance = JsonConvert.DeserializeObject<BatchReviewRecResultRequest>(json);
 ## Related Models
 
 - [RecInstanceId](RecInstanceId.md)
+- [BatchReviewAdoptedRecResult](BatchReviewAdoptedRecResult.md) — used in `AdoptedResults`
 - [RecResultDecisionUpdate](RecResultDecisionUpdate.md)
 - [RecResultAssignmentUpdate](RecResultAssignmentUpdate.md)
 - [RecResultAssignmentUpdate](RecResultAssignmentUpdate.md)

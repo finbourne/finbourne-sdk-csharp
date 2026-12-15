@@ -21,6 +21,7 @@
 | **FundTerms** | [FundTerms](FundTerms.md) | Optional | *No description available.* |
 | **Closings** | [List&lt;FundClosing&gt;](FundClosing.md) | Optional | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. |
 | **SplitMappings** | [List&lt;SplitMapping&gt;](SplitMapping.md) | Optional | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. |
+| **BucketSetMappings** | **Dictionary&lt;string, string&gt;** | Optional | Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -49,6 +50,7 @@ var instance = new FundConfiguration(
     fundTerms: new FundTerms(...),  // optional
     closings: new List<FundClosing>(),  // optional — The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration.
     splitMappings: new List<SplitMapping>(),  // optional — How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
+    bucketSetMappings: ,  // optional — Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it.
     links: new List<Link>()  // optional
 );
 ```

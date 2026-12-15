@@ -42,6 +42,7 @@ One economic event shared across the participants of an Allocation Map: raised a
 | **DefaultedEventId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **Defaulters** | [List&lt;AllocationEventDefaulter&gt;](AllocationEventDefaulter.md) | Optional | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. |
 | **UncoveredShortfall** | **decimal?** | Optional | For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults. |
+| **DealResets** | [List&lt;AllocationEventDealReset&gt;](AllocationEventDealReset.md) | Optional | For an Equalisation event, what the close moved of each commitment line&#39;s paid-in in each deal and at fund level, so that after it every line holds its share, by paid-in after the close, of each deal&#39;s total and of fund level. LUSID works these out when the event is computed; they cannot be supplied. Empty on every other event, and on an Equalisation computed before they were kept. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -90,6 +91,7 @@ var instance = new AllocationEvent(
     defaultedEventId: new ResourceId(...),  // optional
     defaulters: new List<AllocationEventDefaulter>(),  // optional — For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
     uncoveredShortfall: 0.0d,  // optional — For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults.
+    dealResets: new List<AllocationEventDealReset>(),  // optional — For an Equalisation event, what the close moved of each commitment line&#39;s paid-in in each deal and at fund level, so that after it every line holds its share, by paid-in after the close, of each deal&#39;s total and of fund level. LUSID works these out when the event is computed; they cannot be supplied. Empty on every other event, and on an Equalisation computed before they were kept.
     links: new List<Link>()  // optional
 );
 ```
@@ -126,6 +128,7 @@ var instance = JsonConvert.DeserializeObject<AllocationEvent>(json);
 - [AllocationEventTransferee](AllocationEventTransferee.md) — used in `Transferees`
 - [ResourceId](ResourceId.md)
 - [AllocationEventDefaulter](AllocationEventDefaulter.md) — used in `Defaulters`
+- [AllocationEventDealReset](AllocationEventDealReset.md) — used in `DealResets`
 - [Link](Link.md)
 
 

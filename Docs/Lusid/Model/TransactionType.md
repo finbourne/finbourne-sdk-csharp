@@ -9,6 +9,7 @@
 | **Properties** | [Dictionary&lt;string, PerpetualProperty&gt;](PerpetualProperty.md) | Optional | Properties attached to the transaction type |
 | **Calculations** | [List&lt;TransactionTypeCalculation&gt;](TransactionTypeCalculation.md) | Optional | Calculations to be performed for the transaction type |
 | **Scope** | **string** | Optional | The scope in which the transaction type exists. |
+| **Metadata** | **Dictionary&lt;string, List&lt;ResponseMetaData&gt;&gt;** | Optional | Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -25,6 +26,7 @@ var instance = new TransactionType(
     properties: new PerpetualProperty(...),  // optional — Properties attached to the transaction type
     calculations: new List<TransactionTypeCalculation>(),  // optional — Calculations to be performed for the transaction type
     scope: "...",  // optional — The scope in which the transaction type exists.
+    metadata: ,  // optional — Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries.
     links: new List<Link>()  // optional
 );
 ```

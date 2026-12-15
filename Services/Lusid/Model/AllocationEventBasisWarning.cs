@@ -32,10 +32,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// </summary>
         /// <param name="code">The warning, for example MissingFeeRate or RoundingPartnerNotParticipant..</param>
         /// <param name="investorRecordId">The investor record the warning concerns, or absent when it concerns the event as a whole..</param>
-        public AllocationEventBasisWarning(string code = default(string), string investorRecordId = default(string))
+        /// <param name="commitmentLineId">The commitment (register) line the warning concerns, for example the line a DealPaidInLineWeighsNothing warning found with nothing paid into the deal. Absent when the warning concerns the investor record or the event as a whole..</param>
+        /// <param name="originMemberShortCode">The deal the warning concerns, as the short code of the structure member it originates from, for example the deal a DealPaidInLineWeighsNothing warning&#39;s line has paid nothing into. Absent when the warning concerns no one deal..</param>
+        public AllocationEventBasisWarning(string code = default(string), string investorRecordId = default(string), string commitmentLineId = default(string), string originMemberShortCode = default(string))
         {
             this.Code = code;
             this.InvestorRecordId = investorRecordId;
+            this.CommitmentLineId = commitmentLineId;
+            this.OriginMemberShortCode = originMemberShortCode;
         }
 
         /// <summary>
@@ -53,6 +57,20 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string InvestorRecordId { get; set; }
 
         /// <summary>
+        /// The commitment (register) line the warning concerns, for example the line a DealPaidInLineWeighsNothing warning found with nothing paid into the deal. Absent when the warning concerns the investor record or the event as a whole.
+        /// </summary>
+        /// <value>The commitment (register) line the warning concerns, for example the line a DealPaidInLineWeighsNothing warning found with nothing paid into the deal. Absent when the warning concerns the investor record or the event as a whole.</value>
+        [DataMember(Name = "commitmentLineId", EmitDefaultValue = true)]
+        public string CommitmentLineId { get; set; }
+
+        /// <summary>
+        /// The deal the warning concerns, as the short code of the structure member it originates from, for example the deal a DealPaidInLineWeighsNothing warning&#39;s line has paid nothing into. Absent when the warning concerns no one deal.
+        /// </summary>
+        /// <value>The deal the warning concerns, as the short code of the structure member it originates from, for example the deal a DealPaidInLineWeighsNothing warning&#39;s line has paid nothing into. Absent when the warning concerns no one deal.</value>
+        [DataMember(Name = "originMemberShortCode", EmitDefaultValue = true)]
+        public string OriginMemberShortCode { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -62,6 +80,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("class AllocationEventBasisWarning {\n");
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  InvestorRecordId: ").Append(InvestorRecordId).Append("\n");
+            sb.Append("  CommitmentLineId: ").Append(CommitmentLineId).Append("\n");
+            sb.Append("  OriginMemberShortCode: ").Append(OriginMemberShortCode).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -106,6 +126,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.InvestorRecordId == input.InvestorRecordId ||
                     (this.InvestorRecordId != null &&
                     this.InvestorRecordId.Equals(input.InvestorRecordId))
+                ) && 
+                (
+                    this.CommitmentLineId == input.CommitmentLineId ||
+                    (this.CommitmentLineId != null &&
+                    this.CommitmentLineId.Equals(input.CommitmentLineId))
+                ) && 
+                (
+                    this.OriginMemberShortCode == input.OriginMemberShortCode ||
+                    (this.OriginMemberShortCode != null &&
+                    this.OriginMemberShortCode.Equals(input.OriginMemberShortCode))
                 );
         }
 
@@ -125,6 +155,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.InvestorRecordId != null)
                 {
                     hashCode = (hashCode * 59) + this.InvestorRecordId.GetHashCode();
+                }
+                if (this.CommitmentLineId != null)
+                {
+                    hashCode = (hashCode * 59) + this.CommitmentLineId.GetHashCode();
+                }
+                if (this.OriginMemberShortCode != null)
+                {
+                    hashCode = (hashCode * 59) + this.OriginMemberShortCode.GetHashCode();
                 }
                 return hashCode;
             }
@@ -149,6 +187,20 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             if (this.InvestorRecordId != null && false == regexInvestorRecordId.Match(this.InvestorRecordId).Success)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InvestorRecordId, must match a pattern of " + regexInvestorRecordId, new [] { "InvestorRecordId" });
+            }
+
+            // CommitmentLineId (string) pattern
+            Regex regexCommitmentLineId = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
+            if (this.CommitmentLineId != null && false == regexCommitmentLineId.Match(this.CommitmentLineId).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CommitmentLineId, must match a pattern of " + regexCommitmentLineId, new [] { "CommitmentLineId" });
+            }
+
+            // OriginMemberShortCode (string) pattern
+            Regex regexOriginMemberShortCode = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
+            if (this.OriginMemberShortCode != null && false == regexOriginMemberShortCode.Match(this.OriginMemberShortCode).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OriginMemberShortCode, must match a pattern of " + regexOriginMemberShortCode, new [] { "OriginMemberShortCode" });
             }
 
             yield break;

@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**BuildComplexMarketData**](#buildcomplexmarketdata) | **POST** `/api/api/complexmarketdata/{scope}/$build` | [EARLY ACCESS] BuildComplexMarketData: Build a curve and read its values. |
 | [**DeleteComplexMarketData**](#deletecomplexmarketdata) | **POST** `/api/api/complexmarketdata/{scope}/$delete` | DeleteComplexMarketData: Delete one or more items of complex market data, assuming they are present. |
 | [**GetComplexMarketData**](#getcomplexmarketdata) | **POST** `/api/api/complexmarketdata/{scope}/$get` | GetComplexMarketData: Get complex market data |
 | [**ListComplexMarketData**](#listcomplexmarketdata) | **GET** `/api/api/complexmarketdata` | ListComplexMarketData: List the set of ComplexMarketData |
@@ -50,6 +51,68 @@ File.WriteAllText(
 
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplexMarketDataApi>();
 ```
+
+---
+
+<a id="buildcomplexmarketdata"></a>
+## BuildComplexMarketData
+
+> BuildComplexMarketDataResponse BuildComplexMarketData(string scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest, DateTimeOffset? asAt = null)
+
+[EARLY ACCESS] BuildComplexMarketData: Build a curve and read its values.
+
+Build a curve as a valuation builds it, and return its values at the curve's own nodes and at any further  dates or tenors asked for, with diagnostics on how well the build reproduces its inputs. Nothing is stored.                The curve is named in one of two ways. By its stored identity, the stored curve is built on its own; a curve  that needs other market data to build cannot be named this way. By a recipe and a market data key, the curve  is built exactly as a valuation under that recipe is given it, with any curves it depends on, any spread  curves a market data rule adds and any market data overrides in the request.                A node is the date of one of the curve's inputs. The values at each point depend on the family of the curve:  discount factor, zero rate and forward rate for a rates curve; index level and inflation rates for an  inflation curve; forward rate and forward points for an FX forward curve; survival probability and hazard  rate for a credit curve; forward price for an equity curve. Volatility surfaces and cubes are not supported.                A point that cannot be read, for example one beyond the last node of a curve whose extrapolation is None,  is returned with the reason in place of its values. The other points are unaffected.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplexMarketDataApi>();
+var scope = "scope_example";  // string
+var buildComplexMarketDataRequest = new BuildComplexMarketDataRequest(); // BuildComplexMarketDataRequest
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+BuildComplexMarketDataResponse result = apiInstance.BuildComplexMarketData(scope, buildComplexMarketDataRequest, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the stored curve, when the curve is named by its stored identity.               When the curve is named by recipe, the recipe&#39;s market data rules decide the scope and this is not used. |
+| **buildComplexMarketDataRequest** | [BuildComplexMarketDataRequest](../Model/BuildComplexMarketDataRequest.md) | body | **required** | The curve to build, the further points to read and the conventions for rates. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to read the curve, the recipe and the market data the curve               depends on. Defaults to the latest if not specified. |
+
+### Return type
+
+[BuildComplexMarketDataResponse](../Model/BuildComplexMarketDataResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The built curve read at its nodes and at the points asked for |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the BuildComplexMarketDataWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<BuildComplexMarketDataResponse> response = apiInstance.BuildComplexMarketDataWithHttpInfo(scope, buildComplexMarketDataRequest, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 

@@ -17,6 +17,9 @@ The Valuation Point Data for a Share Class on a specified date.
 | **CapitalRatio** | **decimal** | Required | The proportion of the fund&#39;s non-class-specific P&amp;L apportioned to this share class. Sums to 1 across the fund&#39;s share classes. |
 | **PreviousShareClassBreakdown** | [PreviousShareClassBreakdown](PreviousShareClassBreakdown.md) | Required | *No description available.* |
 | **SeriesBreakdowns** | [List&lt;SeriesBreakdown&gt;](SeriesBreakdown.md) | Optional | The share class NAV split across the series within the share class, one entry per series. Empty for a share class without series. |
+| **NavInMinorUnits** | **decimal?** | Optional | The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was. |
+| **Closure** | [ShareClassClosure](ShareClassClosure.md) | Optional | *No description available.* |
+| **ApportionedClosureResidual** | [ShareClassAmount](ShareClassAmount.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -38,7 +41,10 @@ var instance = new ShareClassBreakdown(
     shareClassToFundFxRate: 0.0d,  // required — The fx rate from the Share Class currency to the fund currency at this valuation point.
     capitalRatio: 0.0d,  // required — The proportion of the fund&#39;s non-class-specific P&amp;L apportioned to this share class. Sums to 1 across the fund&#39;s share classes.
     previousShareClassBreakdown: new PreviousShareClassBreakdown(...),  // required
-    seriesBreakdowns: new List<SeriesBreakdown>()  // optional — The share class NAV split across the series within the share class, one entry per series. Empty for a share class without series.
+    seriesBreakdowns: new List<SeriesBreakdown>(),  // optional — The share class NAV split across the series within the share class, one entry per series. Empty for a share class without series.
+    navInMinorUnits: 0.0d,  // optional — The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was.
+    closure: new ShareClassClosure(...),  // optional
+    apportionedClosureResidual: new ShareClassAmount(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -66,6 +72,8 @@ var instance = JsonConvert.DeserializeObject<ShareClassBreakdown>(json);
 - [ShareClassAmount](ShareClassAmount.md) — used in `Miscellaneous`
 - [PreviousShareClassBreakdown](PreviousShareClassBreakdown.md)
 - [SeriesBreakdown](SeriesBreakdown.md) — used in `SeriesBreakdowns`
+- [ShareClassClosure](ShareClassClosure.md)
+- [ShareClassAmount](ShareClassAmount.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

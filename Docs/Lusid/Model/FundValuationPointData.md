@@ -14,6 +14,8 @@ The Valuation Point Data for a Fund on a specified date.
 | **Miscellaneous** | [Dictionary&lt;string, FundAmount&gt;](FundAmount.md) | Optional | Not used directly by the LUSID engines but serves as a holding area for any custom derived data points that may be useful in, for example, fee calculations). |
 | **PreviousValuationPointData** | [PreviousFundValuationPointData](PreviousFundValuationPointData.md) | Optional | *No description available.* |
 | **PartnershipAccounting** | [PartnershipAccountingValuationPointData](PartnershipAccountingValuationPointData.md) | Optional | *No description available.* |
+| **ClosureResidual** | **decimal** | Optional | The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off. |
+| **UnapportionedPnl** | **decimal** | Optional | The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not. |
 
 
 ## Usage
@@ -32,7 +34,9 @@ var instance = new FundValuationPointData(
     nav: 0.0d,  // required — The Net Asset Value of the Fund or Share Class at the Valuation Point. This represents the GAV with any fees applied in the period.
     miscellaneous: new FundAmount(...),  // optional — Not used directly by the LUSID engines but serves as a holding area for any custom derived data points that may be useful in, for example, fee calculations).
     previousValuationPointData: new PreviousFundValuationPointData(...),  // optional
-    partnershipAccounting: new PartnershipAccountingValuationPointData(...)  // optional
+    partnershipAccounting: new PartnershipAccountingValuationPointData(...),  // optional
+    closureResidual: 0.0d,  // optional — The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off.
+    unapportionedPnl: 0.0d  // optional — The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not.
 );
 ```
 ### Serializing to JSON

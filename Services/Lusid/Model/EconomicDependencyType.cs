@@ -110,7 +110,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Enum InflationFixingDependency for value: InflationFixingDependency
         /// </summary>
         [EnumMember(Value = "InflationFixingDependency")]
-        InflationFixingDependency = 14
+        InflationFixingDependency = 14,
+
+        /// <summary>
+        /// Enum SpreadCurveDependency for value: SpreadCurveDependency
+        /// </summary>
+        [EnumMember(Value = "SpreadCurveDependency")]
+        SpreadCurveDependency = 15
     }
 
 }

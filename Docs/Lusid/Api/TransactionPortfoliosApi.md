@@ -3683,7 +3683,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 |------|------|----|----------|-------------|
 | **scope** | **string** | path | **required** | The scope of the portfolio. |
 | **code** | **string** | path | **required** | The code of the portfolio. |
-| **settlementInstructionRequest** | [List&lt;SettlementInstructionRequest&gt;](../Model/SettlementInstructionRequest.md) | body | **required** | The definition of the settlement instruction. |
+| **settlementInstructionRequest** | [List&lt;SettlementInstructionRequest&gt;](../Model/SettlementInstructionRequest.md) | body | **required** | The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. |
 
 ### Return type
 

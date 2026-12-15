@@ -9,6 +9,8 @@
 | **Components** | **Dictionary&lt;string, string&gt;** | Required | *No description available.* |
 | **TotalRateRounding** | [SplitRateRounding](SplitRateRounding.md) | Optional | *No description available.* |
 | **PostDilutionToFund** | **bool?** | Optional | *No description available.* |
+| **Variants** | **Dictionary&lt;string, string&gt;** | Optional | *No description available.* |
+| **PostRoundingToFund** | **bool?** | Optional | *No description available.* |
 
 
 ## Usage
@@ -23,7 +25,9 @@ var instance = new SplitMapping(
     bucketSet: "...",  // required
     components: ,  // required
     totalRateRounding: new SplitRateRounding(...),  // optional
-    postDilutionToFund: true  // optional
+    postDilutionToFund: true,  // optional
+    variants: ,  // optional
+    postRoundingToFund: true  // optional
 );
 ```
 ### Serializing to JSON

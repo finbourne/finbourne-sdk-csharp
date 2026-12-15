@@ -20,6 +20,7 @@ A Fund entity.
 | **TaxTransparency** | **string** | Optional | Whether the Fund is looked through for tax: Transparent passes its income and gains to its holders as their own, Opaque is taxed in its own right. Optional; if not set, a TaxBlocker is Opaque and a CarryVehicle or GPInterestHolder is Transparent. A fund structure requires it on every SPV and AIV member. Available values: Transparent, Opaque. |
 | **InceptionDate** | **DateTimeOffset** | Required | Inception date of the Fund |
 | **DecimalPlaces** | **int?** | Optional | Number of decimal places for reporting |
+| **ShareClassClosureTolerance** | **decimal?** | Optional | The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10. |
 | **YearEndDate** | [DayMonth](DayMonth.md) | Optional | *No description available.* |
 | **PrimaryNavType** | [NavType](NavType.md) | Optional | *No description available.* |
 | **AdditionalNavTypes** | [List&lt;NavType&gt;](NavType.md) | Optional | The definitions for any additional NAVs on the Fund. |
@@ -63,6 +64,7 @@ var instance = new Fund(
     taxTransparency: "...",  // optional — Whether the Fund is looked through for tax: Transparent passes its income and gains to its holders as their own, Opaque is taxed in its own right. Optional; if not set, a TaxBlocker is Opaque and a CarryVehicle or GPInterestHolder is Transparent. A fund structure requires it on every SPV and AIV member. Available values: Transparent, Opaque.
     inceptionDate: DateTimeOffset.Now,  // required — Inception date of the Fund
     decimalPlaces: 0,  // optional — Number of decimal places for reporting
+    shareClassClosureTolerance: 0.0d,  // optional — The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10.
     yearEndDate: new DayMonth(...),  // optional
     primaryNavType: new NavType(...),  // optional
     additionalNavTypes: new List<NavType>(),  // optional — The definitions for any additional NAVs on the Fund.

@@ -59,8 +59,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="capRate">The maximum floating rate which a cashflow can accrue..</param>
         /// <param name="floorRate">The minimum floating rate which a cashflow can accrue..</param>
         /// <param name="scheduleId">Optional: identifier for the Schedule. This is only used for Schedules on FlexibleDeposit instruments where the list of Schedules  on the instrument definition can be modified by upsert of a DepositRollEvent..</param>
+        /// <param name="couponDayCountSource">Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions. The accrued interest is calculated on it too, unless the flow conventions set an accrual day count.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow..</param>
         /// <param name="scheduleType">Available values: FixedSchedule, FloatSchedule, OptionalitySchedule, StepSchedule, Exercise, FxRateSchedule, FxLinkedNotionalSchedule, BondConversionSchedule, PikSchedule, CommodityCalendarSchedule, Invalid, CancelSchedule. (required) (default to ScheduleTypeEnum.FixedSchedule).</param>
-        public FloatSchedule(DateTimeOffset startDate = default(DateTimeOffset), DateTimeOffset maturityDate = default(DateTimeOffset), FlowConventions flowConventions = default(FlowConventions), FlowConventionName conventionName = default(FlowConventionName), int? exDividendDays = default(int?), FlowConventionName indexConventionName = default(FlowConventionName), IndexConvention indexConventions = default(IndexConvention), decimal notional = default(decimal), string paymentCurrency = default(string), decimal spread = default(decimal), string stubType = default(string), DateTimeOffset? firstCouponPayDate = default(DateTimeOffset?), DateTimeOffset? secondPeriodStartDate = default(DateTimeOffset?), DateTimeOffset? penultimateCouponPayDate = default(DateTimeOffset?), DateTimeOffset? lastPeriodStartDate = default(DateTimeOffset?), ExDividendConfiguration exDividendConfiguration = default(ExDividendConfiguration), Compounding compounding = default(Compounding), string resetConvention = default(string), bool useAnnualisedDirectRates = default(bool), decimal? capRate = default(decimal?), decimal? floorRate = default(decimal?), string scheduleId = default(string), ScheduleTypeEnum scheduleType = default(ScheduleTypeEnum)) : base()
+        public FloatSchedule(DateTimeOffset startDate = default(DateTimeOffset), DateTimeOffset maturityDate = default(DateTimeOffset), FlowConventions flowConventions = default(FlowConventions), FlowConventionName conventionName = default(FlowConventionName), int? exDividendDays = default(int?), FlowConventionName indexConventionName = default(FlowConventionName), IndexConvention indexConventions = default(IndexConvention), decimal notional = default(decimal), string paymentCurrency = default(string), decimal spread = default(decimal), string stubType = default(string), DateTimeOffset? firstCouponPayDate = default(DateTimeOffset?), DateTimeOffset? secondPeriodStartDate = default(DateTimeOffset?), DateTimeOffset? penultimateCouponPayDate = default(DateTimeOffset?), DateTimeOffset? lastPeriodStartDate = default(DateTimeOffset?), ExDividendConfiguration exDividendConfiguration = default(ExDividendConfiguration), Compounding compounding = default(Compounding), string resetConvention = default(string), bool useAnnualisedDirectRates = default(bool), decimal? capRate = default(decimal?), decimal? floorRate = default(decimal?), string scheduleId = default(string), string couponDayCountSource = default(string), ScheduleTypeEnum scheduleType = default(ScheduleTypeEnum)) : base()
         {
             // to ensure "paymentCurrency" is required (not null)
             if (paymentCurrency == null)
@@ -90,6 +91,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.CapRate = capRate;
             this.FloorRate = floorRate;
             this.ScheduleId = scheduleId;
+            this.CouponDayCountSource = couponDayCountSource;
         }
 
         /// <summary>
@@ -241,6 +243,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string ScheduleId { get; set; }
 
         /// <summary>
+        /// Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions. The accrued interest is calculated on it too, unless the flow conventions set an accrual day count.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow.
+        /// </summary>
+        /// <value>Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions. The accrued interest is calculated on it too, unless the flow conventions set an accrual day count.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow.</value>
+        [DataMember(Name = "couponDayCountSource", EmitDefaultValue = true)]
+        public string CouponDayCountSource { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -271,6 +280,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  CapRate: ").Append(CapRate).Append("\n");
             sb.Append("  FloorRate: ").Append(FloorRate).Append("\n");
             sb.Append("  ScheduleId: ").Append(ScheduleId).Append("\n");
+            sb.Append("  CouponDayCountSource: ").Append(CouponDayCountSource).Append("\n");
             sb.Append("  ScheduleType: ").Append(ScheduleType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -415,6 +425,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.ScheduleId.Equals(input.ScheduleId))
                 ) && base.Equals(input) && 
                 (
+                    this.CouponDayCountSource == input.CouponDayCountSource ||
+                    (this.CouponDayCountSource != null &&
+                    this.CouponDayCountSource.Equals(input.CouponDayCountSource))
+                ) && base.Equals(input) && 
+                (
                     this.ScheduleType == input.ScheduleType ||
                     this.ScheduleType.Equals(input.ScheduleType)
                 );
@@ -507,6 +522,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.ScheduleId != null)
                 {
                     hashCode = (hashCode * 59) + this.ScheduleId.GetHashCode();
+                }
+                if (this.CouponDayCountSource != null)
+                {
+                    hashCode = (hashCode * 59) + this.CouponDayCountSource.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.ScheduleType.GetHashCode();
                 return hashCode;

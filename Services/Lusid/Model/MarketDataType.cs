@@ -116,7 +116,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Enum InflationCurveData for value: InflationCurveData
         /// </summary>
         [EnumMember(Value = "InflationCurveData")]
-        InflationCurveData = 15
+        InflationCurveData = 15,
+
+        /// <summary>
+        /// Enum SpreadCurveData for value: SpreadCurveData
+        /// </summary>
+        [EnumMember(Value = "SpreadCurveData")]
+        SpreadCurveData = 16
     }
 
 }
