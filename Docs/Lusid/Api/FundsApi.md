@@ -90,6 +90,7 @@ All URIs are relative to *http://localhost*
 | [**QueryCashStatement**](#querycashstatement) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/cashstatement/$query` | [DEPRECATED] QueryCashStatement: [DEPRECATED] QueryCashStatement: Query cash statement for a Fund valuation point. |
 | [**QueryCashStatementLocalCurrency**](#querycashstatementlocalcurrency) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/cashstatementlocalcurrency/$query` | [EARLY ACCESS] QueryCashStatementLocalCurrency: [EXPERIMENTAL] QueryCashStatementLocalCurrency: Query the local-currency cash statement for a Fund valuation point. |
 | [**ReactivateNavTypes**](#reactivatenavtypes) | **POST** `/api/api/funds/{scope}/{code}/reactivateNavTypes` | [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund. |
+| [**RecalculateApportionmentFactors**](#recalculateapportionmentfactors) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/{valuationPointCode}/$recalculateapportionmentfactors` | [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund&#39;s last Final Valuation Point. |
 | [**ReseedFacilityBalance**](#reseedfacilitybalance) | **POST** `/api/api/funds/{scope}/{code}/facilities/{facilityCode}/$reseed` | [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility&#39;s balance from its booked draws and repayments. |
 | [**ResplitPrepaidManagementFees**](#resplitprepaidmanagementfees) | **POST** `/api/api/funds/{scope}/{code}/fees/$resplit` | [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund&#39;s prepaid management fee periods. |
 | [**RevertValuationPointToEstimate**](#revertvaluationpointtoestimate) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/$reverttoestimate` | [EARLY ACCESS] RevertValuationPointToEstimate: Reverts a Final Valuation Point to Estimate. |
@@ -5873,6 +5874,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<ReactivatedNavTypesResponse> response = apiInstance.ReactivateNavTypesWithHttpInfo(scope, code, requestBody);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="recalculateapportionmentfactors"></a>
+## RecalculateApportionmentFactors
+
+> NextPeriodApportionment RecalculateApportionmentFactors(string scope, string code, string valuationPointCode, string? navTypeCode = null)
+
+[EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund's last Final Valuation Point.
+
+Values the open period after the Valuation Point at the latest asAt and takes each Share Class's opening NAV  plus the dealing booked since, which gives the factors that withholding tax on a tax transparent Fund's income  splits by in that period. The factors are stored against the Valuation Point for the NAV Type as a new version;  earlier versions are kept. Each NAV Type has its own factors. The Valuation Point must be the Fund's last Final  Valuation Point, and the Fund must apportion by prior NAV plus dealing. Recalculating does not change the  Valuation Point itself.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<FundsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var valuationPointCode = "valuationPointCode_example";  // string
+var navTypeCode = "navTypeCode_example";  // string? (optional)
+NextPeriodApportionment result = apiInstance.RecalculateApportionmentFactors(scope, code, valuationPointCode, navTypeCode);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Fund. |
+| **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
+| **valuationPointCode** | **string** | path | **required** | The code of the Fund&#39;s last Final Valuation Point. |
+| **navTypeCode** | **string?** | query | optional | When provided, recalculates the factors of the specified NAV Type, otherwise the Primary NAV Type will be used. |
+
+### Return type
+
+[NextPeriodApportionment](../Model/NextPeriodApportionment.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The factors recalculated against the Valuation Point, as the version just stored |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the RecalculateApportionmentFactorsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<NextPeriodApportionment> response = apiInstance.RecalculateApportionmentFactorsWithHttpInfo(scope, code, valuationPointCode, navTypeCode);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

@@ -17,6 +17,7 @@
 | **SettlementInstructions** | [List&lt;TransactionSettlementInstruction&gt;](TransactionSettlementInstruction.md) | Optional | The settlement instructions received for this settlement bucket. |
 | **Movements** | [List&lt;TransactionSettlementMovement&gt;](TransactionSettlementMovement.md) | Optional | The movements for the settlement bucket. |
 | **CustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **ToleranceDifferenceUnits** | **decimal** | Optional | Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero. |
 
 
 ## Usage
@@ -39,7 +40,8 @@ var instance = new TransactionSettlementBucket(
     status: "...",  // required — The Status of the settlement bucket - &#39;Settled&#39;, &#39;Part Settled&#39; or &#39;Unsettled&#39;. Available values: Unsettled, PartSettled, Settled, None.
     settlementInstructions: new List<TransactionSettlementInstruction>(),  // optional — The settlement instructions received for this settlement bucket.
     movements: new List<TransactionSettlementMovement>(),  // optional — The movements for the settlement bucket.
-    custodianAccountId: new ResourceId(...)  // optional
+    custodianAccountId: new ResourceId(...),  // optional
+    toleranceDifferenceUnits: 0.0d  // optional — Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.
 );
 ```
 ### Serializing to JSON

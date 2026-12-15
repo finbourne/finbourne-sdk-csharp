@@ -23,6 +23,7 @@
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **ProblemCode** | **string** | Optional | Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected. |
 | **ApplyTolerance** | **bool** | Optional | Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true. |
+| **ToleranceOutcome** | [SettlementToleranceOutcome](SettlementToleranceOutcome.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -51,7 +52,8 @@ var instance = new TransactionSettlementInstruction(
     properties: new PerpetualProperty(...),  // optional — The properties which have been requested to be decorated onto the settlement instruction. These will be from the &#39;SettlementInstruction&#39;, &#39;Portfolio&#39;, or &#39;Instrument&#39; domains.
     varVersion: new ModelVersion(...),  // optional
     problemCode: "...",  // optional — Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected.
-    applyTolerance: true  // optional — Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true.
+    applyTolerance: true,  // optional — Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true.
+    toleranceOutcome: new SettlementToleranceOutcome(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -71,6 +73,7 @@ var instance = JsonConvert.DeserializeObject<TransactionSettlementInstruction>(j
 - [SettlementInLieu](SettlementInLieu.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `Properties`
 - [ModelVersion](ModelVersion.md)
+- [SettlementToleranceOutcome](SettlementToleranceOutcome.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

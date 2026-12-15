@@ -31,7 +31,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+        /// [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration
         /// </summary>
         /// <remarks>
         /// Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
@@ -44,7 +44,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         SamlConfigurationResponse AddSamlConfiguration(AddSamlConfigurationRequest? addSamlConfigurationRequest = default(AddSamlConfigurationRequest?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+        /// [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration
         /// </summary>
         /// <remarks>
         /// Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
@@ -83,7 +83,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         /// <returns>ApiResponse of AddScimResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<AddScimResponse> AddScimWithHttpInfo(string? apiTokenAction = default(string?), DateTimeOffset? oldApiTokenDeactivation = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+        /// [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration
         /// </summary>
         /// <remarks>
         /// Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
@@ -95,7 +95,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         SamlConfigurationResponse GetSamlConfiguration(int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+        /// [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration
         /// </summary>
         /// <remarks>
         /// Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
@@ -129,7 +129,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         /// <returns>ApiResponse of ScimStatusResponse</returns>
         Finbourne.Sdk.Client.ApiResponse<ScimStatusResponse> GetScimWithHttpInfo(int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+        /// [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration
         /// </summary>
         /// <remarks>
         /// Removes the SAML configuration and deletes its X509 certificate
@@ -141,7 +141,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         void RemoveSamlConfiguration(int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+        /// [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration
         /// </summary>
         /// <remarks>
         /// Removes the SAML configuration and deletes its X509 certificate
@@ -175,7 +175,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         /// <returns>ApiResponse of Object(void)</returns>
         Finbourne.Sdk.Client.ApiResponse<Object> RemoveScimWithHttpInfo(int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+        /// [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration
         /// </summary>
         /// <remarks>
         /// Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
@@ -187,7 +187,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         CustomerSsoLinks StartSamlConfiguration(int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+        /// [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration
         /// </summary>
         /// <remarks>
         /// Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
@@ -207,7 +207,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+        /// [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration
         /// </summary>
         /// <remarks>
         /// Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
@@ -221,7 +221,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         System.Threading.Tasks.Task<SamlConfigurationResponse> AddSamlConfigurationAsync(AddSamlConfigurationRequest? addSamlConfigurationRequest = default(AddSamlConfigurationRequest?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+        /// [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration
         /// </summary>
         /// <remarks>
         /// Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
@@ -263,7 +263,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         /// <returns>Task of ApiResponse (AddScimResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<AddScimResponse>> AddScimWithHttpInfoAsync(string? apiTokenAction = default(string?), DateTimeOffset? oldApiTokenDeactivation = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+        /// [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration
         /// </summary>
         /// <remarks>
         /// Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
@@ -276,7 +276,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         System.Threading.Tasks.Task<SamlConfigurationResponse> GetSamlConfigurationAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+        /// [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration
         /// </summary>
         /// <remarks>
         /// Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
@@ -313,7 +313,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         /// <returns>Task of ApiResponse (ScimStatusResponse)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<ScimStatusResponse>> GetScimWithHttpInfoAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+        /// [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration
         /// </summary>
         /// <remarks>
         /// Removes the SAML configuration and deletes its X509 certificate
@@ -326,7 +326,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         System.Threading.Tasks.Task RemoveSamlConfigurationAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+        /// [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration
         /// </summary>
         /// <remarks>
         /// Removes the SAML configuration and deletes its X509 certificate
@@ -363,7 +363,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<Object>> RemoveScimWithHttpInfoAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+        /// [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration
         /// </summary>
         /// <remarks>
         /// Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
@@ -376,7 +376,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         System.Threading.Tasks.Task<CustomerSsoLinks> StartSamlConfigurationAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+        /// [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration
         /// </summary>
         /// <remarks>
         /// Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
@@ -482,7 +482,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
+        /// [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="addSamlConfigurationRequest">The SAML configuration (optional)</param>
@@ -496,7 +496,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
+        /// [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -596,7 +596,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
+        /// [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="addSamlConfigurationRequest">The SAML configuration (optional)</param>
@@ -611,7 +611,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
+        /// [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -956,7 +956,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
+        /// [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -969,7 +969,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
+        /// [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1063,7 +1063,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
+        /// [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1077,7 +1077,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
+        /// [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1392,7 +1392,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration Removes the SAML configuration and deletes its X509 certificate
+        /// [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration Removes the SAML configuration and deletes its X509 certificate
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1404,7 +1404,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration Removes the SAML configuration and deletes its X509 certificate
+        /// [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration Removes the SAML configuration and deletes its X509 certificate
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1498,7 +1498,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration Removes the SAML configuration and deletes its X509 certificate
+        /// [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration Removes the SAML configuration and deletes its X509 certificate
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1511,7 +1511,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration Removes the SAML configuration and deletes its X509 certificate
+        /// [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration Removes the SAML configuration and deletes its X509 certificate
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1820,7 +1820,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
+        /// [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1833,7 +1833,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
+        /// [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
@@ -1927,7 +1927,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
+        /// [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1941,7 +1941,7 @@ namespace Finbourne.Sdk.Services.Identity.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
+        /// [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
         /// </summary>
         /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>

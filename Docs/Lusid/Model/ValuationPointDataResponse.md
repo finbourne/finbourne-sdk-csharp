@@ -22,6 +22,7 @@ The Valuation Point Data Response for the Fund and specified date.
 | **BucketSetSeeds** | [List&lt;BucketSetSeed&gt;](BucketSetSeed.md) | Optional | The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none. |
 | **PartnerInterestShares** | [List&lt;PartnerInterestShare&gt;](PartnerInterestShare.md) | Optional | How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none. |
 | **ApplyDeemedDisposals** | [List&lt;DeemedDisposalSelection&gt;](DeemedDisposalSelection.md) | Optional | The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. |
+| **NextPeriodApportionment** | [NextPeriodApportionment](NextPeriodApportionment.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -50,6 +51,7 @@ var instance = new ValuationPointDataResponse(
     bucketSetSeeds: new List<BucketSetSeed>(),  // optional — The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none.
     partnerInterestShares: new List<PartnerInterestShare>(),  // optional — How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none.
     applyDeemedDisposals: new List<DeemedDisposalSelection>(),  // optional — The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
+    nextPeriodApportionment: new NextPeriodApportionment(...),  // optional
     links: new List<Link>()  // optional
 );
 ```
@@ -75,6 +77,7 @@ var instance = JsonConvert.DeserializeObject<ValuationPointDataResponse>(json);
 - [BucketSetSeed](BucketSetSeed.md) — used in `BucketSetSeeds`
 - [PartnerInterestShare](PartnerInterestShare.md) — used in `PartnerInterestShares`
 - [DeemedDisposalSelection](DeemedDisposalSelection.md) — used in `ApplyDeemedDisposals`
+- [NextPeriodApportionment](NextPeriodApportionment.md)
 - [Link](Link.md)
 
 
