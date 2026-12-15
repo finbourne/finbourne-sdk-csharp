@@ -27,14 +27,15 @@ namespace Finbourne.Sdk.Services.Lusid.Model
     /// </summary>
     [DataContract(Name = "MarketDataOptions")]
     [JsonConverter(typeof(JsonSubtypes), "MarketDataOptionsType")]
+    [JsonSubtypes.KnownSubType(typeof(BondCurveOptions), "BondCurveOptions")]
     [JsonSubtypes.KnownSubType(typeof(CurveOptions), "CurveOptions")]
     [JsonSubtypes.KnownSubType(typeof(VolCubeOptions), "VolCubeOptions")]
     public partial class MarketDataOptions : IEquatable<MarketDataOptions>, IValidatableObject
     {
         /// <summary>
-        /// Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.
+        /// Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.
         /// </summary>
-        /// <value>Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.</value>
+        /// <value>Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum MarketDataOptionsTypeEnum
         {
@@ -48,13 +49,19 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             /// Enum VolCubeOptions for value: VolCubeOptions
             /// </summary>
             [EnumMember(Value = "VolCubeOptions")]
-            VolCubeOptions = 2
+            VolCubeOptions = 2,
+
+            /// <summary>
+            /// Enum BondCurveOptions for value: BondCurveOptions
+            /// </summary>
+            [EnumMember(Value = "BondCurveOptions")]
+            BondCurveOptions = 3
         }
 
         /// <summary>
-        /// Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.
+        /// Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.
         /// </summary>
-        /// <value>Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.</value>
+        /// <value>Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.</value>
         [DataMember(Name = "marketDataOptionsType", IsRequired = true, EmitDefaultValue = true)]
         public MarketDataOptionsTypeEnum MarketDataOptionsType { get; set; }
         /// <summary>
@@ -65,7 +72,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="MarketDataOptions" /> class.
         /// </summary>
-        /// <param name="marketDataOptionsType">Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions. (required).</param>
+        /// <param name="marketDataOptionsType">Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions. (required).</param>
         public MarketDataOptions(MarketDataOptionsTypeEnum marketDataOptionsType = default(MarketDataOptionsTypeEnum))
         {
             this.MarketDataOptionsType = marketDataOptionsType;

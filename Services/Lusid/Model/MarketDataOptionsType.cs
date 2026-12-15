@@ -38,7 +38,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Enum VolCubeOptions for value: VolCubeOptions
         /// </summary>
         [EnumMember(Value = "VolCubeOptions")]
-        VolCubeOptions = 2
+        VolCubeOptions = 2,
+
+        /// <summary>
+        /// Enum BondCurveOptions for value: BondCurveOptions
+        /// </summary>
+        [EnumMember(Value = "BondCurveOptions")]
+        BondCurveOptions = 3
     }
 
 }

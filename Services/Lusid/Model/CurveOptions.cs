@@ -38,12 +38,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="CurveOptions" /> class.
         /// </summary>
         /// <param name="dayCountConvention">Day count convention of the curve. Default value: Act360. Available values: Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM, Invalid..</param>
-        /// <param name="frontExtrapolationType">What type of extrapolation is used to build the curve  Imagine that the curve is facing the observer(you), then the \&quot;front\&quot; direction is the closest point on the curve onward.    example: 0D tenor to past  Default value: Flat. Available values: None, Flat, Linear..</param>
-        /// <param name="backExtrapolationType">What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear..</param>
+        /// <param name="frontExtrapolationType">What type of extrapolation is used to build the curve  Imagine that the curve is facing the observer(you), then the \&quot;front\&quot; direction is the closest point on the curve onward.    example: 0D tenor to past  Default value: Flat. Available values: None, Flat, Linear, SmithWilson..</param>
+        /// <param name="backExtrapolationType">What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear, SmithWilson..</param>
         /// <param name="interpolationType">What type of interpolation is used to build the curve. Default value: LinearOnRates. Available values: LinearOnRates, LinearOnLogOfRates, LinearOnDiscountFactors, LinearOnLogDiscountFactors, PiecewiseLinearForward, MonotoneConvex, LinearOnLogProbability..</param>
         /// <param name="originAnchor">How the curve builder anchors the origin of a bootstrapped curve, i.e. the value the curve  carries in front of its shortest calibration instrument. Default value: ZeroRate, the  historical anchor, under which existing curves are unchanged. Available values: ZeroRate, FirstInstrumentRate..</param>
-        /// <param name="marketDataOptionsType">Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions. (required) (default to MarketDataOptionsTypeEnum.CurveOptions).</param>
-        public CurveOptions(string dayCountConvention = default(string), string frontExtrapolationType = default(string), string backExtrapolationType = default(string), string interpolationType = default(string), string originAnchor = default(string), MarketDataOptionsTypeEnum marketDataOptionsType = default(MarketDataOptionsTypeEnum)) : base()
+        /// <param name="smithWilson">smithWilson.</param>
+        /// <param name="marketDataOptionsType">Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions. (required) (default to MarketDataOptionsTypeEnum.CurveOptions).</param>
+        public CurveOptions(string dayCountConvention = default(string), string frontExtrapolationType = default(string), string backExtrapolationType = default(string), string interpolationType = default(string), string originAnchor = default(string), SmithWilsonOptions smithWilson = default(SmithWilsonOptions), MarketDataOptionsTypeEnum marketDataOptionsType = default(MarketDataOptionsTypeEnum)) : base()
         {
             this.MarketDataOptionsType = marketDataOptionsType;
             this.DayCountConvention = dayCountConvention;
@@ -51,6 +52,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.BackExtrapolationType = backExtrapolationType;
             this.InterpolationType = interpolationType;
             this.OriginAnchor = originAnchor;
+            this.SmithWilson = smithWilson;
         }
 
         /// <summary>
@@ -61,16 +63,16 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string DayCountConvention { get; set; }
 
         /// <summary>
-        /// What type of extrapolation is used to build the curve  Imagine that the curve is facing the observer(you), then the \&quot;front\&quot; direction is the closest point on the curve onward.    example: 0D tenor to past  Default value: Flat. Available values: None, Flat, Linear.
+        /// What type of extrapolation is used to build the curve  Imagine that the curve is facing the observer(you), then the \&quot;front\&quot; direction is the closest point on the curve onward.    example: 0D tenor to past  Default value: Flat. Available values: None, Flat, Linear, SmithWilson.
         /// </summary>
-        /// <value>What type of extrapolation is used to build the curve  Imagine that the curve is facing the observer(you), then the \&quot;front\&quot; direction is the closest point on the curve onward.    example: 0D tenor to past  Default value: Flat. Available values: None, Flat, Linear.</value>
+        /// <value>What type of extrapolation is used to build the curve  Imagine that the curve is facing the observer(you), then the \&quot;front\&quot; direction is the closest point on the curve onward.    example: 0D tenor to past  Default value: Flat. Available values: None, Flat, Linear, SmithWilson.</value>
         [DataMember(Name = "frontExtrapolationType", EmitDefaultValue = true)]
         public string FrontExtrapolationType { get; set; }
 
         /// <summary>
-        /// What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear.
+        /// What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear, SmithWilson.
         /// </summary>
-        /// <value>What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear.</value>
+        /// <value>What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear, SmithWilson.</value>
         [DataMember(Name = "backExtrapolationType", EmitDefaultValue = true)]
         public string BackExtrapolationType { get; set; }
 
@@ -89,6 +91,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string OriginAnchor { get; set; }
 
         /// <summary>
+        /// Gets or Sets SmithWilson
+        /// </summary>
+        [DataMember(Name = "smithWilson", EmitDefaultValue = false)]
+        public SmithWilsonOptions SmithWilson { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -102,6 +110,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  BackExtrapolationType: ").Append(BackExtrapolationType).Append("\n");
             sb.Append("  InterpolationType: ").Append(InterpolationType).Append("\n");
             sb.Append("  OriginAnchor: ").Append(OriginAnchor).Append("\n");
+            sb.Append("  SmithWilson: ").Append(SmithWilson).Append("\n");
             sb.Append("  MarketDataOptionsType: ").Append(MarketDataOptionsType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -164,6 +173,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.OriginAnchor.Equals(input.OriginAnchor))
                 ) && base.Equals(input) && 
                 (
+                    this.SmithWilson == input.SmithWilson ||
+                    (this.SmithWilson != null &&
+                    this.SmithWilson.Equals(input.SmithWilson))
+                ) && base.Equals(input) && 
+                (
                     this.MarketDataOptionsType == input.MarketDataOptionsType ||
                     this.MarketDataOptionsType.Equals(input.MarketDataOptionsType)
                 );
@@ -197,6 +211,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.OriginAnchor != null)
                 {
                     hashCode = (hashCode * 59) + this.OriginAnchor.GetHashCode();
+                }
+                if (this.SmithWilson != null)
+                {
+                    hashCode = (hashCode * 59) + this.SmithWilson.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.MarketDataOptionsType.GetHashCode();
                 return hashCode;

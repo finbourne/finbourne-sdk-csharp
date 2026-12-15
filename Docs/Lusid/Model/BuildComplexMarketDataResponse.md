@@ -14,6 +14,7 @@ A curve as built, read at its own nodes and at any further points asked for, wit
 | **Points** | [List&lt;BuiltCurvePoint&gt;](BuiltCurvePoint.md) | Optional | The curve&#39;s own nodes in date order, followed by the points asked for in the order they were asked for. |
 | **InputDiagnostics** | [List&lt;BuiltCurveInputDiagnostic&gt;](BuiltCurveInputDiagnostic.md) | Optional | For a curve built from instruments: for each input instrument, the quote given and the value the built  curve gives it. Empty for a curve stored as values. |
 | **DiagnosticsNote** | **string** | Optional | Says why there are no input diagnostics, when there are none. |
+| **FitDiagnostics** | [BuiltCurveFitDiagnostics](BuiltCurveFitDiagnostics.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -32,7 +33,8 @@ var instance = new BuildComplexMarketDataResponse(
     backExtrapolation: "...",  // optional — The extrapolation in force after the curve&#39;s last node.
     points: new List<BuiltCurvePoint>(),  // optional — The curve&#39;s own nodes in date order, followed by the points asked for in the order they were asked for.
     inputDiagnostics: new List<BuiltCurveInputDiagnostic>(),  // optional — For a curve built from instruments: for each input instrument, the quote given and the value the built  curve gives it. Empty for a curve stored as values.
-    diagnosticsNote: "..."  // optional — Says why there are no input diagnostics, when there are none.
+    diagnosticsNote: "...",  // optional — Says why there are no input diagnostics, when there are none.
+    fitDiagnostics: new BuiltCurveFitDiagnostics(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -49,6 +51,7 @@ var instance = JsonConvert.DeserializeObject<BuildComplexMarketDataResponse>(jso
 
 - [BuiltCurvePoint](BuiltCurvePoint.md) — used in `Points`
 - [BuiltCurveInputDiagnostic](BuiltCurveInputDiagnostic.md) — used in `InputDiagnostics`
+- [BuiltCurveFitDiagnostics](BuiltCurveFitDiagnostics.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

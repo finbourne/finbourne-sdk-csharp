@@ -198,7 +198,7 @@ Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
 | Name | Type | In | Required | Description |
 |------|------|----|----------|-------------|
 | **filter** | **string?** | query | optional | Expression to filter the result set. |
-| **sortBy** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. |
+| **sortBy** | [List&lt;string&gt;?](../Model/string.md) | query | optional | A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time. |
 | **limit** | **int?** | query | optional | When paginating, limit the results to this number. Default: `100` |
 | **pageToken** | **string?** | query | optional | The pagination token to use to continue listing integration runs; this value is returned from             the previous call. If a pagination token is provided, the &lt;i&gt;sortBy&lt;/i&gt; and &lt;i&gt;filter&lt;/i&gt; fields must not have changed since the original request. Default: `&quot;&quot;` |
 
