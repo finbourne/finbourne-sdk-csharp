@@ -36,7 +36,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="CompositePortfolioConstituentRequest" /> class.
         /// </summary>
         /// <param name="portfolioId">portfolioId (required).</param>
-        /// <param name="fromDate">The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent&#39;s creation date, and must not be later than it, because a constituent contributes its whole history..</param>
+        /// <param name="fromDate">The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent&#39;s creation date. A date later than the constituent&#39;s creation date is accepted only when the constituent has every sub-holding key of the composite portfolio..</param>
         public CompositePortfolioConstituentRequest(ResourceId portfolioId = default(ResourceId), DateTimeOffset? fromDate = default(DateTimeOffset?))
         {
             // to ensure "portfolioId" is required (not null)
@@ -55,9 +55,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public ResourceId PortfolioId { get; set; }
 
         /// <summary>
-        /// The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent&#39;s creation date, and must not be later than it, because a constituent contributes its whole history.
+        /// The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent&#39;s creation date. A date later than the constituent&#39;s creation date is accepted only when the constituent has every sub-holding key of the composite portfolio.
         /// </summary>
-        /// <value>The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent&#39;s creation date, and must not be later than it, because a constituent contributes its whole history.</value>
+        /// <value>The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent&#39;s creation date. A date later than the constituent&#39;s creation date is accepted only when the constituent has every sub-holding key of the composite portfolio.</value>
         [DataMember(Name = "fromDate", EmitDefaultValue = true)]
         public DateTimeOffset? FromDate { get; set; }
 

@@ -6,7 +6,7 @@ The request to create or update a holding entitlement.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **HoldingEntitlementId** | **string** | Required | The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39; |
-| **HoldingId** | **long** | Required | The id of the holding the entitlement is for, as the holdings endpoints report it |
+| **HoldingId** | **long?** | Optional | The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing |
 | **InstrumentScope** | **string** | Required | The scope of the holding&#39;s instrument |
 | **InstrumentId** | **string** | Required | The LUSID instrument identifier of the holding&#39;s instrument |
 | **ExDate** | **DateTimeOffset** | Required | The date the entitlement is booked at. Must be in UTC |
@@ -22,6 +22,8 @@ The request to create or update a holding entitlement.
 | **CapitalAdjustmentSpread** | **string** | Optional | How a return of capital and income reclassified as capital are spread across the parent&#39;s tax lots. ByCost spreads by each lot&#39;s cost, and ByUnits by each lot&#39;s units. The default is ByCost. Available values: ByCost, ByUnits. |
 | **TransactionProperties** | [Dictionary&lt;string, PerpetualProperty&gt;](PerpetualProperty.md) | Optional | The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg&#39;s value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given |
 | **Legs** | [List&lt;EntitlementLegRequest&gt;](EntitlementLegRequest.md) | Optional | The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent&#39;s cost |
+| **SubHoldingKeys** | [Dictionary&lt;string, PerpetualProperty&gt;](PerpetualProperty.md) | Optional | The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing |
+| **Currency** | **string** | Optional | The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing |
 
 
 ## Usage
@@ -33,7 +35,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new HoldingEntitlementRequest(
     holdingEntitlementId: "...",  // required — The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39;
-    holdingId: 0L,  // required — The id of the holding the entitlement is for, as the holdings endpoints report it
+    holdingId: 0L,  // optional — The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing
     instrumentScope: "...",  // required — The scope of the holding&#39;s instrument
     instrumentId: "...",  // required — The LUSID instrument identifier of the holding&#39;s instrument
     exDate: DateTimeOffset.Now,  // required — The date the entitlement is booked at. Must be in UTC
@@ -48,7 +50,9 @@ var instance = new HoldingEntitlementRequest(
     childLotTreatment: "...",  // optional — The tax lots of a position that carries the parent&#39;s cost, from a CarryCost or ReceiveAndSell leg. RetainLots gives one lot for each parent lot, with that lot&#39;s purchase date. NewLot gives one lot with the ex date as its purchase date. The default is RetainLots. A ParentLotSelection of PortfolioSalesRule requires NewLot. Available values: RetainLots, NewLot.
     capitalAdjustmentSpread: "...",  // optional — How a return of capital and income reclassified as capital are spread across the parent&#39;s tax lots. ByCost spreads by each lot&#39;s cost, and ByUnits by each lot&#39;s units. The default is ByCost. Available values: ByCost, ByUnits.
     transactionProperties: new PerpetualProperty(...),  // optional — The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg&#39;s value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given
-    legs: new List<EntitlementLegRequest>()  // optional — The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent&#39;s cost
+    legs: new List<EntitlementLegRequest>(),  // optional — The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent&#39;s cost
+    subHoldingKeys: new PerpetualProperty(...),  // optional — The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing
+    currency: "..."  // optional — The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing
 );
 ```
 ### Serializing to JSON
@@ -65,6 +69,7 @@ var instance = JsonConvert.DeserializeObject<HoldingEntitlementRequest>(json);
 
 - [PerpetualProperty](PerpetualProperty.md) — used in `TransactionProperties`
 - [EntitlementLegRequest](EntitlementLegRequest.md) — used in `Legs`
+- [PerpetualProperty](PerpetualProperty.md) — used in `SubHoldingKeys`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

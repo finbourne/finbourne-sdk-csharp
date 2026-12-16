@@ -5,7 +5,7 @@
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **PortfolioId** | [ResourceId](ResourceId.md) | Required | *No description available.* |
-| **FromDate** | **DateTimeOffset?** | Optional | The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent&#39;s creation date, and must not be later than it, because a constituent contributes its whole history. |
+| **FromDate** | **DateTimeOffset?** | Optional | The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent&#39;s creation date. A date later than the constituent&#39;s creation date is accepted only when the constituent has every sub-holding key of the composite portfolio. |
 
 
 ## Usage
@@ -17,7 +17,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new CompositePortfolioConstituentRequest(
     portfolioId: new ResourceId(...),  // required
-    fromDate: DateTimeOffset.Now  // optional — The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent&#39;s creation date, and must not be later than it, because a constituent contributes its whole history.
+    fromDate: DateTimeOffset.Now  // optional — The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent&#39;s creation date. A date later than the constituent&#39;s creation date is accepted only when the constituent has every sub-holding key of the composite portfolio.
 );
 ```
 ### Serializing to JSON

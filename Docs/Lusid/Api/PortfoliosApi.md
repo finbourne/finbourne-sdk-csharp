@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**BatchUpsertHoldingEntitlements**](#batchupsertholdingentitlements) | **POST** `/api/api/portfolios/holdingentitlements/$batchUpsert` | [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements |
 | [**BatchUpsertPortfolioAccessMetadata**](#batchupsertportfolioaccessmetadata) | **PUT** `/api/api/portfolios/metadata` | [EARLY ACCESS] BatchUpsertPortfolioAccessMetadata: Upsert multiple Portfolio Access Metadata Rules to multiple Portfolios |
 | [**DeleteHoldingEntitlement**](#deleteholdingentitlement) | **DELETE** `/api/api/portfolios/{scope}/{code}/holdingentitlements/{holdingEntitlementId}` | [EARLY ACCESS] DeleteHoldingEntitlement: [EARLY ACCESS] Delete Holding Entitlement |
 | [**DeleteInstrumentEventInstruction**](#deleteinstrumenteventinstruction) | **DELETE** `/api/api/portfolios/{scope}/{code}/instrumenteventinstructions/{instrumentEventInstructionId}` | [EARLY ACCESS] DeleteInstrumentEventInstruction: Delete Instrument Event Instruction |
@@ -82,6 +83,66 @@ File.WriteAllText(
 
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PortfoliosApi>();
 ```
+
+---
+
+<a id="batchupsertholdingentitlements"></a>
+## BatchUpsertHoldingEntitlements
+
+> HoldingEntitlementsResponse BatchUpsertHoldingEntitlements(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = null)
+
+[EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+
+Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PortfoliosApi>();
+var requestBody = new Dictionary<string, PortfolioHoldingEntitlementRequest>(); // Dictionary<string, PortfolioHoldingEntitlementRequest>
+var portfolioEffectiveAt = "portfolioEffectiveAt_example";  // DateTimeOrCutLabel? (optional)
+HoldingEntitlementsResponse result = apiInstance.BatchUpsertHoldingEntitlements(requestBody, portfolioEffectiveAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **requestBody** | [Dictionary&lt;string, PortfolioHoldingEntitlementRequest&gt;](../Model/PortfolioHoldingEntitlementRequest.md) | body | **required** | The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. |
+| **portfolioEffectiveAt** | **DateTimeOrCutLabel?** | query | optional | The effective date at which the portfolios will be resolved. Defaults to current time if not specified. |
+
+### Return type
+
+[HoldingEntitlementsResponse](../Model/HoldingEntitlementsResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The newly inserted or updated holding entitlements, and the items that could not be |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the BatchUpsertHoldingEntitlementsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<HoldingEntitlementsResponse> response = apiInstance.BatchUpsertHoldingEntitlementsWithHttpInfo(requestBody, portfolioEffectiveAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 
@@ -2286,7 +2347,7 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
 
-Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.
+Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
 
 ### Example
 
