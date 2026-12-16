@@ -19,6 +19,7 @@ A single replacement transaction definition as it was persisted against a virtua
 | **CounterpartyId** | **string** | Optional | The identifier for the counterparty of the replacement transaction. |
 | **Source** | **string** | Optional | The source of the replacement transaction. |
 | **CustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **CashCustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -42,7 +43,8 @@ var instance = new StoredOverrideDefinition(
     properties: new PerpetualProperty(...),  // optional — The transaction properties stored for the replacement transaction.
     counterpartyId: "...",  // optional — The identifier for the counterparty of the replacement transaction.
     source: "...",  // optional — The source of the replacement transaction.
-    custodianAccountId: new ResourceId(...)  // optional
+    custodianAccountId: new ResourceId(...),  // optional
+    cashCustodianAccountId: new ResourceId(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -62,6 +64,7 @@ var instance = JsonConvert.DeserializeObject<StoredOverrideDefinition>(json);
 - [TransactionPrice](TransactionPrice.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `Properties`
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 
 

@@ -19,6 +19,7 @@ A single replacement transaction definition that overrides a virtual transaction
 | **CounterpartyId** | **string** | Optional | The identifier for the counterparty of the replacement transaction. |
 | **Source** | **string** | Optional | The source of the replacement transaction. This is used to look up the appropriate transaction group set in the transaction type configuration. |
 | **CustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **CashCustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -42,7 +43,8 @@ var instance = new OverrideDefinitionRequest(
     properties: new PerpetualProperty(...),  // optional — A list of unique transaction properties and associated values to store for the replacement transaction. Each property must be from the &#39;Transaction&#39; domain.
     counterpartyId: "...",  // optional — The identifier for the counterparty of the replacement transaction.
     source: "...",  // optional — The source of the replacement transaction. This is used to look up the appropriate transaction group set in the transaction type configuration.
-    custodianAccountId: new ResourceId(...)  // optional
+    custodianAccountId: new ResourceId(...),  // optional
+    cashCustodianAccountId: new ResourceId(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -62,6 +64,7 @@ var instance = JsonConvert.DeserializeObject<OverrideDefinitionRequest>(json);
 - [TransactionPrice](TransactionPrice.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `Properties`
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 
 

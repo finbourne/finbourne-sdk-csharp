@@ -19,6 +19,7 @@ A single replacement transaction definition that overrides a virtual transaction
 | **CounterpartyId** | **string** | Optional | The identifier for the counterparty of the replacement transaction. |
 | **Source** | **string** | Optional | The source of the replacement transaction. |
 | **CustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **CashCustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **PrecedesEvent** | **bool?** | Optional | True when this replacement&#39;s trade date is earlier than the target instrument event&#39;s current effective date, which orphans the entry it belongs to. |
 
 
@@ -44,6 +45,7 @@ var instance = new OverrideDefinitionResponse(
     counterpartyId: "...",  // optional — The identifier for the counterparty of the replacement transaction.
     source: "...",  // optional — The source of the replacement transaction.
     custodianAccountId: new ResourceId(...),  // optional
+    cashCustodianAccountId: new ResourceId(...),  // optional
     precedesEvent: true  // optional — True when this replacement&#39;s trade date is earlier than the target instrument event&#39;s current effective date, which orphans the entry it belongs to.
 );
 ```
@@ -64,6 +66,7 @@ var instance = JsonConvert.DeserializeObject<OverrideDefinitionResponse>(json);
 - [TransactionPrice](TransactionPrice.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `Properties`
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 
 
