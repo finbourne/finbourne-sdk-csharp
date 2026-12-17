@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Insights.Model
 {
     /// <summary>
-    /// The request volume and server-error rate for a single service over the window.
+    /// The request volume, counts by status and server-error rate for a single service over the window.
     /// </summary>
     [DataContract(Name = "ServiceRequests")]
     public partial class ServiceRequests : IEquatable<ServiceRequests>, IValidatableObject
@@ -32,13 +32,27 @@ namespace Finbourne.Sdk.Services.Insights.Model
         /// </summary>
         /// <param name="service">The name of the service (application) that handled the requests..</param>
         /// <param name="totalRequests">The number of requests over the window, or null if not reported..</param>
+        /// <param name="requests2xx">The number of requests over the window that returned a 2xx status code, or null if not reported..</param>
+        /// <param name="requests3xx">The number of requests over the window that returned a 3xx status code, or null if not reported..</param>
+        /// <param name="requests4xx">The number of requests over the window that returned a 4xx status code, or null if not reported..</param>
         /// <param name="requests5xx">The number of requests over the window that returned a 5xx status code, or null if not reported..</param>
+        /// <param name="requests400">The number of requests over the window that returned 400 Bad Request, or null if not reported..</param>
+        /// <param name="requests401">The number of requests over the window that returned 401 Unauthorized, or null if not reported..</param>
+        /// <param name="requests403">The number of requests over the window that returned 403 Forbidden, or null if not reported..</param>
+        /// <param name="requests429">The number of requests over the window that returned 429 Too Many Requests, or null if not reported..</param>
         /// <param name="pct5xx">The percentage of requests that returned a 5xx status code, or null if not reported..</param>
-        public ServiceRequests(string service = default(string), long? totalRequests = default(long?), long? requests5xx = default(long?), decimal? pct5xx = default(decimal?))
+        public ServiceRequests(string service = default(string), long? totalRequests = default(long?), long? requests2xx = default(long?), long? requests3xx = default(long?), long? requests4xx = default(long?), long? requests5xx = default(long?), long? requests400 = default(long?), long? requests401 = default(long?), long? requests403 = default(long?), long? requests429 = default(long?), decimal? pct5xx = default(decimal?))
         {
             this.Service = service;
             this.TotalRequests = totalRequests;
+            this.Requests2xx = requests2xx;
+            this.Requests3xx = requests3xx;
+            this.Requests4xx = requests4xx;
             this.Requests5xx = requests5xx;
+            this.Requests400 = requests400;
+            this.Requests401 = requests401;
+            this.Requests403 = requests403;
+            this.Requests429 = requests429;
             this.Pct5xx = pct5xx;
         }
 
@@ -57,11 +71,60 @@ namespace Finbourne.Sdk.Services.Insights.Model
         public long? TotalRequests { get; set; }
 
         /// <summary>
+        /// The number of requests over the window that returned a 2xx status code, or null if not reported.
+        /// </summary>
+        /// <value>The number of requests over the window that returned a 2xx status code, or null if not reported.</value>
+        [DataMember(Name = "requests2xx", EmitDefaultValue = true)]
+        public long? Requests2xx { get; set; }
+
+        /// <summary>
+        /// The number of requests over the window that returned a 3xx status code, or null if not reported.
+        /// </summary>
+        /// <value>The number of requests over the window that returned a 3xx status code, or null if not reported.</value>
+        [DataMember(Name = "requests3xx", EmitDefaultValue = true)]
+        public long? Requests3xx { get; set; }
+
+        /// <summary>
+        /// The number of requests over the window that returned a 4xx status code, or null if not reported.
+        /// </summary>
+        /// <value>The number of requests over the window that returned a 4xx status code, or null if not reported.</value>
+        [DataMember(Name = "requests4xx", EmitDefaultValue = true)]
+        public long? Requests4xx { get; set; }
+
+        /// <summary>
         /// The number of requests over the window that returned a 5xx status code, or null if not reported.
         /// </summary>
         /// <value>The number of requests over the window that returned a 5xx status code, or null if not reported.</value>
         [DataMember(Name = "requests5xx", EmitDefaultValue = true)]
         public long? Requests5xx { get; set; }
+
+        /// <summary>
+        /// The number of requests over the window that returned 400 Bad Request, or null if not reported.
+        /// </summary>
+        /// <value>The number of requests over the window that returned 400 Bad Request, or null if not reported.</value>
+        [DataMember(Name = "requests400", EmitDefaultValue = true)]
+        public long? Requests400 { get; set; }
+
+        /// <summary>
+        /// The number of requests over the window that returned 401 Unauthorized, or null if not reported.
+        /// </summary>
+        /// <value>The number of requests over the window that returned 401 Unauthorized, or null if not reported.</value>
+        [DataMember(Name = "requests401", EmitDefaultValue = true)]
+        public long? Requests401 { get; set; }
+
+        /// <summary>
+        /// The number of requests over the window that returned 403 Forbidden, or null if not reported.
+        /// </summary>
+        /// <value>The number of requests over the window that returned 403 Forbidden, or null if not reported.</value>
+        [DataMember(Name = "requests403", EmitDefaultValue = true)]
+        public long? Requests403 { get; set; }
+
+        /// <summary>
+        /// The number of requests over the window that returned 429 Too Many Requests, or null if not reported.
+        /// </summary>
+        /// <value>The number of requests over the window that returned 429 Too Many Requests, or null if not reported.</value>
+        [DataMember(Name = "requests429", EmitDefaultValue = true)]
+        public long? Requests429 { get; set; }
 
         /// <summary>
         /// The percentage of requests that returned a 5xx status code, or null if not reported.
@@ -80,7 +143,14 @@ namespace Finbourne.Sdk.Services.Insights.Model
             sb.Append("class ServiceRequests {\n");
             sb.Append("  Service: ").Append(Service).Append("\n");
             sb.Append("  TotalRequests: ").Append(TotalRequests).Append("\n");
+            sb.Append("  Requests2xx: ").Append(Requests2xx).Append("\n");
+            sb.Append("  Requests3xx: ").Append(Requests3xx).Append("\n");
+            sb.Append("  Requests4xx: ").Append(Requests4xx).Append("\n");
             sb.Append("  Requests5xx: ").Append(Requests5xx).Append("\n");
+            sb.Append("  Requests400: ").Append(Requests400).Append("\n");
+            sb.Append("  Requests401: ").Append(Requests401).Append("\n");
+            sb.Append("  Requests403: ").Append(Requests403).Append("\n");
+            sb.Append("  Requests429: ").Append(Requests429).Append("\n");
             sb.Append("  Pct5xx: ").Append(Pct5xx).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -128,9 +198,44 @@ namespace Finbourne.Sdk.Services.Insights.Model
                     this.TotalRequests.Equals(input.TotalRequests))
                 ) && 
                 (
+                    this.Requests2xx == input.Requests2xx ||
+                    (this.Requests2xx != null &&
+                    this.Requests2xx.Equals(input.Requests2xx))
+                ) && 
+                (
+                    this.Requests3xx == input.Requests3xx ||
+                    (this.Requests3xx != null &&
+                    this.Requests3xx.Equals(input.Requests3xx))
+                ) && 
+                (
+                    this.Requests4xx == input.Requests4xx ||
+                    (this.Requests4xx != null &&
+                    this.Requests4xx.Equals(input.Requests4xx))
+                ) && 
+                (
                     this.Requests5xx == input.Requests5xx ||
                     (this.Requests5xx != null &&
                     this.Requests5xx.Equals(input.Requests5xx))
+                ) && 
+                (
+                    this.Requests400 == input.Requests400 ||
+                    (this.Requests400 != null &&
+                    this.Requests400.Equals(input.Requests400))
+                ) && 
+                (
+                    this.Requests401 == input.Requests401 ||
+                    (this.Requests401 != null &&
+                    this.Requests401.Equals(input.Requests401))
+                ) && 
+                (
+                    this.Requests403 == input.Requests403 ||
+                    (this.Requests403 != null &&
+                    this.Requests403.Equals(input.Requests403))
+                ) && 
+                (
+                    this.Requests429 == input.Requests429 ||
+                    (this.Requests429 != null &&
+                    this.Requests429.Equals(input.Requests429))
                 ) && 
                 (
                     this.Pct5xx == input.Pct5xx ||
@@ -156,9 +261,37 @@ namespace Finbourne.Sdk.Services.Insights.Model
                 {
                     hashCode = (hashCode * 59) + this.TotalRequests.GetHashCode();
                 }
+                if (this.Requests2xx != null)
+                {
+                    hashCode = (hashCode * 59) + this.Requests2xx.GetHashCode();
+                }
+                if (this.Requests3xx != null)
+                {
+                    hashCode = (hashCode * 59) + this.Requests3xx.GetHashCode();
+                }
+                if (this.Requests4xx != null)
+                {
+                    hashCode = (hashCode * 59) + this.Requests4xx.GetHashCode();
+                }
                 if (this.Requests5xx != null)
                 {
                     hashCode = (hashCode * 59) + this.Requests5xx.GetHashCode();
+                }
+                if (this.Requests400 != null)
+                {
+                    hashCode = (hashCode * 59) + this.Requests400.GetHashCode();
+                }
+                if (this.Requests401 != null)
+                {
+                    hashCode = (hashCode * 59) + this.Requests401.GetHashCode();
+                }
+                if (this.Requests403 != null)
+                {
+                    hashCode = (hashCode * 59) + this.Requests403.GetHashCode();
+                }
+                if (this.Requests429 != null)
+                {
+                    hashCode = (hashCode * 59) + this.Requests429.GetHashCode();
                 }
                 if (this.Pct5xx != null)
                 {

@@ -1,6 +1,6 @@
 # Finbourne.Sdk.Insights.Model.RequestsPerMinuteDataSet
 
-Request volume, error count and total duration per minute, broken down by service and endpoint, over a rolling three hour window.
+Request volume, counts by status and total duration per minute, broken down by service and endpoint, over a rolling three hour window.
 ## Properties
 
 | Name | Type | Required | Description |

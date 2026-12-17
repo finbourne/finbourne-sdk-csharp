@@ -22,7 +22,7 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Insights.Model
 {
     /// <summary>
-    /// Request volume and server-error rate per service over a rolling twenty four hour window.
+    /// Request volume, counts by status and server-error rate per service over a rolling twenty four hour window.
     /// </summary>
     [DataContract(Name = "ServiceRequests24hDataSet")]
     public partial class ServiceRequests24hDataSet : IEquatable<ServiceRequests24hDataSet>, IValidatableObject

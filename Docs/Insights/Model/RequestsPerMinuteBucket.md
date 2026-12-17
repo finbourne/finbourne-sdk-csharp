@@ -9,7 +9,14 @@ One minute of request activity for a single service and endpoint.
 | **Service** | **string** | Optional | The name of the service (application) that handled the requests. |
 | **Endpoint** | **string** | Optional | The endpoint (API operation) the requests were made to. |
 | **TotalRequests** | **long?** | Optional | The number of requests in this minute, or null if not reported. |
+| **Requests2xx** | **long?** | Optional | The number of requests in this minute that returned a 2xx status code, or null if not reported. |
+| **Requests3xx** | **long?** | Optional | The number of requests in this minute that returned a 3xx status code, or null if not reported. |
+| **Requests4xx** | **long?** | Optional | The number of requests in this minute that returned a 4xx status code, or null if not reported. |
 | **Requests5xx** | **long?** | Optional | The number of requests in this minute that returned a 5xx status code, or null if not reported. |
+| **Requests400** | **long?** | Optional | The number of requests in this minute that returned 400 Bad Request, or null if not reported. |
+| **Requests401** | **long?** | Optional | The number of requests in this minute that returned 401 Unauthorized, or null if not reported. |
+| **Requests403** | **long?** | Optional | The number of requests in this minute that returned 403 Forbidden, or null if not reported. |
+| **Requests429** | **long?** | Optional | The number of requests in this minute that returned 429 Too Many Requests, or null if not reported. |
 | **DurationSumMs** | **decimal?** | Optional | The sum of the request durations in this minute, in milliseconds, or null if not reported. |
 
 
@@ -25,7 +32,14 @@ var instance = new RequestsPerMinuteBucket(
     service: "...",  // optional — The name of the service (application) that handled the requests.
     endpoint: "...",  // optional — The endpoint (API operation) the requests were made to.
     totalRequests: 0L,  // optional — The number of requests in this minute, or null if not reported.
+    requests2xx: 0L,  // optional — The number of requests in this minute that returned a 2xx status code, or null if not reported.
+    requests3xx: 0L,  // optional — The number of requests in this minute that returned a 3xx status code, or null if not reported.
+    requests4xx: 0L,  // optional — The number of requests in this minute that returned a 4xx status code, or null if not reported.
     requests5xx: 0L,  // optional — The number of requests in this minute that returned a 5xx status code, or null if not reported.
+    requests400: 0L,  // optional — The number of requests in this minute that returned 400 Bad Request, or null if not reported.
+    requests401: 0L,  // optional — The number of requests in this minute that returned 401 Unauthorized, or null if not reported.
+    requests403: 0L,  // optional — The number of requests in this minute that returned 403 Forbidden, or null if not reported.
+    requests429: 0L,  // optional — The number of requests in this minute that returned 429 Too Many Requests, or null if not reported.
     durationSumMs: 0.0d  // optional — The sum of the request durations in this minute, in milliseconds, or null if not reported.
 );
 ```

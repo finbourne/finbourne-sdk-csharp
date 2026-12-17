@@ -36,7 +36,9 @@ namespace Finbourne.Sdk.Services.Insights.Model
         /// <param name="meanDurationMs">The mean request duration in milliseconds, or null if not reported..</param>
         /// <param name="medianDurationMs">The median (50th percentile) request duration in milliseconds, or null if not reported..</param>
         /// <param name="p95DurationMs">The 95th percentile request duration in milliseconds, or null if not reported..</param>
-        public ServiceEndpointDuration(string service = default(string), string endpoint = default(string), long? totalRequests = default(long?), decimal? meanDurationMs = default(decimal?), decimal? medianDurationMs = default(decimal?), decimal? p95DurationMs = default(decimal?))
+        /// <param name="p99DurationMs">The 99th percentile request duration in milliseconds, or null if not reported..</param>
+        /// <param name="maxDurationMs">The longest request duration in milliseconds, or null if not reported..</param>
+        public ServiceEndpointDuration(string service = default(string), string endpoint = default(string), long? totalRequests = default(long?), decimal? meanDurationMs = default(decimal?), decimal? medianDurationMs = default(decimal?), decimal? p95DurationMs = default(decimal?), decimal? p99DurationMs = default(decimal?), decimal? maxDurationMs = default(decimal?))
         {
             this.Service = service;
             this.Endpoint = endpoint;
@@ -44,6 +46,8 @@ namespace Finbourne.Sdk.Services.Insights.Model
             this.MeanDurationMs = meanDurationMs;
             this.MedianDurationMs = medianDurationMs;
             this.P95DurationMs = p95DurationMs;
+            this.P99DurationMs = p99DurationMs;
+            this.MaxDurationMs = maxDurationMs;
         }
 
         /// <summary>
@@ -89,6 +93,20 @@ namespace Finbourne.Sdk.Services.Insights.Model
         public decimal? P95DurationMs { get; set; }
 
         /// <summary>
+        /// The 99th percentile request duration in milliseconds, or null if not reported.
+        /// </summary>
+        /// <value>The 99th percentile request duration in milliseconds, or null if not reported.</value>
+        [DataMember(Name = "p99DurationMs", EmitDefaultValue = true)]
+        public decimal? P99DurationMs { get; set; }
+
+        /// <summary>
+        /// The longest request duration in milliseconds, or null if not reported.
+        /// </summary>
+        /// <value>The longest request duration in milliseconds, or null if not reported.</value>
+        [DataMember(Name = "maxDurationMs", EmitDefaultValue = true)]
+        public decimal? MaxDurationMs { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -102,6 +120,8 @@ namespace Finbourne.Sdk.Services.Insights.Model
             sb.Append("  MeanDurationMs: ").Append(MeanDurationMs).Append("\n");
             sb.Append("  MedianDurationMs: ").Append(MedianDurationMs).Append("\n");
             sb.Append("  P95DurationMs: ").Append(P95DurationMs).Append("\n");
+            sb.Append("  P99DurationMs: ").Append(P99DurationMs).Append("\n");
+            sb.Append("  MaxDurationMs: ").Append(MaxDurationMs).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -166,6 +186,16 @@ namespace Finbourne.Sdk.Services.Insights.Model
                     this.P95DurationMs == input.P95DurationMs ||
                     (this.P95DurationMs != null &&
                     this.P95DurationMs.Equals(input.P95DurationMs))
+                ) && 
+                (
+                    this.P99DurationMs == input.P99DurationMs ||
+                    (this.P99DurationMs != null &&
+                    this.P99DurationMs.Equals(input.P99DurationMs))
+                ) && 
+                (
+                    this.MaxDurationMs == input.MaxDurationMs ||
+                    (this.MaxDurationMs != null &&
+                    this.MaxDurationMs.Equals(input.MaxDurationMs))
                 );
         }
 
@@ -201,6 +231,14 @@ namespace Finbourne.Sdk.Services.Insights.Model
                 if (this.P95DurationMs != null)
                 {
                     hashCode = (hashCode * 59) + this.P95DurationMs.GetHashCode();
+                }
+                if (this.P99DurationMs != null)
+                {
+                    hashCode = (hashCode * 59) + this.P99DurationMs.GetHashCode();
+                }
+                if (this.MaxDurationMs != null)
+                {
+                    hashCode = (hashCode * 59) + this.MaxDurationMs.GetHashCode();
                 }
                 return hashCode;
             }

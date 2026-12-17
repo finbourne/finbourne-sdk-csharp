@@ -11,6 +11,8 @@ The request duration distribution for a single service and endpoint over the win
 | **MeanDurationMs** | **decimal?** | Optional | The mean request duration in milliseconds, or null if not reported. |
 | **MedianDurationMs** | **decimal?** | Optional | The median (50th percentile) request duration in milliseconds, or null if not reported. |
 | **P95DurationMs** | **decimal?** | Optional | The 95th percentile request duration in milliseconds, or null if not reported. |
+| **P99DurationMs** | **decimal?** | Optional | The 99th percentile request duration in milliseconds, or null if not reported. |
+| **MaxDurationMs** | **decimal?** | Optional | The longest request duration in milliseconds, or null if not reported. |
 
 
 ## Usage
@@ -26,7 +28,9 @@ var instance = new ServiceEndpointDuration(
     totalRequests: 0L,  // optional — The number of requests over the window, or null if not reported.
     meanDurationMs: 0.0d,  // optional — The mean request duration in milliseconds, or null if not reported.
     medianDurationMs: 0.0d,  // optional — The median (50th percentile) request duration in milliseconds, or null if not reported.
-    p95DurationMs: 0.0d  // optional — The 95th percentile request duration in milliseconds, or null if not reported.
+    p95DurationMs: 0.0d,  // optional — The 95th percentile request duration in milliseconds, or null if not reported.
+    p99DurationMs: 0.0d,  // optional — The 99th percentile request duration in milliseconds, or null if not reported.
+    maxDurationMs: 0.0d  // optional — The longest request duration in milliseconds, or null if not reported.
 );
 ```
 ### Serializing to JSON
