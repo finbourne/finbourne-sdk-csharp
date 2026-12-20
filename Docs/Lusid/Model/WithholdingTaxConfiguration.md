@@ -14,6 +14,7 @@
 | **ClaimDeadlineDataset** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **DefaultReviewTeam** | **string** | Optional | The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted. |
 | **OtherReviewTeams** | **List&lt;string&gt;** | Optional | The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents. |
+| **DeMinimisCutOffDataset** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -35,6 +36,7 @@ var instance = new WithholdingTaxConfiguration(
     claimDeadlineDataset: new ResourceId(...),  // optional
     defaultReviewTeam: "...",  // optional — The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.
     otherReviewTeams: ,  // optional — The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.
+    deMinimisCutOffDataset: new ResourceId(...),  // optional
     links: new List<Link>()  // optional
 );
 ```
@@ -55,6 +57,7 @@ var instance = JsonConvert.DeserializeObject<WithholdingTaxConfiguration>(json);
 - [ResourceId](ResourceId.md)
 - [WithholdingTaxValueSource](WithholdingTaxValueSource.md) — used in `ValueSources`
 - [ModelVersion](ModelVersion.md)
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 - [Link](Link.md)
 

@@ -1,12 +1,13 @@
-# Finbourne.Sdk.Lusid.Model.ComplianceRuleV3DecimalBound
+# Finbourne.Sdk.Lusid.Model.ComplianceRuleV3CheckLimit
 
-A check bound value paired with whether a value landing exactly on it satisfies the check.
+A limit the measured value must not pass: its value, whether a value landing exactly on it satisfies it, and an  optional property to read the value from.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **Value** | **decimal** | Required | *No description available.* |
 | **Inclusive** | **bool** | Required | *No description available.* |
+| **Property** | **string** | Optional | *No description available.* |
 
 
 ## Usage
@@ -16,9 +17,10 @@ A check bound value paired with whether a value landing exactly on it satisfies 
 ```csharp
 using Finbourne.Sdk.Services.Lusid.Model;
 
-var instance = new ComplianceRuleV3DecimalBound(
+var instance = new ComplianceRuleV3CheckLimit(
     value: 0.0d,  // required
-    inclusive: true  // required
+    inclusive: true,  // required
+    property: "..."  // optional
 );
 ```
 ### Serializing to JSON
@@ -30,7 +32,7 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 ### Deserializing from JSON
 
 ```csharp
-var instance = JsonConvert.DeserializeObject<ComplianceRuleV3DecimalBound>(json);
+var instance = JsonConvert.DeserializeObject<ComplianceRuleV3CheckLimit>(json);
 ```
 
 

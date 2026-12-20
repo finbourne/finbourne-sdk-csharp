@@ -426,6 +426,33 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <returns>ApiResponse of List&lt;ProcessorDescription&gt;</returns>
         Finbourne.Sdk.Client.ApiResponse<List<ProcessorDescription>> ListDataflowProcessorsWithHttpInfo(int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
+        /// </summary>
+        /// <remarks>
+        /// The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="windowHours">The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)</param>
+        /// <param name="integrationTypes">Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>InstanceRunSummaryListResponse</returns>
+        InstanceRunSummaryListResponse ListInstanceRunSummaries(int? windowHours = default(int?), List<string>? integrationTypes = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
+        /// </summary>
+        /// <remarks>
+        /// The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="windowHours">The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)</param>
+        /// <param name="integrationTypes">Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of InstanceRunSummaryListResponse</returns>
+        Finbourne.Sdk.Client.ApiResponse<InstanceRunSummaryListResponse> ListInstanceRunSummariesWithHttpInfo(int? windowHours = default(int?), List<string>? integrationTypes = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EXPERIMENTAL] ListInstances: List instances across all integrations.
         /// </summary>
         /// <remarks>
@@ -965,6 +992,35 @@ namespace Finbourne.Sdk.Services.Horizon.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (List&lt;ProcessorDescription&gt;)</returns>
         System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<List<ProcessorDescription>>> ListDataflowProcessorsWithHttpInfoAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
+        /// </summary>
+        /// <remarks>
+        /// The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="windowHours">The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)</param>
+        /// <param name="integrationTypes">Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of InstanceRunSummaryListResponse</returns>
+        System.Threading.Tasks.Task<InstanceRunSummaryListResponse> ListInstanceRunSummariesAsync(int? windowHours = default(int?), List<string>? integrationTypes = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
+        /// </summary>
+        /// <remarks>
+        /// The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+        /// </remarks>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="windowHours">The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)</param>
+        /// <param name="integrationTypes">Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (InstanceRunSummaryListResponse)</returns>
+        System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<InstanceRunSummaryListResponse>> ListInstanceRunSummariesWithHttpInfoAsync(int? windowHours = default(int?), List<string>? integrationTypes = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EXPERIMENTAL] ListInstances: List instances across all integrations.
         /// </summary>
@@ -4772,6 +4828,244 @@ namespace Finbourne.Sdk.Services.Horizon.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListDataflowProcessors", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations. The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="windowHours">The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)</param>
+        /// <param name="integrationTypes">Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>InstanceRunSummaryListResponse</returns>
+        public InstanceRunSummaryListResponse ListInstanceRunSummaries(int? windowHours = default(int?), List<string>? integrationTypes = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<InstanceRunSummaryListResponse> localVarResponse = ListInstanceRunSummariesWithHttpInfo(windowHours, integrationTypes, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations. The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="windowHours">The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)</param>
+        /// <param name="integrationTypes">Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of InstanceRunSummaryListResponse</returns>
+        public Finbourne.Sdk.Client.ApiResponse<InstanceRunSummaryListResponse> ListInstanceRunSummariesWithHttpInfo(int? windowHours = default(int?), List<string>? integrationTypes = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (windowHours != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "windowHours", windowHours));
+            }
+            if (integrationTypes != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "integrationTypes", integrationTypes));
+            }
+
+            localVarRequestOptions.Operation = "IntegrationsApi.ListInstanceRunSummaries";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<InstanceRunSummaryListResponse, AbstractOpenAPISchema>("/horizon/api/integrations/instances/runs/summary", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListInstanceRunSummaries", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations. The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="windowHours">The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)</param>
+        /// <param name="integrationTypes">Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of InstanceRunSummaryListResponse</returns>
+        public async System.Threading.Tasks.Task<InstanceRunSummaryListResponse> ListInstanceRunSummariesAsync(int? windowHours = default(int?), List<string>? integrationTypes = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Finbourne.Sdk.Client.ApiResponse<InstanceRunSummaryListResponse> localVarResponse = await ListInstanceRunSummariesWithHttpInfoAsync(windowHours, integrationTypes, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations. The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+        /// </summary>
+        /// <exception cref="Finbourne.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <exception cref="ArgumentNullException">Thrown when required parameter is null</exception>
+        /// <param name="windowHours">The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)</param>
+        /// <param name="integrationTypes">Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (InstanceRunSummaryListResponse)</returns>
+        public async System.Threading.Tasks.Task<Finbourne.Sdk.Client.ApiResponse<InstanceRunSummaryListResponse>> ListInstanceRunSummariesWithHttpInfoAsync(int? windowHours = default(int?), List<string>? integrationTypes = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+
+            Finbourne.Sdk.Client.RequestOptions localVarRequestOptions = new Finbourne.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            if (opts is { NumberOfRetries: not null })
+            {
+                localVarRequestOptions.NumberOfRetries = opts.NumberOfRetries.Value;
+            }
+
+            if (opts is { RetryBackoffMs: not null })
+            {
+                localVarRequestOptions.RetryBackoffMs = opts.RetryBackoffMs.Value;
+            }
+
+            if (opts is { StreamDownloads: not null })
+            {
+                localVarRequestOptions.StreamDownloads = opts.StreamDownloads.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Finbourne.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Finbourne.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (windowHours != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("", "windowHours", windowHours));
+            }
+            if (integrationTypes != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Finbourne.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "integrationTypes", integrationTypes));
+            }
+
+            localVarRequestOptions.Operation = "IntegrationsApi.ListInstanceRunSummaries";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<InstanceRunSummaryListResponse, AbstractOpenAPISchema>("/horizon/api/integrations/instances/runs/summary", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListInstanceRunSummaries", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

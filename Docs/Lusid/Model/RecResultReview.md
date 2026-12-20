@@ -12,7 +12,8 @@ The per-result review axis: the workflow state and the recorded review decision.
 | **PropagateUntil** | **DateTimeOffset?** | Optional | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. |
 | **Propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. |
 | **AdoptedBy** | [RecResultAdoptedBy](RecResultAdoptedBy.md) | Optional | *No description available.* |
-| **CloseStreak** | **bool** | Required | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. |
+| **CloseStreak** | **bool** | Required | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable. |
+| **ReviewingInstance** | [RecResultReviewingInstance](RecResultReviewingInstance.md) | Required | *No description available.* |
 
 
 ## Usage
@@ -30,7 +31,8 @@ var instance = new RecResultReview(
     propagateUntil: DateTimeOffset.Now,  // optional — The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
     propagated: true,  // required — Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
     adoptedBy: new RecResultAdoptedBy(...),  // optional
-    closeStreak: true  // required — Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
+    closeStreak: true,  // required — Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable.
+    reviewingInstance: new RecResultReviewingInstance(...)  // required
 );
 ```
 ### Serializing to JSON
@@ -47,6 +49,7 @@ var instance = JsonConvert.DeserializeObject<RecResultReview>(json);
 
 - [RecResultDecisionGroup](RecResultDecisionGroup.md)
 - [RecResultAdoptedBy](RecResultAdoptedBy.md)
+- [RecResultReviewingInstance](RecResultReviewingInstance.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

@@ -49,7 +49,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="chargeableGainsTakeOn">chargeableGainsTakeOn.</param>
         /// <param name="variationMarginAccrued">The accrued interest already settled through variation margin on the tax-lot, in the settlement currency..</param>
         /// <param name="variationMarginAccruedPortfolioCcy">The accrued interest already settled through variation margin on the tax-lot, in the portfolio currency..</param>
-        public TargetTaxLotRequest(decimal units = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), decimal? portfolioCost = default(decimal?), decimal? price = default(decimal?), DateTimeOffset? purchaseDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), decimal? notionalCost = default(decimal?), decimal? variationMargin = default(decimal?), decimal? variationMarginPortfolioCcy = default(decimal?), decimal? amortisedCost = default(decimal?), decimal? currentFace = default(decimal?), ChargeableGainsTakeOn chargeableGainsTakeOn = default(ChargeableGainsTakeOn), decimal? variationMarginAccrued = default(decimal?), decimal? variationMarginAccruedPortfolioCcy = default(decimal?))
+        /// <param name="balance">The balance of the tax-lot in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the balance of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored..</param>
+        /// <param name="accruedInterest">The accrued interest of the tax-lot at the start of the effective date, in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the accrued interest of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored..</param>
+        /// <param name="suppliedEffectiveYield">The effective yield of the tax-lot, as an annual rate compounded on the bond&#39;s coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot&#39;s cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date..</param>
+        public TargetTaxLotRequest(decimal units = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), decimal? portfolioCost = default(decimal?), decimal? price = default(decimal?), DateTimeOffset? purchaseDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), decimal? notionalCost = default(decimal?), decimal? variationMargin = default(decimal?), decimal? variationMarginPortfolioCcy = default(decimal?), decimal? amortisedCost = default(decimal?), decimal? currentFace = default(decimal?), ChargeableGainsTakeOn chargeableGainsTakeOn = default(ChargeableGainsTakeOn), decimal? variationMarginAccrued = default(decimal?), decimal? variationMarginAccruedPortfolioCcy = default(decimal?), decimal? balance = default(decimal?), decimal? accruedInterest = default(decimal?), decimal? suppliedEffectiveYield = default(decimal?))
         {
             this.Units = units;
             this.Cost = cost;
@@ -65,6 +68,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.ChargeableGainsTakeOn = chargeableGainsTakeOn;
             this.VariationMarginAccrued = variationMarginAccrued;
             this.VariationMarginAccruedPortfolioCcy = variationMarginAccruedPortfolioCcy;
+            this.Balance = balance;
+            this.AccruedInterest = accruedInterest;
+            this.SuppliedEffectiveYield = suppliedEffectiveYield;
         }
 
         /// <summary>
@@ -164,6 +170,27 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal? VariationMarginAccruedPortfolioCcy { get; set; }
 
         /// <summary>
+        /// The balance of the tax-lot in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the balance of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored.
+        /// </summary>
+        /// <value>The balance of the tax-lot in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the balance of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored.</value>
+        [DataMember(Name = "balance", EmitDefaultValue = true)]
+        public decimal? Balance { get; set; }
+
+        /// <summary>
+        /// The accrued interest of the tax-lot at the start of the effective date, in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the accrued interest of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored.
+        /// </summary>
+        /// <value>The accrued interest of the tax-lot at the start of the effective date, in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the accrued interest of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored.</value>
+        [DataMember(Name = "accruedInterest", EmitDefaultValue = true)]
+        public decimal? AccruedInterest { get; set; }
+
+        /// <summary>
+        /// The effective yield of the tax-lot, as an annual rate compounded on the bond&#39;s coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot&#39;s cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date.
+        /// </summary>
+        /// <value>The effective yield of the tax-lot, as an annual rate compounded on the bond&#39;s coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot&#39;s cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date.</value>
+        [DataMember(Name = "suppliedEffectiveYield", EmitDefaultValue = true)]
+        public decimal? SuppliedEffectiveYield { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -185,6 +212,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  ChargeableGainsTakeOn: ").Append(ChargeableGainsTakeOn).Append("\n");
             sb.Append("  VariationMarginAccrued: ").Append(VariationMarginAccrued).Append("\n");
             sb.Append("  VariationMarginAccruedPortfolioCcy: ").Append(VariationMarginAccruedPortfolioCcy).Append("\n");
+            sb.Append("  Balance: ").Append(Balance).Append("\n");
+            sb.Append("  AccruedInterest: ").Append(AccruedInterest).Append("\n");
+            sb.Append("  SuppliedEffectiveYield: ").Append(SuppliedEffectiveYield).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -288,6 +318,21 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.VariationMarginAccruedPortfolioCcy == input.VariationMarginAccruedPortfolioCcy ||
                     (this.VariationMarginAccruedPortfolioCcy != null &&
                     this.VariationMarginAccruedPortfolioCcy.Equals(input.VariationMarginAccruedPortfolioCcy))
+                ) && 
+                (
+                    this.Balance == input.Balance ||
+                    (this.Balance != null &&
+                    this.Balance.Equals(input.Balance))
+                ) && 
+                (
+                    this.AccruedInterest == input.AccruedInterest ||
+                    (this.AccruedInterest != null &&
+                    this.AccruedInterest.Equals(input.AccruedInterest))
+                ) && 
+                (
+                    this.SuppliedEffectiveYield == input.SuppliedEffectiveYield ||
+                    (this.SuppliedEffectiveYield != null &&
+                    this.SuppliedEffectiveYield.Equals(input.SuppliedEffectiveYield))
                 );
         }
 
@@ -352,6 +397,18 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.VariationMarginAccruedPortfolioCcy != null)
                 {
                     hashCode = (hashCode * 59) + this.VariationMarginAccruedPortfolioCcy.GetHashCode();
+                }
+                if (this.Balance != null)
+                {
+                    hashCode = (hashCode * 59) + this.Balance.GetHashCode();
+                }
+                if (this.AccruedInterest != null)
+                {
+                    hashCode = (hashCode * 59) + this.AccruedInterest.GetHashCode();
+                }
+                if (this.SuppliedEffectiveYield != null)
+                {
+                    hashCode = (hashCode * 59) + this.SuppliedEffectiveYield.GetHashCode();
                 }
                 return hashCode;
             }

@@ -45,8 +45,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="claimDeadlineDataset">claimDeadlineDataset.</param>
         /// <param name="defaultReviewTeam">The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted..</param>
         /// <param name="otherReviewTeams">The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents..</param>
+        /// <param name="deMinimisCutOffDataset">deMinimisCutOffDataset.</param>
         /// <param name="links">links.</param>
-        public WithholdingTaxConfiguration(string href = default(string), ResourceId id = default(ResourceId), ResourceId anomalyDataset = default(ResourceId), ResourceId mainDataset = default(ResourceId), List<string> sourcePriority = default(List<string>), List<WithholdingTaxValueSource> valueSources = default(List<WithholdingTaxValueSource>), ModelVersion varVersion = default(ModelVersion), ResourceId claimDeadlineDataset = default(ResourceId), string defaultReviewTeam = default(string), List<string> otherReviewTeams = default(List<string>), List<Link> links = default(List<Link>))
+        public WithholdingTaxConfiguration(string href = default(string), ResourceId id = default(ResourceId), ResourceId anomalyDataset = default(ResourceId), ResourceId mainDataset = default(ResourceId), List<string> sourcePriority = default(List<string>), List<WithholdingTaxValueSource> valueSources = default(List<WithholdingTaxValueSource>), ModelVersion varVersion = default(ModelVersion), ResourceId claimDeadlineDataset = default(ResourceId), string defaultReviewTeam = default(string), List<string> otherReviewTeams = default(List<string>), ResourceId deMinimisCutOffDataset = default(ResourceId), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -73,6 +74,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.ClaimDeadlineDataset = claimDeadlineDataset;
             this.DefaultReviewTeam = defaultReviewTeam;
             this.OtherReviewTeams = otherReviewTeams;
+            this.DeMinimisCutOffDataset = deMinimisCutOffDataset;
             this.Links = links;
         }
 
@@ -142,6 +144,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<string> OtherReviewTeams { get; set; }
 
         /// <summary>
+        /// Gets or Sets DeMinimisCutOffDataset
+        /// </summary>
+        [DataMember(Name = "deMinimisCutOffDataset", EmitDefaultValue = false)]
+        public ResourceId DeMinimisCutOffDataset { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -165,6 +173,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  ClaimDeadlineDataset: ").Append(ClaimDeadlineDataset).Append("\n");
             sb.Append("  DefaultReviewTeam: ").Append(DefaultReviewTeam).Append("\n");
             sb.Append("  OtherReviewTeams: ").Append(OtherReviewTeams).Append("\n");
+            sb.Append("  DeMinimisCutOffDataset: ").Append(DeMinimisCutOffDataset).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -255,6 +264,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.OtherReviewTeams.SequenceEqual(input.OtherReviewTeams)
                 ) && 
                 (
+                    this.DeMinimisCutOffDataset == input.DeMinimisCutOffDataset ||
+                    (this.DeMinimisCutOffDataset != null &&
+                    this.DeMinimisCutOffDataset.Equals(input.DeMinimisCutOffDataset))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -310,6 +324,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.OtherReviewTeams != null)
                 {
                     hashCode = (hashCode * 59) + this.OtherReviewTeams.GetHashCode();
+                }
+                if (this.DeMinimisCutOffDataset != null)
+                {
+                    hashCode = (hashCode * 59) + this.DeMinimisCutOffDataset.GetHashCode();
                 }
                 if (this.Links != null)
                 {

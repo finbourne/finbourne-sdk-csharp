@@ -18,6 +18,7 @@
 | **Movements** | [List&lt;TransactionSettlementMovement&gt;](TransactionSettlementMovement.md) | Optional | The movements for the settlement bucket. |
 | **CustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **ToleranceDifferenceUnits** | **decimal** | Optional | Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero. |
+| **ToleranceInForce** | [SettlementToleranceInForce](SettlementToleranceInForce.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -41,7 +42,8 @@ var instance = new TransactionSettlementBucket(
     settlementInstructions: new List<TransactionSettlementInstruction>(),  // optional — The settlement instructions received for this settlement bucket.
     movements: new List<TransactionSettlementMovement>(),  // optional — The movements for the settlement bucket.
     custodianAccountId: new ResourceId(...),  // optional
-    toleranceDifferenceUnits: 0.0d  // optional — Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.
+    toleranceDifferenceUnits: 0.0d,  // optional — Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.
+    toleranceInForce: new SettlementToleranceInForce(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -59,6 +61,7 @@ var instance = JsonConvert.DeserializeObject<TransactionSettlementBucket>(json);
 - [TransactionSettlementInstruction](TransactionSettlementInstruction.md) — used in `SettlementInstructions`
 - [TransactionSettlementMovement](TransactionSettlementMovement.md) — used in `Movements`
 - [ResourceId](ResourceId.md)
+- [SettlementToleranceInForce](SettlementToleranceInForce.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

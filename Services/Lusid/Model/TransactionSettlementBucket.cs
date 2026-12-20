@@ -49,7 +49,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="movements">The movements for the settlement bucket..</param>
         /// <param name="custodianAccountId">custodianAccountId.</param>
         /// <param name="toleranceDifferenceUnits">Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero..</param>
-        public TransactionSettlementBucket(string settlementCategory = default(string), string lusidInstrumentId = default(string), string instrumentScope = default(string), DateTimeOffset? contractualSettlementDate = default(DateTimeOffset?), decimal contractedUnits = default(decimal), decimal settledUnits = default(decimal), decimal unsettledUnits = default(decimal), decimal overdueUnits = default(decimal), string configuredSettlement = default(string), string status = default(string), List<TransactionSettlementInstruction> settlementInstructions = default(List<TransactionSettlementInstruction>), List<TransactionSettlementMovement> movements = default(List<TransactionSettlementMovement>), ResourceId custodianAccountId = default(ResourceId), decimal toleranceDifferenceUnits = default(decimal))
+        /// <param name="toleranceInForce">toleranceInForce.</param>
+        public TransactionSettlementBucket(string settlementCategory = default(string), string lusidInstrumentId = default(string), string instrumentScope = default(string), DateTimeOffset? contractualSettlementDate = default(DateTimeOffset?), decimal contractedUnits = default(decimal), decimal settledUnits = default(decimal), decimal unsettledUnits = default(decimal), decimal overdueUnits = default(decimal), string configuredSettlement = default(string), string status = default(string), List<TransactionSettlementInstruction> settlementInstructions = default(List<TransactionSettlementInstruction>), List<TransactionSettlementMovement> movements = default(List<TransactionSettlementMovement>), ResourceId custodianAccountId = default(ResourceId), decimal toleranceDifferenceUnits = default(decimal), SettlementToleranceInForce toleranceInForce = default(SettlementToleranceInForce))
         {
             // to ensure "settlementCategory" is required (not null)
             if (settlementCategory == null)
@@ -85,6 +86,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Movements = movements;
             this.CustodianAccountId = custodianAccountId;
             this.ToleranceDifferenceUnits = toleranceDifferenceUnits;
+            this.ToleranceInForce = toleranceInForce;
         }
 
         /// <summary>
@@ -185,6 +187,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal ToleranceDifferenceUnits { get; set; }
 
         /// <summary>
+        /// Gets or Sets ToleranceInForce
+        /// </summary>
+        [DataMember(Name = "toleranceInForce", EmitDefaultValue = false)]
+        public SettlementToleranceInForce ToleranceInForce { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -206,6 +214,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Movements: ").Append(Movements).Append("\n");
             sb.Append("  CustodianAccountId: ").Append(CustodianAccountId).Append("\n");
             sb.Append("  ToleranceDifferenceUnits: ").Append(ToleranceDifferenceUnits).Append("\n");
+            sb.Append("  ToleranceInForce: ").Append(ToleranceInForce).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -307,6 +316,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 (
                     this.ToleranceDifferenceUnits == input.ToleranceDifferenceUnits ||
                     this.ToleranceDifferenceUnits.Equals(input.ToleranceDifferenceUnits)
+                ) && 
+                (
+                    this.ToleranceInForce == input.ToleranceInForce ||
+                    (this.ToleranceInForce != null &&
+                    this.ToleranceInForce.Equals(input.ToleranceInForce))
                 );
         }
 
@@ -360,6 +374,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     hashCode = (hashCode * 59) + this.CustodianAccountId.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.ToleranceDifferenceUnits.GetHashCode();
+                if (this.ToleranceInForce != null)
+                {
+                    hashCode = (hashCode * 59) + this.ToleranceInForce.GetHashCode();
+                }
                 return hashCode;
             }
         }

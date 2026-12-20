@@ -38,11 +38,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// Initializes a new instance of the <see cref="VolCubeOptions" /> class.
         /// </summary>
         /// <param name="dayCountConvention">Day count convention the vols are quoted on. The cube places its expiry pillars on it, and a swaption priced off  the cube measures its time to expiry on it. Supported values: Actual360, Actual365, Act365F, Act365_25 and  ActualActual, or their aliases Act360, MoneyMarket, Act365, ActAct and ActActIsda. Default value: ActualActual. Available values: Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM, Invalid..</param>
+        /// <param name="expiryInterpolation">How a vol between two expiry pillars is read. LinearInVol (the default) interpolates the vol linearly in the  time to expiry. LinearInTotalVariance interpolates the total variance sigma^2 t linearly in it, t being the time  to expiry on DayCountConvention. Off the ends of the expiry axis the vol is held flat under either. The  underlying-tenor and strike axes are linear in vol under either. Supported values: LinearInVol,  LinearInTotalVariance. Default value: LinearInVol..</param>
         /// <param name="marketDataOptionsType">Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions. (required) (default to MarketDataOptionsTypeEnum.CurveOptions).</param>
-        public VolCubeOptions(string dayCountConvention = default(string), MarketDataOptionsTypeEnum marketDataOptionsType = default(MarketDataOptionsTypeEnum)) : base()
+        public VolCubeOptions(string dayCountConvention = default(string), string expiryInterpolation = default(string), MarketDataOptionsTypeEnum marketDataOptionsType = default(MarketDataOptionsTypeEnum)) : base()
         {
             this.MarketDataOptionsType = marketDataOptionsType;
             this.DayCountConvention = dayCountConvention;
+            this.ExpiryInterpolation = expiryInterpolation;
         }
 
         /// <summary>
@@ -51,6 +53,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <value>Day count convention the vols are quoted on. The cube places its expiry pillars on it, and a swaption priced off  the cube measures its time to expiry on it. Supported values: Actual360, Actual365, Act365F, Act365_25 and  ActualActual, or their aliases Act360, MoneyMarket, Act365, ActAct and ActActIsda. Default value: ActualActual. Available values: Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM, Invalid.</value>
         [DataMember(Name = "dayCountConvention", EmitDefaultValue = true)]
         public string DayCountConvention { get; set; }
+
+        /// <summary>
+        /// How a vol between two expiry pillars is read. LinearInVol (the default) interpolates the vol linearly in the  time to expiry. LinearInTotalVariance interpolates the total variance sigma^2 t linearly in it, t being the time  to expiry on DayCountConvention. Off the ends of the expiry axis the vol is held flat under either. The  underlying-tenor and strike axes are linear in vol under either. Supported values: LinearInVol,  LinearInTotalVariance. Default value: LinearInVol.
+        /// </summary>
+        /// <value>How a vol between two expiry pillars is read. LinearInVol (the default) interpolates the vol linearly in the  time to expiry. LinearInTotalVariance interpolates the total variance sigma^2 t linearly in it, t being the time  to expiry on DayCountConvention. Off the ends of the expiry axis the vol is held flat under either. The  underlying-tenor and strike axes are linear in vol under either. Supported values: LinearInVol,  LinearInTotalVariance. Default value: LinearInVol.</value>
+        [DataMember(Name = "expiryInterpolation", EmitDefaultValue = true)]
+        public string ExpiryInterpolation { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -62,6 +71,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("class VolCubeOptions {\n");
             sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  DayCountConvention: ").Append(DayCountConvention).Append("\n");
+            sb.Append("  ExpiryInterpolation: ").Append(ExpiryInterpolation).Append("\n");
             sb.Append("  MarketDataOptionsType: ").Append(MarketDataOptionsType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -104,6 +114,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.DayCountConvention.Equals(input.DayCountConvention))
                 ) && base.Equals(input) && 
                 (
+                    this.ExpiryInterpolation == input.ExpiryInterpolation ||
+                    (this.ExpiryInterpolation != null &&
+                    this.ExpiryInterpolation.Equals(input.ExpiryInterpolation))
+                ) && base.Equals(input) && 
+                (
                     this.MarketDataOptionsType == input.MarketDataOptionsType ||
                     this.MarketDataOptionsType.Equals(input.MarketDataOptionsType)
                 );
@@ -121,6 +136,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.DayCountConvention != null)
                 {
                     hashCode = (hashCode * 59) + this.DayCountConvention.GetHashCode();
+                }
+                if (this.ExpiryInterpolation != null)
+                {
+                    hashCode = (hashCode * 59) + this.ExpiryInterpolation.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.MarketDataOptionsType.GetHashCode();
                 return hashCode;

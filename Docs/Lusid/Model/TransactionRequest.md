@@ -8,7 +8,7 @@
 | **Type** | **string** | Required | The type of the transaction, for example &#39;Buy&#39; or &#39;Sell&#39;. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction. |
 | **InstrumentIdentifiers** | **Dictionary&lt;string, string&gt;** | Required | A set of instrument identifiers that can resolve the transaction to a unique instrument. |
 | **TransactionDate** | [DateTimeOrCutLabel](DateTimeOrCutLabel.md) | Required | The date of the transaction. |
-| **SettlementDate** | [DateTimeOrCutLabel](DateTimeOrCutLabel.md) | Required | The settlement date of the transaction. |
+| **SettlementDate** | [DateTimeOrCutLabel](DateTimeOrCutLabel.md) | Optional | The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation. |
 | **Units** | **decimal** | Required | The number of units of the transacted instrument. |
 | **TransactionPrice** | [TransactionPrice](TransactionPrice.md) | Optional | *No description available.* |
 | **TotalConsideration** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
@@ -38,7 +38,7 @@ var instance = new TransactionRequest(
     type: "...",  // required — The type of the transaction, for example &#39;Buy&#39; or &#39;Sell&#39;. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction.
     instrumentIdentifiers: ,  // required — A set of instrument identifiers that can resolve the transaction to a unique instrument.
     transactionDate: new DateTimeOrCutLabel(...),  // required — The date of the transaction.
-    settlementDate: new DateTimeOrCutLabel(...),  // required — The settlement date of the transaction.
+    settlementDate: new DateTimeOrCutLabel(...),  // optional — The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation.
     units: 0.0d,  // required — The number of units of the transacted instrument.
     transactionPrice: new TransactionPrice(...),  // optional
     totalConsideration: new CurrencyAndAmount(...),  // required

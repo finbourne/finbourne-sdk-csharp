@@ -12,6 +12,7 @@
 | **Allocated** | [OrderGraphPlacementAllocationSynopsis](OrderGraphPlacementAllocationSynopsis.md) | Required | *No description available.* |
 | **DerivedState** | **string** | Required | A simple description of the overall state of a placement. |
 | **CalculatedAveragePrice** | **decimal?** | Optional | Average price realised on executions for a given placement |
+| **DerivedStateExplanations** | **List&lt;string&gt;** | Optional | Why the placement&#39;s derived state is Inconsistent. Null when it is not. |
 
 
 ## Usage
@@ -29,7 +30,8 @@ var instance = new OrderGraphPlacement(
     executed: new OrderGraphPlacementExecutionSynopsis(...),  // required
     allocated: new OrderGraphPlacementAllocationSynopsis(...),  // required
     derivedState: "...",  // required — A simple description of the overall state of a placement.
-    calculatedAveragePrice: 0.0d  // optional — Average price realised on executions for a given placement
+    calculatedAveragePrice: 0.0d,  // optional — Average price realised on executions for a given placement
+    derivedStateExplanations:   // optional — Why the placement&#39;s derived state is Inconsistent. Null when it is not.
 );
 ```
 ### Serializing to JSON

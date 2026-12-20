@@ -11,6 +11,7 @@ One group of a rule that did not succeed within a saved portfolio result.
 | **OrderIds** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | *No description available.* |
 | **MissingData** | [List&lt;ComplianceRunV3MissingDataItem&gt;](ComplianceRunV3MissingDataItem.md) | Optional | *No description available.* |
 | **MissingDataCount** | **int** | Optional | *No description available.* |
+| **BreachedLimitLevels** | **List&lt;string&gt;** | Optional | *No description available.* |
 
 
 ## Usage
@@ -26,7 +27,8 @@ var instance = new ComplianceRunV3PortfolioGroupResult(
     description: "...",  // optional
     orderIds: new List<ResourceId>(),  // optional
     missingData: new List<ComplianceRunV3MissingDataItem>(),  // optional
-    missingDataCount: 0  // optional
+    missingDataCount: 0,  // optional
+    breachedLimitLevels:   // optional
 );
 ```
 ### Serializing to JSON

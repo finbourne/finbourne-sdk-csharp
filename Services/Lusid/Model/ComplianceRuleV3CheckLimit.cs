@@ -22,25 +22,27 @@ using OpenAPIDateConverter = Finbourne.Sdk.Client.OpenAPIDateConverter;
 namespace Finbourne.Sdk.Services.Lusid.Model
 {
     /// <summary>
-    /// A check bound value paired with whether a value landing exactly on it satisfies the check.
+    /// A limit the measured value must not pass: its value, whether a value landing exactly on it satisfies it, and an  optional property to read the value from.
     /// </summary>
-    [DataContract(Name = "ComplianceRuleV3DecimalBound")]
-    public partial class ComplianceRuleV3DecimalBound : IEquatable<ComplianceRuleV3DecimalBound>, IValidatableObject
+    [DataContract(Name = "ComplianceRuleV3CheckLimit")]
+    public partial class ComplianceRuleV3CheckLimit : IEquatable<ComplianceRuleV3CheckLimit>, IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplianceRuleV3DecimalBound" /> class.
+        /// Initializes a new instance of the <see cref="ComplianceRuleV3CheckLimit" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected ComplianceRuleV3DecimalBound() { }
+        protected ComplianceRuleV3CheckLimit() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplianceRuleV3DecimalBound" /> class.
+        /// Initializes a new instance of the <see cref="ComplianceRuleV3CheckLimit" /> class.
         /// </summary>
         /// <param name="value">value (required).</param>
         /// <param name="inclusive">inclusive (required).</param>
-        public ComplianceRuleV3DecimalBound(decimal value = default(decimal), bool inclusive = default(bool))
+        /// <param name="property">property.</param>
+        public ComplianceRuleV3CheckLimit(decimal value = default(decimal), bool inclusive = default(bool), string property = default(string))
         {
             this.Value = value;
             this.Inclusive = inclusive;
+            this.Property = property;
         }
 
         /// <summary>
@@ -56,15 +58,22 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public bool Inclusive { get; set; }
 
         /// <summary>
+        /// Gets or Sets Property
+        /// </summary>
+        [DataMember(Name = "property", EmitDefaultValue = true)]
+        public string Property { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ComplianceRuleV3DecimalBound {\n");
+            sb.Append("class ComplianceRuleV3CheckLimit {\n");
             sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("  Inclusive: ").Append(Inclusive).Append("\n");
+            sb.Append("  Property: ").Append(Property).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -85,15 +94,15 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <returns>Boolean</returns>
         public override bool Equals(object input)
         {
-            return this.Equals(input as ComplianceRuleV3DecimalBound);
+            return this.Equals(input as ComplianceRuleV3CheckLimit);
         }
 
         /// <summary>
-        /// Returns true if ComplianceRuleV3DecimalBound instances are equal
+        /// Returns true if ComplianceRuleV3CheckLimit instances are equal
         /// </summary>
-        /// <param name="input">Instance of ComplianceRuleV3DecimalBound to be compared</param>
+        /// <param name="input">Instance of ComplianceRuleV3CheckLimit to be compared</param>
         /// <returns>Boolean</returns>
-        public bool Equals(ComplianceRuleV3DecimalBound input)
+        public bool Equals(ComplianceRuleV3CheckLimit input)
         {
             if (input == null)
             {
@@ -107,6 +116,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 (
                     this.Inclusive == input.Inclusive ||
                     this.Inclusive.Equals(input.Inclusive)
+                ) && 
+                (
+                    this.Property == input.Property ||
+                    (this.Property != null &&
+                    this.Property.Equals(input.Property))
                 );
         }
 
@@ -121,6 +135,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Value.GetHashCode();
                 hashCode = (hashCode * 59) + this.Inclusive.GetHashCode();
+                if (this.Property != null)
+                {
+                    hashCode = (hashCode * 59) + this.Property.GetHashCode();
+                }
                 return hashCode;
             }
         }

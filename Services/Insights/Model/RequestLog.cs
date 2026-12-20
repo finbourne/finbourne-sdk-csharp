@@ -54,8 +54,9 @@ namespace Finbourne.Sdk.Services.Insights.Model
         /// <param name="sourceApplication">The name of the application that made the request..</param>
         /// <param name="correlationId">The chain of requestIds preceding this request.</param>
         /// <param name="impersonatingUser">The impersonating user. Only present if the request is an impersonated one.</param>
+        /// <param name="identityProvider">The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded.</param>
         /// <param name="links">links.</param>
-        public RequestLog(DateTimeOffset timestamp = default(DateTimeOffset), string application = default(string), string id = default(string), string sessionId = default(string), string verb = default(string), string url = default(string), string domain = default(string), string user = default(string), string userType = default(string), string operation = default(string), string outcome = default(string), decimal duration = default(decimal), int httpStatusCode = default(int), string errorCode = default(string), string sdkLanguage = default(string), string sdkVersion = default(string), string sourceApplication = default(string), List<string> correlationId = default(List<string>), string impersonatingUser = default(string), List<Link> links = default(List<Link>))
+        public RequestLog(DateTimeOffset timestamp = default(DateTimeOffset), string application = default(string), string id = default(string), string sessionId = default(string), string verb = default(string), string url = default(string), string domain = default(string), string user = default(string), string userType = default(string), string operation = default(string), string outcome = default(string), decimal duration = default(decimal), int httpStatusCode = default(int), string errorCode = default(string), string sdkLanguage = default(string), string sdkVersion = default(string), string sourceApplication = default(string), List<string> correlationId = default(List<string>), string impersonatingUser = default(string), string identityProvider = default(string), List<Link> links = default(List<Link>))
         {
             this.Timestamp = timestamp;
             // to ensure "application" is required (not null)
@@ -106,6 +107,7 @@ namespace Finbourne.Sdk.Services.Insights.Model
             this.SourceApplication = sourceApplication;
             this.CorrelationId = correlationId;
             this.ImpersonatingUser = impersonatingUser;
+            this.IdentityProvider = identityProvider;
             this.Links = links;
         }
 
@@ -243,6 +245,13 @@ namespace Finbourne.Sdk.Services.Insights.Model
         public string ImpersonatingUser { get; set; }
 
         /// <summary>
+        /// The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded
+        /// </summary>
+        /// <value>The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded</value>
+        [DataMember(Name = "identityProvider", EmitDefaultValue = true)]
+        public string IdentityProvider { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -275,6 +284,7 @@ namespace Finbourne.Sdk.Services.Insights.Model
             sb.Append("  SourceApplication: ").Append(SourceApplication).Append("\n");
             sb.Append("  CorrelationId: ").Append(CorrelationId).Append("\n");
             sb.Append("  ImpersonatingUser: ").Append(ImpersonatingUser).Append("\n");
+            sb.Append("  IdentityProvider: ").Append(IdentityProvider).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -406,6 +416,11 @@ namespace Finbourne.Sdk.Services.Insights.Model
                     this.ImpersonatingUser.Equals(input.ImpersonatingUser))
                 ) && 
                 (
+                    this.IdentityProvider == input.IdentityProvider ||
+                    (this.IdentityProvider != null &&
+                    this.IdentityProvider.Equals(input.IdentityProvider))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -491,6 +506,10 @@ namespace Finbourne.Sdk.Services.Insights.Model
                 if (this.ImpersonatingUser != null)
                 {
                     hashCode = (hashCode * 59) + this.ImpersonatingUser.GetHashCode();
+                }
+                if (this.IdentityProvider != null)
+                {
+                    hashCode = (hashCode * 59) + this.IdentityProvider.GetHashCode();
                 }
                 if (this.Links != null)
                 {

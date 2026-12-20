@@ -19,6 +19,7 @@ All URIs are relative to *http://localhost*
 | [**GetComplianceRuleResult**](#getcomplianceruleresult) | **GET** `/api/api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode}` | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run. |
 | [**GetComplianceRuleV3**](#getcompliancerulev3) | **GET** `/api/api/compliance/v3/rules/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule. |
 | [**GetComplianceRunV3**](#getcompliancerunv3) | **GET** `/api/api/compliance/v3/runs/{scope}/{code}` | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run. |
+| [**GetComplianceRunV3RuleBreakdown**](#getcompliancerunv3rulebreakdown) | **GET** `/api/api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown` | [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run. |
 | [**GetComplianceTemplate**](#getcompliancetemplate) | **GET** `/api/api/compliance/templates/{scope}/{code}` | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template. |
 | [**GetComplianceV3PortfolioAssignment**](#getcompliancev3portfolioassignment) | **GET** `/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}` | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio. |
 | [**GetDecoratedComplianceRunSummary**](#getdecoratedcompliancerunsummary) | **GET** `/api/api/compliance/runs/summary/{scope}/{code}/$decorate` | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run. |
@@ -940,6 +941,78 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<ComplianceRunV3Info> response = apiInstance.GetComplianceRunV3WithHttpInfo(scope, code, asAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="getcompliancerunv3rulebreakdown"></a>
+## GetComplianceRunV3RuleBreakdown
+
+> ComplianceRunV3RuleBreakdown GetComplianceRunV3RuleBreakdown(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = null, bool? includeExcluded = null)
+
+[EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+
+Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded=false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+var runScope = "runScope_example";  // string
+var runCode = "runCode_example";  // string
+var portfolioScope = "portfolioScope_example";  // string
+var portfolioCode = "portfolioCode_example";  // string
+var ruleScope = "ruleScope_example";  // string
+var ruleCode = "ruleCode_example";  // string
+var groupKey = "groupKey_example";  // string? (optional)
+var includeExcluded = true;  // bool? (optional)
+ComplianceRunV3RuleBreakdown result = apiInstance.GetComplianceRunV3RuleBreakdown(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **runScope** | **string** | path | **required** | The run&#39;s scope. |
+| **runCode** | **string** | path | **required** | The run&#39;s code. |
+| **portfolioScope** | **string** | path | **required** | The portfolio&#39;s scope. |
+| **portfolioCode** | **string** | path | **required** | The portfolio&#39;s code. |
+| **ruleScope** | **string** | path | **required** | The rule&#39;s scope. |
+| **ruleCode** | **string** | path | **required** | The rule&#39;s code. |
+| **groupKey** | **string?** | query | optional | Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. |
+| **includeExcluded** | **bool?** | query | optional | Optional. Whether to include the items the rule left out. Default: true. |
+
+### Return type
+
+[ComplianceRunV3RuleBreakdown](../Model/ComplianceRunV3RuleBreakdown.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The breakdown of the rule for the portfolio in the run. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetComplianceRunV3RuleBreakdownWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ComplianceRunV3RuleBreakdown> response = apiInstance.GetComplianceRunV3RuleBreakdownWithHttpInfo(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

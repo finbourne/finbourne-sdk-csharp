@@ -13,6 +13,10 @@
 | **ReasonCode** | **string** | Optional | The reason code of a write-off or of a confirmation of held cash. Null for a receipt. |
 | **PaidCurrency** | **string** | Optional | The currency of the cash paid, for a receipt in another currency than the claim currency. Null otherwise. |
 | **PaidAmount** | **decimal?** | Optional | The cash paid, in the paid currency, for a receipt in another currency than the claim currency. Null otherwise. |
+| **CustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **AppliedAmount** | **decimal?** | Optional | The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes. |
+| **HeldAmount** | **decimal?** | Optional | The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes. |
+| **Parts** | [List&lt;WithholdingTaxClaimInstructionPart&gt;](WithholdingTaxClaimInstructionPart.md) | Required | The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null. |
 
 
 ## Usage
@@ -31,7 +35,11 @@ var instance = new WithholdingTaxClaimInstruction(
     problemCode: "...",  // optional — Why LUSID did not apply the instruction. Null when the instruction is Applied or Inactive.
     reasonCode: "...",  // optional — The reason code of a write-off or of a confirmation of held cash. Null for a receipt.
     paidCurrency: "...",  // optional — The currency of the cash paid, for a receipt in another currency than the claim currency. Null otherwise.
-    paidAmount: 0.0d  // optional — The cash paid, in the paid currency, for a receipt in another currency than the claim currency. Null otherwise.
+    paidAmount: 0.0d,  // optional — The cash paid, in the paid currency, for a receipt in another currency than the claim currency. Null otherwise.
+    custodianAccountId: new ResourceId(...),  // optional
+    appliedAmount: 0.0d,  // optional — The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.
+    heldAmount: 0.0d,  // optional — The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.
+    parts: new List<WithholdingTaxClaimInstructionPart>()  // required — The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null.
 );
 ```
 ### Serializing to JSON
@@ -46,6 +54,8 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 var instance = JsonConvert.DeserializeObject<WithholdingTaxClaimInstruction>(json);
 ```
 
+- [ResourceId](ResourceId.md)
+- [WithholdingTaxClaimInstructionPart](WithholdingTaxClaimInstructionPart.md) — used in `Parts`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

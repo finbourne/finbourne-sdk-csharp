@@ -10,6 +10,7 @@ A post-trade compliance breach as returned by the API: one episode of a V3 compl
 | **PortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **Group** | **string** | Optional | *No description available.* |
 | **Type** | **string** | Optional | Available values: Warning, Failure. |
+| **BreachedLimitLevels** | **List&lt;string&gt;** | Optional | *No description available.* |
 | **Status** | **string** | Optional | Available values: Open, Resolved, Closed. |
 | **EffectiveAt** | **DateTimeOffset** | Optional | *No description available.* |
 | **AsAt** | **DateTimeOffset** | Optional | *No description available.* |
@@ -37,6 +38,7 @@ var instance = new ComplianceBreachV3Response(
     portfolioId: new ResourceId(...),  // optional
     group: "...",  // optional
     type: "...",  // optional — Available values: Warning, Failure.
+    breachedLimitLevels: ,  // optional
     status: "...",  // optional — Available values: Open, Resolved, Closed.
     effectiveAt: DateTimeOffset.Now,  // optional
     asAt: DateTimeOffset.Now,  // optional

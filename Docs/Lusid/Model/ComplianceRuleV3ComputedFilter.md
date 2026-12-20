@@ -7,7 +7,7 @@ An optional inner test selecting survivors before the measure: an optional group
 |------|------|----------|-------------|
 | **GroupBy** | **List&lt;string&gt;** | Optional | *No description available.* |
 | **Measure** | [ComplianceRuleV3Measure](ComplianceRuleV3Measure.md) | Required | *No description available.* |
-| **Check** | [ComplianceRuleV3Check](ComplianceRuleV3Check.md) | Required | *No description available.* |
+| **Check** | [ComplianceRuleV3ComputedFilterCheck](ComplianceRuleV3ComputedFilterCheck.md) | Required | *No description available.* |
 | **SelectOutsideBounds** | **bool** | Optional | *No description available.* |
 
 
@@ -21,7 +21,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new ComplianceRuleV3ComputedFilter(
     groupBy: ,  // optional
     measure: new ComplianceRuleV3Measure(...),  // required
-    check: new ComplianceRuleV3Check(...),  // required
+    check: new ComplianceRuleV3ComputedFilterCheck(...),  // required
     selectOutsideBounds: true  // optional
 );
 ```
@@ -38,7 +38,7 @@ var instance = JsonConvert.DeserializeObject<ComplianceRuleV3ComputedFilter>(jso
 ```
 
 - [ComplianceRuleV3Measure](ComplianceRuleV3Measure.md)
-- [ComplianceRuleV3Check](ComplianceRuleV3Check.md)
+- [ComplianceRuleV3ComputedFilterCheck](ComplianceRuleV3ComputedFilterCheck.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

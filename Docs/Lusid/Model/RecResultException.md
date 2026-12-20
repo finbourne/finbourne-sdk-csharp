@@ -10,7 +10,7 @@ The exception lifecycle of a rec result. Present only for exception result types
 | **AsAtClosed** | **DateTimeOffset?** | Optional | The asAt of the transaction that closed the exception. Non-null only when status is Closed. |
 | **AsAtClosureInvalidated** | **DateTimeOffset?** | Optional | First-failure bookmark: the asAt at which a judgement closure&#39;s validity condition first failed against the latest run&#39;s data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails. |
 | **InstanceNextAbsent** | [RecInstanceNextAbsent](RecInstanceNextAbsent.md) | Optional | *No description available.* |
-| **StreakClosed** | **bool** | Required | True while this result closes at least one earlier member of its streak as ClosedBySuccessor. |
+| **StreakClosed** | **bool** | Required | True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable. |
 | **ClosedBy** | [RecAgedResult](RecAgedResult.md) | Optional | *No description available.* |
 
 
@@ -27,7 +27,7 @@ var instance = new RecResultException(
     asAtClosed: DateTimeOffset.Now,  // optional — The asAt of the transaction that closed the exception. Non-null only when status is Closed.
     asAtClosureInvalidated: DateTimeOffset.Now,  // optional — First-failure bookmark: the asAt at which a judgement closure&#39;s validity condition first failed against the latest run&#39;s data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails.
     instanceNextAbsent: new RecInstanceNextAbsent(...),  // optional
-    streakClosed: true,  // required — True while this result closes at least one earlier member of its streak as ClosedBySuccessor.
+    streakClosed: true,  // required — True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable.
     closedBy: new RecAgedResult(...)  // optional
 );
 ```

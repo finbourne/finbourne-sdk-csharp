@@ -41,7 +41,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="asAtInstantiated">The asAt datetime at which the instance was first created. (required).</param>
         /// <param name="status">The instance-level lifecycle rollup. Available values: Running, Failures, ReviewAndApproval, AllApproved, Locked. (required).</param>
         /// <param name="asAtLocked">The wall-clock time the lock action was performed. Null when the instance has not been locked..</param>
-        public RecInstanceSummary(RecInstanceId id = default(RecInstanceId), ResourceId recDefinitionId = default(ResourceId), string recDefinitionDisplayName = default(string), DateTimeOffset asAtInstantiated = default(DateTimeOffset), string status = default(string), DateTimeOffset? asAtLocked = default(DateTimeOffset?))
+        /// <param name="currentUserCapabilities">The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again. (required).</param>
+        public RecInstanceSummary(RecInstanceId id = default(RecInstanceId), ResourceId recDefinitionId = default(ResourceId), string recDefinitionDisplayName = default(string), DateTimeOffset asAtInstantiated = default(DateTimeOffset), string status = default(string), DateTimeOffset? asAtLocked = default(DateTimeOffset?), Dictionary<string, RecCapability> currentUserCapabilities = default(Dictionary<string, RecCapability>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -68,6 +69,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 throw new ArgumentNullException("status is a required property for RecInstanceSummary and cannot be null");
             }
             this.Status = status;
+            // to ensure "currentUserCapabilities" is required (not null)
+            if (currentUserCapabilities == null)
+            {
+                throw new ArgumentNullException("currentUserCapabilities is a required property for RecInstanceSummary and cannot be null");
+            }
+            this.CurrentUserCapabilities = currentUserCapabilities;
             this.AsAtLocked = asAtLocked;
         }
 
@@ -112,6 +119,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public DateTimeOffset? AsAtLocked { get; set; }
 
         /// <summary>
+        /// The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.
+        /// </summary>
+        /// <value>The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.</value>
+        [DataMember(Name = "currentUserCapabilities", IsRequired = true, EmitDefaultValue = true)]
+        public Dictionary<string, RecCapability> CurrentUserCapabilities { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -125,6 +139,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  AsAtInstantiated: ").Append(AsAtInstantiated).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  AsAtLocked: ").Append(AsAtLocked).Append("\n");
+            sb.Append("  CurrentUserCapabilities: ").Append(CurrentUserCapabilities).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -189,6 +204,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.AsAtLocked == input.AsAtLocked ||
                     (this.AsAtLocked != null &&
                     this.AsAtLocked.Equals(input.AsAtLocked))
+                ) && 
+                (
+                    this.CurrentUserCapabilities == input.CurrentUserCapabilities ||
+                    this.CurrentUserCapabilities != null &&
+                    input.CurrentUserCapabilities != null &&
+                    this.CurrentUserCapabilities.SequenceEqual(input.CurrentUserCapabilities)
                 );
         }
 
@@ -224,6 +245,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.AsAtLocked != null)
                 {
                     hashCode = (hashCode * 59) + this.AsAtLocked.GetHashCode();
+                }
+                if (this.CurrentUserCapabilities != null)
+                {
+                    hashCode = (hashCode * 59) + this.CurrentUserCapabilities.GetHashCode();
                 }
                 return hashCode;
             }

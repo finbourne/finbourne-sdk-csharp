@@ -24,6 +24,7 @@ Holds logged information about a request performed on an API, where only a subse
 | **SourceApplication** | **string** | Optional | The name of the application that made the request. |
 | **CorrelationId** | **List&lt;string&gt;** | Optional | The chain of requestIds preceding this request |
 | **ImpersonatingUser** | **string** | Optional | The impersonating user. Only present if the request is an impersonated one |
+| **IdentityProvider** | **string** | Optional | The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -54,6 +55,7 @@ var instance = new QueriedRequestLog(
     sourceApplication: "...",  // optional — The name of the application that made the request.
     correlationId: ,  // optional — The chain of requestIds preceding this request
     impersonatingUser: "...",  // optional — The impersonating user. Only present if the request is an impersonated one
+    identityProvider: "...",  // optional — The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded
     links: new List<Link>()  // optional
 );
 ```

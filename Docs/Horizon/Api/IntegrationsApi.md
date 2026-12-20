@@ -20,6 +20,7 @@ All URIs are relative to *http://localhost*
 | [**GetWorkflowExecuteParameters**](#getworkflowexecuteparameters) | **GET** `/horizon/api/integrations/instances/{instanceId}/workflow/executeparameters` | [EXPERIMENTAL] GetWorkflowExecuteParameters: Get the execute parameters a Workflow-driven integration instance accepts |
 | [**GetWorkflowResultFields**](#getworkflowresultfields) | **GET** `/horizon/api/integrations/instances/{instanceId}/workflow/resultfields` | [EXPERIMENTAL] GetWorkflowResultFields: Get the Workflow result fields an integration instance returns |
 | [**ListDataflowProcessors**](#listdataflowprocessors) | **GET** `/horizon/api/integrations/dataflow/processors` | [EXPERIMENTAL] ListDataflowProcessors: List processor types. |
+| [**ListInstanceRunSummaries**](#listinstancerunsummaries) | **GET** `/horizon/api/integrations/instances/runs/summary` | [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations. |
 | [**ListInstances**](#listinstances) | **GET** `/horizon/api/integrations/instances` | [EXPERIMENTAL] ListInstances: List instances across all integrations. |
 | [**ListIntegrations**](#listintegrations) | **GET** `/horizon/api/integrations` | [EXPERIMENTAL] ListIntegrations: List available integrations. |
 | [**SetInstanceOptionalPropertyMapping**](#setinstanceoptionalpropertymapping) | **PUT** `/horizon/api/integrations/instances/configuration/{integration}/{instanceId}` | [EXPERIMENTAL] SetInstanceOptionalPropertyMapping: Set the Optional Property Mapping for an integration instance |
@@ -955,6 +956,66 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<List<ProcessorDescription>> response = apiInstance.ListDataflowProcessorsWithHttpInfo();
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="listinstancerunsummaries"></a>
+## ListInstanceRunSummaries
+
+> InstanceRunSummaryListResponse ListInstanceRunSummaries(int? windowHours = null, List<string>? integrationTypes = null)
+
+[EXPERIMENTAL] ListInstanceRunSummaries: Count each instance's runs in a time window, by status, across all integrations.
+
+The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<IntegrationsApi>();
+var windowHours = 24;  // int? (optional)
+var integrationTypes = new List<string>?(); // List<string>? (optional)
+InstanceRunSummaryListResponse result = apiInstance.ListInstanceRunSummaries(windowHours, integrationTypes);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **windowHours** | **int?** | query | optional | The length of the window in hours, from 1 to 168. Defaults to 24. Default: `24` |
+| **integrationTypes** | [List&lt;string&gt;?](../Model/string.md) | query | optional | Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. |
+
+### Return type
+
+[InstanceRunSummaryListResponse](../Model/InstanceRunSummaryListResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `application/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ListInstanceRunSummariesWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<InstanceRunSummaryListResponse> response = apiInstance.ListInstanceRunSummariesWithHttpInfo(windowHours, integrationTypes);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

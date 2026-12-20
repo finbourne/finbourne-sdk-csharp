@@ -7,7 +7,7 @@ One item of a batch review request: applies review content to its targeted rec r
 |------|------|----------|-------------|
 | **InstanceId** | [RecInstanceId](RecInstanceId.md) | Required | *No description available.* |
 | **RecType** | **string** | Required | The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person. |
-| **RecResultIds** | **List&lt;string&gt;** | Required | The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. |
+| **RecResultIds** | **List&lt;string&gt;** | Required | The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. A decision on a result that a later instance has adopted is refused here; name it in adoptedResults of an item for that instance. |
 | **AdoptedResults** | [List&lt;BatchReviewAdoptedRecResult&gt;](BatchReviewAdoptedRecResult.md) | Optional | Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them. |
 | **Decision** | [RecResultDecisionUpdate](RecResultDecisionUpdate.md) | Optional | *No description available.* |
 | **AssignedUser** | [RecResultAssignmentUpdate](RecResultAssignmentUpdate.md) | Optional | *No description available.* |
@@ -26,7 +26,7 @@ using Finbourne.Sdk.Services.Lusid.Model;
 var instance = new BatchReviewRecResultRequest(
     instanceId: new RecInstanceId(...),  // required
     recType: "...",  // required — The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person.
-    recResultIds: ,  // required — The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.
+    recResultIds: ,  // required — The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. A decision on a result that a later instance has adopted is refused here; name it in adoptedResults of an item for that instance.
     adoptedResults: new List<BatchReviewAdoptedRecResult>(),  // optional — Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them.
     decision: new RecResultDecisionUpdate(...),  // optional
     assignedUser: new RecResultAssignmentUpdate(...),  // optional

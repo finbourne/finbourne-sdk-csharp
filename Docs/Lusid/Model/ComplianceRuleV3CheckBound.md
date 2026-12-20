@@ -1,13 +1,14 @@
 # Finbourne.Sdk.Lusid.Model.ComplianceRuleV3CheckBound
 
-A single bound of a check: a hard limit that must hold, plus an optional soft limit that raises a  warning without failing the rule.
+A single bound of a check: at most one failure limit (hard or soft) and at most one warning limit (hard or soft),  and at least one limit. Breaching a failure limit fails the group and breaching only a warning limit warns it.  Hard and soft do not change the outcome: they tag the breach.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **Hard** | [ComplianceRuleV3DecimalBound](ComplianceRuleV3DecimalBound.md) | Required | *No description available.* |
-| **Soft** | [ComplianceRuleV3DecimalBound](ComplianceRuleV3DecimalBound.md) | Optional | *No description available.* |
-| **HardProperty** | **string** | Optional | *No description available.* |
+| **HardFailure** | [ComplianceRuleV3CheckLimit](ComplianceRuleV3CheckLimit.md) | Optional | *No description available.* |
+| **SoftFailure** | [ComplianceRuleV3CheckLimit](ComplianceRuleV3CheckLimit.md) | Optional | *No description available.* |
+| **HardWarning** | [ComplianceRuleV3CheckLimit](ComplianceRuleV3CheckLimit.md) | Optional | *No description available.* |
+| **SoftWarning** | [ComplianceRuleV3CheckLimit](ComplianceRuleV3CheckLimit.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -18,9 +19,10 @@ A single bound of a check: a hard limit that must hold, plus an optional soft li
 using Finbourne.Sdk.Services.Lusid.Model;
 
 var instance = new ComplianceRuleV3CheckBound(
-    hard: new ComplianceRuleV3DecimalBound(...),  // required
-    soft: new ComplianceRuleV3DecimalBound(...),  // optional
-    hardProperty: "..."  // optional
+    hardFailure: new ComplianceRuleV3CheckLimit(...),  // optional
+    softFailure: new ComplianceRuleV3CheckLimit(...),  // optional
+    hardWarning: new ComplianceRuleV3CheckLimit(...),  // optional
+    softWarning: new ComplianceRuleV3CheckLimit(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -38,8 +40,10 @@ var instance = JsonConvert.DeserializeObject<ComplianceRuleV3CheckBound>(json);
 
 ## Related Models
 
-- [ComplianceRuleV3DecimalBound](ComplianceRuleV3DecimalBound.md)
-- [ComplianceRuleV3DecimalBound](ComplianceRuleV3DecimalBound.md)
+- [ComplianceRuleV3CheckLimit](ComplianceRuleV3CheckLimit.md)
+- [ComplianceRuleV3CheckLimit](ComplianceRuleV3CheckLimit.md)
+- [ComplianceRuleV3CheckLimit](ComplianceRuleV3CheckLimit.md)
+- [ComplianceRuleV3CheckLimit](ComplianceRuleV3CheckLimit.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

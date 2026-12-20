@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**BatchReceiveAllocationEvent**](#batchreceiveallocationevent) | **POST** `/api/api/allocationevents/{scope}/{code}/receipts/$batch` | [EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event. |
 | [**BookAllocationEvent**](#bookallocationevent) | **POST** `/api/api/allocationevents/{scope}/{code}/book` | [EARLY ACCESS] BookAllocationEvent: Book an Allocation Event. |
 | [**CreateAllocationEvent**](#createallocationevent) | **POST** `/api/api/allocationevents/{scope}` | [EARLY ACCESS] CreateAllocationEvent: Create an Allocation Event. |
 | [**DeleteAllocationEvent**](#deleteallocationevent) | **DELETE** `/api/api/allocationevents/{scope}/{code}` | [EARLY ACCESS] DeleteAllocationEvent: Delete an Allocation Event. |
@@ -61,6 +62,70 @@ File.WriteAllText(
 
 var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<AllocationEventsApi>();
 ```
+
+---
+
+<a id="batchreceiveallocationevent"></a>
+## BatchReceiveAllocationEvent
+
+> AllocationEvent BatchReceiveAllocationEvent(string scope, string code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, DateTimeOrCutLabel? effectiveAt = null)
+
+[EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
+
+Record cash received from several investors against one booked capital call, in one request. Each receipt is  judged as a receipt sent on its own is. Each carries a reference and is from a different investor record.  The receipts are all judged before any is recorded. They are then recorded a register and a receipt date at  a time, so where a later write is refused the receipts recorded before it stand and the rest are not  recorded. The same request sent again, under the same references, records what is left and records nothing  twice. A receipt that cures a defaulted receivable is refused here and is sent on its own.                Three answers can follow a write, and after each of them the same request is sent again, under the same  references. A 400 named ReceiptsOfOneRequestRecordedInPart says how many receipts are recorded, each whole,  and that the rest are not recorded at all. A 400 named ReceiptRecordedPostingsMissing says the receipts of  one register and date are recorded and their fund-side postings were not all written. A 409 named  AllocationEventWrittenSinceReadSendAgain says another request wrote the Allocation Event after this one read  it: the receipts of this request written before that stand, and no other is recorded. Every other refusal  is given before anything is written.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<AllocationEventsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var allocationEventBatchReceiptRequest = new AllocationEventBatchReceiptRequest(); // AllocationEventBatchReceiptRequest
+var effectiveAt = "effectiveAt_example";  // DateTimeOrCutLabel? (optional)
+AllocationEvent result = apiInstance.BatchReceiveAllocationEvent(scope, code, allocationEventBatchReceiptRequest, effectiveAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Allocation Event. |
+| **code** | **string** | path | **required** | The code of the Allocation Event. Together with the scope this uniquely identifies the Allocation Event. |
+| **allocationEventBatchReceiptRequest** | [AllocationEventBatchReceiptRequest](../Model/AllocationEventBatchReceiptRequest.md) | body | **required** | The receipts: the investor, amount, date and reference of each. |
+| **effectiveAt** | **DateTimeOrCutLabel?** | query | optional | The effective datetime or cut label at which to read the Allocation Event receiving cash. The receipts are recorded on the version in force at that time, from that version&#39;s own effective date; the receipt postings are dated by the request. Defaults to the current LUSID system datetime if not specified. |
+
+### Return type
+
+[AllocationEvent](../Model/AllocationEvent.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Allocation Event with the receipts recorded. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the BatchReceiveAllocationEventWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<AllocationEvent> response = apiInstance.BatchReceiveAllocationEventWithHttpInfo(scope, code, allocationEventBatchReceiptRequest, effectiveAt);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 
