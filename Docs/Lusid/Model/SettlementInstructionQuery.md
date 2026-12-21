@@ -15,6 +15,7 @@
 | **TimelineScope** | **string** | Optional | *No description available.* |
 | **TimelineCode** | **string** | Optional | *No description available.* |
 | **ClosedPeriodId** | **string** | Optional | *No description available.* |
+| **SortBy** | **List&lt;string&gt;** | Optional | *No description available.* |
 
 
 ## Usage
@@ -35,7 +36,8 @@ var instance = new SettlementInstructionQuery(
     transactionPropertyKeys: ,  // optional
     timelineScope: "...",  // optional
     timelineCode: "...",  // optional
-    closedPeriodId: "..."  // optional
+    closedPeriodId: "...",  // optional
+    sortBy:   // optional
 );
 ```
 ### Serializing to JSON

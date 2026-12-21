@@ -49,10 +49,13 @@ A list of output transactions.
 | **CustodianEntries** | [List&lt;CustodianEntry&gt;](CustodianEntry.md) | Optional | Set of of Custodian Entries associated with the transaction. |
 | **ResolvedCustodianAccounts** | [List&lt;ResolvedCustodianAccount&gt;](ResolvedCustodianAccount.md) | Optional | Set of Custodian Accounts resolved from each movement on the Transaction. |
 | **UnresolvedCustodianAccounts** | [List&lt;CustodianEntry&gt;](CustodianEntry.md) | Optional | Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector. |
+| **UnresolvedCustodianAccountTypes** | [List&lt;UnresolvedCustodianAccountType&gt;](UnresolvedCustodianAccountType.md) | Optional | The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account. |
 | **IsExcluded** | **bool** | Optional | Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter. |
 | **EntityLinks** | [List&lt;TransactionEntityLink&gt;](TransactionEntityLink.md) | Optional | Links to the entities that manage this transaction. |
 | **SourcePortfolioId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **SettledToPortfolioRate** | **decimal?** | Optional | The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only. |
+| **AmortisationRecognition** | [AmortisationRecognition](AmortisationRecognition.md) | Optional | *No description available.* |
+| **AmortisationTakeOnTrueUp** | [AmortisationTakeOnTrueUp](AmortisationTakeOnTrueUp.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -107,10 +110,13 @@ var instance = new OutputTransaction(
     custodianEntries: new List<CustodianEntry>(),  // optional — Set of of Custodian Entries associated with the transaction.
     resolvedCustodianAccounts: new List<ResolvedCustodianAccount>(),  // optional — Set of Custodian Accounts resolved from each movement on the Transaction.
     unresolvedCustodianAccounts: new List<CustodianEntry>(),  // optional — Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector.
+    unresolvedCustodianAccountTypes: new List<UnresolvedCustodianAccountType>(),  // optional — The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account.
     isExcluded: true,  // optional — Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter.
     entityLinks: new List<TransactionEntityLink>(),  // optional — Links to the entities that manage this transaction.
     sourcePortfolioId: new ResourceId(...),  // optional
-    settledToPortfolioRate: 0.0d  // optional — The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.
+    settledToPortfolioRate: 0.0d,  // optional — The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.
+    amortisationRecognition: new AmortisationRecognition(...),  // optional
+    amortisationTakeOnTrueUp: new AmortisationTakeOnTrueUp(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -142,8 +148,11 @@ var instance = JsonConvert.DeserializeObject<OutputTransaction>(json);
 - [CustodianEntry](CustodianEntry.md) — used in `CustodianEntries`
 - [ResolvedCustodianAccount](ResolvedCustodianAccount.md) — used in `ResolvedCustodianAccounts`
 - [CustodianEntry](CustodianEntry.md) — used in `UnresolvedCustodianAccounts`
+- [UnresolvedCustodianAccountType](UnresolvedCustodianAccountType.md) — used in `UnresolvedCustodianAccountTypes`
 - [TransactionEntityLink](TransactionEntityLink.md) — used in `EntityLinks`
 - [ResourceId](ResourceId.md)
+- [AmortisationRecognition](AmortisationRecognition.md)
+- [AmortisationTakeOnTrueUp](AmortisationTakeOnTrueUp.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

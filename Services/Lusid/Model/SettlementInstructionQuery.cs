@@ -41,7 +41,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="timelineScope">timelineScope.</param>
         /// <param name="timelineCode">timelineCode.</param>
         /// <param name="closedPeriodId">closedPeriodId.</param>
-        public SettlementInstructionQuery(DateTimeOffset? asAt = default(DateTimeOffset?), DateTimeOrCutLabel startDate = default(DateTimeOrCutLabel), DateTimeOrCutLabel endDate = default(DateTimeOrCutLabel), int? limit = default(int?), string page = default(string), string filter = default(string), List<string> settlementInstructionPropertyKeys = default(List<string>), List<string> transactionPropertyKeys = default(List<string>), string timelineScope = default(string), string timelineCode = default(string), string closedPeriodId = default(string))
+        /// <param name="sortBy">sortBy.</param>
+        public SettlementInstructionQuery(DateTimeOffset? asAt = default(DateTimeOffset?), DateTimeOrCutLabel startDate = default(DateTimeOrCutLabel), DateTimeOrCutLabel endDate = default(DateTimeOrCutLabel), int? limit = default(int?), string page = default(string), string filter = default(string), List<string> settlementInstructionPropertyKeys = default(List<string>), List<string> transactionPropertyKeys = default(List<string>), string timelineScope = default(string), string timelineCode = default(string), string closedPeriodId = default(string), List<string> sortBy = default(List<string>))
         {
             this.AsAt = asAt;
             this.StartDate = startDate;
@@ -54,6 +55,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.TimelineScope = timelineScope;
             this.TimelineCode = timelineCode;
             this.ClosedPeriodId = closedPeriodId;
+            this.SortBy = sortBy;
         }
 
         /// <summary>
@@ -123,6 +125,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string ClosedPeriodId { get; set; }
 
         /// <summary>
+        /// Gets or Sets SortBy
+        /// </summary>
+        [DataMember(Name = "sortBy", EmitDefaultValue = true)]
+        public List<string> SortBy { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -141,6 +149,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  TimelineScope: ").Append(TimelineScope).Append("\n");
             sb.Append("  TimelineCode: ").Append(TimelineCode).Append("\n");
             sb.Append("  ClosedPeriodId: ").Append(ClosedPeriodId).Append("\n");
+            sb.Append("  SortBy: ").Append(SortBy).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -232,6 +241,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.ClosedPeriodId == input.ClosedPeriodId ||
                     (this.ClosedPeriodId != null &&
                     this.ClosedPeriodId.Equals(input.ClosedPeriodId))
+                ) && 
+                (
+                    this.SortBy == input.SortBy ||
+                    this.SortBy != null &&
+                    input.SortBy != null &&
+                    this.SortBy.SequenceEqual(input.SortBy)
                 );
         }
 
@@ -287,6 +302,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.ClosedPeriodId != null)
                 {
                     hashCode = (hashCode * 59) + this.ClosedPeriodId.GetHashCode();
+                }
+                if (this.SortBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.SortBy.GetHashCode();
                 }
                 return hashCode;
             }

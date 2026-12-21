@@ -35,16 +35,18 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="fractionalUnitsTrueUpConfiguration">fractionalUnitsTrueUpConfiguration.</param>
         /// <param name="holdingsFungibility">Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured flag reads back as absent. Available values: Default, Enabled..</param>
         /// <param name="chargeableGainsRegime">The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains..</param>
+        /// <param name="lossDeferralRegime">The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales..</param>
         /// <param name="amortisationHorizon">amortisationHorizon.</param>
         /// <param name="whtParameters">whtParameters.</param>
         /// <param name="timeZoneConventions">timeZoneConventions.</param>
-        public CreatePortfolioDetails(ResourceId corporateActionSourceId = default(ResourceId), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), WhtParameters whtParameters = default(WhtParameters), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions))
+        public CreatePortfolioDetails(ResourceId corporateActionSourceId = default(ResourceId), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), WhtParameters whtParameters = default(WhtParameters), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions))
         {
             this.CorporateActionSourceId = corporateActionSourceId;
             this.TaxLotSelectionCostBasis = taxLotSelectionCostBasis;
             this.FractionalUnitsTrueUpConfiguration = fractionalUnitsTrueUpConfiguration;
             this.HoldingsFungibility = holdingsFungibility;
             this.ChargeableGainsRegime = chargeableGainsRegime;
+            this.LossDeferralRegime = lossDeferralRegime;
             this.AmortisationHorizon = amortisationHorizon;
             this.WhtParameters = whtParameters;
             this.TimeZoneConventions = timeZoneConventions;
@@ -84,6 +86,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string ChargeableGainsRegime { get; set; }
 
         /// <summary>
+        /// The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.
+        /// </summary>
+        /// <value>The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.</value>
+        [DataMember(Name = "lossDeferralRegime", EmitDefaultValue = true)]
+        public string LossDeferralRegime { get; set; }
+
+        /// <summary>
         /// Gets or Sets AmortisationHorizon
         /// </summary>
         [DataMember(Name = "amortisationHorizon", EmitDefaultValue = false)]
@@ -114,6 +123,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  FractionalUnitsTrueUpConfiguration: ").Append(FractionalUnitsTrueUpConfiguration).Append("\n");
             sb.Append("  HoldingsFungibility: ").Append(HoldingsFungibility).Append("\n");
             sb.Append("  ChargeableGainsRegime: ").Append(ChargeableGainsRegime).Append("\n");
+            sb.Append("  LossDeferralRegime: ").Append(LossDeferralRegime).Append("\n");
             sb.Append("  AmortisationHorizon: ").Append(AmortisationHorizon).Append("\n");
             sb.Append("  WhtParameters: ").Append(WhtParameters).Append("\n");
             sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
@@ -178,6 +188,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.ChargeableGainsRegime.Equals(input.ChargeableGainsRegime))
                 ) && 
                 (
+                    this.LossDeferralRegime == input.LossDeferralRegime ||
+                    (this.LossDeferralRegime != null &&
+                    this.LossDeferralRegime.Equals(input.LossDeferralRegime))
+                ) && 
+                (
                     this.AmortisationHorizon == input.AmortisationHorizon ||
                     (this.AmortisationHorizon != null &&
                     this.AmortisationHorizon.Equals(input.AmortisationHorizon))
@@ -222,6 +237,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.ChargeableGainsRegime != null)
                 {
                     hashCode = (hashCode * 59) + this.ChargeableGainsRegime.GetHashCode();
+                }
+                if (this.LossDeferralRegime != null)
+                {
+                    hashCode = (hashCode * 59) + this.LossDeferralRegime.GetHashCode();
                 }
                 if (this.AmortisationHorizon != null)
                 {
