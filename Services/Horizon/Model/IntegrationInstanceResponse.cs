@@ -43,7 +43,7 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         /// <param name="triggers">The triggers associated with the integration instance. (required).</param>
         /// <param name="details">Base DTO type of an integration configuration specific to the integration type.              N.B. ASP.NET Core model validation is normally applied automatically when [ApiController] is added to a controller, however it doesn&#39;t work here with the polymorphic integration subtypes of this class (see https://github.com/dotnet/aspnetcore/issues/27882). The workaround here is to implement the IValidatableObject interface and each subtype must call Validate() or ValidateContents() on its properties (the validation is not recursive).  Located in Horizon.Integrations.Web so both specific integration projects and Horizon.WebApi can reference it. (required).</param>
         /// <param name="postProcessTasks">The post process tasks associated with the integration instance. (required).</param>
-        /// <param name="alertRules">The alert rules configured on the integration instance. (required).</param>
+        /// <param name="alertRules">The alert rules configured on the integration instance. Empty when the caller may not read them. (required).</param>
         /// <param name="calendars">The LUSID business calendars declared on the integration instance. (required).</param>
         /// <param name="monitoringPausedSince">Set when the alert monitoring service has missed several passes, from when its silence should not be read as all clear. Null while monitoring is running normally..</param>
         public IntegrationInstanceResponse(string id = default(string), string integrationType = default(string), string name = default(string), string description = default(string), bool enabled = default(bool), List<Trigger> triggers = default(List<Trigger>), Object details = default(Object), List<PostProcessTask> postProcessTasks = default(List<PostProcessTask>), List<AlertRule> alertRules = default(List<AlertRule>), List<DataflowCalendarId> calendars = default(List<DataflowCalendarId>), DateTimeOffset? monitoringPausedSince = default(DateTimeOffset?))
@@ -163,9 +163,9 @@ namespace Finbourne.Sdk.Services.Horizon.Model
         public List<PostProcessTask> PostProcessTasks { get; set; }
 
         /// <summary>
-        /// The alert rules configured on the integration instance.
+        /// The alert rules configured on the integration instance. Empty when the caller may not read them.
         /// </summary>
-        /// <value>The alert rules configured on the integration instance.</value>
+        /// <value>The alert rules configured on the integration instance. Empty when the caller may not read them.</value>
         [DataMember(Name = "alertRules", IsRequired = true, EmitDefaultValue = true)]
         public List<AlertRule> AlertRules { get; set; }
 

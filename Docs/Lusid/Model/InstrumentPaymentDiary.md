@@ -11,6 +11,7 @@ A payment diary containing all the cashflows on a single instrument.
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **Legs** | [List&lt;InstrumentPaymentDiaryLeg&gt;](InstrumentPaymentDiaryLeg.md) | Optional | Aggregated sets of Cashflows. |
 | **Href** | **string** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
+| **Warnings** | [List&lt;Warning&gt;](Warning.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -28,6 +29,7 @@ var instance = new InstrumentPaymentDiary(
     varVersion: new ModelVersion(...),  // optional
     legs: new List<InstrumentPaymentDiaryLeg>(),  // optional — Aggregated sets of Cashflows.
     href: "...",  // optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
+    warnings: new List<Warning>(),  // optional
     links: new List<Link>()  // optional
 );
 ```
@@ -45,6 +47,7 @@ var instance = JsonConvert.DeserializeObject<InstrumentPaymentDiary>(json);
 
 - [ModelVersion](ModelVersion.md)
 - [InstrumentPaymentDiaryLeg](InstrumentPaymentDiaryLeg.md) — used in `Legs`
+- [Warning](Warning.md)
 - [Link](Link.md)
 
 

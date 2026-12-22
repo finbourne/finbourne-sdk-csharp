@@ -21,6 +21,7 @@ All URIs are relative to *http://localhost*
 | [**ListWithholdingTaxConfigurations**](#listwithholdingtaxconfigurations) | **GET** `/api/api/withholdingtax/configurations` | [EARLY ACCESS] ListWithholdingTaxConfigurations: List Withholding Tax Configurations. |
 | [**ListWithholdingTaxDatasetDefinitions**](#listwithholdingtaxdatasetdefinitions) | **GET** `/api/api/withholdingtax/datasetdefinitions` | [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. |
 | [**PatchWithholdingTaxDatasetDefinition**](#patchwithholdingtaxdatasetdefinition) | **PATCH** `/api/api/withholdingtax/datasetdefinitions/{scope}/{code}` | [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. |
+| [**QueryWithholdingTaxClaimCorrections**](#querywithholdingtaxclaimcorrections) | **POST** `/api/api/withholdingtax/claims/corrections/$query` | [EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim. |
 | [**QueryWithholdingTaxClaims**](#querywithholdingtaxclaims) | **POST** `/api/api/withholdingtax/claims/$query` | [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. |
 | [**ResolveWithholdingTax**](#resolvewithholdingtax) | **POST** `/api/api/withholdingtax/$resolve` | [EARLY ACCESS] ResolveWithholdingTax: Resolve the Withholding Tax rate that booking would apply. |
 | [**UpsertWithholdingTaxConfiguration**](#upsertwithholdingtaxconfiguration) | **POST** `/api/api/withholdingtax/configurations/{scope}/{code}` | [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. |
@@ -1057,6 +1058,66 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<WithholdingTaxDataset> response = apiInstance.PatchWithholdingTaxDatasetDefinitionWithHttpInfo(scope, code, operation);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="querywithholdingtaxclaimcorrections"></a>
+## QueryWithholdingTaxClaimCorrections
+
+> ResourceListOfWithholdingTaxClaimCorrections QueryWithholdingTaxClaimCorrections(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, DateTimeOffset? asAt = null)
+
+[EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.
+
+Lists what later writes changed on the receipts, write-offs and confirmations of held cash of one claim: a  change of the amount, of the actual settlement datetime or of the kind, a cancellation, a reactivation, a deletion  and a rebooking, each with the asAt datetime at which it was entered. A change to anything else, such as a reason  code, is not a correction. The instructions are those that the claims query lists for the claim at the  effective datetime, and the deleted instructions that it would list. A correction that was entered after the  asAt datetime of the request is not listed.                The claims of one instrument event that differ in custodian account, currency, pay date or direction have the  same id, so the response has one item for each claim with the id. It is empty when the portfolio has no claim  with the id. The request is refused when the claims query refuses the caller for the portfolio.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<WithholdingTaxApi>();
+var queryWithholdingTaxClaimCorrectionsRequest = new QueryWithholdingTaxClaimCorrectionsRequest(); // QueryWithholdingTaxClaimCorrectionsRequest
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+ResourceListOfWithholdingTaxClaimCorrections result = apiInstance.QueryWithholdingTaxClaimCorrections(queryWithholdingTaxClaimCorrectionsRequest, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **queryWithholdingTaxClaimCorrectionsRequest** | [QueryWithholdingTaxClaimCorrectionsRequest](../Model/QueryWithholdingTaxClaimCorrectionsRequest.md) | body | **required** | The portfolio, the id of the claim, and the effective datetime at which to read the claim. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified. |
+
+### Return type
+
+[ResourceListOfWithholdingTaxClaimCorrections](../Model/ResourceListOfWithholdingTaxClaimCorrections.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The corrections of the instructions of the claims with the id. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the QueryWithholdingTaxClaimCorrectionsWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<ResourceListOfWithholdingTaxClaimCorrections> response = apiInstance.QueryWithholdingTaxClaimCorrectionsWithHttpInfo(queryWithholdingTaxClaimCorrectionsRequest, asAt);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

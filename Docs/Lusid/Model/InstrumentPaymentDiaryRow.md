@@ -14,8 +14,8 @@ An individual row containing details of a single cashflow in the diary.
 | **CashFlowType** | **string** | Optional | The type of cashflow. |
 | **IsCashFlowDetermined** | **bool** | Optional | Is the cashflow determined as of the effective date time. |
 | **IsCashFlowHistoric** | **bool** | Optional | Has the cashflow been paid, i.e. has it become a historic cashflow, as of the date and time pointed to be effectiveAt. |
-| **DiscountFactor** | **decimal** | Optional | Weighting factor to discount cashflow to the present value. |
-| **DiscountedExpectedCashFlowAmount** | **decimal** | Optional | The expected cashflow amount taking into account the discount factor. |
+| **DiscountFactor** | **decimal?** | Optional | Weighting factor to discount cashflow to the present value. |
+| **DiscountedExpectedCashFlowAmount** | **decimal?** | Optional | The expected cashflow amount taking into account the discount factor. |
 | **DayCountFraction** | **decimal?** | Optional | The day count fraction, if appropriate. |
 | **ForwardRate** | **decimal?** | Optional | Forward rate for cash flow if appropriate. (as in for a rates fixed or floating leg) |
 | **ResetRate** | **decimal?** | Optional | The value of the reset, if any. |
