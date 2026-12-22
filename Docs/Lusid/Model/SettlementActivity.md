@@ -24,6 +24,8 @@
 | **DaysOverdue** | **decimal?** | Optional | The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity. |
 | **Transaction** | [OutputTransaction](OutputTransaction.md) | Optional | *No description available.* |
 | **SettlementInstruction** | [TransactionSettlementInstruction](TransactionSettlementInstruction.md) | Optional | *No description available.* |
+| **ActivityStatus** | **string** | Optional | The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled. |
+| **CustodianAccount** | [CustodianAccount](CustodianAccount.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -53,7 +55,9 @@ var instance = new SettlementActivity(
     direction: "...",  // required — The direction of the settlement from the portfolio&#39;s perspective. Available values: Debit, Credit.
     daysOverdue: 0.0d,  // optional — The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity.
     transaction: new OutputTransaction(...),  // optional
-    settlementInstruction: new TransactionSettlementInstruction(...)  // optional
+    settlementInstruction: new TransactionSettlementInstruction(...),  // optional
+    activityStatus: "...",  // optional — The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled.
+    custodianAccount: new CustodianAccount(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -72,6 +76,7 @@ var instance = JsonConvert.DeserializeObject<SettlementActivity>(json);
 - [ResourceId](ResourceId.md)
 - [OutputTransaction](OutputTransaction.md)
 - [TransactionSettlementInstruction](TransactionSettlementInstruction.md)
+- [CustodianAccount](CustodianAccount.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

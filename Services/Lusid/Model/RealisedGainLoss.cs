@@ -52,7 +52,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="properties">The sub-holding key properties of the holding this record was realised against, identifying the allocation slice it belongs to..</param>
         /// <param name="chargeableGains">chargeableGains.</param>
         /// <param name="recognition">recognition.</param>
-        public RealisedGainLoss(string instrumentScope = default(string), string instrumentUid = default(string), decimal units = default(decimal), decimal? purchasePrice = default(decimal?), CurrencyAndAmount costTradeCcy = default(CurrencyAndAmount), CurrencyAndAmount costPortfolioCcy = default(CurrencyAndAmount), CurrencyAndAmount realisedTradeCcy = default(CurrencyAndAmount), CurrencyAndAmount realisedTotal = default(CurrencyAndAmount), CurrencyAndAmount realisedMarket = default(CurrencyAndAmount), CurrencyAndAmount realisedCurrency = default(CurrencyAndAmount), string taxLotId = default(string), CurrencyAndAmount realisedAmortisation = default(CurrencyAndAmount), CurrencyAndAmount tradeDateToSettlementDateRealisedCurrency = default(CurrencyAndAmount), string transactionType = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), RealisedGainLossChargeableGains chargeableGains = default(RealisedGainLossChargeableGains), RealisedGainLossRecognition recognition = default(RealisedGainLossRecognition))
+        /// <param name="washSale">washSale.</param>
+        public RealisedGainLoss(string instrumentScope = default(string), string instrumentUid = default(string), decimal units = default(decimal), decimal? purchasePrice = default(decimal?), CurrencyAndAmount costTradeCcy = default(CurrencyAndAmount), CurrencyAndAmount costPortfolioCcy = default(CurrencyAndAmount), CurrencyAndAmount realisedTradeCcy = default(CurrencyAndAmount), CurrencyAndAmount realisedTotal = default(CurrencyAndAmount), CurrencyAndAmount realisedMarket = default(CurrencyAndAmount), CurrencyAndAmount realisedCurrency = default(CurrencyAndAmount), string taxLotId = default(string), CurrencyAndAmount realisedAmortisation = default(CurrencyAndAmount), CurrencyAndAmount tradeDateToSettlementDateRealisedCurrency = default(CurrencyAndAmount), string transactionType = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), RealisedGainLossChargeableGains chargeableGains = default(RealisedGainLossChargeableGains), RealisedGainLossRecognition recognition = default(RealisedGainLossRecognition), RealisedGainLossWashSale washSale = default(RealisedGainLossWashSale))
         {
             // to ensure "instrumentUid" is required (not null)
             if (instrumentUid == null)
@@ -96,6 +97,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Properties = properties;
             this.ChargeableGains = chargeableGains;
             this.Recognition = recognition;
+            this.WashSale = washSale;
         }
 
         /// <summary>
@@ -238,6 +240,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public RealisedGainLossRecognition Recognition { get; set; }
 
         /// <summary>
+        /// Gets or Sets WashSale
+        /// </summary>
+        [DataMember(Name = "washSale", EmitDefaultValue = false)]
+        public RealisedGainLossWashSale WashSale { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -264,6 +272,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Properties: ").Append(Properties).Append("\n");
             sb.Append("  ChargeableGains: ").Append(ChargeableGains).Append("\n");
             sb.Append("  Recognition: ").Append(Recognition).Append("\n");
+            sb.Append("  WashSale: ").Append(WashSale).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -393,6 +402,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Recognition == input.Recognition ||
                     (this.Recognition != null &&
                     this.Recognition.Equals(input.Recognition))
+                ) && 
+                (
+                    this.WashSale == input.WashSale ||
+                    (this.WashSale != null &&
+                    this.WashSale.Equals(input.WashSale))
                 );
         }
 
@@ -477,6 +491,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Recognition != null)
                 {
                     hashCode = (hashCode * 59) + this.Recognition.GetHashCode();
+                }
+                if (this.WashSale != null)
+                {
+                    hashCode = (hashCode * 59) + this.WashSale.GetHashCode();
                 }
                 return hashCode;
             }

@@ -61,7 +61,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="custodianAccount">custodianAccount.</param>
         /// <param name="variationMarginAccrued">variationMarginAccrued.</param>
         /// <param name="variationMarginAccruedPortfolioCcy">variationMarginAccruedPortfolioCcy.</param>
-        public PortfolioHolding(string instrumentScope = default(string), string instrumentUid = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), string holdingType = default(string), decimal units = default(decimal), decimal settledUnits = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), CurrencyAndAmount costPortfolioCcy = default(CurrencyAndAmount), Transaction transaction = default(Transaction), string currency = default(string), string holdingTypeName = default(string), long? holdingId = default(long?), CurrencyAndAmount notionalCost = default(CurrencyAndAmount), CurrencyAndAmount amortisedCost = default(CurrencyAndAmount), CurrencyAndAmount amortisedCostPortfolioCcy = default(CurrencyAndAmount), CurrencyAndAmount variationMargin = default(CurrencyAndAmount), CurrencyAndAmount variationMarginPortfolioCcy = default(CurrencyAndAmount), List<SettlementSchedule> settlementSchedule = default(List<SettlementSchedule>), decimal? currentFace = default(decimal?), ResourceId custodianAccountId = default(ResourceId), decimal unsettledUnits = default(decimal), decimal overdueUnits = default(decimal), CustodianAccount custodianAccount = default(CustodianAccount), CurrencyAndAmount variationMarginAccrued = default(CurrencyAndAmount), CurrencyAndAmount variationMarginAccruedPortfolioCcy = default(CurrencyAndAmount))
+        /// <param name="washSale">washSale.</param>
+        public PortfolioHolding(string instrumentScope = default(string), string instrumentUid = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), string holdingType = default(string), decimal units = default(decimal), decimal settledUnits = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), CurrencyAndAmount costPortfolioCcy = default(CurrencyAndAmount), Transaction transaction = default(Transaction), string currency = default(string), string holdingTypeName = default(string), long? holdingId = default(long?), CurrencyAndAmount notionalCost = default(CurrencyAndAmount), CurrencyAndAmount amortisedCost = default(CurrencyAndAmount), CurrencyAndAmount amortisedCostPortfolioCcy = default(CurrencyAndAmount), CurrencyAndAmount variationMargin = default(CurrencyAndAmount), CurrencyAndAmount variationMarginPortfolioCcy = default(CurrencyAndAmount), List<SettlementSchedule> settlementSchedule = default(List<SettlementSchedule>), decimal? currentFace = default(decimal?), ResourceId custodianAccountId = default(ResourceId), decimal unsettledUnits = default(decimal), decimal overdueUnits = default(decimal), CustodianAccount custodianAccount = default(CustodianAccount), CurrencyAndAmount variationMarginAccrued = default(CurrencyAndAmount), CurrencyAndAmount variationMarginAccruedPortfolioCcy = default(CurrencyAndAmount), PortfolioHoldingWashSale washSale = default(PortfolioHoldingWashSale))
         {
             // to ensure "instrumentUid" is required (not null)
             if (instrumentUid == null)
@@ -109,6 +110,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.CustodianAccount = custodianAccount;
             this.VariationMarginAccrued = variationMarginAccrued;
             this.VariationMarginAccruedPortfolioCcy = variationMarginAccruedPortfolioCcy;
+            this.WashSale = washSale;
         }
 
         /// <summary>
@@ -282,6 +284,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public CurrencyAndAmount VariationMarginAccruedPortfolioCcy { get; set; }
 
         /// <summary>
+        /// Gets or Sets WashSale
+        /// </summary>
+        [DataMember(Name = "washSale", EmitDefaultValue = false)]
+        public PortfolioHoldingWashSale WashSale { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -315,6 +323,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  CustodianAccount: ").Append(CustodianAccount).Append("\n");
             sb.Append("  VariationMarginAccrued: ").Append(VariationMarginAccrued).Append("\n");
             sb.Append("  VariationMarginAccruedPortfolioCcy: ").Append(VariationMarginAccruedPortfolioCcy).Append("\n");
+            sb.Append("  WashSale: ").Append(WashSale).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -478,6 +487,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.VariationMarginAccruedPortfolioCcy == input.VariationMarginAccruedPortfolioCcy ||
                     (this.VariationMarginAccruedPortfolioCcy != null &&
                     this.VariationMarginAccruedPortfolioCcy.Equals(input.VariationMarginAccruedPortfolioCcy))
+                ) && 
+                (
+                    this.WashSale == input.WashSale ||
+                    (this.WashSale != null &&
+                    this.WashSale.Equals(input.WashSale))
                 );
         }
 
@@ -581,6 +595,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.VariationMarginAccruedPortfolioCcy != null)
                 {
                     hashCode = (hashCode * 59) + this.VariationMarginAccruedPortfolioCcy.GetHashCode();
+                }
+                if (this.WashSale != null)
+                {
+                    hashCode = (hashCode * 59) + this.WashSale.GetHashCode();
                 }
                 return hashCode;
             }
