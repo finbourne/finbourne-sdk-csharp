@@ -38,7 +38,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="ruleName">The name of the rule. (required).</param>
         /// <param name="leftValue">The left-side value..</param>
         /// <param name="rightValue">The right-side value..</param>
-        /// <param name="difference">The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean. Null if neither side has a value..</param>
+        /// <param name="difference">The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean..</param>
         /// <param name="appliedTolerance">appliedTolerance.</param>
         public AggregateRuleValues(string ruleName = default(string), string leftValue = default(string), string rightValue = default(string), string difference = default(string), ToleranceBase appliedTolerance = default(ToleranceBase))
         {
@@ -76,9 +76,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string RightValue { get; set; }
 
         /// <summary>
-        /// The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean. Null if neither side has a value.
+        /// The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean.
         /// </summary>
-        /// <value>The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean. Null if neither side has a value.</value>
+        /// <value>The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean.</value>
         [DataMember(Name = "difference", EmitDefaultValue = true)]
         public string Difference { get; set; }
 
