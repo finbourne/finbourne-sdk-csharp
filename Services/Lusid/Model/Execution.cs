@@ -51,10 +51,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="settlementCurrencyFxRate">The exectuion&#39;s settlement currency rate. (required).</param>
         /// <param name="counterparty">The market entity this placement is placed with. (required).</param>
         /// <param name="averagePrice">The average price of all executions for a given placement at the time of upsert.</param>
+        /// <param name="amount">The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value..</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="dataModelMembership">dataModelMembership.</param>
         /// <param name="links">links.</param>
-        public Execution(ResourceId id = default(ResourceId), ResourceId placementId = default(ResourceId), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string lusidInstrumentId = default(string), decimal quantity = default(decimal), string state = default(string), string side = default(string), string type = default(string), DateTimeOffset createdDate = default(DateTimeOffset), DateTimeOffset? settlementDate = default(DateTimeOffset?), CurrencyAndAmount price = default(CurrencyAndAmount), string settlementCurrency = default(string), decimal settlementCurrencyFxRate = default(decimal), string counterparty = default(string), decimal? averagePrice = default(decimal?), ModelVersion varVersion = default(ModelVersion), DataModelMembership dataModelMembership = default(DataModelMembership), List<Link> links = default(List<Link>))
+        public Execution(ResourceId id = default(ResourceId), ResourceId placementId = default(ResourceId), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string lusidInstrumentId = default(string), decimal quantity = default(decimal), string state = default(string), string side = default(string), string type = default(string), DateTimeOffset createdDate = default(DateTimeOffset), DateTimeOffset? settlementDate = default(DateTimeOffset?), CurrencyAndAmount price = default(CurrencyAndAmount), string settlementCurrency = default(string), decimal settlementCurrencyFxRate = default(decimal), string counterparty = default(string), decimal? averagePrice = default(decimal?), decimal? amount = default(decimal?), ModelVersion varVersion = default(ModelVersion), DataModelMembership dataModelMembership = default(DataModelMembership), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -122,6 +123,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Properties = properties;
             this.SettlementDate = settlementDate;
             this.AveragePrice = averagePrice;
+            this.Amount = amount;
             this.VarVersion = varVersion;
             this.DataModelMembership = dataModelMembership;
             this.Links = links;
@@ -237,6 +239,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal? AveragePrice { get; set; }
 
         /// <summary>
+        /// The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.
+        /// </summary>
+        /// <value>The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.</value>
+        [DataMember(Name = "amount", EmitDefaultValue = true)]
+        public decimal? Amount { get; set; }
+
+        /// <summary>
         /// Gets or Sets VarVersion
         /// </summary>
         [DataMember(Name = "version", EmitDefaultValue = false)]
@@ -278,6 +287,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  SettlementCurrencyFxRate: ").Append(SettlementCurrencyFxRate).Append("\n");
             sb.Append("  Counterparty: ").Append(Counterparty).Append("\n");
             sb.Append("  AveragePrice: ").Append(AveragePrice).Append("\n");
+            sb.Append("  Amount: ").Append(Amount).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  DataModelMembership: ").Append(DataModelMembership).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
@@ -397,6 +407,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.AveragePrice.Equals(input.AveragePrice))
                 ) && 
                 (
+                    this.Amount == input.Amount ||
+                    (this.Amount != null &&
+                    this.Amount.Equals(input.Amount))
+                ) && 
+                (
                     this.VarVersion == input.VarVersion ||
                     (this.VarVersion != null &&
                     this.VarVersion.Equals(input.VarVersion))
@@ -480,6 +495,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.AveragePrice != null)
                 {
                     hashCode = (hashCode * 59) + this.AveragePrice.GetHashCode();
+                }
+                if (this.Amount != null)
+                {
+                    hashCode = (hashCode * 59) + this.Amount.GetHashCode();
                 }
                 if (this.VarVersion != null)
                 {

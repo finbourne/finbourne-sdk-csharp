@@ -50,7 +50,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="settlementCurrencyFxRate">The exectuion&#39;s settlement currency rate. (required).</param>
         /// <param name="counterparty">The market entity this placement is placed with. (required).</param>
         /// <param name="averagePrice">The average price of all executions for a given placement at the time of upsert.</param>
-        public ExecutionRequest(ResourceId id = default(ResourceId), ResourceId placementId = default(ResourceId), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), decimal quantity = default(decimal), string state = default(string), string side = default(string), string type = default(string), DateTimeOffset createdDate = default(DateTimeOffset), DateTimeOffset? settlementDate = default(DateTimeOffset?), CurrencyAndAmount price = default(CurrencyAndAmount), string settlementCurrency = default(string), decimal settlementCurrencyFxRate = default(decimal), string counterparty = default(string), decimal? averagePrice = default(decimal?))
+        /// <param name="amount">The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value..</param>
+        public ExecutionRequest(ResourceId id = default(ResourceId), ResourceId placementId = default(ResourceId), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), decimal quantity = default(decimal), string state = default(string), string side = default(string), string type = default(string), DateTimeOffset createdDate = default(DateTimeOffset), DateTimeOffset? settlementDate = default(DateTimeOffset?), CurrencyAndAmount price = default(CurrencyAndAmount), string settlementCurrency = default(string), decimal settlementCurrencyFxRate = default(decimal), string counterparty = default(string), decimal? averagePrice = default(decimal?), decimal? amount = default(decimal?))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -112,6 +113,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Properties = properties;
             this.SettlementDate = settlementDate;
             this.AveragePrice = averagePrice;
+            this.Amount = amount;
         }
 
         /// <summary>
@@ -217,6 +219,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public decimal? AveragePrice { get; set; }
 
         /// <summary>
+        /// The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.
+        /// </summary>
+        /// <value>The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.</value>
+        [DataMember(Name = "amount", EmitDefaultValue = true)]
+        public decimal? Amount { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -239,6 +248,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  SettlementCurrencyFxRate: ").Append(SettlementCurrencyFxRate).Append("\n");
             sb.Append("  Counterparty: ").Append(Counterparty).Append("\n");
             sb.Append("  AveragePrice: ").Append(AveragePrice).Append("\n");
+            sb.Append("  Amount: ").Append(Amount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -348,6 +358,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.AveragePrice == input.AveragePrice ||
                     (this.AveragePrice != null &&
                     this.AveragePrice.Equals(input.AveragePrice))
+                ) && 
+                (
+                    this.Amount == input.Amount ||
+                    (this.Amount != null &&
+                    this.Amount.Equals(input.Amount))
                 );
         }
 
@@ -413,6 +428,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.AveragePrice != null)
                 {
                     hashCode = (hashCode * 59) + this.AveragePrice.GetHashCode();
+                }
+                if (this.Amount != null)
+                {
+                    hashCode = (hashCode * 59) + this.Amount.GetHashCode();
                 }
                 return hashCode;
             }

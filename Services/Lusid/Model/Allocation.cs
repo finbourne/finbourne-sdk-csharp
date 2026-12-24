@@ -58,8 +58,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="custodianAccountId">custodianAccountId.</param>
         /// <param name="dataModelMembership">dataModelMembership.</param>
         /// <param name="direction">The direction of the allocation&#39;s side, derived from its transaction type at write time: 1 the side increases the position (longer), -1 it decreases it (shorter), null when no direction could be resolved..</param>
+        /// <param name="amount">The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration..</param>
         /// <param name="links">links.</param>
-        public Allocation(ResourceId id = default(ResourceId), ResourceId allocatedOrderId = default(ResourceId), ResourceId portfolioId = default(ResourceId), decimal quantity = default(decimal), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), ModelVersion varVersion = default(ModelVersion), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string instrumentScope = default(string), string lusidInstrumentId = default(string), List<ResourceId> placementIds = default(List<ResourceId>), string state = default(string), string side = default(string), string type = default(string), DateTimeOffset? settlementDate = default(DateTimeOffset?), DateTimeOffset date = default(DateTimeOffset), CurrencyAndAmount price = default(CurrencyAndAmount), string settlementCurrency = default(string), decimal? settlementCurrencyFxRate = default(decimal?), string counterparty = default(string), List<ResourceId> executionIds = default(List<ResourceId>), ResourceId custodianAccountId = default(ResourceId), DataModelMembership dataModelMembership = default(DataModelMembership), int? direction = default(int?), List<Link> links = default(List<Link>))
+        public Allocation(ResourceId id = default(ResourceId), ResourceId allocatedOrderId = default(ResourceId), ResourceId portfolioId = default(ResourceId), decimal quantity = default(decimal), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), ModelVersion varVersion = default(ModelVersion), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string instrumentScope = default(string), string lusidInstrumentId = default(string), List<ResourceId> placementIds = default(List<ResourceId>), string state = default(string), string side = default(string), string type = default(string), DateTimeOffset? settlementDate = default(DateTimeOffset?), DateTimeOffset date = default(DateTimeOffset), CurrencyAndAmount price = default(CurrencyAndAmount), string settlementCurrency = default(string), decimal? settlementCurrencyFxRate = default(decimal?), string counterparty = default(string), List<ResourceId> executionIds = default(List<ResourceId>), ResourceId custodianAccountId = default(ResourceId), DataModelMembership dataModelMembership = default(DataModelMembership), int? direction = default(int?), decimal? amount = default(decimal?), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -109,6 +110,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.CustodianAccountId = custodianAccountId;
             this.DataModelMembership = dataModelMembership;
             this.Direction = direction;
+            this.Amount = amount;
             this.Links = links;
         }
 
@@ -267,6 +269,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public int? Direction { get; set; }
 
         /// <summary>
+        /// The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.
+        /// </summary>
+        /// <value>The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.</value>
+        [DataMember(Name = "amount", EmitDefaultValue = true)]
+        public decimal? Amount { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -303,6 +312,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  CustodianAccountId: ").Append(CustodianAccountId).Append("\n");
             sb.Append("  DataModelMembership: ").Append(DataModelMembership).Append("\n");
             sb.Append("  Direction: ").Append(Direction).Append("\n");
+            sb.Append("  Amount: ").Append(Amount).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -458,6 +468,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Direction.Equals(input.Direction))
                 ) && 
                 (
+                    this.Amount == input.Amount ||
+                    (this.Amount != null &&
+                    this.Amount.Equals(input.Amount))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -562,6 +577,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Direction != null)
                 {
                     hashCode = (hashCode * 59) + this.Direction.GetHashCode();
+                }
+                if (this.Amount != null)
+                {
+                    hashCode = (hashCode * 59) + this.Amount.GetHashCode();
                 }
                 if (this.Links != null)
                 {

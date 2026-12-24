@@ -11,8 +11,8 @@ All URIs are relative to *http://localhost*
 | [**AddAllocationGroups**](#addallocationgroups) | **POST** `/api/api/funds/{scope}/{code}/allocationgroups` | [EARLY ACCESS] AddAllocationGroups: Add Allocation Groups to a Fund. |
 | [**AddSeries**](#addseries) | **POST** `/api/api/funds/{scope}/{code}/series` | [EARLY ACCESS] AddSeries: Add Series to a Fund. |
 | [**AddShareClasses**](#addshareclasses) | **POST** `/api/api/funds/{scope}/{code}/shareclasses` | [EXPERIMENTAL] AddShareClasses: Add ShareClasses to a Fund. |
-| [**AdvanceTaxReturn**](#advancetaxreturn) | **POST** `/api/api/funds/{scope}/{code}/tax/return/advance` | [EARLY ACCESS] AdvanceTaxReturn: [EARLY ACCESS] AdvanceTaxReturn: Advance the tax return one workflow step. |
-| [**ApproveTaxProvision**](#approvetaxprovision) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/approve` | [EARLY ACCESS] ApproveTaxProvision: [EARLY ACCESS] ApproveTaxProvision: Approve the deferred-tax provision of a Valuation Point. |
+| [**AdvanceTaxReturn**](#advancetaxreturn) | **POST** `/api/api/funds/{scope}/{code}/tax/return/$advance` | [EARLY ACCESS] AdvanceTaxReturn: [EARLY ACCESS] AdvanceTaxReturn: Advance the tax return one workflow step. |
+| [**ApproveTaxProvision**](#approvetaxprovision) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/$approve` | [EARLY ACCESS] ApproveTaxProvision: [EARLY ACCESS] ApproveTaxProvision: Approve the deferred-tax provision of a Valuation Point. |
 | [**CalculateManagementFees**](#calculatemanagementfees) | **POST** `/api/api/funds/{scope}/{code}/fees/$calculate` | [EARLY ACCESS] CalculateManagementFees: [EXPERIMENTAL] CalculateManagementFees: Calculate the management fee per partner for a period. |
 | [**CancelAdjustHoldingsForFund**](#canceladjustholdingsforfund) | **DELETE** `/api/api/funds/{scope}/{code}/holdings` | [EXPERIMENTAL] CancelAdjustHoldingsForFund: Cancel adjust holdings for Fund |
 | [**CheckPartnershipTransactionTypes**](#checkpartnershiptransactiontypes) | **GET** `/api/api/funds/{scope}/{code}/partnershipaccounting/typecheck` | [EARLY ACCESS] CheckPartnershipTransactionTypes: [EXPERIMENTAL] CheckPartnershipTransactionTypes: Check the Fund&#39;s transaction types against its partnership configuration pack. |
@@ -20,6 +20,7 @@ All URIs are relative to *http://localhost*
 | [**CreateFee**](#createfee) | **POST** `/api/api/funds/{scope}/{code}/fees` | [EARLY ACCESS] CreateFee: Create a Fee. |
 | [**CreateFund**](#createfund) | **POST** `/api/api/funds/{scope}` | [EARLY ACCESS] CreateFund: Create a Fund. |
 | [**CreateFundV2**](#createfundv2) | **POST** `/api/api/funds/v2/{scope}` | [EARLY ACCESS] CreateFundV2: Create a Fund V2 (Preview). |
+| [**CreatePartnerAllocationTable**](#createpartnerallocationtable) | **POST** `/api/api/funds/{scope}/{code}/partnerallocationtables` | [EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund. |
 | [**CreateValuationPoint**](#createvaluationpoint) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/$create` | [EARLY ACCESS] CreateValuationPoint: Create a Valuation Point. |
 | [**DeactivateNavTypes**](#deactivatenavtypes) | **POST** `/api/api/funds/{scope}/{code}/deactivateNavTypes` | [EARLY ACCESS] DeactivateNavTypes: Deactivate NAV types on a Fund. |
 | [**DeleteBookmark**](#deletebookmark) | **DELETE** `/api/api/funds/{scope}/{code}/bookmarks/{bookmarkCode}` | [EARLY ACCESS] DeleteBookmark: Delete a Bookmark. |
@@ -27,10 +28,12 @@ All URIs are relative to *http://localhost*
 | [**DeleteFee**](#deletefee) | **DELETE** `/api/api/funds/{scope}/{code}/fees/{feeCode}` | [EARLY ACCESS] DeleteFee: Delete a Fee. |
 | [**DeleteFund**](#deletefund) | **DELETE** `/api/api/funds/{scope}/{code}` | [EARLY ACCESS] DeleteFund: Delete a Fund. |
 | [**DeleteNavActivityAdjustments**](#deletenavactivityadjustments) | **POST** `/api/api/funds/{scope}/{code}/navAdjustment/$delete` | [EARLY ACCESS] DeleteNavActivityAdjustments: Delete Nav activity adjustments. |
+| [**DeletePartnerAllocationTable**](#deletepartnerallocationtable) | **DELETE** `/api/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}` | [EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table. |
 | [**DeleteSeries**](#deleteseries) | **DELETE** `/api/api/funds/{scope}/{code}/shareclasses/{shareClassCode}/series/{seriesIdentifier}` | [EARLY ACCESS] DeleteSeries: [EARLY ACCESS] DeleteSeries: Remove a Series from a Share Class of a Fund. |
 | [**DeleteTaxCostRecord**](#deletetaxcostrecord) | **DELETE** `/api/api/funds/{scope}/{code}/taxcostrecords/{taxCostRecordCode}` | [EXPERIMENTAL] DeleteTaxCostRecord: [EXPERIMENTAL] DeleteTaxCostRecord: Delete a Tax Cost Record. |
 | [**DeleteValuationPoint**](#deletevaluationpoint) | **DELETE** `/api/api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}` | [EARLY ACCESS] DeleteValuationPoint: Delete a Valuation Point. |
 | [**DiffPartnerStatement**](#diffpartnerstatement) | **GET** `/api/api/funds/{scope}/{code}/partners/{investorRecordId}/statements/{statementId}/$diff` | [EARLY ACCESS] DiffPartnerStatement: [EXPERIMENTAL] DiffPartnerStatement: Compare two of a partner&#39;s statements. |
+| [**DryRunPartnerAllocationTable**](#dryrunpartnerallocationtable) | **POST** `/api/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}/$dryrun` | [EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table. |
 | [**FinaliseCandidateValuationPoint**](#finalisecandidatevaluationpoint) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/$finalisecandidate` | [EARLY ACCESS] FinaliseCandidateValuationPoint: Finalise a Candidate Valuation Point. |
 | [**GetA2BDataForFund**](#geta2bdataforfund) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/a2b/$query` | [EARLY ACCESS] GetA2BDataForFund: Get A2B data for a Fund. |
 | [**GetA2BMovementsForFund**](#geta2bmovementsforfund) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/a2bmovements/$query` | [EARLY ACCESS] GetA2BMovementsForFund: Get A2B movements for transaction portfolios in a Fund. |
@@ -44,6 +47,7 @@ All URIs are relative to *http://localhost*
 | [**GetHoldingContributorsForFund**](#getholdingcontributorsforfund) | **POST** `/api/api/funds/{scope}/{code}/holdings/{holdingId}/contributors` | [EARLY ACCESS] GetHoldingContributorsForFund: Get holdings contributors for transaction portfolios in a Fund. |
 | [**GetHoldingsForFund**](#getholdingsforfund) | **POST** `/api/api/funds/{scope}/{code}/$holdings` | [EARLY ACCESS] GetHoldingsForFund: Get holdings for transaction portfolios in a Fund. |
 | [**GetOpenCloseMovementReportForFund**](#getopenclosemovementreportforfund) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/openclose/$query` | [EARLY ACCESS] GetOpenCloseMovementReportForFund: Get the open, close and movement report for a Fund. |
+| [**GetPartnerAllocationTable**](#getpartnerallocationtable) | **GET** `/api/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}` | [EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund. |
 | [**GetPartnerCapitalAccount**](#getpartnercapitalaccount) | **GET** `/api/api/funds/{scope}/{code}/partners/{irScope}/{irCode}/capitalaccount` | [EARLY ACCESS] GetPartnerCapitalAccount: [EARLY ACCESS] GetPartnerCapitalAccount: Get a partner&#39;s capital account statement. |
 | [**GetPartnerPerformance**](#getpartnerperformance) | **GET** `/api/api/funds/{scope}/{code}/partners/{irScope}/{irCode}/performance` | [EARLY ACCESS] GetPartnerPerformance: [EARLY ACCESS] GetPartnerPerformance: Get a partner&#39;s performance measures. |
 | [**GetPartnerUnfundedReconciliation**](#getpartnerunfundedreconciliation) | **GET** `/api/api/funds/{scope}/{code}/partners/{investorRecordId}/unfundedreconciliation` | [EARLY ACCESS] GetPartnerUnfundedReconciliation: [EARLY ACCESS] GetPartnerUnfundedReconciliation: Get a partner&#39;s unfunded commitment statement. |
@@ -79,6 +83,7 @@ All URIs are relative to *http://localhost*
 | [**ListFundCalendarEntries**](#listfundcalendarentries) | **GET** `/api/api/funds/{scope}/{code}/calendars` | [EARLY ACCESS] ListFundCalendarEntries: List Fund Calendar Entries. |
 | [**ListFunds**](#listfunds) | **GET** `/api/api/funds` | [EARLY ACCESS] ListFunds: List Funds. |
 | [**ListNavActivityAdjustments**](#listnavactivityadjustments) | **GET** `/api/api/funds/{scope}/{code}/navAdjustment` | [EARLY ACCESS] ListNavActivityAdjustments: List NAV adjustment activities applied to a valuation point |
+| [**ListPartnerAllocationTables**](#listpartnerallocationtables) | **GET** `/api/api/funds/{scope}/{code}/partnerallocationtables` | [EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund. |
 | [**ListPartnerCapitalAccounts**](#listpartnercapitalaccounts) | **GET** `/api/api/funds/{scope}/{code}/capitalaccounts` | [EARLY ACCESS] ListPartnerCapitalAccounts: [EARLY ACCESS] ListPartnerCapitalAccounts: List the capital account statements of a fund&#39;s partners. |
 | [**ListPartnerStatements**](#listpartnerstatements) | **GET** `/api/api/funds/{scope}/{code}/partners/{investorRecordId}/statements` | [EARLY ACCESS] ListPartnerStatements: [EXPERIMENTAL] ListPartnerStatements: List the statements produced for a partner. |
 | [**ListTaxChanges**](#listtaxchanges) | **GET** `/api/api/funds/{scope}/{code}/tax/changes` | [EARLY ACCESS] ListTaxChanges: [EARLY ACCESS] ListTaxChanges: List what changed in the tax records of a Fund between two asAt times. |
@@ -101,11 +106,12 @@ All URIs are relative to *http://localhost*
 | [**QueryCashStatementLocalCurrency**](#querycashstatementlocalcurrency) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/cashstatementlocalcurrency/$query` | [EARLY ACCESS] QueryCashStatementLocalCurrency: [EXPERIMENTAL] QueryCashStatementLocalCurrency: Query the local-currency cash statement for a Fund valuation point. |
 | [**ReactivateNavTypes**](#reactivatenavtypes) | **POST** `/api/api/funds/{scope}/{code}/reactivateNavTypes` | [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund. |
 | [**RecalculateApportionmentFactors**](#recalculateapportionmentfactors) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/{valuationPointCode}/$recalculateapportionmentfactors` | [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund&#39;s last Final Valuation Point. |
+| [**ReplacePartnerAllocationTable**](#replacepartnerallocationtable) | **PUT** `/api/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}` | [EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table. |
 | [**ReseedFacilityBalance**](#reseedfacilitybalance) | **POST** `/api/api/funds/{scope}/{code}/facilities/{facilityCode}/$reseed` | [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility&#39;s balance from its booked draws and repayments. |
 | [**ResplitPrepaidManagementFees**](#resplitprepaidmanagementfees) | **POST** `/api/api/funds/{scope}/{code}/fees/$resplit` | [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund&#39;s prepaid management fee periods. |
 | [**RevertValuationPointToEstimate**](#revertvaluationpointtoestimate) | **POST** `/api/api/funds/{scope}/{code}/valuationpoints/$reverttoestimate` | [EARLY ACCESS] RevertValuationPointToEstimate: Reverts a Final Valuation Point to Estimate. |
 | [**RunPartnerAllocations**](#runpartnerallocations) | **POST** `/api/api/funds/{scope}/{code}/partnerallocations/$run` | [EARLY ACCESS] RunPartnerAllocations: [EXPERIMENTAL] RunPartnerAllocations: Allocate a period&#39;s income to the Fund&#39;s partners. |
-| [**SendBackTaxReturn**](#sendbacktaxreturn) | **POST** `/api/api/funds/{scope}/{code}/tax/return/send-back` | [EARLY ACCESS] SendBackTaxReturn: [EARLY ACCESS] SendBackTaxReturn: Send the tax return back one workflow step. |
+| [**SendBackTaxReturn**](#sendbacktaxreturn) | **POST** `/api/api/funds/{scope}/{code}/tax/return/$sendback` | [EARLY ACCESS] SendBackTaxReturn: [EARLY ACCESS] SendBackTaxReturn: Send the tax return back one workflow step. |
 | [**SetExternalDealingEstimatesCompleteness**](#setexternaldealingestimatescompleteness) | **POST** `/api/api/funds/{scope}/{code}/dealingestimates/$external/completeness` | [EARLY ACCESS] SetExternalDealingEstimatesCompleteness: [EARLY ACCESS] SetExternalDealingEstimatesCompleteness: Declare a dealing point&#39;s external dealing estimates complete or not |
 | [**SetHoldingsForFund**](#setholdingsforfund) | **PUT** `/api/api/funds/{scope}/{code}/holdings` | [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund. |
 | [**SetHoldingsForNavTypesForFund**](#setholdingsfornavtypesforfund) | **PUT** `/api/api/funds/{scope}/{code}/navtypes/holdings` | [EXPERIMENTAL] SetHoldingsForNavTypesForFund: [EXPERIMENTAL] SetHoldingsForNavTypesForFund: Set holdings for multiple NAV types of a Fund. |
@@ -1107,6 +1113,68 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="createpartnerallocationtable"></a>
+## CreatePartnerAllocationTable
+
+> PartnerAllocationTable CreatePartnerAllocationTable(string scope, string code, PartnerAllocationTableRequest partnerAllocationTableRequest)
+
+[EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund.
+
+Store the amounts of one period's profit and loss that each investor record takes exactly, bucket by bucket.  The table is created a Draft at version 1, and is identified by the scope of the Fund and the code in the  request. A Fund has one table for a period, so a second table for the same period is refused. Nothing is  allocated or booked.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<FundsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var partnerAllocationTableRequest = new PartnerAllocationTableRequest(); // PartnerAllocationTableRequest
+PartnerAllocationTable result = apiInstance.CreatePartnerAllocationTable(scope, code, partnerAllocationTableRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Fund. |
+| **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
+| **partnerAllocationTableRequest** | [PartnerAllocationTableRequest](../Model/PartnerAllocationTableRequest.md) | body | **required** | The table: its code, its period, its declarations of completeness and its rows. |
+
+### Return type
+
+[PartnerAllocationTable](../Model/PartnerAllocationTable.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The newly created partner allocation table. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the CreatePartnerAllocationTableWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PartnerAllocationTable> response = apiInstance.CreatePartnerAllocationTableWithHttpInfo(scope, code, partnerAllocationTableRequest);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="createvaluationpoint"></a>
 ## CreateValuationPoint
 
@@ -1551,6 +1619,68 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="deletepartnerallocationtable"></a>
+## DeletePartnerAllocationTable
+
+> DeletedEntityResponse DeletePartnerAllocationTable(string scope, string code, string tableCode)
+
+[EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table.
+
+Delete a table that is a Draft, Computed or Reversed. A table that is booked is not deleted.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<FundsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var tableCode = "tableCode_example";  // string
+DeletedEntityResponse result = apiInstance.DeletePartnerAllocationTable(scope, code, tableCode);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Fund. |
+| **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
+| **tableCode** | **string** | path | **required** | The code of the partner allocation table. |
+
+### Return type
+
+[DeletedEntityResponse](../Model/DeletedEntityResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The datetime that the partner allocation table was deleted. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the DeletePartnerAllocationTableWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<DeletedEntityResponse> response = apiInstance.DeletePartnerAllocationTableWithHttpInfo(scope, code, tableCode);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="deleteseries"></a>
 ## DeleteSeries
 
@@ -1799,6 +1929,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<PartnerStatementDiff> response = apiInstance.DiffPartnerStatementWithHttpInfo(scope, code, investorRecordId, statementId, against);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="dryrunpartnerallocationtable"></a>
+## DryRunPartnerAllocationTable
+
+> PartnerAllocationTableDryRunResult DryRunPartnerAllocationTable(string scope, string code, string tableCode, string? navTypeCode = null)
+
+[EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table.
+
+Allocate the table's period with each of its rows taken exactly and the rest of each pool shared across the  other partners, and say what became of each bucket the table holds. Nothing is booked. A table whose dry run  passes is marked Computed; a dry run that is refused leaves the table as it is.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<FundsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var tableCode = "tableCode_example";  // string
+var navTypeCode = "navTypeCode_example";  // string? (optional)
+PartnerAllocationTableDryRunResult result = apiInstance.DryRunPartnerAllocationTable(scope, code, tableCode, navTypeCode);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Fund. |
+| **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
+| **tableCode** | **string** | path | **required** | The code of the partner allocation table. |
+| **navTypeCode** | **string?** | query | optional | The NAV type to allocate under. Defaults to the Fund&#39;s primary NAV type. |
+
+### Return type
+
+[PartnerAllocationTableDryRunResult](../Model/PartnerAllocationTableDryRunResult.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The dry run of the partner allocation table. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the DryRunPartnerAllocationTableWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PartnerAllocationTableDryRunResult> response = apiInstance.DryRunPartnerAllocationTableWithHttpInfo(scope, code, tableCode, navTypeCode);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -2681,6 +2875,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<VersionedResourceListOfOpenCloseMovementRecord> response = apiInstance.GetOpenCloseMovementReportForFundWithHttpInfo(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="getpartnerallocationtable"></a>
+## GetPartnerAllocationTable
+
+> PartnerAllocationTable GetPartnerAllocationTable(string scope, string code, string tableCode, DateTimeOffset? asAt = null)
+
+[EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund.
+
+Retrieve the table with its rows, its status and its version.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<FundsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var tableCode = "tableCode_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+PartnerAllocationTable result = apiInstance.GetPartnerAllocationTable(scope, code, tableCode, asAt);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Fund. |
+| **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
+| **tableCode** | **string** | path | **required** | The code of the partner allocation table. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified. |
+
+### Return type
+
+[PartnerAllocationTable](../Model/PartnerAllocationTable.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested partner allocation table. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the GetPartnerAllocationTableWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PartnerAllocationTable> response = apiInstance.GetPartnerAllocationTableWithHttpInfo(scope, code, tableCode, asAt);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -5130,6 +5388,72 @@ Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data,
 
 ---
 
+<a id="listpartnerallocationtables"></a>
+## ListPartnerAllocationTables
+
+> PagedResourceListOfPartnerAllocationTableSummary ListPartnerAllocationTables(string scope, string code, DateTimeOffset? asAt = null, string? page = null, int? limit = null)
+
+[EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund.
+
+List the partner allocation tables of the Fund a page at a time, by period start, then period end, then code. Each  table is listed without its rows, with how many it has. Get a table to read its rows.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<FundsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? (optional)
+var page = "page_example";  // string? (optional)
+var limit = 56;  // int? (optional)
+PagedResourceListOfPartnerAllocationTableSummary result = apiInstance.ListPartnerAllocationTables(scope, code, asAt, page, limit);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Fund. |
+| **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
+| **asAt** | **DateTimeOffset?** | query | optional | The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified. |
+| **page** | **string?** | query | optional | The pagination token to use to continue listing the tables; this value is returned from the previous call.              If a pagination token is provided, the asAt field must not have changed since the original request. |
+| **limit** | **int?** | query | optional | When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds. |
+
+### Return type
+
+[PagedResourceListOfPartnerAllocationTableSummary](../Model/PagedResourceListOfPartnerAllocationTableSummary.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The partner allocation tables of the Fund. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ListPartnerAllocationTablesWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PagedResourceListOfPartnerAllocationTableSummary> response = apiInstance.ListPartnerAllocationTablesWithHttpInfo(scope, code, asAt, page, limit);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 <a id="listpartnercapitalaccounts"></a>
 ## ListPartnerCapitalAccounts
 
@@ -6634,6 +6958,70 @@ This returns an `ApiResponse` object which contains the response data, status co
 
 ```csharp
 ApiResponse<NextPeriodApportionment> response = apiInstance.RecalculateApportionmentFactorsWithHttpInfo(scope, code, valuationPointCode, navTypeCode);
+Console.WriteLine("Status Code: " + response.StatusCode);
+Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+```
+</details>
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+<a id="replacepartnerallocationtable"></a>
+## ReplacePartnerAllocationTable
+
+> PartnerAllocationTable ReplacePartnerAllocationTable(string scope, string code, string tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest)
+
+[EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table.
+
+Replace the table's declarations of completeness and its rows. The table keeps its period, takes the next  version and is a Draft again, as whatever a dry run computed from the content it held no longer stands.  Content the table already holds changes nothing and makes no new version. A table that is booked or reversed  is not replaced.
+
+### Example
+
+```csharp
+var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<FundsApi>();
+var scope = "scope_example";  // string
+var code = "code_example";  // string
+var tableCode = "tableCode_example";  // string
+var partnerAllocationTableContentRequest = new PartnerAllocationTableContentRequest(); // PartnerAllocationTableContentRequest
+PartnerAllocationTable result = apiInstance.ReplacePartnerAllocationTable(scope, code, tableCode, partnerAllocationTableContentRequest);
+Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+```
+
+### Parameters
+
+| Name | Type | In | Required | Description |
+|------|------|----|----------|-------------|
+| **scope** | **string** | path | **required** | The scope of the Fund. |
+| **code** | **string** | path | **required** | The code of the Fund. Together with the scope this uniquely identifies the Fund. |
+| **tableCode** | **string** | path | **required** | The code of the partner allocation table. |
+| **partnerAllocationTableContentRequest** | [PartnerAllocationTableContentRequest](../Model/PartnerAllocationTableContentRequest.md) | body | **required** | The content to replace the table&#39;s content with. |
+
+### Return type
+
+[PartnerAllocationTable](../Model/PartnerAllocationTable.md)
+
+### HTTP request headers
+
+ - **Content-Type**: `application/json-patch+json`, `application/json`, `text/json`, `application/*+json`
+ - **Accept**: `text/plain`, `application/json`, `text/json`
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The partner allocation table with its content replaced. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+<details>
+<summary>Using the ReplacePartnerAllocationTableWithHttpInfo variant</summary>
+
+This returns an `ApiResponse` object which contains the response data, status code and headers.
+
+```csharp
+ApiResponse<PartnerAllocationTable> response = apiInstance.ReplacePartnerAllocationTableWithHttpInfo(scope, code, tableCode, partnerAllocationTableContentRequest);
 Console.WriteLine("Status Code: " + response.StatusCode);
 Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
 Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));

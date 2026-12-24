@@ -22,6 +22,7 @@ Query for the individual cashflows inside a single cashflow bucket, with their s
 | **StartingBalance** | **string** | Optional | The balance the ladder opens with: &#39;Zero&#39; (default) or &#39;PortfolioCashBalance&#39;. &#39;PortfolioCashBalance&#39; is not supported with a CashType of &#39;TradeDate&#39;. Available values: PortfolioCashBalance, Zero. |
 | **BucketingSchedule** | [BucketingSchedule](BucketingSchedule.md) | Required | *No description available.* |
 | **RoundingMethod** | **string** | Optional | How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown. |
+| **Scenario** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -48,7 +49,8 @@ var instance = new QueryBucketCashFlowDrillDownRequest(
     windowStart: DateTimeOffset.Now,  // required — Where the ladder opens: the window start of the bucketed request being drilled into, on or before BucketStart. The opening balance of the first bucket is the ladder&#39;s balance at BucketStart. Required.
     startingBalance: "...",  // optional — The balance the ladder opens with: &#39;Zero&#39; (default) or &#39;PortfolioCashBalance&#39;. &#39;PortfolioCashBalance&#39; is not supported with a CashType of &#39;TradeDate&#39;. Available values: PortfolioCashBalance, Zero.
     bucketingSchedule: new BucketingSchedule(...),  // required
-    roundingMethod: "..."  // optional — How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown.
+    roundingMethod: "...",  // optional — How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown.
+    scenario: new ResourceId(...)  // optional
 );
 ```
 ### Serializing to JSON
@@ -67,6 +69,7 @@ var instance = JsonConvert.DeserializeObject<QueryBucketCashFlowDrillDownRequest
 - [ResourceId](ResourceId.md)
 - [CashFlowHaircutRule](CashFlowHaircutRule.md) — used in `HaircutRules`
 - [BucketingSchedule](BucketingSchedule.md)
+- [ResourceId](ResourceId.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

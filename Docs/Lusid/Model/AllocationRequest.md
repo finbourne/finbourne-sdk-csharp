@@ -23,6 +23,7 @@ A request to create or update an Allocation.
 | **Counterparty** | **string** | Optional | The counterparty for this allocation. |
 | **ExecutionIds** | [List&lt;ResourceId&gt;](ResourceId.md) | Optional | The executions associated with this allocation |
 | **CustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **Amount** | **decimal?** | Optional | The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration. |
 
 
 ## Usage
@@ -50,7 +51,8 @@ var instance = new AllocationRequest(
     settlementCurrencyFxRate: 0.0d,  // optional — The settlement currency to allocation currency FX rate.
     counterparty: "...",  // optional — The counterparty for this allocation.
     executionIds: new List<ResourceId>(),  // optional — The executions associated with this allocation
-    custodianAccountId: new ResourceId(...)  // optional
+    custodianAccountId: new ResourceId(...),  // optional
+    amount: 0.0d  // optional — The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.
 );
 ```
 ### Serializing to JSON

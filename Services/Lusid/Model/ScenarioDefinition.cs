@@ -42,7 +42,9 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="shortCode">A short, memorable identifier for the scenario, for use in reporting. Optional on upsert:  when omitted, reads return a value inferred from the display name (falling back to the  code) rather than null; the inferred value is computed fresh on every read and is never  persisted. When supplied, the value is stored and returned verbatim. Independent of  scenarioType..</param>
         /// <param name="scenarioType">Classifies the scenario. Required on upsert; supported string (enumeration) values are:  [Historical, Regulatory, Hypothetical]. Independent of shortCode. Available values: Historical, Regulatory, Hypothetical. (required).</param>
         /// <param name="shifts">shifts.</param>
-        public ScenarioDefinition(string scope = default(string), string code = default(string), string displayName = default(string), string description = default(string), string shortCode = default(string), string scenarioType = default(string), List<ScenarioShiftDefinition> shifts = default(List<ScenarioShiftDefinition>))
+        /// <param name="cashFlowRules">What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given..</param>
+        /// <param name="liquiditySchedule">How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given..</param>
+        public ScenarioDefinition(string scope = default(string), string code = default(string), string displayName = default(string), string description = default(string), string shortCode = default(string), string scenarioType = default(string), List<ScenarioShiftDefinition> shifts = default(List<ScenarioShiftDefinition>), List<ScenarioCashFlowRule> cashFlowRules = default(List<ScenarioCashFlowRule>), List<LiquidityScheduleRow> liquiditySchedule = default(List<LiquidityScheduleRow>))
         {
             // to ensure "scope" is required (not null)
             if (scope == null)
@@ -66,6 +68,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Description = description;
             this.ShortCode = shortCode;
             this.Shifts = shifts;
+            this.CashFlowRules = cashFlowRules;
+            this.LiquiditySchedule = liquiditySchedule;
         }
 
         /// <summary>
@@ -113,6 +117,20 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public List<ScenarioShiftDefinition> Shifts { get; set; }
 
         /// <summary>
+        /// What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given.
+        /// </summary>
+        /// <value>What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given.</value>
+        [DataMember(Name = "cashFlowRules", EmitDefaultValue = true)]
+        public List<ScenarioCashFlowRule> CashFlowRules { get; set; }
+
+        /// <summary>
+        /// How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.
+        /// </summary>
+        /// <value>How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.</value>
+        [DataMember(Name = "liquiditySchedule", EmitDefaultValue = true)]
+        public List<LiquidityScheduleRow> LiquiditySchedule { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -127,6 +145,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  ShortCode: ").Append(ShortCode).Append("\n");
             sb.Append("  ScenarioType: ").Append(ScenarioType).Append("\n");
             sb.Append("  Shifts: ").Append(Shifts).Append("\n");
+            sb.Append("  CashFlowRules: ").Append(CashFlowRules).Append("\n");
+            sb.Append("  LiquiditySchedule: ").Append(LiquiditySchedule).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -197,6 +217,18 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.Shifts != null &&
                     input.Shifts != null &&
                     this.Shifts.SequenceEqual(input.Shifts)
+                ) && 
+                (
+                    this.CashFlowRules == input.CashFlowRules ||
+                    this.CashFlowRules != null &&
+                    input.CashFlowRules != null &&
+                    this.CashFlowRules.SequenceEqual(input.CashFlowRules)
+                ) && 
+                (
+                    this.LiquiditySchedule == input.LiquiditySchedule ||
+                    this.LiquiditySchedule != null &&
+                    input.LiquiditySchedule != null &&
+                    this.LiquiditySchedule.SequenceEqual(input.LiquiditySchedule)
                 );
         }
 
@@ -236,6 +268,14 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.Shifts != null)
                 {
                     hashCode = (hashCode * 59) + this.Shifts.GetHashCode();
+                }
+                if (this.CashFlowRules != null)
+                {
+                    hashCode = (hashCode * 59) + this.CashFlowRules.GetHashCode();
+                }
+                if (this.LiquiditySchedule != null)
+                {
+                    hashCode = (hashCode * 59) + this.LiquiditySchedule.GetHashCode();
                 }
                 return hashCode;
             }

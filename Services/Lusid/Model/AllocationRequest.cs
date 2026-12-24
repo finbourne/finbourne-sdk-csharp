@@ -53,7 +53,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="counterparty">The counterparty for this allocation..</param>
         /// <param name="executionIds">The executions associated with this allocation.</param>
         /// <param name="custodianAccountId">custodianAccountId.</param>
-        public AllocationRequest(Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), decimal quantity = default(decimal), ResourceId portfolioId = default(ResourceId), ResourceId allocatedOrderId = default(ResourceId), ResourceId id = default(ResourceId), List<ResourceId> placementIds = default(List<ResourceId>), string state = default(string), string side = default(string), string type = default(string), DateTimeOffset? settlementDate = default(DateTimeOffset?), DateTimeOffset date = default(DateTimeOffset), CurrencyAndAmount price = default(CurrencyAndAmount), string settlementCurrency = default(string), decimal? settlementCurrencyFxRate = default(decimal?), string counterparty = default(string), List<ResourceId> executionIds = default(List<ResourceId>), ResourceId custodianAccountId = default(ResourceId))
+        /// <param name="amount">The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration..</param>
+        public AllocationRequest(Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), decimal quantity = default(decimal), ResourceId portfolioId = default(ResourceId), ResourceId allocatedOrderId = default(ResourceId), ResourceId id = default(ResourceId), List<ResourceId> placementIds = default(List<ResourceId>), string state = default(string), string side = default(string), string type = default(string), DateTimeOffset? settlementDate = default(DateTimeOffset?), DateTimeOffset date = default(DateTimeOffset), CurrencyAndAmount price = default(CurrencyAndAmount), string settlementCurrency = default(string), decimal? settlementCurrencyFxRate = default(decimal?), string counterparty = default(string), List<ResourceId> executionIds = default(List<ResourceId>), ResourceId custodianAccountId = default(ResourceId), decimal? amount = default(decimal?))
         {
             // to ensure "instrumentIdentifiers" is required (not null)
             if (instrumentIdentifiers == null)
@@ -93,6 +94,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.Counterparty = counterparty;
             this.ExecutionIds = executionIds;
             this.CustodianAccountId = custodianAccountId;
+            this.Amount = amount;
         }
 
         /// <summary>
@@ -217,6 +219,13 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public ResourceId CustodianAccountId { get; set; }
 
         /// <summary>
+        /// The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.
+        /// </summary>
+        /// <value>The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.</value>
+        [DataMember(Name = "amount", EmitDefaultValue = true)]
+        public decimal? Amount { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -242,6 +251,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  Counterparty: ").Append(Counterparty).Append("\n");
             sb.Append("  ExecutionIds: ").Append(ExecutionIds).Append("\n");
             sb.Append("  CustodianAccountId: ").Append(CustodianAccountId).Append("\n");
+            sb.Append("  Amount: ").Append(Amount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -369,6 +379,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.CustodianAccountId == input.CustodianAccountId ||
                     (this.CustodianAccountId != null &&
                     this.CustodianAccountId.Equals(input.CustodianAccountId))
+                ) && 
+                (
+                    this.Amount == input.Amount ||
+                    (this.Amount != null &&
+                    this.Amount.Equals(input.Amount))
                 );
         }
 
@@ -449,6 +464,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.CustodianAccountId != null)
                 {
                     hashCode = (hashCode * 59) + this.CustodianAccountId.GetHashCode();
+                }
+                if (this.Amount != null)
+                {
+                    hashCode = (hashCode * 59) + this.Amount.GetHashCode();
                 }
                 return hashCode;
             }

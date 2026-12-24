@@ -52,7 +52,8 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="startingBalance">The balance the ladder opens with: &#39;Zero&#39; (default) or &#39;PortfolioCashBalance&#39;. &#39;PortfolioCashBalance&#39; is not supported with a CashType of &#39;TradeDate&#39;. Available values: PortfolioCashBalance, Zero..</param>
         /// <param name="bucketingSchedule">bucketingSchedule (required).</param>
         /// <param name="roundingMethod">How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown..</param>
-        public QueryBucketCashFlowDrillDownRequest(DateTimeOffset? asAt = default(DateTimeOffset?), DateTimeOffset bucketStart = default(DateTimeOffset), DateTimeOffset bucketEnd = default(DateTimeOffset), bool startInclusive = default(bool), bool endInclusive = default(bool), List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), DateTimeOffset effectiveAt = default(DateTimeOffset), ResourceId recipeId = default(ResourceId), string reportCurrency = default(string), bool excludeUnsettledTrades = default(bool), List<CashFlowHaircutRule> haircutRules = default(List<CashFlowHaircutRule>), string cashType = default(string), string fxRateType = default(string), DateTimeOffset windowStart = default(DateTimeOffset), string startingBalance = default(string), BucketingSchedule bucketingSchedule = default(BucketingSchedule), string roundingMethod = default(string))
+        /// <param name="scenario">scenario.</param>
+        public QueryBucketCashFlowDrillDownRequest(DateTimeOffset? asAt = default(DateTimeOffset?), DateTimeOffset bucketStart = default(DateTimeOffset), DateTimeOffset bucketEnd = default(DateTimeOffset), bool startInclusive = default(bool), bool endInclusive = default(bool), List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), DateTimeOffset effectiveAt = default(DateTimeOffset), ResourceId recipeId = default(ResourceId), string reportCurrency = default(string), bool excludeUnsettledTrades = default(bool), List<CashFlowHaircutRule> haircutRules = default(List<CashFlowHaircutRule>), string cashType = default(string), string fxRateType = default(string), DateTimeOffset windowStart = default(DateTimeOffset), string startingBalance = default(string), BucketingSchedule bucketingSchedule = default(BucketingSchedule), string roundingMethod = default(string), ResourceId scenario = default(ResourceId))
         {
             this.BucketStart = bucketStart;
             this.BucketEnd = bucketEnd;
@@ -86,6 +87,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.FxRateType = fxRateType;
             this.StartingBalance = startingBalance;
             this.RoundingMethod = roundingMethod;
+            this.Scenario = scenario;
         }
 
         /// <summary>
@@ -206,6 +208,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public string RoundingMethod { get; set; }
 
         /// <summary>
+        /// Gets or Sets Scenario
+        /// </summary>
+        [DataMember(Name = "scenario", EmitDefaultValue = false)]
+        public ResourceId Scenario { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -230,6 +238,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  StartingBalance: ").Append(StartingBalance).Append("\n");
             sb.Append("  BucketingSchedule: ").Append(BucketingSchedule).Append("\n");
             sb.Append("  RoundingMethod: ").Append(RoundingMethod).Append("\n");
+            sb.Append("  Scenario: ").Append(Scenario).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -348,6 +357,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.RoundingMethod == input.RoundingMethod ||
                     (this.RoundingMethod != null &&
                     this.RoundingMethod.Equals(input.RoundingMethod))
+                ) && 
+                (
+                    this.Scenario == input.Scenario ||
+                    (this.Scenario != null &&
+                    this.Scenario.Equals(input.Scenario))
                 );
         }
 
@@ -418,6 +432,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.RoundingMethod != null)
                 {
                     hashCode = (hashCode * 59) + this.RoundingMethod.GetHashCode();
+                }
+                if (this.Scenario != null)
+                {
+                    hashCode = (hashCode * 59) + this.Scenario.GetHashCode();
                 }
                 return hashCode;
             }

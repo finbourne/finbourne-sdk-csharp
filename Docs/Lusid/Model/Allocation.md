@@ -28,6 +28,7 @@ An Allocation of a certain quantity of a specific instrument against an originat
 | **CustodianAccountId** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **DataModelMembership** | [DataModelMembership](DataModelMembership.md) | Optional | *No description available.* |
 | **Direction** | **int?** | Optional | The direction of the allocation&#39;s side, derived from its transaction type at write time: 1 the side increases the position (longer), -1 it decreases it (shorter), null when no direction could be resolved. |
+| **Amount** | **decimal?** | Optional | The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration. |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
 
 
@@ -62,6 +63,7 @@ var instance = new Allocation(
     custodianAccountId: new ResourceId(...),  // optional
     dataModelMembership: new DataModelMembership(...),  // optional
     direction: 0,  // optional — The direction of the allocation&#39;s side, derived from its transaction type at write time: 1 the side increases the position (longer), -1 it decreases it (shorter), null when no direction could be resolved.
+    amount: 0.0d,  // optional — The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.
     links: new List<Link>()  // optional
 );
 ```

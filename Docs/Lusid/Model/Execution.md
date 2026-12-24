@@ -21,6 +21,7 @@ The record of a number of executions against a single Placement (directly analog
 | **SettlementCurrencyFxRate** | **decimal** | Required | The exectuion&#39;s settlement currency rate. |
 | **Counterparty** | **string** | Required | The market entity this placement is placed with. |
 | **AveragePrice** | **decimal?** | Optional | The average price of all executions for a given placement at the time of upsert |
+| **Amount** | **decimal?** | Optional | The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
 | **DataModelMembership** | [DataModelMembership](DataModelMembership.md) | Optional | *No description available.* |
 | **Links** | [List&lt;Link&gt;](Link.md) | Optional | *No description available.* |
@@ -50,6 +51,7 @@ var instance = new Execution(
     settlementCurrencyFxRate: 0.0d,  // required — The exectuion&#39;s settlement currency rate.
     counterparty: "...",  // required — The market entity this placement is placed with.
     averagePrice: 0.0d,  // optional — The average price of all executions for a given placement at the time of upsert
+    amount: 0.0d,  // optional — The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.
     varVersion: new ModelVersion(...),  // optional
     dataModelMembership: new DataModelMembership(...),  // optional
     links: new List<Link>()  // optional
