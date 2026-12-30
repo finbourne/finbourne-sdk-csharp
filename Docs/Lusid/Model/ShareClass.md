@@ -18,7 +18,6 @@
 | **TradingConventions** | [TradingConventions](TradingConventions.md) | Optional | *No description available.* |
 | **RoundingConventionsPrice** | [List&lt;ShareClassRoundingConvention&gt;](ShareClassRoundingConvention.md) | Optional | Rounding conventions used for the ShareClass quotes. |
 | **RoundingConventionsUnits** | [List&lt;SimpleRoundingConvention&gt;](SimpleRoundingConvention.md) | Optional | Rounding conventions used for the ShareClass units. |
-| **TimeZoneConventions** | [TimeZoneConventions](TimeZoneConventions.md) | Optional | *No description available.* |
 | **DistributionPaymentType** | **string** | Optional | The tax treatment applied to distributions. Available values: Invalid, Gross, Net. |
 | **Hedging** | **string** | Optional | Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging. |
 | **WhtParameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
@@ -46,7 +45,6 @@ var instance = new ShareClass(
     tradingConventions: new TradingConventions(...),  // optional
     roundingConventionsPrice: new List<ShareClassRoundingConvention>(),  // optional — Rounding conventions used for the ShareClass quotes.
     roundingConventionsUnits: new List<SimpleRoundingConvention>(),  // optional — Rounding conventions used for the ShareClass units.
-    timeZoneConventions: new TimeZoneConventions(...),  // optional
     distributionPaymentType: "...",  // optional — The tax treatment applied to distributions. Available values: Invalid, Gross, Net.
     hedging: "...",  // optional — Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging.
     whtParameters: new WhtParameters(...)  // optional
@@ -69,7 +67,6 @@ var instance = JsonConvert.DeserializeObject<ShareClass>(json);
 - [TradingConventions](TradingConventions.md)
 - [ShareClassRoundingConvention](ShareClassRoundingConvention.md) — used in `RoundingConventionsPrice`
 - [SimpleRoundingConvention](SimpleRoundingConvention.md) — used in `RoundingConventionsUnits`
-- [TimeZoneConventions](TimeZoneConventions.md)
 - [WhtParameters](WhtParameters.md)
 
 
