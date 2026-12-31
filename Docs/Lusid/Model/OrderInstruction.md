@@ -12,7 +12,6 @@ Record of an order instruction
 | **InstrumentIdentifiers** | **Dictionary&lt;string, string&gt;** | Required | The instrument ordered. |
 | **Quantity** | **decimal?** | Optional | The quantity of given instrument. |
 | **Weight** | **decimal?** | Optional | The proportion of the total portfolio value. |
-| **Price** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **InstrumentScope** | **string** | Optional | The scope in which the instrument lies |
 | **LusidInstrumentId** | **string** | Optional | The LUSID instrument id for the instrument ordered. |
 | **VarVersion** | [ModelVersion](ModelVersion.md) | Optional | *No description available.* |
@@ -37,7 +36,6 @@ var instance = new OrderInstruction(
     instrumentIdentifiers: ,  // required — The instrument ordered.
     quantity: 0.0d,  // optional — The quantity of given instrument.
     weight: 0.0d,  // optional — The proportion of the total portfolio value.
-    price: new CurrencyAndAmount(...),  // optional
     instrumentScope: "...",  // optional — The scope in which the instrument lies
     lusidInstrumentId: "...",  // optional — The LUSID instrument id for the instrument ordered.
     varVersion: new ModelVersion(...),  // optional
@@ -65,7 +63,6 @@ var instance = JsonConvert.DeserializeObject<OrderInstruction>(json);
 - [ResourceId](ResourceId.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `Properties`
 - [ResourceId](ResourceId.md)
-- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [ModelVersion](ModelVersion.md)
 - [DataModelMembership](DataModelMembership.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)

@@ -11,7 +11,6 @@ A request to create or update a Order Instruction.
 | **InstrumentIdentifiers** | **Dictionary&lt;string, string&gt;** | Optional | The instrument ordered. |
 | **Quantity** | **decimal?** | Optional | The quantity of given instrument. |
 | **Weight** | **decimal?** | Optional | The proportion of the total portfolio value. |
-| **Price** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **Properties** | [Dictionary&lt;string, PerpetualProperty&gt;](PerpetualProperty.md) | Optional | Client-defined properties associated with this execution. |
 | **Amount** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **InstructionType** | **string** | Optional | Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise. |
@@ -31,7 +30,6 @@ var instance = new OrderInstructionRequest(
     instrumentIdentifiers: ,  // optional — The instrument ordered.
     quantity: 0.0d,  // optional — The quantity of given instrument.
     weight: 0.0d,  // optional — The proportion of the total portfolio value.
-    price: new CurrencyAndAmount(...),  // optional
     properties: new PerpetualProperty(...),  // optional — Client-defined properties associated with this execution.
     amount: new CurrencyAndAmount(...),  // optional
     instructionType: "..."  // optional — Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise.
@@ -54,7 +52,6 @@ var instance = JsonConvert.DeserializeObject<OrderInstructionRequest>(json);
 
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
-- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `Properties`
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 
