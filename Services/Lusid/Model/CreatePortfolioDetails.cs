@@ -37,9 +37,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         /// <param name="chargeableGainsRegime">The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains..</param>
         /// <param name="lossDeferralRegime">The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales..</param>
         /// <param name="amortisationHorizon">amortisationHorizon.</param>
+        /// <param name="amortisationRecognitionSchedule">amortisationRecognitionSchedule.</param>
         /// <param name="whtParameters">whtParameters.</param>
         /// <param name="timeZoneConventions">timeZoneConventions.</param>
-        public CreatePortfolioDetails(ResourceId corporateActionSourceId = default(ResourceId), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), WhtParameters whtParameters = default(WhtParameters), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions))
+        public CreatePortfolioDetails(ResourceId corporateActionSourceId = default(ResourceId), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), AmortisationRecognitionSchedule amortisationRecognitionSchedule = default(AmortisationRecognitionSchedule), WhtParameters whtParameters = default(WhtParameters), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions))
         {
             this.CorporateActionSourceId = corporateActionSourceId;
             this.TaxLotSelectionCostBasis = taxLotSelectionCostBasis;
@@ -48,6 +49,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             this.ChargeableGainsRegime = chargeableGainsRegime;
             this.LossDeferralRegime = lossDeferralRegime;
             this.AmortisationHorizon = amortisationHorizon;
+            this.AmortisationRecognitionSchedule = amortisationRecognitionSchedule;
             this.WhtParameters = whtParameters;
             this.TimeZoneConventions = timeZoneConventions;
         }
@@ -99,6 +101,12 @@ namespace Finbourne.Sdk.Services.Lusid.Model
         public AmortisationHorizon AmortisationHorizon { get; set; }
 
         /// <summary>
+        /// Gets or Sets AmortisationRecognitionSchedule
+        /// </summary>
+        [DataMember(Name = "amortisationRecognitionSchedule", EmitDefaultValue = false)]
+        public AmortisationRecognitionSchedule AmortisationRecognitionSchedule { get; set; }
+
+        /// <summary>
         /// Gets or Sets WhtParameters
         /// </summary>
         [DataMember(Name = "whtParameters", EmitDefaultValue = false)]
@@ -125,6 +133,7 @@ namespace Finbourne.Sdk.Services.Lusid.Model
             sb.Append("  ChargeableGainsRegime: ").Append(ChargeableGainsRegime).Append("\n");
             sb.Append("  LossDeferralRegime: ").Append(LossDeferralRegime).Append("\n");
             sb.Append("  AmortisationHorizon: ").Append(AmortisationHorizon).Append("\n");
+            sb.Append("  AmortisationRecognitionSchedule: ").Append(AmortisationRecognitionSchedule).Append("\n");
             sb.Append("  WhtParameters: ").Append(WhtParameters).Append("\n");
             sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("}\n");
@@ -198,6 +207,11 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                     this.AmortisationHorizon.Equals(input.AmortisationHorizon))
                 ) && 
                 (
+                    this.AmortisationRecognitionSchedule == input.AmortisationRecognitionSchedule ||
+                    (this.AmortisationRecognitionSchedule != null &&
+                    this.AmortisationRecognitionSchedule.Equals(input.AmortisationRecognitionSchedule))
+                ) && 
+                (
                     this.WhtParameters == input.WhtParameters ||
                     (this.WhtParameters != null &&
                     this.WhtParameters.Equals(input.WhtParameters))
@@ -245,6 +259,10 @@ namespace Finbourne.Sdk.Services.Lusid.Model
                 if (this.AmortisationHorizon != null)
                 {
                     hashCode = (hashCode * 59) + this.AmortisationHorizon.GetHashCode();
+                }
+                if (this.AmortisationRecognitionSchedule != null)
+                {
+                    hashCode = (hashCode * 59) + this.AmortisationRecognitionSchedule.GetHashCode();
                 }
                 if (this.WhtParameters != null)
                 {

@@ -11,6 +11,7 @@
 | **ChargeableGainsRegime** | **string** | Optional | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. |
 | **LossDeferralRegime** | **string** | Optional | The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales. |
 | **AmortisationHorizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
+| **AmortisationRecognitionSchedule** | [AmortisationRecognitionSchedule](AmortisationRecognitionSchedule.md) | Optional | *No description available.* |
 | **WhtParameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **TimeZoneConventions** | [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md) | Optional | *No description available.* |
 
@@ -30,6 +31,7 @@ var instance = new CreatePortfolioDetails(
     chargeableGainsRegime: "...",  // optional — The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.
     lossDeferralRegime: "...",  // optional — The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.
     amortisationHorizon: new AmortisationHorizon(...),  // optional
+    amortisationRecognitionSchedule: new AmortisationRecognitionSchedule(...),  // optional
     whtParameters: new WhtParameters(...),  // optional
     timeZoneConventions: new PortfolioTimeZoneConventions(...)  // optional
 );
@@ -52,6 +54,7 @@ var instance = JsonConvert.DeserializeObject<CreatePortfolioDetails>(json);
 - [ResourceId](ResourceId.md)
 - [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md)
 - [AmortisationHorizon](AmortisationHorizon.md)
+- [AmortisationRecognitionSchedule](AmortisationRecognitionSchedule.md)
 - [WhtParameters](WhtParameters.md)
 - [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md)
 
