@@ -9,6 +9,7 @@
 | **TaxLotSelectionCostBasisEffectiveFrom** | **DateTimeOffset?** | Optional | The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only. |
 | **AccountingMethodEffectiveFrom** | **DateTimeOffset?** | Optional | The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. |
 | **AmortisationMethodEffectiveFrom** | **DateTimeOffset?** | Optional | The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. |
+| **AppliedAmortisationHorizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
 | **Code** | **string** | Optional | The Code for the Nav Type. Must be unique within the Fund. |
 | **DisplayName** | **string** | Optional | The Display Name for the Nav Type. Must be unique within the Fund. |
 | **Description** | **string** | Optional | The Description for the Nav Type. |
@@ -52,6 +53,7 @@ var instance = new NavType(
     taxLotSelectionCostBasisEffectiveFrom: DateTimeOffset.Now,  // optional — The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only.
     accountingMethodEffectiveFrom: DateTimeOffset.Now,  // optional — The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.
     amortisationMethodEffectiveFrom: DateTimeOffset.Now,  // optional — The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.
+    appliedAmortisationHorizon: new AmortisationHorizon(...),  // optional
     code: "...",  // optional — The Code for the Nav Type. Must be unique within the Fund.
     displayName: "...",  // optional — The Display Name for the Nav Type. Must be unique within the Fund.
     description: "...",  // optional — The Description for the Nav Type.
@@ -94,6 +96,7 @@ var json = JsonConvert.SerializeObject(instance, Formatting.Indented);
 var instance = JsonConvert.DeserializeObject<NavType>(json);
 ```
 
+- [AmortisationHorizon](AmortisationHorizon.md)
 - [ResourceId](ResourceId.md)
 - [NavSettlementConfiguration](NavSettlementConfiguration.md)
 - [ResourceId](ResourceId.md)
